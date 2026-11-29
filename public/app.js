@@ -1162,9 +1162,9 @@ async function pgTestTake(parts) {
     if (!auto) {
       const unanswered = test.questions.length - Object.keys(st.answers).length;
       const markedUnanswered = test.questions.filter(x => st.marked.has(String(x.id)) && st.answers[x.id] === undefined).length;
-      const warning = unanswered ? `\\n\\n⚠ ${unanswered} question(s) are unanswered.` : '';
-      const markedNote = st.marked.size ? `\\n${st.marked.size} marked for review (${markedUnanswered} unanswered).` : '';
-      if (!confirm(`Submit ${test.title}?\\n\\nAnswered: ${Object.keys(st.answers).length}/${test.questions.length}${warning}${markedNote}\\n\\nYou cannot change answers after submission.`)) return;
+      const warning = unanswered ? `\n\n⚠ ${unanswered} question(s) are unanswered.` : '';
+      const markedNote = st.marked.size ? `\n${st.marked.size} marked for review (${markedUnanswered} unanswered).` : '';
+      if (!confirm(`Submit ${test.title}?\n\nAnswered: ${Object.keys(st.answers).length}/${test.questions.length}${warning}${markedNote}\n\nYou cannot change answers after submission.`)) return;
     }
     st.submitting = true; bank(); const btn = $('#submitBtn'); if (btn) { btn.disabled = true; btn.replaceChildren(h('span', { class: 'spin' }), ' Submitting…'); }
     try { await post('/api/tests/' + test.id + '/submit', payload()); location.hash = '#/result/' + test.id; }

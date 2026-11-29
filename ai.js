@@ -243,11 +243,11 @@ async function callCloudflare({ system, messages, maxTokens = 1500, timeoutMs = 
     return { ok: false, error: 'AI_UNSUPPORTED_CONTENT' };
   }
   const transcript = [];
-  if (String(system || '').trim()) transcript.push('System instructions:\\n' + String(system));
+  if (String(system || '').trim()) transcript.push('System instructions:\n' + String(system));
   for (const m of messages || []) {
     const role = m.role === 'assistant' || m.role === 'model' ? 'Assistant' : 'User';
     const content = Array.isArray(m.content)
-      ? m.content.filter(part => part && part.type === 'text').map(part => String(part.text || '')).join('\\n')
+      ? m.content.filter(part => part && part.type === 'text').map(part => String(part.text || '')).join('\n')
       : String(m.content ?? '');
     transcript.push(role + ': ' + content);
   }
@@ -261,7 +261,7 @@ async function callCloudflare({ system, messages, maxTokens = 1500, timeoutMs = 
       method: 'POST', signal: ctl.signal,
       headers: { 'content-type': 'application/json', authorization: 'Bearer ' + CLOUDFLARE_API_TOKEN() },
       body: JSON.stringify({
-        prompt: transcript.join('\\n\\n'),
+        prompt: transcript.join('\n\n'),
         max_tokens: Math.min(12000, Math.max(256, +maxTokens || 1500)),
         temperature: 0.15
       })
