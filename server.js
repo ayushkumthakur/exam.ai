@@ -160,6 +160,12 @@ function getUser(req) {
     db.prepare('DELETE FROM sessions WHERE token_hash=?').run(tokenHash);
     return null;
   }
+  // Track recent authenticated activity, throttled to one database write per user per minute.
+  const activityAt = now();
+  if (!user.last_active_at || activityAt - user.last_active_at >= 60000) {
+    db.prepare('UPDATE users SET last_active_at=? WHERE id=?').run(activityAt, user.id);
+    user.last_active_at = activityAt;
+  }
   return user;
 }
 const meJson = u => ({ id: u.id, email: u.email, name: u.name, role: u.role, exam_id: u.exam_id, level: u.level, target_date: u.target_date,
@@ -1312,11 +1318,11 @@ route('GET', '/api/admin/users', ADM, (c) => {
   const offset = Math.max(Number(c.query.offset) || 0, 0);
   const where = query ? "WHERE (u.name LIKE ? ESCAPE '\\' OR u.email LIKE ? ESCAPE '\\')" : '';
   const params = query ? [`%${query.replace(/[\\%_]/g, ch => '\\' + ch)}%`, `%${query.replace(/[\\%_]/g, ch => '\\' + ch)}%`] : [];
-  const users = db.prepare(`SELECT u.id,u.name,u.email,u.role,u.exam_id,u.created_at,u.last_login,
+  const users = db.prepare(`SELECT u.id,u.name,u.email,u.role,u.exam_id,u.created_at,u.last_login,u.last_active_at,
     (SELECT COUNT(*) FROM sessions s WHERE s.user_id=u.id AND s.expires_at>?) AS active_sessions
     FROM users u ${where} ORDER BY u.created_at DESC LIMIT ? OFFSET ?`)
     .all(now(), ...params, limit, offset)
-    .map(u => ({ ...u, status: u.active_sessions > 0 ? 'Active session' : 'Not currently logged in' }));
+    .map(u => ({ ...u, status: u.role === 'disabled' ? 'Account disabled' : (u.last_active_at && now() - u.last_active_at <= 5 * 60000) ? 'Active now' : 'Inactive' }));
   return { users, limit, offset, query, total: db.prepare(`SELECT COUNT(*) c FROM users u ${where}`).get(...params).c };
 });
 route('POST', '/api/admin/users/:id/delete', ADM, async (c) => {
