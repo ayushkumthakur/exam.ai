@@ -220,7 +220,7 @@
           "subject": "English",
           "topic": "Vocabulary",
           "difficulty": "medium",
-          "text": "Fill in the blank with the most appropriate phrase: The proposal was rejected immediately, the committee calling it ____ without any substantial benefit. 2 <PARSED TEXT FOR PAGE: 4 / 22>",
+          "text": "Fill in the blank with the most appropriate phrase: The proposal was rejected immediately, the committee calling it ____ without any substantial benefit.",
           "options": [
             "a storm in a teacup",
             "a shot in the dark",
@@ -325,7 +325,7 @@
           "text": "Change the following sentence into the Active form. The manuscript will have been translated by the time the review committee submits its final report.",
           "options": [
             "They will have translated the manuscript by the time the review committee submits its final report.",
-            "The review committee will submit its final report after translating the manuscript. 3 <PARSED TEXT FOR PAGE: 5 / 22>",
+            "The review committee will submit its final report after translating the manuscript.",
             "Someone will translate the manuscript by the time the review committee submits its final report.",
             "They have translated the manuscript by the time the review committee submits its final report."
           ],
@@ -373,7 +373,7 @@
           "subject": "English",
           "topic": "Comprehension",
           "difficulty": "medium",
-          "text": "“Regular inspection is equally critical.” Change the above sentence into an interrogative sentence without changing its meaning. Read the passage and answer the following questions: In today’s homes, electrical devices are as ordinary as furniture. From refrigerators and washing machines to smart televisions and microwave ovens, these appliances have reshaped domestic life. However, their growing presence has also increased the risks, especially for children, whose natural curiosity often overrides caution. Electrical devices run on currents that can cause serious injury or even death if mishandled. Young children, unaware of these dangers, may put fingers or objects into sockets, pull on dangling cords, or try to open appliance panels. Such 4 <PARSED TEXT FOR PAGE: 6 / 22> actions can lead to shocks, burns, or mechanical harm. Even low-voltage devices can be hazardous if they are defective or poorly maintained. The responsibility for preventing accidents rests largely with adults. Simple precautions include installing socket covers, keeping cords out of reach, and unplugging appliances when not in use. More advanced measures involve using Residual Current Devices (RCDs), which automatically cut off power during faults, and ensuring that all wiring complies with safety standards. Regular inspection is equally critical, as frayed wires or exposed parts can turn everyday items into hidden threats. Education also plays a vital role. Teaching children the “look, don’t touch” rule, explaining electrical dangers in age- appropriate terms, and supervising them around devices are effective strategies. Safety is not only about physical barriers but also about fostering awareness. Ultimately, a home filled with electrical conveniences does not have to become a danger zone. With vigilant supervision, families can enjoy technology while safeguarding their youngest members",
+          "text": "“Regular inspection is equally critical.” Change the above sentence into an interrogative sentence without changing its meaning. Read the passage and answer the following questions: In today’s homes, electrical devices are as ordinary as furniture. From refrigerators and washing machines to smart televisions and microwave ovens, these appliances have reshaped domestic life. However, their growing presence has also increased the risks, especially for children, whose natural curiosity often overrides caution. Electrical devices run on currents that can cause serious injury or even death if mishandled. Young children, unaware of these dangers, may put fingers or objects into sockets, pull on dangling cords, or try to open appliance panels. Such actions can lead to shocks, burns, or mechanical harm. Even low-voltage devices can be hazardous if they are defective or poorly maintained. The responsibility for preventing accidents rests largely with adults. Simple precautions include installing socket covers, keeping cords out of reach, and unplugging appliances when not in use. More advanced measures involve using Residual Current Devices (RCDs), which automatically cut off power during faults, and ensuring that all wiring complies with safety standards. Regular inspection is equally critical, as frayed wires or exposed parts can turn everyday items into hidden threats. Education also plays a vital role. Teaching children the “look, don’t touch” rule, explaining electrical dangers in age- appropriate terms, and supervising them around devices are effective strategies. Safety is not only about physical barriers but also about fostering awareness. Ultimately, a home filled with electrical conveniences does not have to become a danger zone. With vigilant supervision, families can enjoy technology while safeguarding their youngest members",
           "options": [
             "Regular inspection is equally critical?",
             "Is regular inspection equally critical?",
@@ -407,7 +407,7 @@
           "subject": "English",
           "topic": "Comprehension",
           "difficulty": "medium",
-          "text": "Which word from the passage means “actions taken to prevent harm or danger”? Read the passage and answer the following questions: 5 <PARSED TEXT FOR PAGE: 7 / 22> In today’s homes, electrical devices are as ordinary as furniture. From refrigerators and washing machines to smart televisions and microwave ovens, these appliances have reshaped domestic life. However, their growing presence has also increased the risks, especially for children, whose natural curiosity often overrides caution. Electrical devices run on currents that can cause serious injury or even death if mishandled. Young children, unaware of these dangers, may put fingers or objects into sockets, pull on dangling cords, or try to open appliance panels. Such actions can lead to shocks, burns, or mechanical harm. Even low-voltage devices can be hazardous if they are defective or poorly maintained. The responsibility for preventing accidents rests largely with adults. Simple precautions include installing socket covers, keeping cords out of reach, and unplugging appliances when not in use. More advanced measures involve using Residual Current Devices (RCDs), which automatically cut off power during faults, and ensuring that all wiring complies with safety standards. Regular inspection is equally critical, as frayed wires or exposed parts can turn everyday items into hidden threats. Education also plays a vital role. Teaching children the “look, don’t touch” rule, explaining electrical dangers in age- appropriate terms, and supervising them around devices are effective strategies. Safety is not only about physical barriers but also about fostering awareness. Ultimately, a home filled with electrical conveniences does not have to become a danger zone. With vigilant supervision, families can enjoy technology while safeguarding their youngest members",
+          "text": "Which word from the passage means “actions taken to prevent harm or danger”? Read the passage and answer the following questions: In today’s homes, electrical devices are as ordinary as furniture. From refrigerators and washing machines to smart televisions and microwave ovens, these appliances have reshaped domestic life. However, their growing presence has also increased the risks, especially for children, whose natural curiosity often overrides caution. Electrical devices run on currents that can cause serious injury or even death if mishandled. Young children, unaware of these dangers, may put fingers or objects into sockets, pull on dangling cords, or try to open appliance panels. Such actions can lead to shocks, burns, or mechanical harm. Even low-voltage devices can be hazardous if they are defective or poorly maintained. The responsibility for preventing accidents rests largely with adults. Simple precautions include installing socket covers, keeping cords out of reach, and unplugging appliances when not in use. More advanced measures involve using Residual Current Devices (RCDs), which automatically cut off power during faults, and ensuring that all wiring complies with safety standards. Regular inspection is equally critical, as frayed wires or exposed parts can turn everyday items into hidden threats. Education also plays a vital role. Teaching children the “look, don’t touch” rule, explaining electrical dangers in age- appropriate terms, and supervising them around devices are effective strategies. Safety is not only about physical barriers but also about fostering awareness. Ultimately, a home filled with electrical conveniences does not have to become a danger zone. With vigilant supervision, families can enjoy technology while safeguarding their youngest members",
           "options": [
             "Vigilant",
             "Threat",
@@ -530,7 +530,7 @@
           "options": [
             "5",
             "10",
-            "15 7 <PARSED TEXT FOR PAGE: 9 / 22>",
+            "15",
             "20"
           ],
           "answer": 1,
@@ -730,7 +730,7 @@
           "subject": "Reasoning",
           "topic": "Non-verbal Reasoning",
           "difficulty": "medium",
-          "text": "How many triangles are there in the given figure? 9 <PARSED TEXT FOR PAGE: 11 / 22>",
+          "text": "How many triangles are there in the given figure?",
           "options": [
             "7",
             "8",
@@ -853,7 +853,7 @@
           "options": [
             "4",
             "5",
-            "6 12 <PARSED TEXT FOR PAGE: 14 / 22>",
+            "6",
             "3"
           ],
           "answer": 2,
@@ -955,7 +955,7 @@
           "options": [
             "1:1",
             "2:1",
-            "3:2 13 <PARSED TEXT FOR PAGE: 15 / 22>",
+            "3:2",
             "2:3"
           ],
           "answer": 0,
@@ -1058,7 +1058,7 @@
             "4.9 cm",
             "6.5 cm",
             "5.3cm",
-            "6.0 cm 14 <PARSED TEXT FOR PAGE: 16 / 22>"
+            "6.0 cm"
           ],
           "answer": 2,
           "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
@@ -1276,7 +1276,7 @@
           "difficulty": "medium",
           "text": "The ‘Ghoomar’ dance form, which involves graceful twirling, is traditionally associated with which Indian state?",
           "options": [
-            "Punjab 16 <PARSED TEXT FOR PAGE: 18 / 22>",
+            "Punjab",
             "Rajasthan",
             "Kerala",
             "Bihar"
@@ -1498,7 +1498,7 @@
           "text": "The term ‘Bully’ is associated with which of the following sports?",
           "options": [
             "Basketball",
-            "Hockey 18 <PARSED TEXT FOR PAGE: 20 / 22>",
+            "Hockey",
             "Golf",
             "Boxing"
           ],
@@ -1766,7 +1766,7 @@
           "difficulty": "medium",
           "text": "Choose the correct meaning of the idiom: Every trick in the book",
           "options": [
-            "Every possible method, especially clever/unfair ones 1 <PARSED TEXT FOR PAGE: 3 / 19>",
+            "Every possible method, especially clever/unfair ones",
             "Every important detail",
             "Every visible place",
             "Every large space or open area"
@@ -1870,7 +1870,7 @@
           "options": [
             "Locksmith",
             "Jeweler",
-            "Silversmith 2 <PARSED TEXT FOR PAGE: 4 / 19>",
+            "Silversmith",
             "Metallurgist"
           ],
           "answer": 0,
@@ -1955,7 +1955,7 @@
           "options": [
             "Happiness",
             "Anger",
-            "Worry 3 <PARSED TEXT FOR PAGE: 5 / 19>",
+            "Worry",
             "Confusion"
           ],
           "answer": 2,
@@ -2002,7 +2002,7 @@
           "subject": "English",
           "topic": "Comprehension",
           "difficulty": "medium",
-          "text": "Select the most appropriate word to fill in blank no. (4) in the given passage. In the given passage, some words have been deleted. Read the passage intently and choose the most appropriate option to fill in each blank: I was wandering through the park one evening when I noticed a man sitting alone on a bench. He wore frayed clothes, and his face was lined with (1) _______. He seemed deep in thought, staring at the ground as though searching for answers. I hesitated briefly before walking up to him. When I greeted him, he looked up and gave a faint smile. He started sharing his life with me—his victories and failures, love and loss. His stories were deeply moving, and his viewpoint felt truly (2) _____________. As the sun began to set, he stood up and thanked me for listening to his experiences. “Sometimes, all we need is someone to hear us,” he said. His words stayed with me, reminding me of the transformative (3) ___________ of human 4 <PARSED TEXT FOR PAGE: 6 / 19> connection. That night, I felt humbled and (4) _________. Life is filled with unexpected encounters, and each one has the ability to (5) _______ us to see life differently.",
+          "text": "Select the most appropriate word to fill in blank no. (4) in the given passage. In the given passage, some words have been deleted. Read the passage intently and choose the most appropriate option to fill in each blank: I was wandering through the park one evening when I noticed a man sitting alone on a bench. He wore frayed clothes, and his face was lined with (1) _______. He seemed deep in thought, staring at the ground as though searching for answers. I hesitated briefly before walking up to him. When I greeted him, he looked up and gave a faint smile. He started sharing his life with me—his victories and failures, love and loss. His stories were deeply moving, and his viewpoint felt truly (2) _____________. As the sun began to set, he stood up and thanked me for listening to his experiences. “Sometimes, all we need is someone to hear us,” he said. His words stayed with me, reminding me of the transformative (3) ___________ of human connection. That night, I felt humbled and (4) _________. Life is filled with unexpected encounters, and each one has the ability to (5) _______ us to see life differently.",
           "options": [
             "Inspired",
             "Energized",
@@ -2070,7 +2070,7 @@
           "subject": "English",
           "topic": "Grammar",
           "difficulty": "medium",
-          "text": "Select the option that expresses the given sentence in direct voice. The detective told the witnesses that they must tell him everything they had seen that morning, because even the smallest detail might help unravel the case that had troubled the city for years. 5 <PARSED TEXT FOR PAGE: 7 / 19>",
+          "text": "Select the option that expresses the given sentence in direct voice. The detective told the witnesses that they must tell him everything they had seen that morning, because even the smallest detail might help unravel the case that had troubled the city for years.",
           "options": [
             "“You must tell me everything you saw this morning, because even the smallest detail might help unravel the case that has troubled the city for years,” the detective said to the witnesses.",
             "“You must tell me everything you had seen that morning, because even the smallest detail might help unravel the case that had troubled the city for years,” the detective said to the witnesses.",
@@ -2176,7 +2176,7 @@
           "options": [
             "Do their work yourself",
             "Publicly criticize them",
-            "Set clear timelines and inform the supervisor if it continues 6 <PARSED TEXT FOR PAGE: 8 / 19>",
+            "Set clear timelines and inform the supervisor if it continues",
             "Remove them from the group"
           ],
           "answer": 2,
@@ -2294,7 +2294,7 @@
           "text": "Find the missing term: 5, 10, 17, 26, 37, ?",
           "options": [
             "48",
-            "49 7 <PARSED TEXT FOR PAGE: 9 / 19>",
+            "49",
             "50",
             "52"
           ],
@@ -2410,7 +2410,7 @@
           "subject": "Reasoning",
           "topic": "Puzzles",
           "difficulty": "medium",
-          "text": "Master Address: Flat No. 12-A, Rose Garden, Park Street, Kolkata - 700016 Which option exactly matches? 8 <PARSED TEXT FOR PAGE: 10 / 19>",
+          "text": "Master Address: Flat No. 12-A, Rose Garden, Park Street, Kolkata - 700016 Which option exactly matches?",
           "options": [
             "Flat 12-A, Rose Garden, Park St., Kolkata - 700016",
             "Flat No. 12-A, Rose Garden, Park Street, Kolkata - 700016",
@@ -2939,7 +2939,7 @@
           "difficulty": "medium",
           "text": "Which famous ancient Indian text, authored by Brahmagupta in 628 AD, provided the first formal rules for operating with the number zero (0)?",
           "options": [
-            "Aryabhatiya 13 <PARSED TEXT FOR PAGE: 15 / 19>",
+            "Aryabhatiya",
             "Brahmasphuta Siddhanta",
             "Siddhanta Shiromani",
             "Ganita Sara Samgraha"
@@ -3044,7 +3044,7 @@
             "6.6%",
             "7.3%",
             "7.8%",
-            "6.4% 14 <PARSED TEXT FOR PAGE: 16 / 19>"
+            "6.4%"
           ],
           "answer": 1,
           "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
@@ -3262,7 +3262,7 @@
           "difficulty": "medium",
           "text": "In the Indian Constitution, the provision regarding \"Freedom of Trade, Commerce, and Intercourse\" throughout the territory of India was inspired by the constitution of which country?",
           "options": [
-            "Canada 16 <PARSED TEXT FOR PAGE: 19 / 19>",
+            "Canada",
             "Ireland",
             "Australia",
             "United States of America"
@@ -3391,7 +3391,7 @@
           "difficulty": "medium",
           "text": "Rewrite the following sentence from the rephrased passage in passive voice without changing the tense: “Even the ZZ plant thrives on neglect, enduring long dry spells and dim light without capitulating to decay.” Read the passage and answer the following questions: In an age when city residents often complain about their lack of time, growing plants that require very little attention has become almost a given for those who desire verdant comfort at home. Some varieties, blessed with exceptional toughness, can survive with minimal care, reducing the worry that often comes with gardening. The snake plant (Sansevieria trifasciata), for example, is nearly unbreakable. It flourishes in different light settings and tolerates irregular watering without losing its firm, elegant form. Similarly, pothos (Epipremnum aureum), with its rich trailing leaves, adjusts easily to both low-light corners and brighter areas, continuing photosynthesis with steady persistence. Another notable choice is aloe vera, whose fleshy leaves store water, making frequent watering unnecessary. Beyond its decorative appeal, aloe vera offers medicinal value, as its gel is prized for soothing and healing the skin. Even the ZZ plant (Zamioculcas zamiifolia), as if carved from glossy green wax, thrives on neglect, enduring long dry spells and dim light without capitulating to decay. The charm of these plants lies not only in the beauty they add but also in the message they quietly convey: resilience can be just as captivating as delicacy. By nurturing them, one enters a calm partnership in which human care plays a secondary role, while nature’s own processes sustain life with effortless grace.",
           "options": [
-            "Long dry spells and dim light can be endured by the ZZ plant without capitulating to decay. 1 <PARSED TEXT FOR PAGE: 3 / 21>",
+            "Long dry spells and dim light can be endured by the ZZ plant without capitulating to decay.",
             "Long dry spells and dim light are endured by the ZZ plant without capitulating to decay.",
             "Long dry spells and dim light will be endured by the ZZ plant without capitulating to decay.",
             "Long dry spells and dim light were endured by the ZZ plant without capitulating to decay."
@@ -3508,7 +3508,7 @@
           "subject": "English",
           "topic": "Grammar",
           "difficulty": "medium",
-          "text": "Choose the most suitable option to replace the highlighted part of the sentence: 3 <PARSED TEXT FOR PAGE: 5 / 21> She didn’t call to no one after the meeting.",
+          "text": "Choose the most suitable option to replace the highlighted part of the sentence: She didn’t call to no one after the meeting.",
           "options": [
             "anyone",
             "no one",
@@ -3597,7 +3597,7 @@
           "options": [
             "garulous",
             "garralous",
-            "garrulous 4 <PARSED TEXT FOR PAGE: 6 / 21>",
+            "garrulous",
             "garrolous"
           ],
           "answer": 2,
@@ -3695,7 +3695,7 @@
           "subject": "English",
           "topic": "Grammar",
           "difficulty": "medium",
-          "text": "Select the option that expresses the given sentence in direct voice. The young artist confidently announced that she could complete the mural if she were given an extra day. 5 <PARSED TEXT FOR PAGE: 7 / 21>",
+          "text": "Select the option that expresses the given sentence in direct voice. The young artist confidently announced that she could complete the mural if she were given an extra day.",
           "options": [
             "The young artist announced, “I can complete the mural if I am given an extra day.”",
             "The young artist said, “She could complete the mural if she was given an extra day.”",
@@ -3800,7 +3800,7 @@
           "text": "Choose the exact replica. Reference: Paris; July 14th, 18:30 CET.",
           "options": [
             "Paris; July 14th, 18:30 CET.",
-            "Paris, July 14th, 18:30 CET. 6 <PARSED TEXT FOR PAGE: 8 / 21>",
+            "Paris, July 14th, 18:30 CET.",
             "Paris; July 14, 18:30 CET.",
             "Pariss; July 14th, 18:30 CET."
           ],
@@ -3867,7 +3867,7 @@
           "difficulty": "medium",
           "text": "Find the missing number: 63 : 36 :: 84 : ?",
           "options": [
-            "48 7 <PARSED TEXT FOR PAGE: 9 / 21>",
+            "48",
             "42",
             "46",
             "44"
@@ -3971,7 +3971,7 @@
           "options": [
             "PRT",
             "PQT",
-            "QSU 8 <PARSED TEXT FOR PAGE: 10 / 21>",
+            "QSU",
             "RST"
           ],
           "answer": 0,
@@ -4171,7 +4171,7 @@
           "subject": "Reasoning",
           "topic": "Puzzles",
           "difficulty": "medium",
-          "text": "By interchanging the two numbers 4 and 7, which equation(s) become correct? I. 6 × 7 + 4 - 2 ÷ 1 = 44 II. 5 × 7 + 4 - 6 ÷ 2 = 36 10 <PARSED TEXT FOR PAGE: 12 / 21>",
+          "text": "By interchanging the two numbers 4 and 7, which equation(s) become correct? I. 6 × 7 + 4 - 2 ÷ 1 = 44 II. 5 × 7 + 4 - 6 ÷ 2 = 36",
           "options": [
             "Only I",
             "Only II",
@@ -4277,7 +4277,7 @@
           "options": [
             "28",
             "29",
-            "14 11 <PARSED TEXT FOR PAGE: 13 / 21>",
+            "14",
             "31"
           ],
           "answer": 2,
@@ -4395,7 +4395,7 @@
           "text": "P can do a job in 15 days, Q can do the same job in 10 days. How long will they take together?",
           "options": [
             "5 days",
-            "6 days 12 <PARSED TEXT FOR PAGE: 14 / 21>",
+            "6 days",
             "7 days",
             "8 days"
           ],
@@ -4719,7 +4719,7 @@
           "options": [
             "Denmark",
             "Norway",
-            "Finland 15 <PARSED TEXT FOR PAGE: 17 / 21>",
+            "Finland",
             "Sweden"
           ],
           "answer": 1,
@@ -4939,7 +4939,7 @@
           "text": "The ISI mark is a certification related to:",
           "options": [
             "Agricultural products",
-            "Industrial products 17 <PARSED TEXT FOR PAGE: 19 / 21>",
+            "Industrial products",
             "Handicraft products",
             "Pharmaceutical products"
           ],
@@ -5043,7 +5043,7 @@
             "Two",
             "Three",
             "Four",
-            "Five 18 <PARSED TEXT FOR PAGE: 21 / 21>"
+            "Five"
           ],
           "answer": 2,
           "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
