@@ -82,9 +82,9 @@ function sql(source) {
     target = await request('POST', '/api/admin/users/' + studentId + '/delete', { confirm_email: studentEmail }, studentCookie1);
     assert.equal(target.status, 403, 'non-admin cannot disable a student');
 
-    const protectedSignup = await request('POST', '/api/auth/signup', { email: unprotectedStudentEmail, password: studentPassword, confirm_password: studentPassword });
-    assert.equal(protectedSignup.status, 200, 'protected account fixture signup');
-    target = await request('POST', '/api/admin/users/' + protectedSignup.data.user.id + '/delete', { confirm_email: unprotectedStudentEmail }, adminCookie);
+    const targetSignup = await request('POST', '/api/auth/signup', { email: unprotectedStudentEmail, password: studentPassword, confirm_password: studentPassword });
+    assert.equal(targetSignup.status, 200, 'target student fixture signup');
+    target = await request('POST', '/api/admin/users/' + targetSignup.data.user.id + '/delete', { confirm_email: unprotectedStudentEmail }, adminCookie);
     assert.equal(target.status, 200, 'the specified student account can be disabled by an admin');
     assert.equal(target.data.disabled, true, 'specified student account is soft-disabled');
     assert.ok(target.data.backup, 'verified backup is created before disabling the specified account');
