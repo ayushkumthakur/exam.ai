@@ -181,7 +181,7 @@ function sql(source) {
     assert.ok(hardDelete.data.backup, 'pre-deletion backup is reported');
 
     const remaining = spawnSync(process.execPath, ['-e', \`
-      const db=require('./db'); const id=${deleteId}; const email=\${JSON.stringify('student-hard-delete-test@example.test')};
+      const db=require('./db'); const id=${deleteId}; const email='student-hard-delete-test@example.test';
       const counts = {
         user: db.prepare('SELECT COUNT(*) n FROM users WHERE id=?').get(id).n,
         sessions: db.prepare('SELECT COUNT(*) n FROM sessions WHERE user_id=?').get(id).n,
