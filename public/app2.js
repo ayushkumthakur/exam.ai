@@ -624,7 +624,7 @@ async function pgAdmin() {
       const query = studentSearch.value.trim();
       const d = await get('/api/admin/users' + (query ? '?q=' + encodeURIComponent(query) : ''));
       const rows = (d.users || []).map(student => {
-        const protectedAccount = student.role === 'admin' || String(student.email || '').trim().toLowerCase() === 'arnav.shukla.mail@gmail.com';
+        const protectedAccount = student.role === 'admin';
         const disabledAccount = student.role === 'disabled';
         const disableButton = h('button', {
           class: 'btn sm',
