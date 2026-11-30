@@ -98,6 +98,8 @@ function sql(source) {
     })();
 
     // A failed snapshot must leave the account and sessions untouched.
+    // Earlier successful backup checks create this directory, so replace it with a file.
+    fs.rmSync(path.join(dataDir, 'backups'), { recursive: true, force: true });
     fs.writeFileSync(path.join(dataDir, 'backups'), 'not a directory');
     target = await request('POST', '/api/admin/users/' + studentId + '/delete', { confirm_email: studentEmail }, adminCookie);
     assert.equal(target.status, 500, 'backup failure aborts deactivation');
