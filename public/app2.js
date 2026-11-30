@@ -629,7 +629,7 @@ async function pgAdmin() {
           h('span', { class: 'small muted', style: 'overflow-wrap:anywhere' }, student.email),
           h('span', { class: 'small muted' }, (student.exam_id || 'Exam not selected') + ' · Joined ' + (student.created_at ? new Date(student.created_at).toLocaleDateString() : 'Unknown')),
           h('span', { class: 'small muted' }, 'Last login: ' + (student.last_login ? new Date(student.last_login).toLocaleString() : 'Not recorded yet')),
-        h('span', { class: 'badge ' + (student.status === 'Active session' ? 'ok' : '') }, student.status)));
+        h('span', { class: 'badge ' + (student.status === 'Active session' ? 'ok' : '') }, student.status))));
       studentsPanel.replaceChildren(
         h('div', { class: 'row between', style: 'flex-wrap:wrap' }, h('span', { class: 'small muted' }, (d.total || 0) + ' account(s)'), h('button', { class: 'btn sm', onclick: loadStudents }, 'Refresh')),
         rows.length ? h('div', { class: 'list' }, rows) : h('p', { class: 'muted' }, 'No matching student accounts.'));
