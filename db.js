@@ -30,7 +30,7 @@ db.exec(`
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY, email TEXT UNIQUE NOT NULL, name TEXT, password_hash TEXT, role TEXT NOT NULL DEFAULT 'student',
   exam_id TEXT, level TEXT, target_date TEXT, daily_minutes INTEGER, stage TEXT,
-  onboarded INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL
+  onboarded INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL, last_login_at INTEGER
 );
 CREATE TABLE IF NOT EXISTS otps (
   email TEXT PRIMARY KEY, code_hash TEXT NOT NULL, expires_at INTEGER NOT NULL,
@@ -126,6 +126,8 @@ let userColumns = db.prepare('PRAGMA table_info(users)').all();
 if (!userColumns.some(c => c.name === 'password_hash')) db.exec('ALTER TABLE users ADD COLUMN password_hash TEXT');
 userColumns = db.prepare('PRAGMA table_info(users)').all();
 if (!userColumns.some(c => c.name === 'selected_subjects')) db.exec("ALTER TABLE users ADD COLUMN selected_subjects TEXT NOT NULL DEFAULT '[]'");
+userColumns = db.prepare('PRAGMA table_info(users)').all();
+if (!userColumns.some(c => c.name === 'last_login_at')) db.exec('ALTER TABLE users ADD COLUMN last_login_at INTEGER');
 let testColumns = db.prepare('PRAGMA table_info(tests)').all();
 if (!testColumns.some(c => c.name === 'blueprint')) db.exec("ALTER TABLE tests ADD COLUMN blueprint TEXT NOT NULL DEFAULT '{}'");
 
