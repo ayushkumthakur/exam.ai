@@ -1346,6 +1346,51 @@ route('POST', '/api/admin/users/:id/delete', ADM, async (c) => {
   }
   return { ok: true, disabled: true, backup: backup.file, message: 'Account access disabled. Student learning history was preserved.' };
 });
+route('POST', '/api/admin/users/:id/permanent-delete', ADM, async (c) => {
+  const id = Number.parseInt(c.params.id, 10);
+  if (!Number.isSafeInteger(id) || id < 1) throw bad('Invalid student account.');
+  const target = db.prepare('SELECT id,email,name,role FROM users WHERE id=?').get(id);
+  if (!target) throw new HttpError(404, 'Student account not found.');
+  const email = String(target.email || '').trim().toLowerCase();
+  if (target.role === 'admin') throw new HttpError(403, 'Administrator accounts are protected and cannot be deleted.');
+  if (email === 'arnav.shukla.mail@gmail.com') throw new HttpError(403, 'This protected student account cannot be deleted.');
+  if (String(c.body.confirm_email || '').trim().toLowerCase() !== email) throw bad('Confirmation email does not match this account.');
+  if (String(c.body.confirm_delete || '') !== 'DELETE') throw bad('Type DELETE exactly to confirm permanent deletion.');
+
+  // Take a verified full database snapshot before removing any account or learning data.
+  const backup = await dbBackup.createBackup();
+  if (!backup || !backup.file) throw new Error('Verified database backup was not created; account was not deleted.');
+
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const current = db.prepare('SELECT id,email,name,role FROM users WHERE id=?').get(id);
+    if (!current || String(current.email || '').trim().toLowerCase() !== email) {
+      throw new HttpError(409, 'Student account changed. Refresh the directory and try again.');
+    }
+    if (current.role === 'admin' || String(current.email || '').trim().toLowerCase() === 'arnav.shukla.mail@gmail.com') {
+      throw new HttpError(403, 'This account is protected and cannot be deleted.');
+    }
+
+    // Delete only this student's personal records. Shared exam content and other users' records remain.
+    const personalTables = ['answers', 'mistakes', 'topic_stats', 'tests', 'bookmarks', 'ai_feedback', 'ai_conversations', 'plan_done'];
+    const removed = {};
+    for (const table of personalTables) {
+      removed[table] = db.prepare('DELETE FROM ' + table + ' WHERE user_id=?').run(id).changes;
+    }
+    removed.sessions = db.prepare('DELETE FROM sessions WHERE user_id=?').run(id).changes;
+    // Keep student-authored questions if another learner has answered them; remove the owner's link only.
+    removed.shared_owned_questions = db.prepare('UPDATE questions SET owner_user_id=NULL WHERE owner_user_id=? AND (EXISTS (SELECT 1 FROM answers WHERE answers.question_id=questions.id AND answers.user_id<>?) OR EXISTS (SELECT 1 FROM tests WHERE tests.user_id<>? AND instr(tests.question_ids, CAST(questions.id AS TEXT))>0))').run(id, id, id).changes;
+    removed.owned_questions = db.prepare('DELETE FROM questions WHERE owner_user_id=?').run(id).changes;
+    removed.otps = db.prepare('DELETE FROM otps WHERE lower(email)=?').run(email).changes;
+    const deleted = db.prepare('DELETE FROM users WHERE id=?').run(id);
+    if (deleted.changes !== 1) throw new HttpError(409, 'Student account could not be deleted. Refresh and try again.');
+    db.exec('COMMIT');
+    return { ok: true, deleted: true, backup: backup.file, removed, message: 'Student account and linked personal data permanently deleted. A pre-deletion backup was retained.' };
+  } catch (error) {
+    try { db.exec('ROLLBACK'); } catch {}
+    throw error;
+  }
+});
 route('GET', '/api/admin/stats', ADM, () => ({ users: db.prepare('SELECT COUNT(*) c FROM users').get().c, questions: db.prepare('SELECT source_type, COUNT(*) c FROM questions GROUP BY 1').all(), exams: db.prepare('SELECT COUNT(*) c FROM exams').get().c, open_reports: db.prepare("SELECT COUNT(*) c FROM ai_feedback WHERE kind='report' AND status='open'").get().c }));
 route('POST', '/api/admin/exams', ADM, (c) => {
   const b = c.body, id = String(b.id || '').toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 30);

@@ -123,7 +123,97 @@ function sql(source) {
     assert.equal((await request('GET', '/api/me', undefined, studentCookie1)).data.user, null, 'old session one no longer works');
     assert.equal((await request('GET', '/api/me', undefined, studentCookie2)).data.user, null, 'old session two no longer works');
     assert.equal((await request('POST', '/api/auth/login', { email: studentEmail, password: studentPassword })).status, 403, 'disabled account cannot log in');
-    console.log('PASS admin account deactivation security and data-retention tests');
+
+    // Permanent deletion: require exact Gmail and DELETE phrase, back up first,
+    // remove linked personal data, and leave shared exam content untouched.
+    const deleteEmail = 'student-hard-delete-test@example.test';
+    const deleteSignup = await request('POST', '/api/auth/signup', { email: deleteEmail, password: studentPassword, confirm_password: studentPassword });
+    assert.equal(deleteSignup.status, 200, 'hard-delete student fixture signup');
+    const deleteCookie = deleteSignup.cookie;
+    const deleteId = deleteSignup.data.user.id;
+    const ownQuestionId = (() => {
+      const r = spawnSync(process.execPath, ['-e', `
+        const db=require('./db'); const id=${deleteId}; const t=Date.now();
+        const q=db.prepare("INSERT INTO questions (exam_id,subject,topic,difficulty,text,options,answer,explanation,source_type,owner_user_id,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
+          .run('SSC_CHSL','English','Grammar','easy','Owned test question?','["A","B","C","D"]',0,'Test explanation','ADMIN_PRACTICE',id,t);
+        const qid=Number(q.lastInsertRowid);
+        db.prepare('INSERT INTO answers (user_id,exam_id,question_id,subject,topic,choice,correct,mode,created_at) VALUES (?,?,?,?,?,?,?,?,?)').run(id,'SSC_CHSL',qid,'English','Grammar',0,1,'practice',t);
+        db.prepare('INSERT INTO mistakes (user_id,question_id,exam_id,last_choice,wrong_count,weakness,resolved,updated_at) VALUES (?,?,?,?,?,?,?,?)').run(id,qid,'SSC_CHSL',1,1,1,0,t);
+        db.prepare('INSERT INTO topic_stats (user_id,exam_id,subject,topic,attempted,correct,last_at) VALUES (?,?,?,?,?,?,?)').run(id,'SSC_CHSL','English','Grammar',1,1,t);
+        db.prepare("INSERT INTO tests (user_id,exam_id,kind,title,question_ids,minutes,marking,blueprint,status,answers,marked,times,current_idx,remaining_sec,result,started_at,submitted_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+          .run(id,'SSC_CHSL','mock','Test mock','[]',60,'{}','{}','submitted','{}','[]','{}',0,0,'{}',t,t,t);
+        db.prepare('INSERT INTO bookmarks (user_id,kind,ref_id,title,body,created_at) VALUES (?,?,?,?,?,?)').run(id,'note','test','Saved note','private',t);
+        const convo=db.prepare('INSERT INTO ai_conversations (user_id,exam_id,role,content,created_at) VALUES (?,?,?,?,?)').run(id,'SSC_CHSL','user','private chat',t);
+        db.prepare('INSERT INTO ai_feedback (user_id,conversation_id,kind,note,status,created_at) VALUES (?,?,?,?,?,?)').run(id,Number(convo.lastInsertRowid),'report','private feedback','open',t);
+        db.prepare('INSERT INTO plan_done (user_id,day,task_key) VALUES (?,?,?)').run(id,'2026-11-30','revision');
+        db.prepare('INSERT INTO otps (email,code_hash,expires_at,attempts,sent_at) VALUES (?,?,?,?,?)').run('student-hard-delete-test@example.test','hash',t+60000,0,t);
+        console.log(qid); db.close();
+      `], { cwd: root, env, encoding: 'utf8' });
+      if (r.status !== 0) throw new Error(r.stderr);
+      return Number(r.stdout.trim());
+    })();
+
+    const otherStudent = await request('POST', '/api/auth/signup', { email: 'other-hard-delete-test@example.test', password: studentPassword, confirm_password: studentPassword });
+    assert.equal(otherStudent.status, 200, 'second student fixture signup');
+    const otherStudentId = otherStudent.data.user.id;
+    sql("const db=require('./db'); db.prepare('INSERT INTO answers (user_id,exam_id,question_id,subject,topic,choice,correct,mode,created_at) VALUES (?,?,?,?,?,?,?,?,?)').run(" + otherStudentId + ",'SSC_CHSL'," + ownQuestionId + ",'English','Grammar',1,0,'practice',Date.now()); db.close();");
+
+    let hardDelete = await request('POST', '/api/admin/users/' + deleteId + '/permanent-delete',
+      { confirm_email: deleteEmail, confirm_delete: 'NO' }, adminCookie);
+    assert.equal(hardDelete.status, 400, 'permanent delete requires exact DELETE phrase');
+    hardDelete = await request('POST', '/api/admin/users/' + deleteId + '/permanent-delete',
+      { confirm_email: 'wrong@example.test', confirm_delete: 'DELETE' }, adminCookie);
+    assert.equal(hardDelete.status, 400, 'permanent delete requires exact email');
+    hardDelete = await request('POST', '/api/admin/users/' + deleteId + '/permanent-delete',
+      { confirm_email: deleteEmail, confirm_delete: 'DELETE' }, deleteCookie);
+    assert.equal(hardDelete.status, 403, 'non-admin cannot permanently delete accounts');
+
+    // If backup fails, every row must remain unchanged.
+    fs.rmSync(path.join(dataDir, 'backups'), { recursive: true, force: true });
+    fs.writeFileSync(path.join(dataDir, 'backups'), 'not a directory');
+    hardDelete = await request('POST', '/api/admin/users/' + deleteId + '/permanent-delete',
+      { confirm_email: deleteEmail, confirm_delete: 'DELETE' }, adminCookie);
+    assert.equal(hardDelete.status, 500, 'backup failure aborts permanent deletion');
+    fs.rmSync(path.join(dataDir, 'backups'), { force: true });
+    const remains = spawnSync(process.execPath, ['-e', "const db=require('./db'); console.log(db.prepare('SELECT COUNT(*) n FROM users WHERE id=" + deleteId + "').get().n); db.close();"], { cwd: root, env, encoding: 'utf8' });
+    assert.equal(remains.status, 0, remains.stderr);
+    assert.equal(Number(remains.stdout.trim()), 1, 'account remains after backup failure');
+
+    hardDelete = await request('POST', '/api/admin/users/' + deleteId + '/permanent-delete',
+      { confirm_email: deleteEmail, confirm_delete: 'DELETE' }, adminCookie);
+    assert.equal(hardDelete.status, 200, 'admin can permanently delete confirmed student account');
+    assert.equal(hardDelete.data.deleted, true, 'success response confirms permanent deletion');
+    assert.ok(hardDelete.data.backup, 'pre-deletion backup is reported');
+
+    const remaining = spawnSync(process.execPath, ['-e', `
+      const db=require('./db'); const id=${deleteId}; const email='student-hard-delete-test@example.test';
+      const counts = {
+        user: db.prepare('SELECT COUNT(*) n FROM users WHERE id=?').get(id).n,
+        sessions: db.prepare('SELECT COUNT(*) n FROM sessions WHERE user_id=?').get(id).n,
+        answers: db.prepare('SELECT COUNT(*) n FROM answers WHERE user_id=?').get(id).n,
+        mistakes: db.prepare('SELECT COUNT(*) n FROM mistakes WHERE user_id=?').get(id).n,
+        topics: db.prepare('SELECT COUNT(*) n FROM topic_stats WHERE user_id=?').get(id).n,
+        tests: db.prepare('SELECT COUNT(*) n FROM tests WHERE user_id=?').get(id).n,
+        bookmarks: db.prepare('SELECT COUNT(*) n FROM bookmarks WHERE user_id=?').get(id).n,
+        chats: db.prepare('SELECT COUNT(*) n FROM ai_conversations WHERE user_id=?').get(id).n,
+        feedback: db.prepare('SELECT COUNT(*) n FROM ai_feedback WHERE user_id=?').get(id).n,
+        plan: db.prepare('SELECT COUNT(*) n FROM plan_done WHERE user_id=?').get(id).n,
+        ownedQuestions: db.prepare('SELECT COUNT(*) n FROM questions WHERE owner_user_id=?').get(id).n,
+        otp: db.prepare('SELECT COUNT(*) n FROM otps WHERE lower(email)=lower(?)').get(email).n,
+        ownedQuestion: db.prepare('SELECT COUNT(*) n FROM questions WHERE id=${ownQuestionId}').get().n,
+        ownedQuestionOwner: db.prepare('SELECT owner_user_id FROM questions WHERE id=${ownQuestionId}').get()?.owner_user_id ?? null,
+        otherLearnerAnswer: db.prepare("SELECT COUNT(*) n FROM answers WHERE user_id=(SELECT id FROM users WHERE email='other-hard-delete-test@example.test') AND question_id=${ownQuestionId}").get().n
+      };
+      console.log(JSON.stringify(counts)); db.close();
+    `], { cwd: root, env, encoding: 'utf8' });
+    assert.equal(remaining.status, 0, remaining.stderr);
+    const removed = JSON.parse(remaining.stdout.trim());
+    for (const key of ['user','sessions','answers','mistakes','topics','tests','bookmarks','chats','feedback','plan','ownedQuestions','otp']) assert.equal(removed[key], 0, key + ' should be removed');
+    assert.equal(removed.ownedQuestion, 1, 'question used by another learner remains available');
+    assert.equal(removed.ownedQuestionOwner, null, 'deleted student ownership reference is removed');
+    assert.equal(removed.otherLearnerAnswer, 1, 'another learner history remains intact');
+    assert.equal((await request('GET', '/api/me', undefined, deleteCookie)).data.user, null, 'deleted account session is no longer valid');
+    console.log('PASS admin account deactivation and permanent deletion security tests');
   } catch (error) {
     console.error('FAIL admin account deactivation tests:', error);
     process.exitCode = 1;
