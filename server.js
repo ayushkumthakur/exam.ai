@@ -616,7 +616,7 @@ route('POST', '/api/auth/signup', {}, (c) => {
   }
   const role = 'student';
   // Public signup must never grant administrator privileges; provision admins separately.
-  db.prepare('INSERT INTO users (email,password_hash,role,created_at) VALUES (?,?,?,?)').run(email, hashPassword(password), role, now());
+  db.prepare('INSERT INTO users (email,password_hash,role,created_at,last_login) VALUES (?,?,?,?,?)').run(email, hashPassword(password), role, now(), now());
   const u = db.prepare('SELECT * FROM users WHERE email=?').get(email);
   newSession(c.res, u.id);
   return { user: meJson(u) };
@@ -631,8 +631,9 @@ route('POST', '/api/auth/login', {}, (c) => {
   if (!u) throw new HttpError(401, 'Incorrect email or password.');
   if (!u.password_hash) throw new HttpError(409, 'This account needs one-time email verification before password login.', { code: 'PASSWORD_SETUP_REQUIRED' });
   if (!verifyPassword(u.password_hash, password)) throw new HttpError(401, 'Incorrect email or password.');
+  db.prepare('UPDATE users SET last_login=? WHERE id=?').run(now(), u.id);
   newSession(c.res, u.id);
-  return { user: meJson(u) };
+  return { user: meJson(db.prepare('SELECT * FROM users WHERE id=?').get(u.id)) };
 });
 route('POST', '/api/auth/set-password', A, (c) => {
   const password = String(c.body.password || '');
@@ -1298,6 +1299,19 @@ route('GET', '/api/admin/pyq-provenance-audit', ADM, () => {
     invalidRecordsTruncated: invalid.length > invalidRecords.length,
     note: 'Metadata-valid means official-host source URLs, year/paper fields, reviewer attestation and timestamp pass policy checks. The app does not fetch or independently inspect linked PDF contents; counts are not an automatic claim that each question matches its paper.'
   };
+});
+route('GET', '/api/admin/users', ADM, (c) => {
+  const query = String(c.query.q || '').trim().slice(0, 120);
+  const limit = Math.min(Math.max(Number(c.query.limit) || 50, 1), 100);
+  const offset = Math.max(Number(c.query.offset) || 0, 0);
+  const where = query ? "WHERE (u.name LIKE ? ESCAPE '\\' OR u.email LIKE ? ESCAPE '\\')" : '';
+  const params = query ? [`%${query.replace(/[\\%_]/g, ch => '\\' + ch)}%`, `%${query.replace(/[\\%_]/g, ch => '\\' + ch)}%`] : [];
+  const users = db.prepare(`SELECT u.id,u.name,u.email,u.role,u.exam_id,u.created_at,u.last_login,
+    (SELECT COUNT(*) FROM sessions s WHERE s.user_id=u.id AND s.expires_at>?) AS active_sessions
+    FROM users u ${where} ORDER BY u.created_at DESC LIMIT ? OFFSET ?`)
+    .all(now(), ...params, limit, offset)
+    .map(u => ({ ...u, status: u.active_sessions > 0 ? 'Active session' : 'Not currently logged in' }));
+  return { users, limit, offset, query, total: db.prepare(`SELECT COUNT(*) c FROM users u ${where}`).get(...params).c };
 });
 route('GET', '/api/admin/stats', ADM, () => ({ users: db.prepare('SELECT COUNT(*) c FROM users').get().c, questions: db.prepare('SELECT source_type, COUNT(*) c FROM questions GROUP BY 1').all(), exams: db.prepare('SELECT COUNT(*) c FROM exams').get().c, open_reports: db.prepare("SELECT COUNT(*) c FROM ai_feedback WHERE kind='report' AND status='open'").get().c }));
 route('POST', '/api/admin/exams', ADM, (c) => {
