@@ -127,7 +127,7 @@ function sql(source) {
     const deleteCookie = deleteSignup.cookie;
     const deleteId = deleteSignup.data.user.id;
     const ownQuestionId = (() => {
-      const r = spawnSync(process.execPath, ['-e', \`
+      const r = spawnSync(process.execPath, ['-e', `
         const db=require('./db'); const id=${deleteId}; const t=Date.now();
         const q=db.prepare("INSERT INTO questions (exam_id,subject,topic,difficulty,text,options,answer,explanation,source_type,owner_user_id,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
           .run('SSC_CHSL','English','Grammar','easy','Owned test question?','["A","B","C","D"]',0,'Test explanation','ADMIN_PRACTICE',id,t);
@@ -143,7 +143,7 @@ function sql(source) {
         db.prepare('INSERT INTO plan_done (user_id,day,task_key) VALUES (?,?,?)').run(id,'2026-11-30','revision');
         db.prepare('INSERT INTO otps (email,code_hash,expires_at,attempts,sent_at) VALUES (?,?,?,?,?)').run('student-hard-delete-test@example.test','hash',t+60000,0,t);
         console.log(qid); db.close();
-      \`], { cwd: root, env, encoding: 'utf8' });
+      `], { cwd: root, env, encoding: 'utf8' });
       if (r.status !== 0) throw new Error(r.stderr);
       return Number(r.stdout.trim());
     })();
@@ -180,7 +180,7 @@ function sql(source) {
     assert.equal(hardDelete.data.deleted, true, 'success response confirms permanent deletion');
     assert.ok(hardDelete.data.backup, 'pre-deletion backup is reported');
 
-    const remaining = spawnSync(process.execPath, ['-e', \`
+    const remaining = spawnSync(process.execPath, ['-e', `
       const db=require('./db'); const id=${deleteId}; const email='student-hard-delete-test@example.test';
       const counts = {
         user: db.prepare('SELECT COUNT(*) n FROM users WHERE id=?').get(id).n,
@@ -200,7 +200,7 @@ function sql(source) {
         otherLearnerAnswer: db.prepare("SELECT COUNT(*) n FROM answers WHERE user_id=(SELECT id FROM users WHERE email='other-hard-delete-test@example.test') AND question_id=${ownQuestionId}").get().n
       };
       console.log(JSON.stringify(counts)); db.close();
-    \`], { cwd: root, env, encoding: 'utf8' });
+    `], { cwd: root, env, encoding: 'utf8' });
     assert.equal(remaining.status, 0, remaining.stderr);
     const removed = JSON.parse(remaining.stdout.trim());
     for (const key of ['user','sessions','answers','mistakes','topics','tests','bookmarks','chats','feedback','plan','ownedQuestions','otp']) assert.equal(removed[key], 0, key + ' should be removed');
