@@ -128,7 +128,7 @@ function sql(source) {
     const deleteId = deleteSignup.data.user.id;
     const ownQuestionId = (() => {
       const r = spawnSync(process.execPath, ['-e', \`
-        const db=require('./db'); const id=\${deleteId}; const t=Date.now();
+        const db=require('./db'); const id=${deleteId}; const t=Date.now();
         const q=db.prepare("INSERT INTO questions (exam_id,subject,topic,difficulty,text,options,answer,explanation,source_type,owner_user_id,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
           .run('SSC_CHSL','English','Grammar','easy','Owned test question?','["A","B","C","D"]',0,'Test explanation','ADMIN_PRACTICE',id,t);
         const qid=Number(q.lastInsertRowid);
@@ -181,7 +181,7 @@ function sql(source) {
     assert.ok(hardDelete.data.backup, 'pre-deletion backup is reported');
 
     const remaining = spawnSync(process.execPath, ['-e', \`
-      const db=require('./db'); const id=\${deleteId}; const email=\${JSON.stringify('student-hard-delete-test@example.test')};
+      const db=require('./db'); const id=${deleteId}; const email=\${JSON.stringify('student-hard-delete-test@example.test')};
       const counts = {
         user: db.prepare('SELECT COUNT(*) n FROM users WHERE id=?').get(id).n,
         sessions: db.prepare('SELECT COUNT(*) n FROM sessions WHERE user_id=?').get(id).n,
@@ -195,7 +195,9 @@ function sql(source) {
         plan: db.prepare('SELECT COUNT(*) n FROM plan_done WHERE user_id=?').get(id).n,
         ownedQuestions: db.prepare('SELECT COUNT(*) n FROM questions WHERE owner_user_id=?').get(id).n,
         otp: db.prepare('SELECT COUNT(*) n FROM otps WHERE lower(email)=lower(?)').get(email).n,
-        ownedQuestion: db.prepare('SELECT COUNT(*) n FROM questions WHERE id=\${ownQuestionId}').get().n
+        ownedQuestion: db.prepare('SELECT COUNT(*) n FROM questions WHERE id=${ownQuestionId}').get().n,
+        ownedQuestionOwner: db.prepare('SELECT owner_user_id FROM questions WHERE id=${ownQuestionId}').get()?.owner_user_id ?? null,
+        otherLearnerAnswer: db.prepare("SELECT COUNT(*) n FROM answers WHERE user_id=(SELECT id FROM users WHERE email='other-hard-delete-test@example.test') AND question_id=${ownQuestionId}").get().n
       };
       console.log(JSON.stringify(counts)); db.close();
     \`], { cwd: root, env, encoding: 'utf8' });
