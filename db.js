@@ -327,6 +327,29 @@ if (qCount === 0) {
   }
 }
 
+
+/*
+ * Idempotent import of user-uploaded SSC CHSL similar-practice papers.
+ * The source PDFs are third-party practice material, not official SSC papers.
+ * Keep every row as ADMIN_PRACTICE and leave PYQ provenance fields NULL.
+ * Visual-only questions whose answer choices are images are excluded from the import.
+ */
+{
+  const UPLOADED_CHSL = require('./content/ssc_chsl_uploaded_papers.json');
+  const insertUploaded = db.prepare(`INSERT INTO questions
+    (exam_id,subject,topic,difficulty,text,options,answer,explanation,concept,tip,source_type,
+     pyq_year,pyq_paper,pyq_shift,source_ref,owner_user_id,created_at)
+    SELECT ?,?,?,?,?,?,?,?,?,?,'ADMIN_PRACTICE',NULL,NULL,NULL,NULL,NULL,?
+    WHERE NOT EXISTS (
+      SELECT 1 FROM questions
+      WHERE exam_id=? AND text=? AND source_type='ADMIN_PRACTICE'
+    )`);
+  for (const q of UPLOADED_CHSL.questions) {
+    insertUploaded.run('SSC_CHSL', q.subject, q.topic, q.difficulty, q.text, JSON.stringify(q.options),
+      q.answer, q.explanation, q.concept, q.tip, now(), 'SSC_CHSL', q.text);
+  }
+}
+
 /*
  * Idempotent exam-wise question-bank expansion.
  * This copies compatible authored practice questions into every catalog exam and
