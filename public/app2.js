@@ -579,6 +579,34 @@ async function pgSearch(parts, params) {
 // ---------- admin ----------
 async function pgAdmin() {
   const st = await get('/api/admin/stats'); const out = h('div'); const reports = h('div'); const health = h('div', { class: 'stack' });
+  const studentsPanel = h('div', { class: 'stack' });
+  async function loadStudents() {
+    try {
+      const data = await get('/api/admin/students');
+      const students = data.students || [];
+      const search = h('input', { type: 'search', placeholder: 'Search student name or Gmail…', 'aria-label': 'Search students by name or Gmail' });
+      const list = h('div', { class: 'list' });
+      const render = () => {
+        const q = String(search.value || '').trim().toLowerCase();
+        const rows = students.filter(s => [s.name, s.email].some(v => String(v || '').toLowerCase().includes(q)));
+        list.replaceChildren(rows.length ? ...[] : h('p', { class: 'muted' }, 'No matching students.'));
+        if (rows.length) list.replaceChildren(...rows.map(s => h('div', { class: 'row between', style: 'gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.7rem 0' },
+          h('div', { class: 'stack', style: 'gap:.15rem;min-width:0' },
+            h('b', {}, s.name || 'Name not provided'),
+            h('span', { class: 'small' }, s.email),
+            h('span', { class: 'small muted' }, (s.exam_id || 'Exam not selected') + ' · ' + (s.role || 'student'))),
+          h('div', { class: 'stack', style: 'gap:.15rem;text-align:right' },
+            h('span', { class: 'small muted' }, 'Joined: ' + (s.created_at ? new Date(s.created_at).toLocaleDateString() : 'Unknown')),
+            h('span', { class: 'small muted' }, 'Last login: ' + (s.last_login_at ? new Date(s.last_login_at).toLocaleString() : 'Not recorded yet'))))));
+      };
+      search.addEventListener('input', render);
+      studentsPanel.replaceChildren(
+        h('div', { class: 'row between', style: 'flex-wrap:wrap' }, h('b', {}, students.length + ' account(s)'), h('button', { class: 'btn sm', onclick: loadStudents }, 'Refresh')),
+        h('p', { class: 'small muted' }, 'Private account directory. Passwords, password hashes and login tokens are never shown.'), search, list);
+      render();
+    } catch (e) { studentsPanel.replaceChildren(errBox(e, loadStudents)); }
+  }
+  loadStudents();
   async function loadAiHealth() {
     try {
       const d = await get('/api/admin/ai-health');
@@ -769,6 +797,7 @@ async function pgAdmin() {
   }
   loadBackups();
   return h('div', { class: 'stack' }, h('h1', {}, 'Admin'),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Student accounts'), h('p', { class: 'small muted' }, 'Search registered students by name or Gmail address. Last-login tracking starts with logins after this update.'), studentsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Database backups'), h('p', { class: 'small muted' }, 'Admin-only SQLite snapshots. Create & download makes and verifies a fresh snapshot, then downloads an off-site copy to this device. Store downloaded files securely. Restore drills must use a separate test database—not the live database.'), backupsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'AI usage & health'), h('p', { class: 'small muted' }, 'Live in-memory usage counters, API/quota errors and key-rotation events. Counters reset when the server restarts.'), health),
     h('div', { class: 'card stack' }, h('h2', {}, 'Current-affairs feed health'), h('p', { class: 'small muted' }, 'Inspect feed failures and manually sync official sources. This is independent of the quota-dependent AI digest.'), caFeedPanel),
