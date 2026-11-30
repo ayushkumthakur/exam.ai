@@ -1381,6 +1381,8 @@ route('POST', '/api/admin/users/:id/permanent-delete', ADM, async (c) => {
       removed[table] = db.prepare('DELETE FROM ' + table + ' WHERE user_id=?').run(id).changes;
     }
     removed.sessions = db.prepare('DELETE FROM sessions WHERE user_id=?').run(id).changes;
+    // Keep student-authored questions if another learner has answered them; remove the owner's link only.
+    removed.shared_owned_questions = db.prepare('UPDATE questions SET owner_user_id=NULL WHERE owner_user_id=? AND EXISTS (SELECT 1 FROM answers WHERE answers.question_id=questions.id AND answers.user_id<>?)').run(id, id).changes;
     removed.owned_questions = db.prepare('DELETE FROM questions WHERE owner_user_id=?').run(id).changes;
     removed.otps = db.prepare('DELETE FROM otps WHERE lower(email)=?').run(email).changes;
     const deleted = db.prepare('DELETE FROM users WHERE id=?').run(id);
