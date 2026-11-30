@@ -296,6 +296,9 @@ async function callClaude(opts) {
     m.content.some(part => part && part.type !== 'text'));
   const providerOrder = [primary, ...['gemini', 'groq', 'anthropic', 'cloudflare'].filter(p => p !== primary && configuredProviders().includes(p))]
     .filter(p => !(['groq', 'cloudflare'].includes(p) && (opts.grounded || hasNonTextContent)));
+  if (!providerOrder.length && ['groq', 'cloudflare'].includes(primary) && (opts.grounded || hasNonTextContent)) {
+    return { ok: false, error: 'AI_UNSUPPORTED_CONTENT' };
+  }
   let firstError = null;
   for (let i = 0; i < providerOrder.length; i++) {
     const provider = providerOrder[i];
