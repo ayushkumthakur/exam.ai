@@ -618,8 +618,9 @@ route('POST', '/api/auth/signup', {}, (c) => {
   // Public signup must never grant administrator privileges; provision admins separately.
   db.prepare('INSERT INTO users (email,password_hash,role,created_at) VALUES (?,?,?,?)').run(email, hashPassword(password), role, now());
   const u = db.prepare('SELECT * FROM users WHERE email=?').get(email);
+  db.prepare('UPDATE users SET last_login_at=? WHERE id=?').run(now(), u.id);
   newSession(c.res, u.id);
-  return { user: meJson(u) };
+  return { user: meJson({ ...u, last_login_at: now() }) };
 });
 route('POST', '/api/auth/login', {}, (c) => {
   const email = String(c.body.email || '').trim().toLowerCase();
@@ -631,8 +632,10 @@ route('POST', '/api/auth/login', {}, (c) => {
   if (!u) throw new HttpError(401, 'Incorrect email or password.');
   if (!u.password_hash) throw new HttpError(409, 'This account needs one-time email verification before password login.', { code: 'PASSWORD_SETUP_REQUIRED' });
   if (!verifyPassword(u.password_hash, password)) throw new HttpError(401, 'Incorrect email or password.');
+  const loggedInAt = now();
+  db.prepare('UPDATE users SET last_login_at=? WHERE id=?').run(loggedInAt, u.id);
   newSession(c.res, u.id);
-  return { user: meJson(u) };
+  return { user: meJson({ ...u, last_login_at: loggedInAt }) };
 });
 route('POST', '/api/auth/set-password', A, (c) => {
   const password = String(c.body.password || '');
@@ -1300,6 +1303,11 @@ route('GET', '/api/admin/pyq-provenance-audit', ADM, () => {
   };
 });
 route('GET', '/api/admin/stats', ADM, () => ({ users: db.prepare('SELECT COUNT(*) c FROM users').get().c, questions: db.prepare('SELECT source_type, COUNT(*) c FROM questions GROUP BY 1').all(), exams: db.prepare('SELECT COUNT(*) c FROM exams').get().c, open_reports: db.prepare("SELECT COUNT(*) c FROM ai_feedback WHERE kind='report' AND status='open'").get().c }));
+route('GET', '/api/admin/students', ADM, () => ({
+  students: db.prepare(`SELECT id, name, email, created_at, last_login_at, exam_id, role
+    FROM users ORDER BY created_at DESC, id DESC LIMIT 5000`).all(),
+  limit: 5000
+}));
 route('POST', '/api/admin/exams', ADM, (c) => {
   const b = c.body, id = String(b.id || '').toUpperCase().replace(/[^A-Z0-9_]/g, '').slice(0, 30);
   if (!id || !b.name || !b.category) throw bad('id, name and category are required.');
