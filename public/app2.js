@@ -691,8 +691,8 @@ async function pgAdmin() {
             h('b', {}, student.name || 'Name not added'),
             h('span', { class: 'small muted', style: 'overflow-wrap:anywhere' }, student.email),
             h('span', { class: 'small muted' }, (student.exam_id || 'Exam not selected') + ' · Joined ' + (student.created_at ? new Date(student.created_at).toLocaleDateString() : 'Unknown')),
-            h('span', { class: 'small muted' }, 'Last login: ' + (student.last_login ? new Date(student.last_login).toLocaleString() : 'Not recorded yet')),
-            h('span', { class: 'badge ' + (disabledAccount ? 'bad' : student.status === 'Active session' ? 'ok' : '') }, disabledAccount ? 'Account disabled' : student.status)),
+            h('span', { class: 'small muted' }, 'Last active: ' + (student.last_active_at ? (() => { const mins = Math.max(0, Math.floor((Date.now() - student.last_active_at) / 60000)); return mins < 1 ? 'Just now' : mins < 60 ? mins + ' min ago' : mins < 1440 ? Math.floor(mins / 60) + ' hr ago' : Math.floor(mins / 1440) + ' day(s) ago'; })() : student.last_login ? 'No activity recorded · Last login ' + new Date(student.last_login).toLocaleString() : 'Not recorded yet')),
+            h('span', { class: 'badge ' + (disabledAccount ? 'bad' : student.status === 'Active now' ? 'ok' : '') }, disabledAccount ? 'Account disabled' : student.status)),
           h('div', { class: 'row', style: 'gap:.4rem;flex-wrap:wrap' }, disableButton, deleteButton));
       });
       studentsPanel.replaceChildren(
