@@ -47,7 +47,7 @@ const bad = (msg, extra) => new HttpError(400, msg, extra);
 
 // ---------- exams ----------
 function loadExam(id) {
-  const r = db.prepare('SELECT * FROM exams WHERE id=? AND active=1').get(id);
+  const r = db.prepare("SELECT * FROM exams WHERE id=? AND active=1 AND category NOT LIKE 'School%' AND id NOT GLOB 'CBSE_*'").get(id);
   if (!r) return null;
   const pattern = J(r.pattern);
   const exam = { id: r.id, name: r.name, category: r.category, pattern, verified: !!r.verified };
@@ -55,7 +55,7 @@ function loadExam(id) {
   exam.subjects = pattern.sections.map(s => s.subject);
   return exam;
 }
-const listExams = () => db.prepare("SELECT id FROM exams WHERE active=1 AND id<>'UPSC_CSAT' ORDER BY category,name").all().map(r => loadExam(r.id));
+const listExams = () => db.prepare("SELECT id FROM exams WHERE active=1 AND id<>'UPSC_CSAT' AND category NOT LIKE 'School%' AND id NOT GLOB 'CBSE_*' ORDER BY category,name").all().map(r => loadExam(r.id));
 
 // CSAT remains an internal paper record so its bank/history survive, but students select one UPSC CSE exam.
 function requestExam(user, requestedId) {
