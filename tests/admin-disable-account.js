@@ -13,7 +13,7 @@ const adminEmail = 'admin-disable-test@example.test';
 const adminPassword = 'AdminTest@12345';
 const studentEmail = 'student-disable-test@example.test';
 const studentPassword = 'StudentTest@12345';
-const protectedEmail = 'arnav.shukla.mail@gmail.com';
+const unprotectedStudentEmail = 'arnav.shukla.mail@gmail.com';
 const env = {
   ...process.env, NODE_ENV: 'test', PORT: String(port), DATA_DIR: dataDir,
   APP_SECRET: 'isolated-admin-disable-test-secret', ADMIN_EMAILS: '',
@@ -82,10 +82,13 @@ function sql(source) {
     target = await request('POST', '/api/admin/users/' + studentId + '/delete', { confirm_email: studentEmail }, studentCookie1);
     assert.equal(target.status, 403, 'non-admin cannot disable a student');
 
-    const protectedSignup = await request('POST', '/api/auth/signup', { email: protectedEmail, password: studentPassword, confirm_password: studentPassword });
+    const protectedSignup = await request('POST', '/api/auth/signup', { email: unprotectedStudentEmail, password: studentPassword, confirm_password: studentPassword });
     assert.equal(protectedSignup.status, 200, 'protected account fixture signup');
-    target = await request('POST', '/api/admin/users/' + protectedSignup.data.user.id + '/delete', { confirm_email: protectedEmail }, adminCookie);
-    assert.equal(target.status, 403, 'protected account cannot be disabled');
+    target = await request('POST', '/api/admin/users/' + protectedSignup.data.user.id + '/delete', { confirm_email: unprotectedStudentEmail }, adminCookie);
+    assert.equal(target.status, 200, 'the specified student account can be disabled by an admin');
+    assert.equal(target.data.disabled, true, 'specified student account is soft-disabled');
+    assert.ok(target.data.backup, 'verified backup is created before disabling the specified account');
+    assert.equal((await request('POST', '/api/auth/login', { email: unprotectedStudentEmail, password: studentPassword })).status, 403, 'disabled specified account cannot log in');
 
     // Simulate existing learning history; all rows must survive deactivation.
     sql("const db=require('./db'); const id=" + studentId + "; const t=Date.now(); db.prepare('INSERT INTO answers(user_id,exam_id,question_id,subject,topic,choice,correct,mode,created_at) VALUES(?,?,?,?,?,?,?,?,?)').run(id,'SSC_CHSL',999,'Quantitative Aptitude','Percentage',1,0,'practice',t); db.prepare('INSERT INTO topic_stats(user_id,exam_id,subject,topic,attempted,correct,last_at) VALUES(?,?,?,?,?,?,?)').run(id,'SSC_CHSL','Quantitative Aptitude','Percentage',1,0,t); db.close();");
