@@ -59,46 +59,6 @@ const S = (subject, q, m, n, paper) => ({ subject, questions: q, marks: m, negat
 const P = (minutes, sections, note, audit) => ({ minutes, sections, note: note || null, ...(audit ? { audit } : {}) });
 
 const EXAMS = [
-  // School education — CBSE Classes IX-XII (2026-27 structures; individual school subject combinations may vary).
-  // School education — CBSE Classes IX-XII. Students choose their own subjects after selecting class/stream.
-  ['CBSE_IX','CBSE Class IX','School · CBSE · Class 9',P(180,[
-    S('English Language & Literature',80,1,0),S('Hindi A',80,1,0),S('Hindi B',80,1,0),S('Mathematics',80,1,0),
-    S('Science',80,1,0),S('Social Science',80,1,0),S('Sanskrit',80,1,0),S('Computer Applications',50,1,0),S('CT & AI',40,1,0)
-  ])],
-  ['CBSE_X','CBSE Class X','School · CBSE · Class 10',P(180,[
-    S('English Language & Literature',80,1,0),S('Hindi A',80,1,0),S('Hindi B',80,1,0),S('Mathematics',80,1,0),
-    S('Science',80,1,0),S('Social Science',80,1,0),S('Sanskrit',80,1,0),S('Computer Applications',50,1,0)
-  ])],
-  ['CBSE_XI_SCIENCE','CBSE Class XI — Science','School · CBSE · Class 11 · Science',P(180,[
-    S('English Core',80,1,0),S('Physics',70,1,0),S('Chemistry',70,1,0),S('Mathematics',80,1,0),
-    S('Applied Mathematics',80,1,0),S('Biology',70,1,0),S('Computer Science',70,1,0),S('Informatics Practices',70,1,0),
-    S('Physical Education',50,1,0),S('Hindi Core',80,1,0)
-  ])],
-  ['CBSE_XII_SCIENCE','CBSE Class XII — Science','School · CBSE · Class 12 · Science',P(180,[
-    S('English Core',80,1,0),S('Physics',70,1,0),S('Chemistry',70,1,0),S('Mathematics',80,1,0),
-    S('Applied Mathematics',80,1,0),S('Biology',70,1,0),S('Computer Science',70,1,0),S('Informatics Practices',70,1,0),
-    S('Physical Education',50,1,0),S('Hindi Core',80,1,0)
-  ])],
-  ['CBSE_XI_COMMERCE','CBSE Class XI — Commerce','School · CBSE · Class 11 · Commerce',P(180,[
-    S('English Core',80,1,0),S('Accountancy',80,1,0),S('Business Studies',80,1,0),S('Economics',80,1,0),
-    S('Mathematics',80,1,0),S('Applied Mathematics',80,1,0),S('Entrepreneurship',60,1,0),S('Informatics Practices',70,1,0),
-    S('Computer Science',70,1,0),S('Physical Education',50,1,0),S('Hindi Core',80,1,0)
-  ])],
-  ['CBSE_XII_COMMERCE','CBSE Class XII — Commerce','School · CBSE · Class 12 · Commerce',P(180,[
-    S('English Core',80,1,0),S('Accountancy',80,1,0),S('Business Studies',80,1,0),S('Economics',80,1,0),
-    S('Mathematics',80,1,0),S('Applied Mathematics',80,1,0),S('Entrepreneurship',60,1,0),S('Informatics Practices',70,1,0),
-    S('Computer Science',70,1,0),S('Physical Education',50,1,0),S('Hindi Core',80,1,0)
-  ])],
-  ['CBSE_XI_HUMANITIES','CBSE Class XI — Humanities / Arts','School · CBSE · Class 11 · Humanities',P(180,[
-    S('English Core',80,1,0),S('History',80,1,0),S('Political Science',80,1,0),S('Geography',80,1,0),
-    S('Economics',80,1,0),S('Sociology',80,1,0),S('Psychology',80,1,0),S('Legal Studies',80,1,0),
-    S('Fine Arts',60,1,0),S('Physical Education',50,1,0),S('Hindi Core',80,1,0)
-  ])],
-  ['CBSE_XII_HUMANITIES','CBSE Class XII — Humanities / Arts','School · CBSE · Class 12 · Humanities',P(180,[
-    S('English Core',80,1,0),S('History',80,1,0),S('Political Science',80,1,0),S('Geography',80,1,0),
-    S('Economics',80,1,0),S('Sociology',80,1,0),S('Psychology',80,1,0),S('Legal Studies',80,1,0),
-    S('Fine Arts',60,1,0),S('Physical Education',50,1,0),S('Hindi Core',80,1,0)
-  ])],
   // Defence
   ['NDA','NDA (National Defence Academy)','Defence',P(300,[S('Mathematics',120,2.5,0.833),S('English',50,4,1.333),S('General Awareness',100,4,1.333)])],
   ['CDS','CDS','Defence',P(360,[S('English',120,1,0.333),S('General Awareness',120,1,0.333),S('Mathematics',100,1,0.333)])],

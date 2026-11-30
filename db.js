@@ -131,6 +131,27 @@ if (!userColumns.some(c => c.name === 'last_login')) db.exec('ALTER TABLE users 
 let testColumns = db.prepare('PRAGMA table_info(tests)').all();
 if (!testColumns.some(c => c.name === 'blueprint')) db.exec("ALTER TABLE tests ADD COLUMN blueprint TEXT NOT NULL DEFAULT '{}'");
 
+ 
+// Retire school-level exams (CBSE IX-XII and any admin-created School category exams).
+// Keep historical answers, submitted tests, topic statistics and conversations intact.
+// Remove only their linked question-bank rows and return affected learners to exam selection.
+{
+  const schoolIds = db.prepare("SELECT id FROM exams WHERE category LIKE 'School%' OR id GLOB 'CBSE_*'").all().map(row => row.id);
+  if (schoolIds.length) {
+    const marks = schoolIds.map(() => '?').join(',');
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      db.prepare('UPDATE exams SET active=0 WHERE id IN (' + marks + ')').run(...schoolIds);
+      db.prepare("UPDATE users SET exam_id=NULL, level=NULL, target_date=NULL, daily_minutes=NULL, stage=NULL, onboarded=0, selected_subjects='[]' WHERE exam_id IN (" + marks + ')').run(...schoolIds);
+      db.prepare('DELETE FROM questions WHERE exam_id IN (' + marks + ')').run(...schoolIds);
+      db.exec('COMMIT');
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  }
+}
+
 // ---- Seed ----
 const now = () => Date.now();
 
