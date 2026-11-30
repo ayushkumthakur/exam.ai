@@ -148,6 +148,11 @@ function sql(source) {
       return Number(r.stdout.trim());
     })();
 
+    const otherStudent = await request('POST', '/api/auth/signup', { email: 'other-hard-delete-test@example.test', password: studentPassword, confirm_password: studentPassword });
+    assert.equal(otherStudent.status, 200, 'second student fixture signup');
+    const otherStudentId = otherStudent.data.user.id;
+    sql("const db=require('./db'); db.prepare('INSERT INTO answers (user_id,exam_id,question_id,subject,topic,choice,correct,mode,created_at) VALUES (?,?,?,?,?,?,?,?,?)').run(" + otherStudentId + ",'SSC_CHSL'," + ownQuestionId + ",'English','Grammar',1,0,'practice',Date.now()); db.close();");
+
     let hardDelete = await request('POST', '/api/admin/users/' + deleteId + '/permanent-delete',
       { confirm_email: deleteEmail, confirm_delete: 'NO' }, adminCookie);
     assert.equal(hardDelete.status, 400, 'permanent delete requires exact DELETE phrase');
@@ -196,7 +201,10 @@ function sql(source) {
     \`], { cwd: root, env, encoding: 'utf8' });
     assert.equal(remaining.status, 0, remaining.stderr);
     const removed = JSON.parse(remaining.stdout.trim());
-    for (const [key, value] of Object.entries(removed)) assert.equal(value, 0, key + ' should be removed');
+    for (const key of ['user','sessions','answers','mistakes','topics','tests','bookmarks','chats','feedback','plan','ownedQuestions','otp']) assert.equal(removed[key], 0, key + ' should be removed');
+    assert.equal(removed.ownedQuestion, 1, 'question used by another learner remains available');
+    assert.equal(removed.ownedQuestionOwner, null, 'deleted student ownership reference is removed');
+    assert.equal(removed.otherLearnerAnswer, 1, 'another learner history remains intact');
     assert.equal((await request('GET', '/api/me', undefined, deleteCookie)).data.user, null, 'deleted account session is no longer valid');
     console.log('PASS admin account deactivation and permanent deletion security tests');
   } catch (error) {
