@@ -27,7 +27,8 @@ global.fetch = async (url, options = {}) => {
   assert.equal(result.provider, 'cloudflare');
   assert.equal(result.text, 'Cloudflare test response');
   assert.equal(calls.length, 1);
-  assert.ok(calls[0].url.includes('/accounts/test-account-id/ai/run/@cf/meta/llama-3.1-8b-instruct'));
+  assert.ok(calls[0].url.includes('/client/v4/accounts/test-account-id/ai/run/'));
+  assert.ok(decodeURIComponent(calls[0].url).includes('@cf/meta/llama-3.1-8b-instruct'));
   assert.equal(calls[0].options.headers.authorization, 'Bearer test-cloudflare-token');
   const payload = JSON.parse(calls[0].options.body);
   assert.ok(payload.prompt.includes('You are a tutor'));

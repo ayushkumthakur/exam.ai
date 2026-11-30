@@ -1,5 +1,6 @@
 // End-to-end smoke test. Usage: BASE=http://localhost:3111 node tests/smoke.js
 const BASE = process.env.BASE || 'http://localhost:3111';
+const { normalizeQuestionStem } = require('../question-normalizer');
 let cookie = '', fails = 0;
 async function api(method, url, body, opts = {}) {
   const r = await fetch(BASE + url, { method, headers: { 'content-type': 'application/json', origin: BASE, ...(opts.nocookie ? {} : { cookie }) }, body: body ? JSON.stringify(body) : undefined });
@@ -66,7 +67,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   const largerPracticeSet = await api('GET', '/api/practice/questions?subject=Quantitative%20Aptitude&limit=30');
   ok(largerPracticeSet.status === 200 && largerPracticeSet.data.questions.length > 0 &&
     largerPracticeSet.data.questions.length <= 30, 'Practice returns up to the requested count after removing duplicate question stems');
-  const practiceStems = largerPracticeSet.data.questions.map(q => String(q.text || '').normalize('NFKC').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim().replace(/\\s+/g, ' '));
+  const practiceStems = largerPracticeSet.data.questions.map(q => normalizeQuestionStem(q.text));
   ok(new Set(practiceStems).size === practiceStems.length, 'practice question selection excludes repeated stems');
   r = await api('POST', '/api/practice/answer', { question_id: qs[0].id, choice: 0, time_ms: 5000 }); ok(r.status === 200 && r.data.explanation, 'answer returns explanation');
   // force a wrong answer to test mistake analysis

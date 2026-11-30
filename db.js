@@ -328,6 +328,23 @@ if (qCount === 0) {
 }
 
 /*
+ * Idempotent SSC CHSL Similar Practice Paper import.
+ * These are Similar Practice Papers, not verified official SSC PYQs.
+ * Figure-only questions with incomplete text extraction are listed in the manifest and skipped.
+ */
+{
+  const source = require('./content/ssc_chsl_similar_practice_papers_2025.json');
+  const insert = db.prepare(`INSERT INTO questions
+    (exam_id,subject,topic,difficulty,text,options,answer,explanation,concept,tip,source_type,created_at)
+    SELECT ?,?,?,?,?,?,?,?,?,?,'ADMIN_PRACTICE',?
+    WHERE NOT EXISTS (SELECT 1 FROM questions WHERE exam_id=? AND text=? AND source_type='ADMIN_PRACTICE')`);
+  for (const paper of source.papers) for (const q of paper.questions) {
+    insert.run(source.exam_id,q.subject,q.topic,q.difficulty,q.text,JSON.stringify(q.options),q.answer,
+      q.explanation,q.concept,q.tip,now(),source.exam_id,q.text);
+  }
+}
+
+/*
  * Idempotent exam-wise question-bank expansion.
  * This copies compatible authored practice questions into every catalog exam and
  * subject, with topics constrained to that exam's syllabus. It never labels
