@@ -1326,7 +1326,6 @@ route('POST', '/api/admin/users/:id/delete', ADM, async (c) => {
   if (!target) throw new HttpError(404, 'Student account not found.');
   const email = String(target.email || '').trim().toLowerCase();
   if (target.role === 'admin') throw new HttpError(403, 'Administrator accounts are protected and cannot be deleted.');
-  if (email === 'arnav.shukla.mail@gmail.com') throw new HttpError(403, 'This protected student account cannot be deleted.');
   if (String(c.body.confirm_email || '').trim().toLowerCase() !== email) throw bad('Confirmation email does not match this account.');
   // Create and verify a SQLite snapshot before changing account access. If backup fails,
   // abort without changing the account or any student history.
@@ -1336,9 +1335,7 @@ route('POST', '/api/admin/users/:id/delete', ADM, async (c) => {
   try {
     const current = db.prepare('SELECT id,email,name,role FROM users WHERE id=?').get(id);
     if (!current || String(current.email || '').trim().toLowerCase() !== email) throw new HttpError(409, 'Student account changed. Refresh the directory and try again.');
-    if (current.role === 'admin' || String(current.email || '').trim().toLowerCase() === 'arnav.shukla.mail@gmail.com') {
-      throw new HttpError(403, 'This account is protected and cannot be deleted.');
-    }
+    if (current.role === 'admin') throw new HttpError(403, 'Administrator accounts are protected and cannot be deleted.');
     // Soft-delete access only: retain the user row and all learning history for audit/recovery.
     db.prepare("UPDATE users SET role='disabled', password_hash=NULL WHERE id=?").run(id);
     db.prepare('DELETE FROM sessions WHERE user_id=?').run(id);
