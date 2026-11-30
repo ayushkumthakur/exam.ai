@@ -623,13 +623,44 @@ async function pgAdmin() {
     try {
       const query = studentSearch.value.trim();
       const d = await get('/api/admin/users' + (query ? '?q=' + encodeURIComponent(query) : ''));
-      const rows = (d.users || []).map(student => h('div', { class: 'row between', style: 'gap:.8rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.7rem 0' },
-        h('div', { class: 'stack', style: 'gap:.15rem;min-width:0' },
-          h('b', {}, student.name || 'Name not added'),
-          h('span', { class: 'small muted', style: 'overflow-wrap:anywhere' }, student.email),
-          h('span', { class: 'small muted' }, (student.exam_id || 'Exam not selected') + ' · Joined ' + (student.created_at ? new Date(student.created_at).toLocaleDateString() : 'Unknown')),
-          h('span', { class: 'small muted' }, 'Last login: ' + (student.last_login ? new Date(student.last_login).toLocaleString() : 'Not recorded yet')),
-        h('span', { class: 'badge ' + (student.status === 'Active session' ? 'ok' : '') }, student.status))));
+      const rows = (d.users || []).map(student => {
+        const protectedAccount = student.role === 'admin' || String(student.email || '').trim().toLowerCase() === 'arnav.shukla.mail@gmail.com';
+        const disabledAccount = student.role === 'disabled';
+        const disableButton = h('button', {
+          class: 'btn sm',
+          disabled: protectedAccount || disabledAccount,
+          title: protectedAccount ? 'Protected account' : disabledAccount ? 'Account already disabled' : 'Disable this student account',
+          onclick: async () => {
+            const displayName = student.name || 'Name not added';
+            if (!confirm('Disable this student account?\n\nName: ' + displayName + '\nGmail: ' + student.email + '\n\nTheir login will stop and active sessions will be revoked. Learning history will be preserved.')) return;
+            const confirmation = prompt('For safety, type this exact Gmail address to confirm:\n' + student.email);
+            if (confirmation === null) return;
+            if (confirmation.trim().toLowerCase() !== String(student.email || '').trim().toLowerCase()) {
+              toast('Email did not match. No changes were made.');
+              return;
+            }
+            disableButton.disabled = true;
+            disableButton.textContent = 'Disabling…';
+            try {
+              const result = await api('POST', '/api/admin/users/' + encodeURIComponent(student.id) + '/delete', { confirm_email: confirmation });
+              toast('Account disabled. Student history preserved. Backup: ' + result.backup);
+              await loadStudents();
+            } catch (e) {
+              toast(e.message || 'Could not disable this account.');
+              disableButton.disabled = false;
+              disableButton.textContent = 'Disable account';
+            }
+          }
+        }, disabledAccount ? 'Disabled' : protectedAccount ? 'Protected' : 'Disable account');
+        return h('div', { class: 'row between', style: 'gap:.8rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.7rem 0' },
+          h('div', { class: 'stack', style: 'gap:.15rem;min-width:0' },
+            h('b', {}, student.name || 'Name not added'),
+            h('span', { class: 'small muted', style: 'overflow-wrap:anywhere' }, student.email),
+            h('span', { class: 'small muted' }, (student.exam_id || 'Exam not selected') + ' · Joined ' + (student.created_at ? new Date(student.created_at).toLocaleDateString() : 'Unknown')),
+            h('span', { class: 'small muted' }, 'Last login: ' + (student.last_login ? new Date(student.last_login).toLocaleString() : 'Not recorded yet')),
+            h('span', { class: 'badge ' + (disabledAccount ? 'bad' : student.status === 'Active session' ? 'ok' : '') }, disabledAccount ? 'Account disabled' : student.status)),
+          disableButton);
+      });
       studentsPanel.replaceChildren(
         h('div', { class: 'row between', style: 'flex-wrap:wrap' }, h('span', { class: 'small muted' }, (d.total || 0) + ' account(s)'), h('button', { class: 'btn sm', onclick: loadStudents }, 'Refresh')),
         rows.length ? h('div', { class: 'list' }, rows) : h('p', { class: 'muted' }, 'No matching student accounts.'));
