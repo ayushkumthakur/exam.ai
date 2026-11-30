@@ -185,7 +185,6 @@ function renderOnboarding() {
   app.replaceChildren(h('div', { class: 'auth' }, h('div', { style: 'width:100%;max-width:760px' }, card)));
 
   let step = 0;
-  const school = () => String(S.exams.find(e => e.id === d.exam_id)?.category || '').startsWith('School');
   const selectedExam = () => S.exams.find(e => e.id === d.exam_id);
   const steps = (n) => h('div', { class: 'steps' }, [0,1,2].map(i => h('i', { class: i <= n ? 'on' : '' })));
 
@@ -195,10 +194,9 @@ function renderOnboarding() {
     const grid = h('div', { class: 'examgrid', role: 'listbox' });
     const next = h('button', { class: 'btn primary', disabled: !d.exam_id }, 'Continue');
 
-    function categories() { return ['All', 'School · CBSE', 'Competitive Exams', ...new Set(S.exams.map(e => e.category).filter(x => !x.startsWith('School')))]; }
+    function categories() { return ['All', 'Competitive Exams', ...new Set(S.exams.map(e => e.category).filter(x => !x.startsWith('School')))]; }
     function inCat(e) {
       if (cat === 'All') return true;
-      if (cat === 'School · CBSE') return e.category.startsWith('School');
       if (cat === 'Competitive Exams') return !e.category.startsWith('School');
       return e.category === cat;
     }
@@ -208,7 +206,7 @@ function renderOnboarding() {
         onclick: () => { cat = c; draw(); }
       }, c)));
       const priority = e => e.id === 'UPSC_CSE' ? 0 : e.id === 'SSC_CGL' ? 1 : 2;
-      const list = S.exams.filter(e => inCat(e) && e.name.toLowerCase().includes(filter))
+      const list = S.exams.filter(e => !e.category.startsWith('School') && inCat(e) && e.name.toLowerCase().includes(filter))
         .sort((a, b) => priority(a) - priority(b) || a.name.localeCompare(b.name));
       grid.replaceChildren(...(list.length ? list.map(e => h('button', {
         class: 'exam' + (e.id === d.exam_id ? ' on' : ''),
@@ -226,13 +224,13 @@ function renderOnboarding() {
         [h('div', { class: 'empty' }, 'No exam or class matches your search.')]));
     }
 
-    next.onclick = () => school() ? s2Subjects() : s3Profile();
+    next.onclick = () => s3Profile();
     card.replaceChildren(
       h('div', { class: 'brand' }, logo(), 'Competitive Exam AI'),
       steps(0),
-      h('h1', {}, 'Choose your exam / class first'),
+      h('h1', {}, 'Choose your exam first'),
       h('p', { class: 'muted' }, 'This is your main preference. It controls the syllabus, subjects, questions, tests, PYQ hub and study plan.'),
-      h('input', { type: 'search', placeholder: 'Search NDA, SSC, CBSE Class 9, Class 11 Science, Commerce…', 'aria-label': 'Search exam or class', oninput: e => { filter = e.target.value.toLowerCase(); draw(); } }),
+      h('input', { type: 'search', placeholder: 'Search UPSC, SSC, RRB, NDA, Banking…', 'aria-label': 'Search exam', oninput: e => { filter = e.target.value.toLowerCase(); draw(); } }),
       chips, grid,
       h('div', { class: 'row', style: 'justify-content:flex-end' }, next)
     );
@@ -299,8 +297,8 @@ function renderOnboarding() {
     const date = h('input', { type: 'date', min, value: d.target_date });
     const finish = h('button', { class: 'btn primary', onclick: async () => {
       d.name = name.value.trim(); d.target_date = date.value; err.replaceChildren();
-      if (!d.name || !d.level || !d.target_date || !d.daily_minutes || (school() && !d.selected_subjects.length)) {
-        err.append(h('div', { class: 'err' }, 'Please complete your name, level, target date, daily study time and school subjects.'));
+      if (!d.name || !d.level || !d.target_date || !d.daily_minutes) {
+        err.append(h('div', { class: 'err' }, 'Please complete your name, preparation level, target date and daily study time.'));
         return;
       }
       finish.disabled = true;
@@ -316,7 +314,7 @@ function renderOnboarding() {
 
     card.replaceChildren(
       h('div', { class: 'brand' }, logo(), 'Competitive Exam AI'),
-      steps(school() ? 2 : 1),
+      steps(1),
       h('h1', {}, 'A few quick details'),
       h('label', {}, 'Your name'), name,
       h('label', {}, 'Preparation level'), pick(['Beginner', 'Intermediate', 'Advanced'], 'level'),
@@ -325,7 +323,7 @@ function renderOnboarding() {
       h('label', {}, 'Preparation stage (optional)'), pick(['Just Started', 'Preparing', 'Revision'], 'stage'),
       err,
       h('div', { class: 'row between', style: 'margin-top:1rem' },
-        h('button', { class: 'btn ghost', onclick: school() ? s2Subjects : s1 }, '← Back'),
+        h('button', { class: 'btn ghost', onclick: s1 }, '← Back'),
         finish
       )
     );
