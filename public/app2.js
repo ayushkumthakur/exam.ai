@@ -617,6 +617,29 @@ async function pgAdmin() {
   loadAiHealth();
   const healthTimer = setInterval(loadAiHealth, 30000);
   onLeave(() => clearInterval(healthTimer));
+  const studentsPanel = h('div', { class: 'stack' });
+  async function loadStudents() {
+    studentsPanel.replaceChildren(h('p', { class: 'muted' }, 'Loading student accounts…'));
+    try {
+      const query = studentSearch.value.trim();
+      const d = await get('/api/admin/users' + (query ? '?q=' + encodeURIComponent(query) : ''));
+      const rows = (d.users || []).map(student => h('div', { class: 'row between', style: 'gap:.8rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.7rem 0' },
+        h('div', { class: 'stack', style: 'gap:.15rem;min-width:0' },
+          h('b', {}, student.name || 'Name not added'),
+          h('span', { class: 'small muted', style: 'overflow-wrap:anywhere' }, student.email),
+          h('span', { class: 'small muted' }, (student.exam_id || 'Exam not selected') + ' · Joined ' + (student.created_at ? new Date(student.created_at).toLocaleDateString() : 'Unknown')),
+          h('span', { class: 'small muted' }, 'Last login: ' + (student.last_login ? new Date(student.last_login).toLocaleString() : 'Not recorded yet')),
+        h('span', { class: 'badge ' + (student.status === 'Active session' ? 'ok' : '') }, student.status)));
+      studentsPanel.replaceChildren(
+        h('div', { class: 'row between', style: 'flex-wrap:wrap' }, h('span', { class: 'small muted' }, (d.total || 0) + ' account(s)'), h('button', { class: 'btn sm', onclick: loadStudents }, 'Refresh')),
+        rows.length ? h('div', { class: 'list' }, rows) : h('p', { class: 'muted' }, 'No matching student accounts.'));
+    } catch (e) { studentsPanel.replaceChildren(errBox(e, loadStudents)); }
+  }
+  const studentSearch = h('input', { type: 'search', placeholder: 'Search student name or Gmail…', 'aria-label': 'Search student name or Gmail', oninput: () => {
+    clearTimeout(studentSearch._searchTimer);
+    studentSearch._searchTimer = setTimeout(loadStudents, 250);
+  }});
+  loadStudents();
   const area = (v, rows = 9) => h('textarea', { rows, style: 'font-family:ui-monospace,monospace;font-size:.85rem' }, v);
   const qa = area(JSON.stringify({ source_type: 'ADMIN_PRACTICE', exam_id: null, questions: [{ subject: 'Mathematics', topic: 'Trigonometry', difficulty: 'easy', text: 'Question text…', options: ['A', 'B', 'C', 'D'], answer: 0, explanation: 'Why…', concept: 'Concept…', tip: 'Tip…' }] }, null, 2), 14);
   const pyqAuditPanel = h('div', { class: 'stack' });
@@ -769,6 +792,7 @@ async function pgAdmin() {
   }
   loadBackups();
   return h('div', { class: 'stack' }, h('h1', {}, 'Admin'),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Student directory'), h('p', { class: 'small muted' }, 'Admin-only list of registered names, Gmail addresses, selected exam, join date and recent login status. Passwords and authentication tokens are never shown.'), studentSearch, studentsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Database backups'), h('p', { class: 'small muted' }, 'Admin-only SQLite snapshots. Create & download makes and verifies a fresh snapshot, then downloads an off-site copy to this device. Store downloaded files securely. Restore drills must use a separate test database—not the live database.'), backupsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'AI usage & health'), h('p', { class: 'small muted' }, 'Live in-memory usage counters, API/quota errors and key-rotation events. Counters reset when the server restarts.'), health),
     h('div', { class: 'card stack' }, h('h2', {}, 'Current-affairs feed health'), h('p', { class: 'small muted' }, 'Inspect feed failures and manually sync official sources. This is independent of the quota-dependent AI digest.'), caFeedPanel),
