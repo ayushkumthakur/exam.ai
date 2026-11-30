@@ -155,7 +155,12 @@ function getUser(req) {
     db.prepare('DELETE FROM sessions WHERE token_hash=?').run(tokenHash);
     return null;
   }
-  return db.prepare('SELECT * FROM users WHERE id=?').get(session.user_id);
+  const user = db.prepare('SELECT * FROM users WHERE id=?').get(session.user_id);
+  if (!user || user.role === 'disabled') {
+    db.prepare('DELETE FROM sessions WHERE token_hash=?').run(tokenHash);
+    return null;
+  }
+  return user;
 }
 const meJson = u => ({ id: u.id, email: u.email, name: u.name, role: u.role, exam_id: u.exam_id, level: u.level, target_date: u.target_date,
   daily_minutes: u.daily_minutes, stage: u.stage, onboarded: !!u.onboarded, selected_subjects: J(u.selected_subjects) || [] });
@@ -629,6 +634,7 @@ route('POST', '/api/auth/login', {}, (c) => {
   rateLimit('login-email:' + email, 10, 900000);
   const u = db.prepare('SELECT * FROM users WHERE email=?').get(email);
   if (!u) throw new HttpError(401, 'Incorrect email or password.');
+  if (u.role === 'disabled') throw new HttpError(403, 'This account has been disabled. Contact the administrator.');
   if (!u.password_hash) throw new HttpError(409, 'This account needs one-time email verification before password login.', { code: 'PASSWORD_SETUP_REQUIRED' });
   if (!verifyPassword(u.password_hash, password)) throw new HttpError(401, 'Incorrect email or password.');
   db.prepare('UPDATE users SET last_login=? WHERE id=?').run(now(), u.id);
@@ -1312,6 +1318,36 @@ route('GET', '/api/admin/users', ADM, (c) => {
     .all(now(), ...params, limit, offset)
     .map(u => ({ ...u, status: u.active_sessions > 0 ? 'Active session' : 'Not currently logged in' }));
   return { users, limit, offset, query, total: db.prepare(`SELECT COUNT(*) c FROM users u ${where}`).get(...params).c };
+});
+route('POST', '/api/admin/users/:id/delete', ADM, async (c) => {
+  const id = Number.parseInt(c.params.id, 10);
+  if (!Number.isSafeInteger(id) || id < 1) throw bad('Invalid student account.');
+  const target = db.prepare('SELECT id,email,name,role FROM users WHERE id=?').get(id);
+  if (!target) throw new HttpError(404, 'Student account not found.');
+  const email = String(target.email || '').trim().toLowerCase();
+  if (target.role === 'admin') throw new HttpError(403, 'Administrator accounts are protected and cannot be deleted.');
+  if (email === 'arnav.shukla.mail@gmail.com') throw new HttpError(403, 'This protected student account cannot be deleted.');
+  if (String(c.body.confirm_email || '').trim().toLowerCase() !== email) throw bad('Confirmation email does not match this account.');
+  // Create and verify a SQLite snapshot before changing account access. If backup fails,
+  // abort without changing the account or any student history.
+  const backup = await dbBackup.createBackup();
+  if (!backup || !backup.file) throw new Error('Verified database backup was not created; account was not changed.');
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const current = db.prepare('SELECT id,email,name,role FROM users WHERE id=?').get(id);
+    if (!current || String(current.email || '').trim().toLowerCase() !== email) throw new HttpError(409, 'Student account changed. Refresh the directory and try again.');
+    if (current.role === 'admin' || String(current.email || '').trim().toLowerCase() === 'arnav.shukla.mail@gmail.com') {
+      throw new HttpError(403, 'This account is protected and cannot be deleted.');
+    }
+    // Soft-delete access only: retain the user row and all learning history for audit/recovery.
+    db.prepare("UPDATE users SET role='disabled', password_hash=NULL WHERE id=?").run(id);
+    db.prepare('DELETE FROM sessions WHERE user_id=?').run(id);
+    db.exec('COMMIT');
+  } catch (error) {
+    try { db.exec('ROLLBACK'); } catch {}
+    throw error;
+  }
+  return { ok: true, disabled: true, backup: backup.file, message: 'Account access disabled. Student learning history was preserved.' };
 });
 route('GET', '/api/admin/stats', ADM, () => ({ users: db.prepare('SELECT COUNT(*) c FROM users').get().c, questions: db.prepare('SELECT source_type, COUNT(*) c FROM questions GROUP BY 1').all(), exams: db.prepare('SELECT COUNT(*) c FROM exams').get().c, open_reports: db.prepare("SELECT COUNT(*) c FROM ai_feedback WHERE kind='report' AND status='open'").get().c }));
 route('POST', '/api/admin/exams', ADM, (c) => {
