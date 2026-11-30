@@ -126,6 +126,8 @@ let userColumns = db.prepare('PRAGMA table_info(users)').all();
 if (!userColumns.some(c => c.name === 'password_hash')) db.exec('ALTER TABLE users ADD COLUMN password_hash TEXT');
 userColumns = db.prepare('PRAGMA table_info(users)').all();
 if (!userColumns.some(c => c.name === 'selected_subjects')) db.exec("ALTER TABLE users ADD COLUMN selected_subjects TEXT NOT NULL DEFAULT '[]'");
+userColumns = db.prepare('PRAGMA table_info(users)').all();
+if (!userColumns.some(c => c.name === 'last_login')) db.exec('ALTER TABLE users ADD COLUMN last_login INTEGER');
 let testColumns = db.prepare('PRAGMA table_info(tests)').all();
 if (!testColumns.some(c => c.name === 'blueprint')) db.exec("ALTER TABLE tests ADD COLUMN blueprint TEXT NOT NULL DEFAULT '{}'");
 
