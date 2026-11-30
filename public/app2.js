@@ -652,6 +652,40 @@ async function pgAdmin() {
             }
           }
         }, disabledAccount ? 'Disabled' : protectedAccount ? 'Protected' : 'Disable account');
+        const deleteButton = h('button', {
+          class: 'btn sm danger',
+          disabled: protectedAccount,
+          title: protectedAccount ? 'Protected account' : 'Permanently delete this account and its linked personal data',
+          onclick: async () => {
+            const displayName = student.name || 'Name not added';
+            if (!confirm('PERMANENTLY DELETE this student account?\\n\\nName: ' + displayName + '\\nGmail: ' + student.email + '\\n\\nThis removes the account, practice history, test records, progress, bookmarks and AI chat history. This cannot be undone from the app. A pre-deletion database backup will be retained.')) return;
+            const confirmation = prompt('Type this exact Gmail address to confirm permanent deletion:\\n' + student.email);
+            if (confirmation === null) return;
+            if (confirmation.trim().toLowerCase() !== String(student.email || '').trim().toLowerCase()) {
+              toast('Email did not match. Nothing was deleted.');
+              return;
+            }
+            const finalConfirmation = prompt('Final safety check: type DELETE in capital letters to permanently remove this account and its linked data.');
+            if (finalConfirmation === null) return;
+            if (finalConfirmation !== 'DELETE') {
+              toast('Confirmation did not match. Nothing was deleted.');
+              return;
+            }
+            deleteButton.disabled = true;
+            deleteButton.textContent = 'Deleting…';
+            try {
+              const result = await api('POST', '/api/admin/users/' + encodeURIComponent(student.id) + '/permanent-delete', {
+                confirm_email: confirmation, confirm_delete: finalConfirmation
+              });
+              toast('Account and linked data deleted. Backup: ' + result.backup);
+              await loadStudents();
+            } catch (e) {
+              toast(e.message || 'Could not permanently delete this account.');
+              deleteButton.disabled = false;
+              deleteButton.textContent = 'Delete permanently';
+            }
+          }
+        }, protectedAccount ? 'Protected' : 'Delete permanently');
         return h('div', { class: 'row between', style: 'gap:.8rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.7rem 0' },
           h('div', { class: 'stack', style: 'gap:.15rem;min-width:0' },
             h('b', {}, student.name || 'Name not added'),
@@ -659,7 +693,7 @@ async function pgAdmin() {
             h('span', { class: 'small muted' }, (student.exam_id || 'Exam not selected') + ' · Joined ' + (student.created_at ? new Date(student.created_at).toLocaleDateString() : 'Unknown')),
             h('span', { class: 'small muted' }, 'Last login: ' + (student.last_login ? new Date(student.last_login).toLocaleString() : 'Not recorded yet')),
             h('span', { class: 'badge ' + (disabledAccount ? 'bad' : student.status === 'Active session' ? 'ok' : '') }, disabledAccount ? 'Account disabled' : student.status)),
-          disableButton);
+          h('div', { class: 'row', style: 'gap:.4rem;flex-wrap:wrap' }, disableButton, deleteButton));
       });
       studentsPanel.replaceChildren(
         h('div', { class: 'row between', style: 'flex-wrap:wrap' }, h('span', { class: 'small muted' }, (d.total || 0) + ' account(s)'), h('button', { class: 'btn sm', onclick: loadStudents }, 'Refresh')),
