@@ -589,7 +589,7 @@ async function pgAdmin() {
       const render = () => {
         const q = String(search.value || '').trim().toLowerCase();
         const rows = students.filter(s => [s.name, s.email].some(v => String(v || '').toLowerCase().includes(q)));
-        list.replaceChildren(rows.length ? ...[] : h('p', { class: 'muted' }, 'No matching students.'));
+        if (!rows.length) list.replaceChildren(h('p', { class: 'muted' }, 'No matching students.'));
         if (rows.length) list.replaceChildren(...rows.map(s => h('div', { class: 'row between', style: 'gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.7rem 0' },
           h('div', { class: 'stack', style: 'gap:.15rem;min-width:0' },
             h('b', {}, s.name || 'Name not provided'),
