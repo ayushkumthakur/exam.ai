@@ -97,3 +97,14 @@ assert.match(dashboardPolish, /env\\(safe-area-inset-bottom\\)/);
 assert.match(dashboardPolish, /dash-exam-chiprow/);
 assert.match(dashboardPolish, /prefers-reduced-motion/);
 console.log('PASS mobile dashboard polish regression audit.');
+
+const dashboardMarkup = read('public/app.js');
+const dashboardPolish = read('public/mobile-dashboard-polish.css');
+assert.match(dashboardMarkup, /class: 'dashboard stack'/);
+assert.match(dashboardMarkup, /class: 'dash-stat-grid'/);
+assert.match(dashboardMarkup, /class: 'dash-panel'/);
+assert.match(dashboardPolish, /\.dashboard\\.stack/);
+assert.match(dashboardPolish, /\.dash-stat-grid/);
+assert.match(dashboardPolish, /\.dash-panel/);
+assert.match(dashboardPolish, /\.dash-exam-chiprow/);
+console.log('PASS dashboard CSS selectors match actual rendered dashboard markup.');
