@@ -99,12 +99,12 @@ assert.match(dashboardPolish, /prefers-reduced-motion/);
 console.log('PASS mobile dashboard polish regression audit.');
 
 const dashboardMarkup = read('public/app.js');
-const dashboardPolish = read('public/mobile-dashboard-polish.css');
+const dashboardPolishCss = read('public/mobile-dashboard-polish.css');
 assert.match(dashboardMarkup, /class: 'dashboard stack'/);
 assert.match(dashboardMarkup, /class: 'dash-stat-grid'/);
 assert.match(dashboardMarkup, /class: 'dash-panel'/);
-assert.match(dashboardPolish, /\.dashboard\\.stack/);
-assert.match(dashboardPolish, /\.dash-stat-grid/);
-assert.match(dashboardPolish, /\.dash-panel/);
-assert.match(dashboardPolish, /\.dash-exam-chiprow/);
+assert.match(dashboardPolishCss, /\.dashboard\\.stack/);
+assert.match(dashboardPolishCss, /\.dash-stat-grid/);
+assert.match(dashboardPolishCss, /\.dash-panel/);
+assert.match(dashboardPolishCss, /\.dash-exam-chiprow/);
 console.log('PASS dashboard CSS selectors match actual rendered dashboard markup.');
