@@ -102,7 +102,7 @@ const dashboardMarkup = read('public/app.js');
 const dashboardPolishCss = read('public/mobile-dashboard-polish.css');
 assert.match(dashboardMarkup, /class: 'dashboard stack'/);
 assert.match(dashboardMarkup, /class: 'dash-stat-grid'/);
-assert.match(dashboardMarkup, /class: 'dash-panel'/);
+assert.match(dashboardMarkup, /class: 'card dash-panel(?: dash-focus-panel)?'/);
 assert.match(dashboardPolishCss, /\.dashboard\.stack/);
 assert.match(dashboardPolishCss, /\.dash-stat-grid/);
 assert.match(dashboardPolishCss, /\.dash-panel/);
