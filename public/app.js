@@ -1079,6 +1079,7 @@ async function pgTests(parts, params) {
         needN ? f('Number of questions', h('input', { type: 'number', min: 1, max: 100, value: o.count, oninput: (e) => o.count = +e.target.value })) : null,
         needD ? f('Difficulty', h('select', { onchange: (e) => o.difficulty = e.target.value }, [['any', 'Any'], ['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']].map(([v, l]) => h('option', { value: v, selected: v === o.difficulty }, l)))) : null,
         !realMode ? f('Duration (minutes, optional)', h('input', { type: 'number', min: 1, max: 300, placeholder: 'Auto', value: o.minutes, oninput: (e) => o.minutes = e.target.value })) : null) : null,
+      o.kind === 'full_mock' && realMode ? h('p', { class: 'muted small mock-ready-message' }, 'Your exam is ready! Start your test and give it your best.') : null,
       h('button', { class: 'btn primary', style: 'align-self:flex-start', disabled: o.kind === 'pyq' && (!o.year || !o.paper), onclick: async (e) => { if (o.kind === 'pyq' && (!o.year || !o.paper)) { toast('No complete verified PYQ paper is available yet.'); return; } e.target.disabled = true; e.target.replaceChildren(h('span', { class: 'spin' }), ' Building…'); await startTest({ ...o, exam_id: examId, difficulty: realMode ? 'any' : o.difficulty, minutes: realMode ? undefined : (o.minutes || undefined) }); e.target.disabled = false; e.target.textContent = 'Start Test'; } }, 'Start Test'));
   } draw();
   return h('div', { class: 'stack mock-hub' },
