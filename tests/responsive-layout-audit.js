@@ -108,3 +108,17 @@ assert.match(dashboardPolishCss, /\.dash-stat-grid/);
 assert.match(dashboardPolishCss, /\.dash-panel/);
 assert.match(dashboardPolishCss, /\.dash-exam-chiprow/);
 console.log('PASS dashboard CSS selectors match actual rendered dashboard markup.');
+
+
+const homeDashboard = read('public/app.js');
+const homeProgressCss = read('public/mobile-dashboard-polish.css');
+assert.match(homeDashboard, /get\('\/api\/progress'\)\.catch\(\(\) => null\)/);
+assert.match(homeDashboard, /Your progress at a glance/);
+assert.match(homeDashboard, /dash-progress-metrics/);
+assert.match(homeDashboard, /dash-progress-chart/);
+assert.match(homeDashboard, /Subject accuracy/);
+assert.match(homeDashboard, /progressSnapshot/);
+assert.match(homeProgressCss, /\.dash-progress-snapshot/);
+assert.match(homeProgressCss, /\.dash-progress-details/);
+assert.match(homeProgressCss, /@media\s*\(max-width:\s*820px\)/);
+console.log('PASS student home progress snapshot uses existing progress API and responsive layout.');
