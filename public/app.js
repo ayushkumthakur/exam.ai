@@ -11,7 +11,7 @@ function h(tag, attrs, ...kids) {
     else if (k === 'html') throw new Error('no raw html');
     else el.setAttribute(k, v === true ? '' : v);
   }
-  for (const kid of kids.flat(Infinity)) { if (kid == null || kid === false) continue; const displayKid = typeof kid === 'string' ? kid.replace(/\\bnullnull\\b/g, 'Your exam is ready! Start your test and give it your best.') : kid; el.append(displayKid.nodeType ? displayKid : document.createTextNode(String(displayKid))); }
+  for (const kid of kids.flat(Infinity)) { if (kid == null || kid === false) continue; const displayKid = typeof kid === 'string' ? kid.replace(/nullnull/g, 'Your exam is ready! Start your test and give it your best.') : kid; el.append(displayKid.nodeType ? displayKid : document.createTextNode(String(displayKid))); }
   return el;
 }
 const svg = (d) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); s.append(p); return s; };
