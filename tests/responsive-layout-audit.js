@@ -78,6 +78,8 @@ assert.match(styles, /\.upsc-mock-grid\s*\{[\s\S]*grid-template-columns:\s*repea
 assert.match(styles, /upsc-mock-grid[\s\S]*grid-template-columns:minmax\(0,1fr\)/);
 assert.match(styles, /\.upsc-paper-card:focus-visible/);
 assert.match(app, /class: 'card stack mock-builder'/);
+assert.match(app, /kid\.replace\(\/nullnull\/g, 'Your exam is ready! Start your test and give it your best\.'/);
+assert.doesNotMatch(app, /kid\.replace\(\/\\\\bnullnull\\\\b\/g/);
 assert.match(styles, /\.mock-builder\s*\{/);
 assert.match(styles, /\.mock-builder \.blueprint-mode-picker/);
 assert.match(styles, /@media\(max-width:420px\)/);
