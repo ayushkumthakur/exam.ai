@@ -724,6 +724,21 @@ async function pgAdmin() {
       const exams = (d.topExams || []).map(x => h('div', { class: 'row between', style: 'gap:.7rem;border-bottom:1px solid var(--line);padding:.55rem 0;flex-wrap:wrap' },
         h('b', {}, x.examId || 'Unassigned exam'),
         h('span', { class: 'small muted' }, (x.attempts || 0) + ' answers · ' + (x.accuracy == null ? '—' : x.accuracy + '% accuracy'))));
+      const examAnalytics = (d.examAnalytics || []).map(x => {
+        const label = x.examId || 'Unassigned exam';
+        const accuracy = x.accuracy == null ? '—' : x.accuracy + '%';
+        return h('div', { class: 'stack', style: 'gap:.3rem;border-bottom:1px solid var(--line);padding:.65rem 0' },
+          h('div', { class: 'row between', style: 'gap:.5rem;flex-wrap:wrap' },
+            h('b', {}, label),
+            h('span', { class: 'small muted' }, accuracy + ' accuracy')),
+          h('div', { class: 'row', style: 'gap:.45rem;flex-wrap:wrap' },
+            h('span', { class: 'small muted' }, (x.attempts || 0) + ' attempts'),
+            h('span', { class: 'small muted' }, (x.students || 0) + ' active students'),
+            h('span', { class: 'small muted' }, (x.submittedTests || 0) + ' mock tests'),
+            h('span', { class: 'small muted' }, (x.enrolledStudents || 0) + ' enrolled')),
+          h('div', { style: 'height:7px;background:var(--line);border-radius:99px;overflow:hidden' },
+            h('div', { style: 'height:100%;width:' + Math.max(0, Math.min(100, Number(x.accuracy) || 0)) + '%;background:var(--brand);border-radius:99px' })));
+      });
       engagementPanel.replaceChildren(
         h('div', { class: 'row between', style: 'flex-wrap:wrap' },
           h('p', { class: 'small muted' }, 'Read-only summary from existing login, answer and mock-test records · last 7 days'),
@@ -739,7 +754,12 @@ async function pgAdmin() {
           metric('Disabled accounts', s.disabled, 'Account access disabled; history retained')),
         h('div', { class: 'grid g2' },
           h('div', { class: 'card stack' }, h('h3', {}, 'Daily practice activity'), ...dailyRows),
-          h('div', { class: 'card stack' }, h('h3', {}, 'Most-practised exams'), exams.length ? h('div', { class: 'list' }, exams) : h('p', { class: 'small muted' }, 'No answer activity in the last 7 days.'))),
+          h('div', { class: 'card stack' }, h('h3', {}, 'Most-practised exams · 7 days'), exams.length ? h('div', { class: 'list' }, exams) : h('p', { class: 'small muted' }, 'No answer activity in the last 7 days.'))),
+        h('div', { class: 'card stack' },
+          h('div', { class: 'row between', style: 'flex-wrap:wrap' },
+            h('h3', {}, 'Exam-wise performance'),
+            h('span', { class: 'small muted' }, 'Last 30 days · read-only')),
+          examAnalytics.length ? h('div', { class: 'stack' }, examAnalytics) : h('p', { class: 'small muted' }, 'No exam activity recorded in the last 30 days.')),
         h('p', { class: 'small muted' }, 'Activity is approximate and reflects recorded actions only. Students with no last-activity timestamp are counted as inactive.'));
     } catch (e) { engagementPanel.replaceChildren(errBox(e, loadEngagement)); }
   }

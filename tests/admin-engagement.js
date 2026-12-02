@@ -65,6 +65,7 @@ function sql(source) {
     sql(`
       const db=require('./db'); const id=${studentId}, old=${inactiveId}, t=${t}, day=86400000;
       db.prepare('UPDATE users SET last_active_at=? WHERE id=?').run(t, id);
+      db.prepare('UPDATE users SET exam_id=? WHERE id=?').run('SSC_CHSL', id);
       db.prepare('UPDATE users SET last_active_at=? WHERE id=?').run(t-9*day, old);
       const ins=db.prepare('INSERT INTO answers(user_id,exam_id,question_id,subject,topic,choice,correct,mode,created_at) VALUES(?,?,?,?,?,?,?,?,?)');
       ins.run(id,'SSC_CHSL',9001,'English','Grammar',1,1,'practice',t-1000);
@@ -85,6 +86,10 @@ function sql(source) {
     assert.equal(d.practice.accuracySevenDays, 66.7, 'weekly accuracy is computed');
     assert.equal(d.practice.submittedTestsSevenDays, 1, 'submitted mock test count');
     assert.equal(d.topExams[0].examId, 'SSC_CHSL', 'most practised exam ranks first');
+    assert.equal(d.examAnalytics[0].examId, 'SSC_CHSL', '30-day exam analytics ranks by answer volume');
+    assert.equal(d.examAnalytics[0].students, 1, 'exam analytics counts unique active students');
+    assert.equal(d.examAnalytics[0].submittedTests, 1, 'exam analytics counts submitted mocks by exam');
+    assert.equal(d.examAnalytics[0].enrolledStudents, 1, 'exam analytics counts enrolled students');
     assert.equal(d.dailyActivity.length, 7, 'seven day activity series');
     const denied = await request('GET', '/api/admin/engagement', undefined, student.cookie);
     assert.equal(denied.status, 403, 'students cannot access admin analytics');
