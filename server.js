@@ -82,8 +82,20 @@ function visible(user, exam, alias = 'q') {
   params.push(exam.id, user.id);
   return { sql, params };
 }
+
+function visiblePractice(user, exam, alias = 'q') {
+  const v = visible(user, exam, alias);
+  const sharedExam = ['SSC_CHSL', 'RRB_NTPC'].includes(exam.id)
+    ? (exam.id === 'SSC_CHSL' ? 'RRB_NTPC' : 'SSC_CHSL') : null;
+  if (!sharedExam) return v;
+  const marker = `|exam-fit-shared:${exam.id}|`;
+  const original = `(${alias}.exam_id IS NULL OR ${alias}.exam_id=? OR ${alias}.concept LIKE '%${marker}%')`;
+  const replacement = `(${alias}.exam_id IS NULL OR ${alias}.exam_id=? OR (${alias}.exam_id=? AND ${alias}.subject IN ('Reasoning','General Awareness')) OR ${alias}.concept LIKE '%${marker}%')`;
+  return { sql: v.sql.replace(original, replacement), params: [...v.params, sharedExam] };
+}
+
 const { VERIFIED_PYQ_WHERE, isVerifiedPyq } = require('./pyq-record-policy');
-const { examFitSql, isExamFitHardExcluded, isExamFitApproved, isExamFitApprovedForExam, examFitConcept, examFitSharedConcept, isQuestionInTestExam } = require('./exam-fit-policy');
+const { examFitSql, isExamFitHardExcluded, practiceExamFitSql, isExamFitApproved, isExamFitApprovedForExam, examFitConcept, examFitSharedConcept, isQuestionInTestExam } = require('./exam-fit-policy');
 const pubQ = r => {
   const verified = isVerifiedPyq(r);
   return { id: r.id, subject: r.subject, topic: r.topic, difficulty: r.difficulty, text: r.text, options: J(r.options),
@@ -813,8 +825,8 @@ route('GET', '/api/practice/smart', ONB, (c) => {
   return { exam_id: exam.id, subject, topic, difficulty, reason, strategy: target ? 'adaptive' : 'baseline' };
 });
 route('GET', '/api/practice/questions', ONB, (c) => {
-  const q = c.query, exam = requestExam(c.user, q.exam_id); const v = visible(c.user, exam);
-  let sql = `SELECT q.* FROM questions q WHERE ${v.sql} AND ${examFitSql('q', exam.id)}`; const p = [...v.params, exam.id];
+  const q = c.query, exam = requestExam(c.user, q.exam_id); const v = visiblePractice(c.user, exam); const fit = practiceExamFitSql('q', exam.id);
+  let sql = `SELECT q.* FROM questions q WHERE ${v.sql} AND ${fit.sql}`; const p = [...v.params, ...fit.params];
   if (q.subject) { if (!exam.subjects.includes(q.subject)) throw bad('Subject is not part of your exam.'); sql += ' AND q.subject=?'; p.push(q.subject); }
   if (q.topic) { sql += ' AND q.topic=?'; p.push(q.topic); }
   if (['easy', 'medium', 'hard'].includes(q.difficulty)) { sql += ' AND q.difficulty=?'; p.push(q.difficulty); }
@@ -860,16 +872,15 @@ route('GET', '/api/practice/questions', ONB, (c) => {
     return true;
   });
   const questions = uniqueQuestions.slice(0, limit);
-  // Unreviewed AI output is deliberately excluded from normal practice until it passes
-  // the independent answer-key and exact exam-fit review. Return it separately for transparency.
-  const heldBackUnreviewed = db.prepare(`SELECT COUNT(*) c FROM questions q WHERE ${v.sql} AND q.exam_id=? AND q.source_type='AI_GENERATED' AND (q.concept IS NULL OR q.concept NOT LIKE 'Exam-realism reviewed:%')`).get(...v.params, exam.id).c;
+  // Practice uses the complete eligible exam bank; mocks retain the stricter reviewed/verified gate.
+  const heldBackUnreviewed = 0;
   return { questions: questions.map(pubQ), unseen_remaining: Math.max(0, unseenCount - offset - unseen.length), retrying_wrong_answers: offset + unseen.length >= unseenCount, held_back_unreviewed: heldBackUnreviewed };
 });
 route('POST', '/api/practice/answer', ONB, (c) => {
   const exam = requestExam(c.user, c.body.exam_id), { question_id, choice, time_ms } = c.body;
   const mode = ['practice', 'mistake', 'pyq'].includes(c.body.mode) ? c.body.mode : 'practice';
-  const v = visible(c.user, exam);
-  const q = db.prepare(`SELECT q.* FROM questions q WHERE q.id=? AND ${v.sql} AND ${examFitSql('q', exam.id)}`).get(+question_id, ...v.params, exam.id);
+  const v = visiblePractice(c.user, exam); const fit = practiceExamFitSql('q', exam.id);
+  const q = db.prepare(`SELECT q.* FROM questions q WHERE q.id=? AND ${v.sql} AND ${fit.sql}`).get(+question_id, ...v.params, ...fit.params);
   if (!q) throw new HttpError(404, 'Question not found or not approved for this exam.');
   const opts = J(q.options);
   if (!Number.isInteger(choice) || choice < 0 || choice >= opts.length) throw bad('Please select an option.');

@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { isExamFitApproved, isExamFitApprovedForExam, isQuestionInTestExam, isExamFitHardExcluded, examFitSql, examFitSharedConcept, EXAM_FIT_REVIEW_PREFIX } = require('../exam-fit-policy');
+const { isExamFitApproved, isExamFitApprovedForExam, isQuestionInTestExam, isExamFitHardExcluded, examFitSql, practiceExamFitSql, examFitSharedConcept, EXAM_FIT_REVIEW_PREFIX } = require('../exam-fit-policy');
 
 const reviewed = { exam_id: 'SSC_CHSL', source_type: 'ADMIN_PRACTICE', concept: EXAM_FIT_REVIEW_PREFIX + ' Tier-I level and syllabus checked' };
 assert.equal(isExamFitApproved(reviewed), true);
@@ -25,6 +25,15 @@ assert.match(examFitSql('q', 'UPSC_CSE'), /q\.concept LIKE 'Exam-realism reviewe
 assert.match(examFitSql('q', 'UPSC_CSE'), /VERIFIED_PYQ/);
 assert.match(examFitSql('q', 'UPSC_CSE'), /q\.subject IN \('Quantitative Aptitude','Reasoning','English'\)/);
 assert.match(examFitSql('q', 'RRB_NTPC'), /Differential Calculus/);
+const chslPractice = practiceExamFitSql('q', 'SSC_CHSL');
+assert.deepEqual(chslPractice.params, ['SSC_CHSL', 'RRB_NTPC']);
+assert.match(chslPractice.sql, /q\\.exam_id IN \\(\\?,\\?\\)/);
+assert.doesNotMatch(chslPractice.sql, /Exam-realism reviewed/);
+const ntpcPractice = practiceExamFitSql('q', 'RRB_NTPC');
+assert.deepEqual(ntpcPractice.params, ['RRB_NTPC', 'SSC_CHSL']);
+assert.match(ntpcPractice.sql, /Differential Calculus/);
+assert.deepEqual(practiceExamFitSql('q', 'UPSC_CSE').params, ['UPSC_CSE']);
+assert.throws(() => practiceExamFitSql('q; DROP TABLE questions', 'SSC_CHSL'), /Invalid SQL alias/);
 const sharedConcept = examFitSharedConcept('Percentage', ['SSC_CHSL', 'RRB_NTPC'], true);
 const sharedQuestion = { exam_id: 'SSC_CHSL', subject: 'Mathematics', topic: 'Percentage', concept: sharedConcept, source_type: 'ADMIN_PRACTICE' };
 assert.equal(isExamFitApprovedForExam(sharedQuestion, 'SSC_CHSL'), true);

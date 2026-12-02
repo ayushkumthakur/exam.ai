@@ -62,6 +62,24 @@ function examFitSql(alias = 'q', targetExamId) {
   )`;
 }
 
+
+function practiceExamFitSql(alias = 'q', targetExamId) {
+  if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(alias)) throw new Error('Invalid SQL alias');
+  const examId = String(targetExamId || '');
+  if (!/^[A-Z0-9_]+$/.test(examId)) throw new Error('Invalid target exam ID');
+  const shared = ['SSC_CHSL', 'RRB_NTPC'].includes(examId)
+    ? (examId === 'SSC_CHSL' ? 'RRB_NTPC' : 'SSC_CHSL') : null;
+  const ids = shared ? [examId, shared] : [examId];
+  const rule = EXAM_FIT_HARD_EXCLUSIONS[examId];
+  const checks = [];
+  if (rule?.subjects?.length) checks.push(`${alias}.subject IN (${rule.subjects.map(x => "'" + x.replace(/'/g, "''") + "'").join(',')})`);
+  for (const [subject, topics] of Object.entries(rule?.topicsBySubject || {})) {
+    checks.push(`(${alias}.subject='${subject.replace(/'/g, "''")}' AND ${alias}.topic IN (${topics.map(x => "'" + x.replace(/'/g, "''") + "'").join(',')}))`);
+  }
+  const exclusions = checks.length ? `NOT (${checks.join(' OR ')}) AND` : '';
+  return { sql: `(${alias}.exam_id IN (${ids.map(() => '?').join(',')}) AND ${exclusions} 1=1)`, params: ids };
+}
+
 function examFitConcept(concept, examFitReviewed) {
   const value = String(concept || '').trim();
   return examFitReviewed === true
@@ -115,6 +133,7 @@ module.exports = {
   EXAM_FIT_HARD_EXCLUSIONS,
   isExamFitHardExcluded,
   examFitSql,
+  practiceExamFitSql,
   examFitConcept,
   examFitSharedConcept,
   isExamFitApproved,
