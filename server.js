@@ -814,7 +814,7 @@ route('GET', '/api/practice/smart', ONB, (c) => {
 });
 route('GET', '/api/practice/questions', ONB, (c) => {
   const q = c.query, exam = requestExam(c.user, q.exam_id); const v = visible(c.user, exam);
-  let sql = `SELECT q.* FROM questions q WHERE ${v.sql} AND ${examFitSql('q')}`; const p = [...v.params, exam.id];
+  let sql = `SELECT q.* FROM questions q WHERE ${v.sql} AND ${examFitSql('q', exam.id)}`; const p = [...v.params, exam.id];
   if (q.subject) { if (!exam.subjects.includes(q.subject)) throw bad('Subject is not part of your exam.'); sql += ' AND q.subject=?'; p.push(q.subject); }
   if (q.topic) { sql += ' AND q.topic=?'; p.push(q.topic); }
   if (['easy', 'medium', 'hard'].includes(q.difficulty)) { sql += ' AND q.difficulty=?'; p.push(q.difficulty); }
