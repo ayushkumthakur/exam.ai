@@ -596,7 +596,7 @@ Quality rules: every MCQ must be fully self-contained and understandable without
 
   // Keep API usage low by default: the generation prompt already requests self-checking.
   // Enable the extra independent verifier only when AI_VERIFY_QUESTIONS=true is set on the server.
-  const examFitVerificationRequired = /upsc cse|civil services prelims|ssc chsl|rrb ntpc/i.test(String(examName || ''));
+  const examFitVerificationRequired = /upsc cse|upsc csat|civil services prelims|ssc chsl|rrb ntpc/i.test(String(examName || ''));
   if (examFitVerificationRequired || String(process.env.AI_VERIFY_QUESTIONS || '').toLowerCase() === 'true') {
     // Independent second pass: solve without showing the proposed answer key first,
     // then compare the verifier's result and explanation check with the generated item.
