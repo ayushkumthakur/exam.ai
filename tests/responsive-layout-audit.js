@@ -54,6 +54,13 @@ assert.doesNotMatch(app, /\{ label: 'Vocabulary Lab'/);
 assert.ok(app.includes("['vocabulary', 'Vocabulary Lab']"), 'More page includes Vocabulary Lab');
 
 console.log('PASS Vocabulary Lab is grouped under More, not primary or desktop sidebar navigation.');
+
+const homeSource = app.slice(app.indexOf('async function pgHome()'), app.indexOf('// ---------- question session runner'));
+assert.doesNotMatch(homeSource, /get\('\/api\/progress'\)/, 'home avoids loading a duplicate detailed progress panel');
+assert.doesNotMatch(homeSource, /dash-ai-action/, 'AI Tutor remains in navigation without a duplicate home hero button');
+assert.doesNotMatch(homeSource, /dash-panel-foot/, 'recommendation panel has no duplicate practice/PYQ shortcuts');
+assert.match(homeSource, /return h\('div', \{ class: 'dashboard stack' \}, hero, examPicker, stats, recommendPanel, columns, recentBlock\)/);
+console.log('PASS home dashboard cleanup removes duplicated shortcuts and repeated progress panel while preserving core dashboard sections.');
 const vocabData = read('public/vocab_words.json');
 const styles = read('public/style.css');
 assert.match(app, /Vocabulary Lab/);
