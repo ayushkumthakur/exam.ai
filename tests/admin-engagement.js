@@ -65,6 +65,7 @@ function sql(source) {
     sql(`
       const db=require('./db'); const id=${studentId}, old=${inactiveId}, t=${t}, day=86400000;
       db.prepare('UPDATE users SET last_active_at=? WHERE id=?').run(t, id);
+      db.prepare('UPDATE users SET exam_id=? WHERE id=?').run('SSC_CHSL', id);
       db.prepare('UPDATE users SET last_active_at=? WHERE id=?').run(t-9*day, old);
       const ins=db.prepare('INSERT INTO answers(user_id,exam_id,question_id,subject,topic,choice,correct,mode,created_at) VALUES(?,?,?,?,?,?,?,?,?)');
       ins.run(id,'SSC_CHSL',9001,'English','Grammar',1,1,'practice',t-1000);
