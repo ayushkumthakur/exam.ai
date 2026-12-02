@@ -62,7 +62,7 @@ function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } cat
 
 // ---------- state ----------
 const S = { user: null, config: {}, exams: [], exam: null };
-const NAV = [['home', 'Home'], ['practice', 'Practice'], ['revision', 'Revision'], ['pyqs', 'PYQs'], ['tests', 'Tests'], ['ca', 'Current Affairs'], ['vocabulary', 'Vocabulary Lab'], ['tutor', 'AI Tutor'], ['plan', 'Study Plan'], ['progress', 'Progress'], ['profile', 'Profile']];
+const NAV = [['home', 'Home'], ['practice', 'Practice'], ['revision', 'Revision'], ['pyqs', 'PYQs'], ['tests', 'Tests'], ['ca', 'Current Affairs'], ['tutor', 'AI Tutor'], ['plan', 'Study Plan'], ['progress', 'Progress'], ['profile', 'Profile']];
 const MOBILE = [['home', 'Home'], ['practice', 'Practice'], ['tests', 'Tests'], ['tutor', 'AI Tutor'], ['more', 'More']];
 
 function getTheme() {
@@ -367,7 +367,6 @@ function renderShell(page, parts, params) {
     { label: 'PYQs', icon: 'pyqs', href: '#/pyqs', active: page === 'pyqs' },
     { label: 'Leaderboard', icon: 'leaderboard', href: '#/progress', active: page === 'progress' },
     { label: 'Current Affairs', icon: 'ca', href: '#/ca', active: page === 'ca' },
-    { label: 'Vocabulary Lab', icon: 'vocabulary', href: '#/vocabulary', active: page === 'vocabulary' },
     { label: 'Study Plan', icon: 'plan', href: '#/plan', active: page === 'plan' },
     { label: 'Bookmarks', icon: 'bookmarks', href: '#/library', active: page === 'library' },
     { label: 'AI Assistant', icon: 'tutor', href: '#/tutor', active: page === 'tutor' && params.get('mode') !== 'doubt' },
@@ -430,7 +429,7 @@ function renderShell(page, parts, params) {
   load(main, () => fn(parts, params));
 }
 function pgMore() {
-  return h('div', { class: 'stack' }, h('h1', {}, 'More'), h('div', { class: 'grid g2' }, [['revision', 'Revision'], ['pyqs', 'PYQs'], ['ca', 'Current Affairs'], ['plan', 'Study Plan'], ['progress', 'Progress'], ['library', 'My Library'], ['profile', 'Profile'], ...(S.user.role === 'admin' ? [['admin', 'Admin']] : [])].map(([k, l]) => h('a', { class: 'card nav', href: '#/' + k }, svg(ICONS[k] || ICONS.more), l))));
+  return h('div', { class: 'stack' }, h('h1', {}, 'More'), h('div', { class: 'grid g2' }, [['revision', 'Revision'], ['pyqs', 'PYQs'], ['ca', 'Current Affairs'], ['vocabulary', 'Vocabulary Lab'], ['plan', 'Study Plan'], ['progress', 'Progress'], ['library', 'My Library'], ['profile', 'Profile'], ...(S.user.role === 'admin' ? [['admin', 'Admin']] : [])].map(([k, l]) => h('a', { class: 'card nav', href: '#/' + k }, svg(ICONS[k] || ICONS.more), l))));
 }
 
 // ---------- Vocabulary Lab: original exam-focused word learning ----------
