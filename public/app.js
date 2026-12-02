@@ -1151,7 +1151,7 @@ async function pgTestTake(parts) {
   const currentSection = () => timedSections.find(s => elapsed() < s.endsAtOffsetSeconds) || timedSections[timedSections.length - 1] || null;
   const indexesFor = sec => test.questions.map((q, i) => ({ q, i })).filter(({ q }) => !sec || sec.questionIds.some(id => String(id) === String(q.id))).map(({ i }) => i);
   if (timedSections.length) { const sec = currentSection(); const ix = indexesFor(sec); if (!ix.includes(st.idx)) st.idx = ix[0] ?? 0; st.sectionId = sec?.id || null; }
-  let enteredAt = Date.now(); const root = h('div', { class: 'stack' }), body = h('div'), pal = h('div'), timerEl = h('span', { class: 'timer' }), saveEl = h('span', { class: 'small muted' });
+  let enteredAt = Date.now(); const root = h('div', { class: 'stack test-taking-screen' }), body = h('div'), pal = h('div'), timerEl = h('span', { class: 'timer' }), saveEl = h('span', { class: 'small muted' });
   const payload = () => ({ answers: st.answers, marked: [...st.marked].map(Number), times: st.times, current_idx: st.idx });
   const bank = () => { const id = test.questions[st.idx].id; st.times[id] = (st.times[id] || 0) + (Date.now() - enteredAt); enteredAt = Date.now(); };
   async function save() { if (!st.dirty || st.submitting) return; bank(); try { await put('/api/tests/' + test.id + '/save', payload()); st.dirty = false; saveEl.textContent = 'Saved ✓'; } catch { saveEl.textContent = 'Offline, will retry…'; } }
@@ -1217,11 +1217,11 @@ async function pgTestTake(parts) {
   draw(); updateClock();
   const verifiedPyqCount = test.questions.filter(q => q.source_type === 'VERIFIED_PYQ' && q.pyq).length;
   const practiceCount = test.questions.length - verifiedPyqCount;
-  const provenanceNotice = h('div', { class: 'card stack', role: 'note' },
+  const provenanceNotice = h('div', { class: 'card stack test-provenance-notice', role: 'note' },
     h('b', {}, 'Question source transparency'),
     h('p', { class: 'muted', style: 'margin:0' }, `${verifiedPyqCount} verified PYQs · ${practiceCount} practice/pattern questions. Each question has its own source label. Practice questions are not verified previous-year questions.`));
   root.append(provenanceNotice, h('div', { class: 'card row between test-sticky-header', style: 'position:sticky;top:60px;z-index:4' }, h('div', {}, h('b', {}, test.title), h('div', {}, saveEl)), timedSections.length ? h('div', { class: 'test-timers' }, h('span', { class: 'timer-caption' }, 'Section'), timerEl, h('span', { class: 'timer-caption' }, 'Overall'), overallTimerEl) : timerEl, h('button', { class: 'btn accent', id: 'submitBtn', onclick: () => submit(false) }, 'Submit Test')),
-    h('div', { class: 'split' }, body, h('div', { class: 'card' }, h('h3', {}, 'Questions'), pal)));
+    h('div', { class: 'split test-layout' }, body, h('div', { class: 'card test-palette-card' }, h('h3', {}, 'Question palette'), pal)));
   return root;
 }
 

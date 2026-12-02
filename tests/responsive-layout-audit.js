@@ -132,3 +132,15 @@ assert.match(mobileHome, /\.dash-goal \{[\s\S]*?margin:\s*0 !important/);
 assert.match(mobileHome, /grid-template-columns:\s*minmax\(0, 1fr\)/);
 assert.match(mobileHome, /env\(safe-area-inset-bottom\)/);
 console.log('PASS screenshot-led mobile home compact layout and bottom navigation clearance audit.');
+
+const testTakingApp = read('public/app.js');
+const testTakingCss = read('public/mobile-test-taking-focus.css');
+assert.match(testTakingApp, /class: 'stack test-taking-screen'/);
+assert.match(testTakingApp, /class: 'split test-layout'/);
+assert.match(testTakingApp, /class: 'card test-palette-card'/);
+assert.ok(html.includes('mobile-test-taking-focus.css?v=1'));
+assert.ok(testTakingCss.includes('body:has(.test-taking-screen) { padding-bottom: 0 !important; }'));
+assert.ok(testTakingCss.includes('.shell:has(.test-taking-screen) .bottom { display: none !important; }'));
+assert.ok(testTakingCss.includes('grid-template-columns: repeat(6, minmax(0, 1fr)) !important;'));
+assert.match(testTakingCss, /#submitBtn/);
+console.log('PASS focused mobile test-taking layout: hides global bottom nav during exam, compacts header, stacks question and palette, and keeps controls touch-sized.');
