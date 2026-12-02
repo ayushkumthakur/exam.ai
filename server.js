@@ -1313,7 +1313,7 @@ route('GET', '/api/admin/pyq-provenance-audit', ADM, () => {
   };
 });
 route('GET', '/api/admin/engagement', ADM, () => {
-  const current = now(), dayAgo = current - DAY, weekAgo = current - 7 * DAY;
+  const current = now(), dayAgo = current - DAY, weekAgo = current - 7 * DAY, monthAgo = current - 30 * DAY;
   const scalar = (sql, ...params) => db.prepare(sql).get(...params).value;
   const dailyRows = db.prepare(`SELECT date(created_at / 1000, 'unixepoch') AS day, COUNT(*) AS attempts
     FROM answers WHERE created_at>=? GROUP BY date(created_at / 1000, 'unixepoch') ORDER BY day`).all(weekAgo);
@@ -1339,7 +1339,23 @@ route('GET', '/api/admin/engagement', ADM, () => {
     dailyActivity,
     topExams: db.prepare(`SELECT exam_id AS examId, COUNT(*) AS attempts,
       ROUND(AVG(correct)*100,1) AS accuracy FROM answers
-      WHERE created_at>=? GROUP BY exam_id ORDER BY attempts DESC, exam_id LIMIT 5`).all(weekAgo)
+      WHERE created_at>=? GROUP BY exam_id ORDER BY attempts DESC, exam_id LIMIT 5`).all(weekAgo),
+    examAnalytics: (() => {
+      const answerRows = db.prepare(`SELECT exam_id AS examId, COUNT(*) AS attempts,
+        COUNT(DISTINCT user_id) AS students, ROUND(AVG(correct)*100,1) AS accuracy
+        FROM answers WHERE created_at>=? GROUP BY exam_id ORDER BY attempts DESC, exam_id`).all(monthAgo);
+      const testRows = db.prepare(`SELECT exam_id AS examId, COUNT(*) AS submittedTests
+        FROM tests WHERE submitted_at IS NOT NULL AND submitted_at>=? GROUP BY exam_id`).all(monthAgo);
+      const enrolledRows = db.prepare(`SELECT exam_id AS examId, COUNT(*) AS enrolledStudents
+        FROM users WHERE role='student' AND exam_id IS NOT NULL GROUP BY exam_id`).all();
+      const testsByExam = new Map(testRows.map(row => [row.examId, row.submittedTests]));
+      const enrolledByExam = new Map(enrolledRows.map(row => [row.examId, row.enrolledStudents]));
+      return answerRows.map(row => ({
+        ...row,
+        submittedTests: testsByExam.get(row.examId) || 0,
+        enrolledStudents: enrolledByExam.get(row.examId) || 0
+      }));
+    })()
   };
 });
 route('GET', '/api/admin/users', ADM, (c) => {
