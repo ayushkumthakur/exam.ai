@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { EXAMS, TOPICS } = require('../data/catalog');
+const { EXAMS, TOPICS, syllabusFor } = require('../data/catalog');
 const { buildPriorityQuestionBank } = require('../data/priority_question_bank');
 const upsc = require('../content/upsc_cse_batch1.json');
 const chsl = require('../content/ssc_chsl_similar_practice_papers_2025.json');
@@ -26,9 +26,10 @@ for (const id of ['UPSC_CSE','SSC_CHSL','RRB_NTPC']) {
 // so source rows must not become visible as Prelims questions.
 const worldHistory = upsc.questions.filter(q => q.subject === 'History' && q.topic === 'World History');
 assert.ok(worldHistory.length >= 2, 'audit fixture should retain the two identified Mains-only examples');
-assert.ok(!((TOPICS.History || []).includes('World History') &&
-  (byId('UPSC_CSE').pattern.sections.some(s => s.subject === 'History'))),
-  'World History must not be exposed as an UPSC CSE Prelims History topic');
+const upscPrelimsHistory = syllabusFor(byId('UPSC_CSE')).find(s => s.subject === 'History');
+assert.ok(upscPrelimsHistory, 'UPSC CSE Prelims must retain its History section');
+assert.ok(!upscPrelimsHistory.topics.includes('World History'),
+  'World History must not be exposed by the UPSC CSE Prelims syllabus filter');
 
 // CHSL imported sets are similar practice, not official SSC question papers.
 // Keep explicit date/shift conflicts and temporal inconsistencies visible for review.
