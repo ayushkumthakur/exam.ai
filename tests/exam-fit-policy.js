@@ -29,7 +29,7 @@ const sharedConcept = examFitSharedConcept('Percentage', ['SSC_CHSL', 'RRB_NTPC'
 const sharedQuestion = { exam_id: 'SSC_CHSL', subject: 'Mathematics', topic: 'Percentage', concept: sharedConcept, source_type: 'ADMIN_PRACTICE' };
 assert.equal(isExamFitApprovedForExam(sharedQuestion, 'SSC_CHSL'), true);
 const sharedAgain = examFitSharedConcept(sharedConcept, ['SSC_CHSL', 'RRB_NTPC'], true);
-assert.equal((sharedAgain.match(/\\|exam-fit-shared:RRB_NTPC\\|/g) || []).length, 1,
+assert.equal((sharedAgain.match(/\|exam-fit-shared:RRB_NTPC\|/g) || []).length, 1,
   're-sharing a question must not duplicate eligibility markers');
 assert.equal(isExamFitApprovedForExam(sharedQuestion, 'RRB_NTPC'), true,
   'an explicitly reviewed shared question can be used by more than one suitable exam');
