@@ -82,6 +82,7 @@ function visible(user, exam, alias = 'q') {
   return { sql, params };
 }
 const { VERIFIED_PYQ_WHERE, isVerifiedPyq } = require('./pyq-record-policy');
+const { examFitSql, isExamFitApproved, examFitConcept } = require('./exam-fit-policy');
 const pubQ = r => {
   const verified = isVerifiedPyq(r);
   return { id: r.id, subject: r.subject, topic: r.topic, difficulty: r.difficulty, text: r.text, options: J(r.options),
@@ -278,7 +279,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 
 function pickQuestions(user, exam, { subject, topic, difficulty, source, ids, limit, excludeSources, reviewedOnly = false }) {
   const v = visible(user, exam);
-  let sql = `SELECT q.* FROM questions q WHERE ${v.sql}`; const p = [...v.params];
+  let sql = `SELECT q.* FROM questions q WHERE ${v.sql} AND ${examFitSql('q')}`; const p = [...v.params, exam.id];
   if (subject) { sql += ' AND q.subject=?'; p.push(subject); }
   if (topic) { sql += ' AND q.topic=?'; p.push(topic); }
   if (difficulty && difficulty !== 'any') { sql += ' AND q.difficulty=?'; p.push(difficulty); }
@@ -451,7 +452,18 @@ async function buildTest(user, exam, b) {
     qs = pickQuestions(user, exam, { ids }); title = b.title ? String(b.title).slice(0, 80) : 'Quick Quiz';
   } else throw bad('Unknown test type.');
 
-  if (!qs.length) throw bad('No questions are available yet for this selection. Try another subject/topic, or generate questions with the AI Tutor.');
+  qs = qs.filter(question => question.exam_id === exam.id && isExamFitApproved(question));
+  if (!qs.length) throw bad('No exam-fit-approved questions are available for this selection yet. Unreviewed or shared questions are held back instead of being mixed into this exam.');
+  if (kind === 'full_mock' || kind === 'sectional') {
+    const selectedSubjects = Array.isArray(J(user.selected_subjects)) ? J(user.selected_subjects) : [];
+    const sections = exam.id.startsWith('CBSE_') && selectedSubjects.length
+      ? exam.pattern.sections.filter(section => selectedSubjects.includes(section.subject))
+      : exam.pattern.sections;
+    const required = kind === 'sectional'
+      ? Math.max(20, sections.filter(section => section.subject === b.subject).reduce((n, section) => n + section.questions, 0))
+      : sections.reduce((n, section) => n + section.questions, 0);
+    if (qs.length < required) throw bad('A complete exam-fit-approved paper is not available yet (' + qs.length + '/' + required + ' questions passed review). The mock was not started; unreviewed questions were not added to fill the gap.');
+  }
   const repeatedStems = findDuplicateQuestionStems(qs);
   if (repeatedStems.length) {
     const sample = repeatedStems.slice(0, 3).map(item => `Q${item.firstIndex + 1} and Q${item.duplicateIndex + 1}`).join(', ');
@@ -472,7 +484,7 @@ async function aiFillQuestions(user, exam, subject, topic, difficulty, count) {
   if (!info) return [];
   const topics = topic ? [topic] : info.topics;
   const out = [];
-  const max = Math.min(10, count);
+  const max = Math.min(100, count);
   for (let i = 0; i < max; i += 6) {
     const n = Math.min(6, max - i), tp = topics[Math.floor(i / 6) % topics.length];
     const rr = await ai.generateQuestions({ examName: exam.name, subject, topic: tp, difficulty: difficulty || 'any', count: n, level: user.level });
@@ -493,7 +505,8 @@ function storeAiQuestions(user, exam, list) {
     if (ai.areDuplicateQuestions(q, seen) || ai.areDuplicateQuestions(q, existingTexts)) continue;
     seen.push(q);
     existingTexts.push(q.text);
-    const id = Number(ins.run(exam.id, q.subject, q.topic, q.difficulty, q.text, JSON.stringify(q.options), q.answer, q.explanation, q.concept, q.tip, user.id, now()).lastInsertRowid);
+    const approvedConcept = examFitConcept(q.concept, q.exam_fit_reviewed === true);
+    const id = Number(ins.run(exam.id, q.subject, q.topic, q.difficulty, q.text, JSON.stringify(q.options), q.answer, q.explanation, approvedConcept, q.tip, user.id, now()).lastInsertRowid);
     const row = db.prepare('SELECT * FROM questions WHERE id=?').get(id);
     if (row) stored.push(row);
   }
@@ -800,7 +813,7 @@ route('GET', '/api/practice/smart', ONB, (c) => {
 });
 route('GET', '/api/practice/questions', ONB, (c) => {
   const q = c.query, exam = requestExam(c.user, q.exam_id); const v = visible(c.user, exam);
-  let sql = `SELECT q.* FROM questions q WHERE ${v.sql}`; const p = [...v.params];
+  let sql = `SELECT q.* FROM questions q WHERE ${v.sql} AND ${examFitSql('q')}`; const p = [...v.params, exam.id];
   if (q.subject) { if (!exam.subjects.includes(q.subject)) throw bad('Subject is not part of your exam.'); sql += ' AND q.subject=?'; p.push(q.subject); }
   if (q.topic) { sql += ' AND q.topic=?'; p.push(q.topic); }
   if (['easy', 'medium', 'hard'].includes(q.difficulty)) { sql += ' AND q.difficulty=?'; p.push(q.difficulty); }
@@ -846,14 +859,17 @@ route('GET', '/api/practice/questions', ONB, (c) => {
     return true;
   });
   const questions = uniqueQuestions.slice(0, limit);
-  return { questions: questions.map(pubQ), unseen_remaining: Math.max(0, unseenCount - offset - unseen.length), retrying_wrong_answers: offset + unseen.length >= unseenCount };
+  // Unreviewed AI output is deliberately excluded from normal practice until it passes
+  // the independent answer-key and exact exam-fit review. Return it separately for transparency.
+  const heldBackUnreviewed = db.prepare(`SELECT COUNT(*) c FROM questions q WHERE ${v.sql} AND q.exam_id=? AND q.source_type='AI_GENERATED' AND (q.concept IS NULL OR q.concept NOT LIKE 'Exam-realism reviewed:%')`).get(...v.params, exam.id).c;
+  return { questions: questions.map(pubQ), unseen_remaining: Math.max(0, unseenCount - offset - unseen.length), retrying_wrong_answers: offset + unseen.length >= unseenCount, held_back_unreviewed: heldBackUnreviewed };
 });
 route('POST', '/api/practice/answer', ONB, (c) => {
   const exam = requestExam(c.user, c.body.exam_id), { question_id, choice, time_ms } = c.body;
   const mode = ['practice', 'mistake', 'pyq'].includes(c.body.mode) ? c.body.mode : 'practice';
   const v = visible(c.user, exam);
-  const q = db.prepare(`SELECT q.* FROM questions q WHERE q.id=? AND ${v.sql}`).get(+question_id, ...v.params);
-  if (!q) throw new HttpError(404, 'Question not found for your exam.');
+  const q = db.prepare(`SELECT q.* FROM questions q WHERE q.id=? AND ${v.sql} AND ${examFitSql('q')}`).get(+question_id, ...v.params, exam.id);
+  if (!q) throw new HttpError(404, 'Question not found or not approved for this exam.');
   const opts = J(q.options);
   if (!Number.isInteger(choice) || choice < 0 || choice >= opts.length) throw bad('Please select an option.');
   const correct = recordAnswer(c.user, exam, q, choice, Math.min(+time_ms || 0, 600000), mode);
@@ -1131,7 +1147,9 @@ route('POST', '/api/ai/generate', ONB, (c) => guarded(c.user, 'gen', async () =>
   if (mistakes.length) focus += (focus ? '; ' : '') + 'recent mistakes were like: ' + mistakes.join(' | ');
   const r = await ai.generateQuestions({ examName: exam.name, subject, topic, difficulty, count, weakNote: focus, level: c.user.level });
   if (!r.ok) throw new HttpError(502, r.error === 'AI_INVALID' ? 'The AI response was not valid. Please try again.' : ai.friendlyError(r.error), { retry: true, code: r.error });
-  return { questions: storeAiQuestions(c.user, exam, r.questions).map(pubQ), dropped_invalid: r.dropped, label: 'AI Generated Practice' };
+  const stored = storeAiQuestions(c.user, exam, r.questions).filter(isExamFitApproved);
+  if (!stored.length) throw new HttpError(502, 'No question passed the independent exam-fit and answer-key review. Please retry; unreviewed questions were held back.');
+  return { questions: stored.map(pubQ), dropped_invalid: r.dropped + Math.max(0, r.questions.length - stored.length), label: 'AI Generated Practice · independently reviewed' };
 }));
 route('POST', '/api/ai/notes', ONB, (c) => guarded(c.user, 'notes', async () => {
   const exam = loadExam(c.user.exam_id), { kind, subject, topic } = c.body;

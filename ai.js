@@ -596,7 +596,8 @@ Quality rules: every MCQ must be fully self-contained and understandable without
 
   // Keep API usage low by default: the generation prompt already requests self-checking.
   // Enable the extra independent verifier only when AI_VERIFY_QUESTIONS=true is set on the server.
-  if (String(process.env.AI_VERIFY_QUESTIONS || '').toLowerCase() === 'true') {
+  const examFitVerificationRequired = true;
+  if (examFitVerificationRequired || String(process.env.AI_VERIFY_QUESTIONS || '').toLowerCase() === 'true') {
     // Independent second pass: solve without showing the proposed answer key first,
     // then compare the verifier's result and explanation check with the generated item.
     const verifyInput = good.map((q, index) => ({
@@ -606,7 +607,7 @@ Quality rules: every MCQ must be fully self-contained and understandable without
     }));
     const verified = await callClaude({
       maxTokens: Math.min(5000, 500 + good.length * 350),
-      system: `You are an independent competitive-exam answer-key auditor. Do not trust the proposed answer. Solve each MCQ yourself from the question and options first. Then compare your independently solved option with proposed_answer and check whether proposed_explanation is factually and logically correct. Flag ambiguous, underspecified, out-of-syllabus, or multiple-correct-option questions as invalid. Compare every question with every other question in this batch; if it repeats the same task with only superficial wording or number changes, mark it as a duplicate of the earlier item. Output ONLY a JSON array with one object per item: {\"index\":0,\"independent_answer\":0,\"valid\":true,\"duplicate_of\":null,\"reason\":\"brief reason\"}. independent_answer must be an option index 0-3. valid is true only if there is exactly one defensible answer, your answer matches proposed_answer, and the explanation is correct. duplicate_of must be null for a unique question or the earlier item index for a duplicate. If uncertain about correctness, valid=false.`,
+      system: `You are an independent competitive-exam answer-key AND exam-fit auditor. Do not trust the proposed answer. Solve each MCQ yourself from the question and options first. Then compare your independently solved option with proposed_answer and check whether proposed_explanation is factually and logically correct. Verify that the question belongs to the exact named exam, its stage/tier, selected subject/topic and expected difficulty; flag any item that is generic, belongs more naturally to another exam, exceeds or falls below the named exam level, is outside the official syllabus, depends on unprovided current-affairs facts, or is not appropriate for the specified stage. Flag ambiguous, underspecified, out-of-syllabus, or multiple-correct-option questions as invalid. Compare every question with every other question in this batch; if it repeats the same task with only superficial wording or number changes, mark it as a duplicate of the earlier item. Output ONLY a JSON array with one object per item: {"index":0,"independent_answer":0,"valid":true,"exam_fit_valid":true,"stage_match":true,"syllabus_match":true,"duplicate_of":null,"reason":"brief reason"}. independent_answer must be an option index 0-3. valid is true only if there is exactly one defensible answer, your answer matches proposed_answer, and the explanation is correct. exam_fit_valid is true only when the stem, options and expected solving approach genuinely fit the exact named exam style and level; stage_match is true only for the correct named stage/tier/paper; syllabus_match is true only when subject and topic belong to that exam stage. duplicate_of must be null for a unique question or the earlier item index for a duplicate.`,
       messages: [{ role: 'user', content: JSON.stringify(verifyInput) }]
     });
     if (!verified.ok) return { ok: false, error: 'AI_VERIFY_UNAVAILABLE' };
@@ -615,12 +616,13 @@ Quality rules: every MCQ must be fully self-contained and understandable without
     const auditByIndex = new Map(audit.filter(x => x && Number.isInteger(x.index)).map(x => [x.index, x]));
     const checked = good.filter((q, index) => {
       const a = auditByIndex.get(index);
-      return !!a && a.valid === true && a.duplicate_of === null &&
+      return !!a && a.valid === true && a.exam_fit_valid === true && a.stage_match === true && a.syllabus_match === true && a.duplicate_of === null &&
         Number.isInteger(a.independent_answer) && a.independent_answer === q.answer &&
         a.independent_answer >= 0 && a.independent_answer < 4;
     });
     if (!checked.length) return { ok: false, error: 'AI_VERIFY_REJECTED' };
-    return { ok: true, questions: checked, dropped: arr.length - checked.length, verification: 'independent' };
+    const examFitReviewed = examFitVerificationRequired ? checked.map(q => ({ ...q, exam_fit_reviewed: true })) : checked;
+    return { ok: true, questions: examFitReviewed, dropped: arr.length - examFitReviewed.length, verification: 'independent' };
   }
   return { ok: true, questions: good, dropped: arr.length - good.length, verification: 'single-pass' };
 }
