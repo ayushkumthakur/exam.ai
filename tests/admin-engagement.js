@@ -91,6 +91,15 @@ function sql(source) {
     assert.equal(d.examAnalytics[0].submittedTests, 1, 'exam analytics counts submitted mocks by exam');
     assert.equal(d.examAnalytics[0].enrolledStudents, 1, 'exam analytics counts enrolled students');
     assert.equal(d.dailyActivity.length, 7, 'seven day activity series');
+    const timeline = await request('GET', '/api/admin/users/' + studentId + '/activity', undefined, adminCookie);
+    assert.equal(timeline.status, 200, 'admin can read an individual student timeline');
+    assert.ok(timeline.data.events.some(event => event.type === 'account_created'), 'timeline includes account creation');
+    assert.ok(timeline.data.events.some(event => event.type === 'answer'), 'timeline includes practice answers');
+    assert.ok(timeline.data.events.some(event => event.type === 'test_submitted'), 'timeline includes submitted tests');
+    const deniedTimeline = await request('GET', '/api/admin/users/' + studentId + '/activity', undefined, student.cookie);
+    assert.equal(deniedTimeline.status, 403, 'students cannot access another account timeline');
+    const missingTimeline = await request('GET', '/api/admin/users/999999/activity', undefined, adminCookie);
+    assert.equal(missingTimeline.status, 404, 'unknown student timeline returns not found');
     const denied = await request('GET', '/api/admin/engagement', undefined, student.cookie);
     assert.equal(denied.status, 403, 'students cannot access admin analytics');
     console.log('PASS admin student engagement analytics and access-control tests');
