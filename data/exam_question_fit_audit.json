@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-02",
+  "scope": "Repository static banks, question-bank builders, exam catalog and imported CHSL practice sets for UPSC CSE Prelims, SSC CHSL Tier-I and RRB NTPC CBT-1. This is a triage audit, not a completed semantic review of every production question.",
+  "safety": {
+    "student_data_modified": false,
+    "production_database_read_or_modified": false,
+    "question_rows_deleted_or_rewritten": false,
+    "verified_pyq_labels_added": 0
+  },
+  "exams": {
+    "UPSC_CSE": {
+      "stage": "Prelims GS Paper I MCQ",
+      "confirmed_scope_issue": "content/upsc_cse_batch1.json contains World History questions, including French Revolution and Treaty of Versailles. World History belongs to UPSC Mains GS-I, not Prelims GS-I.",
+      "disposition": "Out of scope for UPSC CSE Prelims practice; retain in source file for review, do not expose through Prelims practice.",
+      "related_fix": "The existing syllabus visibility map excludes World History from UPSC_CSE Prelims.",
+      "remaining_review": "Review every GS-I question for Prelims depth, factual accuracy, option quality and explanation; separately review CSAT comprehension, numeracy and reasoning."
+    },
+    "SSC_CHSL": {
+      "stage": "Tier-I objective MCQ",
+      "confirmed_scope_issue": "The imported 294-question 'Similar Practice Papers' collection is explicitly ADMIN_PRACTICE, not official SSC PYQ. Its paper labels contain conflicting filename dates and printed shift/date headers. At least one question refers to an event in December 2025 while the collection labels identify a November 2025 shift.",
+      "disposition": "Keep as practice only; mark conflicting paper/shift metadata and the future-dated-at-time-of-paper question Needs Review. Do not represent these sets as verified official shift papers.",
+      "remaining_review": "Check all 294 questions for Tier-I level, answer correctness, duplicate/ambiguous options, factual currency and explanation quality. Existing topic-map tests do not prove semantic suitability."
+    },
+    "RRB_NTPC": {
+      "stage": "CBT-1",
+      "confirmed_scope_issue": "The catalog defines NTPC CBT-1 sections (General Awareness, Mathematics, Reasoning), but the priority question-bank builder has no dedicated RRB_NTPC content branch. NTPC therefore relies on generic catalog/seed-derived question construction rather than a dedicated NTPC-specific curated bank.",
+      "disposition": "Treat NTPC items as Needs Review for exam-level fit until checked against CBT-1 scope and difficulty. Do not claim a dedicated NTPC bank has been fully audited.",
+      "remaining_review": "Review each GA, Mathematics and General Intelligence/Reasoning item against NTPC CBT-1 scope, level and current affairs relevance; check answer and explanation."
+    }
+  },
+  "cross_exam_findings": [
+    {
+      "id": "UPSC_WORLD_HISTORY_IN_PRELIMS_SOURCE",
+      "exam_id": "UPSC_CSE",
+      "status": "confirmed_out_of_scope",
+      "evidence": "content/upsc_cse_batch1.json includes World History items on the French Revolution and Treaty of Versailles.",
+      "action": "Do not surface these under UPSC CSE Prelims; retain content for possible Mains-specific product area."
+    },
+    {
+      "id": "CHSL_SIMILAR_SET_PROVENANCE_AND_SHIFT_CONFLICT",
+      "exam_id": "SSC_CHSL",
+      "status": "needs_review",
+      "evidence": "content/ssc_chsl_similar_practice_papers_2025.json labels itself ADMIN_PRACTICE and preserves filename/printed-header conflicts.",
+      "action": "Keep out of Verified PYQ filter until each exact item is matched to official paper and final answer key."
+    },
+    {
+      "id": "CHSL_FUTURE_DATED_ITEM_IN_NOVEMBER_SET",
+      "exam_id": "SSC_CHSL",
+      "status": "needs_review",
+      "evidence": "A question in a set labelled filename 19 Nov 2025 Shift 2 asks about an event in December 2025.",
+      "action": "Flag for correction or removal from that dated set only after source review; no content has been altered."
+    },
+    {
+      "id": "NTPC_NO_DEDICATED_PRIORITY_BANK",
+      "exam_id": "RRB_NTPC",
+      "status": "needs_review",
+      "evidence": "data/priority_question_bank.js contains dedicated UPSC CSE, CSAT, RRB Group D and SSC CHSL branches, but no RRB_NTPC branch; generic catalog builder fills other exams from shared banks.",
+      "action": "Build a dedicated NTPC CBT-1 bank only after the existing shared rows have been reviewed and separated."
+    }
+  ],
+  "verification_policy": {
+    "Verified": "Question, all options, unique correct answer and explanation checked against a trusted authoritative source; for PYQ, exact exam/year/paper/shift plus official final answer key are required.",
+    "Needs_Review": "Exam-level fit, currentness, answer, options, source or explanation not yet fully established.",
+    "Out_of_Syllabus": "Question does not belong to the selected exam stage/paper. Keep original record untouched until an approved content change."
+  },
+  "coverage_counts": {
+    "chsl_similar_practice_import": 294,
+    "chsl_figure_questions_omitted_from_import": 6,
+    "static_bank_pyq_verified_count": 0,
+    "note": "These are known repository/import counts, not a count of every live production SQLite question."
+  },
+  "limitations": [
+    "Production SQLite question rows were not exported or inspected; live admin/AI/imported rows may exist beyond the repository files.",
+    "No exhaustive item-by-item semantic review has been completed; topic labels and schema tests alone are insufficient.",
+    "No static authored bank item is promoted to VERIFIED_PYQ by this audit."
+  ]
+}
