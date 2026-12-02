@@ -24,3 +24,19 @@ assert.ok(resultReview.includes('qn.explanation'), 'mock review must show the st
 assert.ok(resultReview.includes('qn.concept'), 'mock review must show the concept');
 assert.ok(resultReview.includes('qn.tip'), 'mock review must show the exam tip');
 console.log('PASS instant answer feedback and post-mock explanation coverage.');
+
+const server = fs.readFileSync('server.js', 'utf8');
+const practiceAnswerRoute = server.slice(server.indexOf("route('POST', '/api/tests/:id/answer'"), server.indexOf("// PYQs", server.indexOf("route('POST', '/api/tests/:id/answer'")));
+assert.ok(practiceAnswerRoute.includes("blueprint.mode !== 'practice'"), 'instant feedback endpoint must reject real exam mode');
+assert.ok(practiceAnswerRoute.includes("t.user_id"), 'answer endpoint must scope test lookup to the signed-in student');
+assert.ok(practiceAnswerRoute.includes('correct_index'), 'answer endpoint must return the correct option');
+assert.ok(!practiceAnswerRoute.includes('recordAnswer('), 'checking an answer must not double-count an attempt');
+const testTakeStart = app.indexOf('async function pgTestTake(parts)');
+const testTakeEnd = app.indexOf('\nasync function pgResult', testTakeStart);
+const testTake = app.slice(testTakeStart, testTakeEnd);
+assert.ok(testTake.includes("blueprint.mode === 'practice'"), 'mock practice mode must enable instant feedback');
+assert.ok(testTake.includes("'/api/tests/' + test.id + '/answer'"), 'mock practice mode must check answers server-side');
+assert.ok(testTake.includes('feedback(st.feedback[qn.id], qn, qn.options)'), 'mock practice mode must render detailed answer feedback');
+assert.ok(testTake.includes("k === result.correct_index ? ' right'"), 'correct option must be highlighted');
+assert.ok(testTake.includes("k === st.answers[qn.id] ? ' wrong'"), 'incorrect selected option must be highlighted');
+console.log('PASS instant feedback in Create My Test Practice Mode; real mode is server-protected.');
