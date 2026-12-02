@@ -1312,6 +1312,36 @@ route('GET', '/api/admin/pyq-provenance-audit', ADM, () => {
     note: 'Metadata-valid means official-host source URLs, year/paper fields, reviewer attestation and timestamp pass policy checks. The app does not fetch or independently inspect linked PDF contents; counts are not an automatic claim that each question matches its paper.'
   };
 });
+route('GET', '/api/admin/engagement', ADM, () => {
+  const current = now(), dayAgo = current - DAY, weekAgo = current - 7 * DAY;
+  const scalar = (sql, ...params) => db.prepare(sql).get(...params).value;
+  const dailyRows = db.prepare(`SELECT date(created_at / 1000, 'unixepoch') AS day, COUNT(*) AS attempts
+    FROM answers WHERE created_at>=? GROUP BY date(created_at / 1000, 'unixepoch') ORDER BY day`).all(weekAgo);
+  const dailyMap = new Map(dailyRows.map(row => [row.day, row.attempts]));
+  const dailyActivity = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(current - (6 - index) * DAY).toISOString().slice(0, 10);
+    return { date, attempts: dailyMap.get(date) || 0 };
+  });
+  return {
+    generatedAt: current,
+    students: {
+      total: scalar("SELECT COUNT(*) AS value FROM users WHERE role='student'"),
+      disabled: scalar("SELECT COUNT(*) AS value FROM users WHERE role='disabled'"),
+      activeToday: scalar("SELECT COUNT(*) AS value FROM users WHERE role='student' AND last_active_at>=?", dayAgo),
+      inactiveSevenDays: scalar("SELECT COUNT(*) AS value FROM users WHERE role='student' AND (last_active_at IS NULL OR last_active_at<?)", weekAgo),
+      newSevenDays: scalar("SELECT COUNT(*) AS value FROM users WHERE role IN ('student','disabled') AND created_at>=?", weekAgo)
+    },
+    practice: {
+      answersSevenDays: scalar("SELECT COUNT(*) AS value FROM answers WHERE created_at>=?", weekAgo),
+      accuracySevenDays: scalar("SELECT ROUND(AVG(correct)*100,1) AS value FROM answers WHERE created_at>=?", weekAgo) ?? null,
+      submittedTestsSevenDays: scalar("SELECT COUNT(*) AS value FROM tests WHERE submitted_at IS NOT NULL AND submitted_at>=?", weekAgo)
+    },
+    dailyActivity,
+    topExams: db.prepare(`SELECT exam_id AS examId, COUNT(*) AS attempts,
+      ROUND(AVG(correct)*100,1) AS accuracy FROM answers
+      WHERE created_at>=? GROUP BY exam_id ORDER BY attempts DESC, exam_id LIMIT 5`).all(weekAgo)
+  };
+});
 route('GET', '/api/admin/users', ADM, (c) => {
   const query = String(c.query.q || '').trim().slice(0, 120);
   const limit = Math.min(Math.max(Number(c.query.limit) || 50, 1), 100);
