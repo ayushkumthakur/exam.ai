@@ -130,3 +130,111 @@
 @media(prefers-reduced-motion:reduce) {
   .dash-goal-track span,.dash-exam-chip { transition:none !important; }
 }
+
+/* PR #153 — premium dashboard refinement, layered over the existing dashboard theme. */
+.dashboard.stack {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  gap: 1.35rem;
+}
+.dashboard.stack > * + * { margin-top: 0 !important; }
+.dashboard-hero {
+  min-height: 350px;
+  padding: clamp(28px, 3.2vw, 46px);
+  border-radius: 28px;
+  box-shadow: 0 18px 48px rgba(48, 43, 128, .16);
+  background: radial-gradient(circle at 88% 12%, rgba(255,255,255,.16), transparent 23rem), linear-gradient(116deg, #292f91 0%, #4936a8 52%, #286aab 100%);
+}
+.dashboard-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 7%;
+  bottom: -155px;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 30px rgba(255,255,255,.035), 0 0 0 65px rgba(255,255,255,.025);
+  pointer-events: none;
+}
+.dashboard-hero .dash-hero-title { max-width: 900px; }
+.dash-hero-copy { max-width: 680px; }
+.dash-stat-grid { gap: 14px; }
+.dash-stat, .dash-panel, .dash-progress-snapshot, .dash-recent-panel, .dash-exam-picker {
+  border-color: var(--line);
+  box-shadow: 0 8px 24px rgba(26, 31, 61, .055);
+}
+.dash-stat {
+  min-height: 148px;
+  border-radius: 20px;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.dash-stat:hover, .dash-panel:hover, .dash-progress-snapshot:hover, .dash-recent-panel:hover {
+  border-color: var(--brand);
+  box-shadow: 0 12px 30px rgba(26, 31, 61, .085);
+}
+.dash-panel, .dash-progress-snapshot, .dash-recent-panel, .dash-exam-picker { border-radius: 20px; }
+.dash-panel-head { margin-bottom: 1.15rem; }
+.dash-panel-head h2 { font-size: 1.22rem; }
+.dash-recommend-row { border-radius: 16px; }
+.dash-exam-chip { border-radius: 12px; }
+.dash-recent-row { border-radius: 13px; }
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 42px !important;
+  height: 42px !important;
+  min-width: 42px;
+  border: 1px solid var(--line) !important;
+  border-radius: 13px !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  font-size: 1.08rem;
+}
+.theme-toggle:hover { border-color: var(--brand) !important; background: var(--accent-soft) !important; }
+.theme-toggle:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+:root[data-theme="dark"] .dashboard-hero {
+  background: radial-gradient(circle at 88% 12%, rgba(180,190,255,.13), transparent 23rem), linear-gradient(116deg, #171d4c 0%, #29245f 52%, #17466b 100%);
+  box-shadow: 0 18px 48px rgba(0,0,0,.25);
+}
+:root[data-theme="dark"] .dash-stat,
+:root[data-theme="dark"] .dash-panel,
+:root[data-theme="dark"] .dash-progress-snapshot,
+:root[data-theme="dark"] .dash-recent-panel,
+:root[data-theme="dark"] .dash-exam-picker {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+}
+:root[data-theme="dark"] .dash-stat:hover,
+:root[data-theme="dark"] .dash-panel:hover,
+:root[data-theme="dark"] .dash-progress-snapshot:hover,
+:root[data-theme="dark"] .dash-recent-panel:hover {
+  border-color: #59658a;
+  box-shadow: 0 12px 30px rgba(0,0,0,.28);
+}
+:root[data-theme="dark"] .dash-stat-label,
+:root[data-theme="dark"] .dash-stat-caption,
+:root[data-theme="dark"] .dash-panel-head p,
+:root[data-theme="dark"] .dash-recommend-copy p { color: #b7c2da; }
+:root[data-theme="dark"] .dash-recommend-row,
+:root[data-theme="dark"] .dash-progress-metrics > div { background: #11182a; border-color: var(--line); }
+@media (max-width: 820px) {
+  .dashboard.stack { gap: 14px; }
+  .dashboard-hero { min-height: 0; padding: 22px 18px; border-radius: 22px; box-shadow: 0 12px 30px rgba(48,43,128,.14); }
+  .dashboard-hero::after { right: -110px; bottom: -185px; width: 240px; height: 240px; }
+  .dash-stat-grid { gap: 10px; }
+  .dash-stat { min-height: 130px; }
+  .dash-panel, .dash-progress-snapshot, .dash-recent-panel, .dash-exam-picker { border-radius: 17px; }
+  .theme-toggle { width: 38px !important; height: 38px !important; min-width: 38px; }
+}
+@media (max-width: 390px) {
+  .dashboard.stack { gap: 12px; }
+  .dashboard-hero { padding: 18px 14px; }
+  .dash-stat { min-height: 120px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dash-stat, .dash-panel, .dash-progress-snapshot, .dash-recent-panel, .theme-toggle { transition: none !important; }
+}
