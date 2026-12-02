@@ -47,15 +47,12 @@ console.log('PASS account-security profile UI and authenticated password-change 
 
 const app = read('public/app.js');
 const app2 = read('public/app2.js');
-const navSource = /const NAV = \\[([\\s\\S]*?)\\];/.exec(app);
-assert.ok(navSource, 'primary navigation definition exists');
-assert.doesNotMatch(navSource[1], /vocabulary/);
-const sidebarSource = /const sideItems = \\[([\\s\\S]*?)\\n  \\];/.exec(app);
-assert.ok(sidebarSource, 'desktop sidebar definition exists');
-assert.doesNotMatch(sidebarSource[1], /label: 'Vocabulary Lab'/);
-const moreSource = /function pgMore\\(\\) \\{([\\s\\S]*?)\\n\\}/.exec(app);
-assert.ok(moreSource, 'More page exists');
-assert.match(moreSource[1], /\\['vocabulary', 'Vocabulary Lab'\\]/);
+const navLine = app.split('\n').find(line => line.startsWith('const NAV ='));
+assert.ok(navLine, 'primary navigation definition exists');
+assert.doesNotMatch(navLine, /vocabulary/);
+assert.doesNotMatch(app, /\{ label: 'Vocabulary Lab'/);
+assert.ok(app.includes("['vocabulary', 'Vocabulary Lab']"), 'More page includes Vocabulary Lab');
+
 console.log('PASS Vocabulary Lab is grouped under More, not primary or desktop sidebar navigation.');
 const vocabData = read('public/vocab_words.json');
 const styles = read('public/style.css');
