@@ -82,7 +82,7 @@ function visible(user, exam, alias = 'q') {
   return { sql, params };
 }
 const { VERIFIED_PYQ_WHERE, isVerifiedPyq } = require('./pyq-record-policy');
-const { examFitSql, isExamFitApproved } = require('./exam-fit-policy');
+const { examFitSql, isExamFitApproved, examFitConcept } = require('./exam-fit-policy');
 const pubQ = r => {
   const verified = isVerifiedPyq(r);
   return { id: r.id, subject: r.subject, topic: r.topic, difficulty: r.difficulty, text: r.text, options: J(r.options),
@@ -495,7 +495,8 @@ function storeAiQuestions(user, exam, list) {
     if (ai.areDuplicateQuestions(q, seen) || ai.areDuplicateQuestions(q, existingTexts)) continue;
     seen.push(q);
     existingTexts.push(q.text);
-    const id = Number(ins.run(exam.id, q.subject, q.topic, q.difficulty, q.text, JSON.stringify(q.options), q.answer, q.explanation, q.concept, q.tip, user.id, now()).lastInsertRowid);
+    const approvedConcept = examFitConcept(q.concept, q.exam_fit_reviewed === true);
+    const id = Number(ins.run(exam.id, q.subject, q.topic, q.difficulty, q.text, JSON.stringify(q.options), q.answer, q.explanation, approvedConcept, q.tip, user.id, now()).lastInsertRowid);
     const row = db.prepare('SELECT * FROM questions WHERE id=?').get(id);
     if (row) stored.push(row);
   }
@@ -848,7 +849,10 @@ route('GET', '/api/practice/questions', ONB, (c) => {
     return true;
   });
   const questions = uniqueQuestions.slice(0, limit);
-  return { questions: questions.map(pubQ), unseen_remaining: Math.max(0, unseenCount - offset - unseen.length), retrying_wrong_answers: offset + unseen.length >= unseenCount };
+  // Unreviewed AI output is deliberately excluded from normal practice until it passes
+  // the independent answer-key and exact exam-fit review. Return it separately for transparency.
+  const heldBackUnreviewed = db.prepare(`SELECT COUNT(*) c FROM questions q WHERE ${v.sql} AND q.exam_id=? AND q.source_type='AI_GENERATED' AND (q.concept IS NULL OR q.concept NOT LIKE 'Exam-realism reviewed:%')`).get(...v.params, exam.id).c;
+  return { questions: questions.map(pubQ), unseen_remaining: Math.max(0, unseenCount - offset - unseen.length), retrying_wrong_answers: offset + unseen.length >= unseenCount, held_back_unreviewed: heldBackUnreviewed };
 });
 route('POST', '/api/practice/answer', ONB, (c) => {
   const exam = requestExam(c.user, c.body.exam_id), { question_id, choice, time_ms } = c.body;
