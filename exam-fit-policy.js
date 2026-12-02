@@ -14,6 +14,13 @@ function examFitSql(alias = 'q') {
   )`;
 }
 
+function examFitConcept(concept, examFitReviewed) {
+  const value = String(concept || '').trim();
+  return examFitReviewed === true
+    ? EXAM_FIT_REVIEW_PREFIX + ' AI independent answer-key and exam-fit review passed: ' + (value || 'exam scope checked')
+    : value;
+}
+
 function isExamFitApproved(record) {
   if (!record || !String(record.exam_id || '').trim()) return false;
   if (isVerifiedPyq(record)) return true;
@@ -21,4 +28,4 @@ function isExamFitApproved(record) {
     record.concept.startsWith(EXAM_FIT_REVIEW_PREFIX);
 }
 
-module.exports = { EXAM_FIT_REVIEW_PREFIX, examFitSql, isExamFitApproved };
+module.exports = { EXAM_FIT_REVIEW_PREFIX, examFitSql, examFitConcept, isExamFitApproved };
