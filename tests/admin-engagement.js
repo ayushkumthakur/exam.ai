@@ -85,6 +85,10 @@ function sql(source) {
     assert.equal(d.practice.accuracySevenDays, 66.7, 'weekly accuracy is computed');
     assert.equal(d.practice.submittedTestsSevenDays, 1, 'submitted mock test count');
     assert.equal(d.topExams[0].examId, 'SSC_CHSL', 'most practised exam ranks first');
+    assert.equal(d.examAnalytics[0].examId, 'SSC_CHSL', '30-day exam analytics ranks by answer volume');
+    assert.equal(d.examAnalytics[0].students, 1, 'exam analytics counts unique active students');
+    assert.equal(d.examAnalytics[0].submittedTests, 1, 'exam analytics counts submitted mocks by exam');
+    assert.equal(d.examAnalytics[0].enrolledStudents, 1, 'exam analytics counts enrolled students');
     assert.equal(d.dailyActivity.length, 7, 'seven day activity series');
     const denied = await request('GET', '/api/admin/engagement', undefined, student.cookie);
     assert.equal(denied.status, 403, 'students cannot access admin analytics');
