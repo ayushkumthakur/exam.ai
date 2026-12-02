@@ -83,7 +83,7 @@ function visible(user, exam, alias = 'q') {
   return { sql, params };
 }
 const { VERIFIED_PYQ_WHERE, isVerifiedPyq } = require('./pyq-record-policy');
-const { examFitSql, isExamFitApproved, isExamFitApprovedForExam, examFitConcept, isQuestionInTestExam } = require('./exam-fit-policy');
+const { examFitSql, isExamFitApproved, isExamFitApprovedForExam, examFitConcept, examFitSharedConcept, isQuestionInTestExam } = require('./exam-fit-policy');
 const pubQ = r => {
   const verified = isVerifiedPyq(r);
   return { id: r.id, subject: r.subject, topic: r.topic, difficulty: r.difficulty, text: r.text, options: J(r.options),
@@ -1654,6 +1654,35 @@ route('POST', '/api/admin/questions', ADM, (c) => {
     } catch (e) { errors.push({ index: i, error: e.message }); }
   });
   return { added: added.length, ids: added, errors };
+});
+route('POST', '/api/admin/questions/:id/exam-fit', ADM, (c) => {
+  const id = Number(c.params.id), b = c.body || {};
+  if (!Number.isSafeInteger(id) || id <= 0) throw bad('A valid question ID is required.');
+  if (b.review_confirmed !== true) throw bad('Confirm that you reviewed the question content, answer, syllabus fit and difficulty.');
+  const notes = String(b.review_notes || '').trim();
+  if (notes.length < 20) throw bad('Add review notes of at least 20 characters.');
+  const question = db.prepare('SELECT * FROM questions WHERE id=?').get(id);
+  if (!question) throw new HttpError(404, 'Question not found.');
+  const approved = (question.concept || '').startsWith('Exam-realism reviewed:') ||
+    db.prepare("SELECT id FROM questions WHERE id=? AND source_type='VERIFIED_PYQ' AND verified_at IS NOT NULL").get(id);
+  if (!approved) throw bad('Question must first pass its own exam-fit and answer-key review.');
+  const targetIds = [...new Set([question.exam_id, ...(Array.isArray(b.exam_ids) ? b.exam_ids : [])]
+    .map(x => String(x || '').trim()).filter(Boolean))];
+  if (!targetIds.length || targetIds.length > 10) throw bad('Select between 1 and 10 suitable exams.');
+  for (const targetId of targetIds) {
+    const target = loadExam(targetId);
+    if (!target) throw bad('Unknown or inactive target exam: ' + targetId);
+    const section = target.syllabus.find(x => x.subject === question.subject);
+    if (!section || !section.topics.includes(question.topic)) {
+      throw bad('Question subject/topic is not in the configured syllabus for ' + targetId + '. Update the syllabus only after verifying it.');
+    }
+    if (!isExamFitApprovedForExam({ ...question, concept: question.concept }, targetId) && targetId === question.exam_id) {
+      throw bad('Question does not pass the target exam-fit policy for its original exam.');
+    }
+  }
+  const concept = examFitSharedConcept(question.concept, targetIds, true);
+  db.prepare('UPDATE questions SET concept=? WHERE id=?').run(concept, id);
+  return { ok: true, question_id: id, eligible_exam_ids: targetIds, reviewed_by: String(c.user.email || '').toLowerCase(), review_notes: notes };
 });
 route('POST', '/api/admin/ca', ADM, (c) => {
   const b = c.body; if (!b.title || !b.summary || !CA_CATS.includes(b.category)) throw bad('title, summary and a valid category are required.');
