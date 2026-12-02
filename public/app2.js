@@ -470,10 +470,28 @@ async function pgProgress() {
     { title: '3-Day Streak', detail: 'Study for 3 consecutive days', earned: Number(p.streak || 0) >= 3, icon: '⚡' },
     { title: 'Mock Finisher', detail: 'Submit your first mock test', earned: p.tests.length >= 1, icon: '🏆' }
   ];
+  const weakness = p.weakness_finder || { topics: [], totalTopics: 0 };
+  const weaknessPanel = h('div', { class: 'card stack' },
+    h('div', { class: 'row between', style: 'flex-wrap:wrap' },
+      h('div', {}, h('h3', {}, '🎯 Weakness Finder'), h('p', { class: 'small muted' }, 'Based on your recorded answers in this exam · minimum 3 attempts per topic')),
+      h('span', { class: 'badge' }, weakness.topics.length ? weakness.topics.length + ' focus topic(s)' : 'Building your profile')),
+    weakness.topics.length
+      ? h('div', { class: 'stack' }, weakness.topics.slice(0, 5).map(t =>
+          h('div', { class: 'card stack', style: 'padding:.8rem;gap:.45rem' },
+            h('div', { class: 'row between', style: 'gap:.5rem;flex-wrap:wrap' },
+              h('div', {}, h('b', {}, t.topic), h('div', { class: 'small muted' }, t.subject + ' · ' + t.attempted + ' attempts')),
+              h('span', { class: 'badge ' + (t.severity === 'high' ? 'bad' : 'warn') }, t.accuracy + '% accuracy')),
+            h('div', { class: 'bar ' + (t.accuracy < 50 ? 'bad' : 'warn') }, h('i', { style: 'width:' + Math.max(0, Math.min(100, t.accuracy)) + '%' })),
+            h('div', { class: 'row between', style: 'gap:.5rem;flex-wrap:wrap' },
+              h('span', { class: 'small muted' }, t.wrongStreak ? t.wrongStreak + ' wrong in a row' : 'Needs focused revision'),
+              h('button', { class: 'btn sm primary', onclick: () => go('#/revision' + q({ subject: t.subject, topic: t.topic })) }, 'Revise topic →')))))
+      : h('div', { class: 'empty' }, 'Answer at least 3 questions in a topic. Your weak areas will appear here with a revision shortcut.'),
+    h('p', { class: 'small muted' }, 'Priority is based on low accuracy and recent wrong-answer streaks. This is a guide, not a permanent label.'));
   return h('div', { class: 'stack' },
     h('h1', {}, 'Progress'),
     h('div', { class: 'card stack' }, panel),
     h('div', { class: 'card' }, h('h3', {}, 'AI Performance Analyst'), h('ul', {}, p.analyst.map(l => h('li', {}, l)))),
+    weaknessPanel,
     h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('h3', {}, 'Achievements'), h('span', { class: 'badge' }, achievements.filter(a => a.earned).length + '/' + achievements.length + ' unlocked')),
       h('div', { class: 'grid g2' }, achievements.map(a => h('div', { class: 'card', style: 'padding:.85rem;opacity:' + (a.earned ? '1' : '.62') }, h('div', { class: 'row', style: 'align-items:center;gap:.6rem' }, h('span', { style: 'font-size:1.5rem' }, a.icon), h('div', {}, h('b', {}, a.title), h('div', { class: 'small muted' }, a.detail))), h('span', { class: 'badge ' + (a.earned ? 'ok' : '') }, a.earned ? 'Unlocked' : 'In progress'))))),
     h('div', { class: 'grid g3' }, [['This week', p.week.questions + ' questions'], ['Weekly accuracy', pct(p.week.accuracy)], ['Streak', p.streak + ' days']].map(([l, v]) => h('div', { class: 'card stat' }, h('span', { class: 'muted small' }, l), h('b', {}, v)))),
