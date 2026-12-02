@@ -1,0 +1,80 @@
+/* Focused mobile test-taking layout. Desktop layout and exam logic remain unchanged. */
+@media (max-width: 820px) {
+  body:has(.test-taking-screen) { padding-bottom: 0 !important; }
+  .shell:has(.test-taking-screen) .bottom { display: none !important; }
+  .page:has(.test-taking-screen) { padding-bottom: 18px !important; scroll-padding-bottom: 18px !important; }
+
+  .test-taking-screen { gap: 10px !important; }
+  .test-taking-screen .test-provenance-notice {
+    gap: 4px !important;
+    padding: 10px 12px !important;
+    margin: 0 !important;
+    font-size: .8rem;
+  }
+  .test-taking-screen .test-sticky-header {
+    position: relative !important;
+    top: auto !important;
+    z-index: 1 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 8px 12px !important;
+    padding: 10px 12px !important;
+  }
+  .test-taking-screen .test-sticky-header > :first-child { min-width: 0; overflow-wrap: anywhere; }
+  .test-taking-screen .test-sticky-header .timer,
+  .test-taking-screen .test-sticky-header .overall-timer { font-size: 1rem !important; white-space: nowrap; }
+  .test-taking-screen .test-sticky-header .test-timers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 3px 7px;
+  }
+  .test-taking-screen .test-sticky-header #submitBtn {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 46px;
+  }
+  .test-taking-screen .test-layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  .test-taking-screen .test-layout > * { min-width: 0; }
+  .test-taking-screen .test-layout .q-text {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .test-taking-screen .test-layout .opt {
+    min-height: 48px;
+    padding: 11px 12px;
+    gap: 10px;
+    border-radius: 12px;
+    line-height: 1.4;
+  }
+  .test-taking-screen .test-palette-card {
+    padding: 12px !important;
+    margin-bottom: 4px;
+  }
+  .test-taking-screen .test-palette-card h3 { margin: 0 0 9px; }
+  .test-taking-screen .test-palette-summary { gap: 6px !important; }
+  .test-taking-screen .test-palette-summary > div { padding: 8px 7px !important; }
+  .test-taking-screen .test-palette-summary span { font-size: .68rem !important; }
+  .test-taking-screen .test-palette-filters { gap: 6px !important; }
+  .test-taking-screen .test-palette-filters .chip { min-height: 38px; padding: 7px 10px; }
+  .test-taking-screen .pal { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 7px !important; }
+  .test-taking-screen .pal button { min-height: 44px; border-radius: 10px; }
+  .test-taking-screen .test-palette-legend { display: flex; flex-wrap: wrap; gap: 5px 12px; font-size: .72rem; }
+}
+@media (max-width: 390px) {
+  .test-taking-screen .test-sticky-header { grid-template-columns: minmax(0, 1fr) !important; }
+  .test-taking-screen .test-sticky-header .test-timers { justify-content: flex-start; }
+  .test-taking-screen .test-sticky-header #submitBtn { grid-column: 1; }
+  .test-taking-screen .test-palette-summary span { font-size: .62rem !important; }
+  .test-taking-screen .pal { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .test-taking-screen *, .test-taking-screen *::before, .test-taking-screen *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
