@@ -26,7 +26,10 @@ assert.ok(resultReview.includes('qn.tip'), 'mock review must show the exam tip')
 console.log('PASS instant answer feedback and post-mock explanation coverage.');
 
 const server = fs.readFileSync('server.js', 'utf8');
-const practiceAnswerRoute = server.slice(server.indexOf("route('POST', '/api/tests/:id/answer'"), server.indexOf("// PYQs", server.indexOf("route('POST', '/api/tests/:id/answer'")));
+const answerRouteStart = server.indexOf("route('POST', '/api/tests/:id/answer'");
+const answerRouteEnd = server.indexOf("route('PUT', '/api/tests/:id/save'", answerRouteStart);
+assert.ok(answerRouteStart >= 0 && answerRouteEnd > answerRouteStart, 'instant-answer route boundaries must exist');
+const practiceAnswerRoute = server.slice(answerRouteStart, answerRouteEnd);
 assert.ok(practiceAnswerRoute.includes("blueprint.mode !== 'practice'"), 'instant feedback endpoint must reject real exam mode');
 assert.ok(practiceAnswerRoute.includes("WHERE id=? AND user_id=?"), 'answer endpoint must scope test lookup to the signed-in student');
 assert.ok(practiceAnswerRoute.includes('c.user.id'), 'answer endpoint must use the authenticated student ID');
