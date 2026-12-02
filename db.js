@@ -39,6 +39,12 @@ CREATE TABLE IF NOT EXISTS otps (
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, expires_at INTEGER NOT NULL
 );
+-- Keep only parsed device categories for successful sign-ins; do not store raw user-agent strings or IP addresses.
+CREATE TABLE IF NOT EXISTS device_logins (
+  id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  device_type TEXT NOT NULL, browser TEXT NOT NULL, os TEXT NOT NULL, created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS device_logins_user_time ON device_logins(user_id, created_at DESC);
 CREATE TABLE IF NOT EXISTS exams (
   id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, pattern TEXT NOT NULL,
   syllabus TEXT, verified INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1

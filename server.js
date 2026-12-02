@@ -141,9 +141,31 @@ function verifyPassword(stored, password) {
     return expected.length === actual.length && crypto.timingSafeEqual(expected, actual);
   } catch { return false; }
 }
-function newSession(res, userId) {
+function deviceInfo(req) {
+  const ua = String(req?.headers?.['user-agent'] || '').slice(0, 500).toLowerCase();
+  const device_type = /ipad|tablet|kindle|silk/.test(ua) ? 'Tablet'
+    : /mobile|iphone|ipod|android/.test(ua) ? 'Mobile' : 'Desktop';
+  const browser = /edg\//.test(ua) ? 'Edge'
+    : /opr\//.test(ua) || /opera/.test(ua) ? 'Opera'
+    : /firefox\//.test(ua) ? 'Firefox'
+    : /chrome\//.test(ua) ? 'Chrome'
+    : /safari\//.test(ua) ? 'Safari' : 'Other';
+  const os = /android/.test(ua) ? 'Android'
+    : /iphone|ipad|ipod/.test(ua) ? 'iOS'
+    : /windows/.test(ua) ? 'Windows'
+    : /mac os|macintosh/.test(ua) ? 'macOS'
+    : /cros/.test(ua) ? 'ChromeOS'
+    : /linux/.test(ua) ? 'Linux' : 'Unknown';
+  return { device_type, browser, os };
+}
+function newSession(res, userId, req) {
   const token = crypto.randomBytes(32).toString('base64url');
   db.prepare('INSERT INTO sessions (token_hash,user_id,expires_at) VALUES (?,?,?)').run(sha(token), userId, now() + 30 * DAY);
+  const device = deviceInfo(req), createdAt = now();
+  db.prepare('INSERT INTO device_logins (user_id,device_type,browser,os,created_at) VALUES (?,?,?,?,?)')
+    .run(userId, device.device_type, device.browser, device.os, createdAt);
+  db.prepare('DELETE FROM device_logins WHERE user_id=? AND id NOT IN (SELECT id FROM device_logins WHERE user_id=? ORDER BY created_at DESC,id DESC LIMIT 10)')
+    .run(userId, userId);
   res.setHeader('Set-Cookie', `sid=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=${30 * 86400}${PROD ? '; Secure' : ''}`);
 }
 function getUser(req) {
@@ -630,7 +652,7 @@ route('POST', '/api/auth/signup', {}, (c) => {
   // Public signup must never grant administrator privileges; provision admins separately.
   db.prepare('INSERT INTO users (email,password_hash,role,created_at,last_login) VALUES (?,?,?,?,?)').run(email, hashPassword(password), role, now(), now());
   const u = db.prepare('SELECT * FROM users WHERE email=?').get(email);
-  newSession(c.res, u.id);
+  newSession(c.res, u.id, c.req);
   return { user: meJson(u) };
 });
 route('POST', '/api/auth/login', {}, (c) => {
@@ -645,7 +667,7 @@ route('POST', '/api/auth/login', {}, (c) => {
   if (!u.password_hash) throw new HttpError(409, 'This account needs one-time email verification before password login.', { code: 'PASSWORD_SETUP_REQUIRED' });
   if (!verifyPassword(u.password_hash, password)) throw new HttpError(401, 'Incorrect email or password.');
   db.prepare('UPDATE users SET last_login=? WHERE id=?').run(now(), u.id);
-  newSession(c.res, u.id);
+  newSession(c.res, u.id, c.req);
   return { user: meJson(db.prepare('SELECT * FROM users WHERE id=?').get(u.id)) };
 });
 route('POST', '/api/auth/set-password', A, (c) => {
@@ -1444,7 +1466,11 @@ route('GET', '/api/admin/users', ADM, (c) => {
   const where = query ? "WHERE (u.name LIKE ? ESCAPE '\\' OR u.email LIKE ? ESCAPE '\\')" : '';
   const params = query ? [`%${query.replace(/[\\%_]/g, ch => '\\' + ch)}%`, `%${query.replace(/[\\%_]/g, ch => '\\' + ch)}%`] : [];
   const users = db.prepare(`SELECT u.id,u.name,u.email,u.role,u.exam_id,u.created_at,u.last_login,u.last_active_at,
-    (SELECT COUNT(*) FROM sessions s WHERE s.user_id=u.id AND s.expires_at>?) AS active_sessions
+    (SELECT COUNT(*) FROM sessions s WHERE s.user_id=u.id AND s.expires_at>?) AS active_sessions,
+    (SELECT dl.device_type FROM device_logins dl WHERE dl.user_id=u.id ORDER BY dl.created_at DESC,dl.id DESC LIMIT 1) AS last_device_type,
+    (SELECT dl.browser FROM device_logins dl WHERE dl.user_id=u.id ORDER BY dl.created_at DESC,dl.id DESC LIMIT 1) AS last_device_browser,
+    (SELECT dl.os FROM device_logins dl WHERE dl.user_id=u.id ORDER BY dl.created_at DESC,dl.id DESC LIMIT 1) AS last_device_os,
+    (SELECT dl.created_at FROM device_logins dl WHERE dl.user_id=u.id ORDER BY dl.created_at DESC,dl.id DESC LIMIT 1) AS last_device_at
     FROM users u ${where} ORDER BY u.created_at DESC LIMIT ? OFFSET ?`)
     .all(now(), ...params, limit, offset)
     .map(u => ({ ...u, status: u.role === 'disabled' ? 'Account disabled' : (u.last_active_at && now() - u.last_active_at <= 5 * 60000) ? 'Active now' : 'Inactive' }));
@@ -1459,6 +1485,12 @@ route('GET', '/api/admin/users/:id/activity', ADM, (c) => {
   if (student.created_at) events.push({ type: 'account_created', label: 'Account created', detail: 'Student account registered', at: student.created_at });
   if (student.last_login) events.push({ type: 'login', label: 'Last login', detail: 'Most recent successful sign-in', at: student.last_login });
   if (student.last_active_at) events.push({ type: 'activity', label: 'Last activity', detail: 'Most recent authenticated activity recorded by the app', at: student.last_active_at });
+  const deviceLogins = db.prepare(`SELECT device_type,browser,os,created_at FROM device_logins
+    WHERE user_id=? ORDER BY created_at DESC,id DESC LIMIT 10`).all(id);
+  for (const login of deviceLogins) events.push({
+    type: 'device_login', label: 'Login from ' + login.device_type,
+    detail: [login.browser, login.os].filter(Boolean).join(' · '), at: login.created_at
+  });
   const answers = db.prepare(`SELECT exam_id,subject,topic,correct,mode,created_at FROM answers
     WHERE user_id=? ORDER BY created_at DESC LIMIT 20`).all(id);
   for (const answer of answers) events.push({
