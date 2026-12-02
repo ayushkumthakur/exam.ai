@@ -944,7 +944,7 @@ async function pgAdmin() {
           h('span', { class: 'badge ' + (ex.invalidLabelCount ? 'warn' : 'ok') }, ex.invalidLabelCount ? ex.invalidLabelCount + ' label(s) need review' : 'No invalid labels')),
         h('div', { class: 'grid g3' },
           metric('Metadata-valid PYQs', ex.metadataValidCount, 'Source/review fields pass policy'),
-          metric('Question-bank gaps', ex.sections.reduce((n,x) => n + x.shortfall, 0), 'Unique questions below section targets'),
+          metric('Question-bank gaps', ex.sections.reduce((n,x) => n + x.shortfall, 0), 'Unique questions below section targets')),
         h('p', { class: 'small muted' }, 'Official exam pattern: ' + (ex.patternVerified ? 'marked verified' : 'not marked verified') + ' · Bank coverage: ' + (ex.questionCoverageReady ? 'targets reached' : 'more unique questions needed')),
         h('div', { class: 'stack', style: 'gap:.45rem' }, ex.sections.map(sec =>
           h('div', { class: 'stack', style: 'gap:.15rem;border-top:1px solid var(--line);padding-top:.45rem' },
