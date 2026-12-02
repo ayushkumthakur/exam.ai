@@ -10,4 +10,24 @@ function normalizeQuestionStem(value) {
     .replace(/\s+/g, ' ');
 }
 
-module.exports = { normalizeQuestionStem };
+function findDuplicateQuestionGroups(questions) {
+  const grouped = new Map();
+  for (const question of questions || []) {
+    const stem = normalizeQuestionStem(question?.text);
+    if (!stem) continue;
+    const key = [String(question?.exam_id || ''), String(question?.subject || ''), stem].join('\\u0000');
+    if (!grouped.has(key)) grouped.set(key, []);
+    grouped.get(key).push(question);
+  }
+  return [...grouped.entries()]
+    .filter(([, items]) => items.length > 1)
+    .map(([key, items]) => ({
+      examId: key.split('\\u0000')[0],
+      subject: key.split('\\u0000')[1],
+      text: items[0]?.text || '',
+      questions: items
+    }))
+    .sort((a, b) => b.questions.length - a.questions.length || a.examId.localeCompare(b.examId) || a.subject.localeCompare(b.subject));
+}
+
+module.exports = { normalizeQuestionStem, findDuplicateQuestionGroups };
