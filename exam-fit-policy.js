@@ -83,6 +83,14 @@ function examFitSharedConcept(concept, examIds, reviewed) {
   return withoutMarkers + ' ' + ids.map(id => EXAM_FIT_SHARED_MARKER + id + '|').join(' ');
 }
 
+function isExamFitHardExcluded(record, targetExamId) {
+  if (!record) return true;
+  const rule = EXAM_FIT_HARD_EXCLUSIONS[targetExamId];
+  if (!rule) return false;
+  if ((rule.subjects || []).includes(record.subject)) return true;
+  return !!(rule.topicsBySubject || {})[record.subject]?.includes(record.topic);
+}
+
 function isExamFitApprovedForExam(record, targetExamId) {
   if (!record || !String(targetExamId || '').trim()) return false;
   const shared = typeof record.concept === 'string' && record.concept.includes(EXAM_FIT_SHARED_MARKER + targetExamId + '|');
@@ -105,6 +113,7 @@ module.exports = {
   EXAM_FIT_REVIEW_PREFIX,
   EXAM_FIT_SHARED_MARKER,
   EXAM_FIT_HARD_EXCLUSIONS,
+  isExamFitHardExcluded,
   examFitSql,
   examFitConcept,
   examFitSharedConcept,
