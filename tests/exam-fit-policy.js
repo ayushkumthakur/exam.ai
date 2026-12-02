@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { isExamFitApproved, examFitSql, EXAM_FIT_REVIEW_PREFIX } = require('../exam-fit-policy');
+const { isExamFitApproved, isQuestionInTestExam, examFitSql, EXAM_FIT_REVIEW_PREFIX } = require('../exam-fit-policy');
 
 const reviewed = { exam_id: 'SSC_CHSL', source_type: 'ADMIN_PRACTICE', concept: EXAM_FIT_REVIEW_PREFIX + ' Tier-I level and syllabus checked' };
 assert.equal(isExamFitApproved(reviewed), true);
