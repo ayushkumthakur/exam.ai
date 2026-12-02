@@ -34,9 +34,9 @@ async function ready() {
   }
   throw new Error('Server did not become ready: ' + output);
 }
-async function request(method, url, body, cookie = '') {
+async function request(method, url, body, cookie = '', extraHeaders = {}) {
   const response = await fetch(base + url, { method,
-    headers: { origin: base, 'content-type': 'application/json', ...(cookie ? { cookie } : {}) },
+    headers: { origin: base, 'content-type': 'application/json', ...(cookie ? { cookie } : {}), ...extraHeaders },
     body: body === undefined ? undefined : JSON.stringify(body) });
   return { status: response.status, data: await response.json().catch(() => ({})),
     cookie: (response.headers.get('set-cookie') || '').split(';')[0] };
@@ -61,6 +61,10 @@ function sql(source) {
     const second = await request('POST', '/api/auth/signup', { email: 'inactive-engagement@example.test', password, confirm_password: password });
     assert.equal(second.status, 200, 'inactive student fixture signup');
     const studentId = student.data.user.id, inactiveId = second.data.user.id;
+    const deviceLogin = await request('POST', '/api/auth/login', { email: 'learner-engagement@example.test', password }, '', {
+      'user-agent': 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36'
+    });
+    assert.equal(deviceLogin.status, 200, 'student can sign in from a mobile browser');
     const t = Date.now(), day = 86400000;
     sql(`
       const db=require('./db'); const id=${studentId}, old=${inactiveId}, t=${t}, day=86400000;
@@ -91,11 +95,21 @@ function sql(source) {
     assert.equal(d.examAnalytics[0].submittedTests, 1, 'exam analytics counts submitted mocks by exam');
     assert.equal(d.examAnalytics[0].enrolledStudents, 1, 'exam analytics counts enrolled students');
     assert.equal(d.dailyActivity.length, 7, 'seven day activity series');
+    const directory = await request('GET', '/api/admin/users', undefined, adminCookie);
+    assert.equal(directory.status, 200, 'admin can read the student directory');
+    const directoryStudent = directory.data.users.find(row => row.id === studentId);
+    assert.equal(directoryStudent.last_device_type, 'Mobile', 'directory shows the most recent device type');
+    assert.equal(directoryStudent.last_device_browser, 'Chrome', 'directory shows the browser');
+    assert.equal(directoryStudent.last_device_os, 'Android', 'directory shows the operating system');
     const timeline = await request('GET', '/api/admin/users/' + studentId + '/activity', undefined, adminCookie);
     assert.equal(timeline.status, 200, 'admin can read an individual student timeline');
     assert.ok(timeline.data.events.some(event => event.type === 'account_created'), 'timeline includes account creation');
     assert.ok(timeline.data.events.some(event => event.type === 'answer'), 'timeline includes practice answers');
     assert.ok(timeline.data.events.some(event => event.type === 'test_submitted'), 'timeline includes submitted tests');
+    const deviceEvent = timeline.data.events.find(event => event.type === 'device_login');
+    assert.ok(deviceEvent, 'timeline includes device login history');
+    assert.equal(deviceEvent.label, 'Login from Mobile', 'device history identifies mobile login');
+    assert.match(deviceEvent.detail, /Chrome.*Android/, 'device history includes browser and OS');
     const deniedTimeline = await request('GET', '/api/admin/users/' + studentId + '/activity', undefined, student.cookie);
     assert.equal(deniedTimeline.status, 403, 'students cannot access another account timeline');
     const missingTimeline = await request('GET', '/api/admin/users/999999/activity', undefined, adminCookie);
