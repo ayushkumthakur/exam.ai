@@ -156,7 +156,7 @@ assert.ok(mobileComfort.includes('prefers-reduced-motion'));
 console.log('PASS mobile app navigation, touch targets, reading comfort and overflow audit.');
 
 const premiumHomeCss = read('public/home-dashboard-premium.css');
-assert.ok(html.includes('home-dashboard-premium.css?v=1'));
+assert.ok(html.includes('home-dashboard-premium.css?v=2'));
 assert.match(premiumHomeCss, /\.dashboard\.stack/);
 assert.match(premiumHomeCss, /\.dashboard-hero::after/);
 assert.match(premiumHomeCss, /:root\[data-theme="dark"\]/);
