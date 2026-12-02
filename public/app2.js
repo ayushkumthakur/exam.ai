@@ -696,16 +696,12 @@ async function pgAdmin() {
           metric('Questions',d.totalQuestions,'Across all active exams'),
           metric('Flagged for review',d.flaggedQuestions,'Heuristic checks only'),
           metric('Pending manual review',d.pendingReview,'No recorded review marker'),
-          metric('Duplicate groups',d.duplicateGroups,'Exact normalized matches'),
           metric('Invalid options',d.qualityCounts?.invalidOptions,'Missing / repeated choices'),
           metric('Answer-index issues',d.qualityCounts?.invalidAnswer,'Outside available options'),
           metric('Explanation issues',d.qualityCounts?.missingExplanation,'Missing or very short'),
           metric('Syllabus mismatches',d.qualityCounts?.syllabusMismatch,'Against configured exam syllabus'),
           metric('Reviewed questions',d.reviewedQuestions,'Review marker or verified PYQ attestation')),
         h('p',{class:'small muted'},d.note||''),
-        h('div',{class:'card stack'},h('div',{class:'row between',style:'flex-wrap:wrap'},h('h3',{},'Exam-wise topic coverage'),select),coverageTable),
-        h('div',{class:'card stack'},h('div',{class:'row between',style:'flex-wrap:wrap'},h('h3',{},'Questions needing attention'),h('span',{class:'badge '+(flagged.length?'warn':'ok')},String(d.flaggedQuestions||0))),
-          flagged.length?h('div',{class:'stack'},flagged):h('p',{class:'info'},'No heuristic quality flags found.')),
         d.flaggedItemsTruncated?h('p',{class:'small muted'},'Showing first 150 flagged records; summary counts include all records.'):null
       );
     } catch(e) { questionQualityPanel.replaceChildren(errBox(e,loadQuestionQuality)); }
