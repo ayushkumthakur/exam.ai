@@ -705,6 +705,45 @@ async function pgAdmin() {
     studentSearch._searchTimer = setTimeout(loadStudents, 250);
   }});
   loadStudents();
+  const engagementPanel = h('div', { class: 'stack' });
+  async function loadEngagement() {
+    engagementPanel.replaceChildren(h('p', { class: 'muted' }, 'Loading student engagement…'));
+    try {
+      const d = await get('/api/admin/engagement'), s = d.students || {}, p = d.practice || {};
+      const metric = (label, value, note) => h('div', { class: 'card stack', style: 'gap:.2rem;min-width:0' },
+        h('span', { class: 'small muted' }, label),
+        h('h2', {}, String(value ?? '—')),
+        note ? h('span', { class: 'small muted' }, note) : null);
+      const days = d.dailyActivity || [], maxAttempts = Math.max(1, ...days.map(x => x.attempts || 0));
+      const dailyRows = days.map(x => h('div', { class: 'stack', style: 'gap:.25rem' },
+        h('div', { class: 'row between' },
+          h('span', { class: 'small muted' }, new Date(x.date + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })),
+          h('b', {}, String(x.attempts || 0))),
+        h('div', { style: 'height:7px;background:var(--line);border-radius:99px;overflow:hidden' },
+          h('div', { style: 'height:100%;width:' + Math.round((x.attempts || 0) / maxAttempts * 100) + '%;background:var(--brand);border-radius:99px' }))));
+      const exams = (d.topExams || []).map(x => h('div', { class: 'row between', style: 'gap:.7rem;border-bottom:1px solid var(--line);padding:.55rem 0;flex-wrap:wrap' },
+        h('b', {}, x.examId || 'Unassigned exam'),
+        h('span', { class: 'small muted' }, (x.attempts || 0) + ' answers · ' + (x.accuracy == null ? '—' : x.accuracy + '% accuracy'))));
+      engagementPanel.replaceChildren(
+        h('div', { class: 'row between', style: 'flex-wrap:wrap' },
+          h('p', { class: 'small muted' }, 'Read-only summary from existing login, answer and mock-test records · last 7 days'),
+          h('button', { class: 'btn sm', onclick: loadEngagement }, 'Refresh')),
+        h('div', { class: 'grid g3' },
+          metric('Registered students', s.total, 'Currently enabled student accounts'),
+          metric('Active in last 24 hours', s.activeToday, 'Based on last activity timestamp'),
+          metric('New accounts · 7 days', s.newSevenDays, 'Includes disabled accounts'),
+          metric('Inactive · 7 days', s.inactiveSevenDays, 'No recorded activity in 7 days'),
+          metric('Questions attempted · 7 days', p.answersSevenDays, 'Answer records'),
+          metric('Average accuracy · 7 days', p.accuracySevenDays == null ? '—' : p.accuracySevenDays + '%', 'Across recorded answers'),
+          metric('Mock tests submitted · 7 days', p.submittedTestsSevenDays, 'Submitted test records'),
+          metric('Disabled accounts', s.disabled, 'Account access disabled; history retained')),
+        h('div', { class: 'grid g2' },
+          h('div', { class: 'card stack' }, h('h3', {}, 'Daily practice activity'), ...dailyRows),
+          h('div', { class: 'card stack' }, h('h3', {}, 'Most-practised exams'), exams.length ? h('div', { class: 'list' }, exams) : h('p', { class: 'small muted' }, 'No answer activity in the last 7 days.'))),
+        h('p', { class: 'small muted' }, 'Activity is approximate and reflects recorded actions only. Students with no last-activity timestamp are counted as inactive.'));
+    } catch (e) { engagementPanel.replaceChildren(errBox(e, loadEngagement)); }
+  }
+  loadEngagement();
   const area = (v, rows = 9) => h('textarea', { rows, style: 'font-family:ui-monospace,monospace;font-size:.85rem' }, v);
   const qa = area(JSON.stringify({ source_type: 'ADMIN_PRACTICE', exam_id: null, questions: [{ subject: 'Mathematics', topic: 'Trigonometry', difficulty: 'easy', text: 'Question text…', options: ['A', 'B', 'C', 'D'], answer: 0, explanation: 'Why…', concept: 'Concept…', tip: 'Tip…' }] }, null, 2), 14);
   const pyqAuditPanel = h('div', { class: 'stack' });
@@ -858,6 +897,7 @@ async function pgAdmin() {
   loadBackups();
   return h('div', { class: 'stack' }, h('h1', {}, 'Admin'),
     h('div', { class: 'card stack' }, h('h2', {}, 'Student directory'), h('p', { class: 'small muted' }, 'Admin-only list of registered names, Gmail addresses, selected exam, join date and recent login status. Passwords and authentication tokens are never shown.'), studentSearch, studentsPanel),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Student engagement & performance'), engagementPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Database backups'), h('p', { class: 'small muted' }, 'Admin-only SQLite snapshots. Create & download makes and verifies a fresh snapshot, then downloads an off-site copy to this device. Store downloaded files securely. Restore drills must use a separate test database—not the live database.'), backupsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'AI usage & health'), h('p', { class: 'small muted' }, 'Live in-memory usage counters, API/quota errors and key-rotation events. Counters reset when the server restarts.'), health),
     h('div', { class: 'card stack' }, h('h2', {}, 'Current-affairs feed health'), h('p', { class: 'small muted' }, 'Inspect feed failures and manually sync official sources. This is independent of the quota-dependent AI digest.'), caFeedPanel),
