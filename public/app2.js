@@ -631,6 +631,33 @@ async function pgAdmin() {
   loadAiHealth();
   const healthTimer = setInterval(loadAiHealth, 30000);
   onLeave(() => clearInterval(healthTimer));
+  const duplicateQuestionsPanel = h('div', { class: 'stack' });
+  async function loadDuplicateQuestions() {
+    duplicateQuestionsPanel.replaceChildren(h('p', { class: 'muted' }, 'Scanning question bank for exact duplicates…'));
+    try {
+      const d = await get('/api/admin/duplicate-questions');
+      const items = d.items || [];
+      duplicateQuestionsPanel.replaceChildren(
+        h('div', { class: 'row between', style: 'flex-wrap:wrap' },
+          h('span', { class: 'small muted' }, (d.totalQuestions || 0) + ' questions scanned · exact matches within the same exam and subject'),
+          h('button', { class: 'btn sm', onclick: loadDuplicateQuestions }, 'Rescan')),
+        h('div', { class: 'grid g3' },
+          h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Duplicate groups'), h('h2', {}, String(d.duplicateGroups || 0))),
+          h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Extra repeated records'), h('h2', {}, String(d.duplicateRecords || 0))),
+          h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Questions scanned'), h('h2', {}, String(d.totalQuestions || 0)))),
+        items.length ? h('div', { class: 'stack' }, items.map(item =>
+          h('div', { class: 'card stack', style: 'gap:.35rem' },
+            h('div', { class: 'row between', style: 'flex-wrap:wrap' },
+              h('b', {}, item.examId + ' · ' + item.subject),
+              h('span', { class: 'badge warn' }, item.count + ' copies')),
+            h('p', { style: 'white-space:pre-wrap;overflow-wrap:anywhere' }, item.text),
+            h('p', { class: 'small muted' }, item.questions.map(q => '#' + q.id + (q.topic ? ' · ' + q.topic : '') + ' · ' + (q.sourceType || 'unknown')).join('  |  ')))))
+          : h('p', { class: 'info' }, 'No exact duplicate questions found.')),
+        d.truncated ? h('p', { class: 'small muted' }, 'Showing the first 100 duplicate groups. Refine the question bank and rescan for the full count.') : null,
+        h('p', { class: 'small muted' }, d.note || 'This is a read-only audit. Nothing is automatically deleted.'));
+    } catch (e) { duplicateQuestionsPanel.replaceChildren(errBox(e, loadDuplicateQuestions)); }
+  }
+  loadDuplicateQuestions();
   const systemHealthPanel = h('div', { class: 'stack' });
   async function loadSystemHealth() {
     systemHealthPanel.replaceChildren(h('p', { class: 'muted' }, 'Checking server and database…'));
@@ -975,6 +1002,7 @@ async function pgAdmin() {
     h('div', { class: 'card stack' }, h('h2', {}, 'Student directory'), h('p', { class: 'small muted' }, 'Admin-only list of registered names, Gmail addresses, selected exam, join date and recent login status. Passwords and authentication tokens are never shown.'), studentSearch, studentsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Student engagement & performance'), engagementPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Student feedback inbox'), feedbackPanel),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Duplicate question detector'), duplicateQuestionsPanel),
      h('div', { class: 'card stack' }, h('h2', {}, 'Site health monitor'), systemHealthPanel),
      h('div', { class: 'card stack' }, h('h2', {}, 'Database backups'), h('p', { class: 'small muted' }, 'Admin-only SQLite snapshots. Create & download makes and verifies a fresh snapshot, then downloads an off-site copy to this device. Store downloaded files securely. Restore drills must use a separate test database—not the live database.'), backupsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'AI usage & health'), h('p', { class: 'small muted' }, 'Live in-memory usage counters, API/quota errors and key-rotation events. Counters reset when the server restarts.'), health),
