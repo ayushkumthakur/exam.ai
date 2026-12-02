@@ -79,7 +79,7 @@ function examFitSharedConcept(concept, examIds, reviewed) {
   if (!ids.length) return String(concept || '');
   const value = String(concept || '').trim();
   const base = value.startsWith(EXAM_FIT_REVIEW_PREFIX) ? value : examFitConcept(value, true);
-  const withoutMarkers = base.replace(/\\s*\\|exam-fit-shared:[A-Z0-9_]+\\|/g, '').trim();
+  const withoutMarkers = base.replace(/\s*\|exam-fit-shared:[A-Z0-9_]+\|/g, '').trim();
   return withoutMarkers + ' ' + ids.map(id => EXAM_FIT_SHARED_MARKER + id + '|').join(' ');
 }
 
