@@ -17,10 +17,10 @@ assert.equal(isExamFitApproved({ exam_id: 'UPSC_CSAT', concept: EXAM_FIT_REVIEW_
   'CSAT comprehension remains eligible in the separate CSAT paper');
 assert.equal(isExamFitApproved({ exam_id: 'RRB_NTPC', concept: EXAM_FIT_REVIEW_PREFIX, subject: 'Mathematics', topic: 'Differential Calculus' }), false);
 assert.equal(isExamFitApproved({ exam_id: 'RRB_NTPC', concept: EXAM_FIT_REVIEW_PREFIX, subject: 'Mathematics', topic: 'Percentage' }), true);
-assert.match(examFitSql('q'), /q\.exam_id=\?/);
-assert.match(examFitSql('q'), /q\.concept LIKE 'Exam-realism reviewed:%'/);
+assert.match(examFitSql('q', 'UPSC_CSE'), /q\.exam_id=\?/);
+assert.match(examFitSql('q', 'UPSC_CSE'), /q\.concept LIKE 'Exam-realism reviewed:%'/);
 assert.match(examFitSql('q', 'UPSC_CSE'), /VERIFIED_PYQ/);
-assert.match(examFitSql('q'), /q\.subject IN \('Quantitative Aptitude','Reasoning','English'\)/);
+assert.match(examFitSql('q', 'UPSC_CSE'), /q\.subject IN \('Quantitative Aptitude','Reasoning','English'\)/);
 assert.match(examFitSql('q', 'RRB_NTPC'), /Differential Calculus/);
 const sharedConcept = examFitSharedConcept('Percentage', ['SSC_CHSL', 'RRB_NTPC'], true);
 const sharedQuestion = { exam_id: 'SSC_CHSL', subject: 'Mathematics', topic: 'Percentage', concept: sharedConcept, source_type: 'ADMIN_PRACTICE' };
