@@ -1,0 +1,21 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { normalizeQuestionStem, findDuplicateQuestionGroups } = require('../question-normalizer');
+
+assert.equal(normalizeQuestionStem('  What is 2 + 2? '), 'what is 2 2');
+assert.equal(normalizeQuestionStem('भारत\u093f का संविधान'), normalizeQuestionStem('भारत\u093f का संविधान'));
+
+const rows = [
+  { id: 1, exam_id: 'SSC_CHSL', subject: 'Reasoning', text: 'What is the value of 2 + 2?', source_type: 'ADMIN_PRACTICE' },
+  { id: 2, exam_id: 'SSC_CHSL', subject: 'Reasoning', text: 'WHAT IS THE VALUE OF 2 + 2 !', source_type: 'AI_GENERATED' },
+  { id: 3, exam_id: 'SSC_CHSL', subject: 'Maths', text: 'What is the value of 2 + 2?', source_type: 'ADMIN_PRACTICE' },
+  { id: 4, exam_id: 'UPSC_CSE', subject: 'Reasoning', text: 'What is the value of 2 + 2?', source_type: 'ADMIN_PRACTICE' },
+  { id: 5, exam_id: 'SSC_CHSL', subject: 'Reasoning', text: 'A different question entirely', source_type: 'ADMIN_PRACTICE' }
+];
+const duplicates = findDuplicateQuestionGroups(rows);
+assert.equal(duplicates.length, 1, 'only exact normalized matches within the same exam and subject are grouped');
+assert.deepEqual(duplicates[0].questions.map(q => q.id), [1, 2]);
+assert.equal(duplicates[0].examId, 'SSC_CHSL');
+assert.equal(duplicates[0].subject, 'Reasoning');
+assert.equal(findDuplicateQuestionGroups([]).length, 0);
+console.log('PASS duplicate question detector normalization and grouping');
