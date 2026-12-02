@@ -77,12 +77,13 @@ function visible(user, exam, alias = 'q') {
     parts.push(`(${alias}.subject=? AND ${alias}.topic IN (${s.topics.map(() => '?').join(',')}))`);
     params.push(s.subject, ...s.topics);
   }
-  const sql = `(${parts.join(' OR ')}) AND (${alias}.exam_id IS NULL OR ${alias}.exam_id=?) AND (${alias}.owner_user_id IS NULL OR ${alias}.owner_user_id=?)`;
+  const sharedMarker = `|exam-fit-shared:${exam.id}|`;
+  const sql = `(${parts.join(' OR ')}) AND (${alias}.exam_id IS NULL OR ${alias}.exam_id=? OR ${alias}.concept LIKE '%${sharedMarker}%') AND (${alias}.owner_user_id IS NULL OR ${alias}.owner_user_id=?)`;
   params.push(exam.id, user.id);
   return { sql, params };
 }
 const { VERIFIED_PYQ_WHERE, isVerifiedPyq } = require('./pyq-record-policy');
-const { examFitSql, isExamFitApproved, examFitConcept, isQuestionInTestExam } = require('./exam-fit-policy');
+const { examFitSql, isExamFitHardExcluded, isExamFitApproved, isExamFitApprovedForExam, examFitConcept, examFitSharedConcept, isQuestionInTestExam } = require('./exam-fit-policy');
 const pubQ = r => {
   const verified = isVerifiedPyq(r);
   return { id: r.id, subject: r.subject, topic: r.topic, difficulty: r.difficulty, text: r.text, options: J(r.options),
@@ -279,7 +280,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 
 function pickQuestions(user, exam, { subject, topic, difficulty, source, ids, limit, excludeSources, reviewedOnly = false }) {
   const v = visible(user, exam);
-  let sql = `SELECT q.* FROM questions q WHERE ${v.sql} AND ${examFitSql('q')}`; const p = [...v.params, exam.id];
+  let sql = `SELECT q.* FROM questions q WHERE ${v.sql} AND ${examFitSql('q', exam.id)}`; const p = [...v.params, exam.id];
   if (subject) { sql += ' AND q.subject=?'; p.push(subject); }
   if (topic) { sql += ' AND q.topic=?'; p.push(topic); }
   if (difficulty && difficulty !== 'any') { sql += ' AND q.difficulty=?'; p.push(difficulty); }
@@ -452,7 +453,7 @@ async function buildTest(user, exam, b) {
     qs = pickQuestions(user, exam, { ids }); title = b.title ? String(b.title).slice(0, 80) : 'Quick Quiz';
   } else throw bad('Unknown test type.');
 
-  qs = qs.filter(question => question.exam_id === exam.id && isExamFitApproved(question));
+  qs = qs.filter(question => isExamFitApprovedForExam(question, exam.id));
   if (!qs.length) throw bad('No exam-fit-approved questions are available for this selection yet. Unreviewed or shared questions are held back instead of being mixed into this exam.');
   if (kind === 'full_mock' || kind === 'sectional') {
     const selectedSubjects = Array.isArray(J(user.selected_subjects)) ? J(user.selected_subjects) : [];
@@ -813,7 +814,7 @@ route('GET', '/api/practice/smart', ONB, (c) => {
 });
 route('GET', '/api/practice/questions', ONB, (c) => {
   const q = c.query, exam = requestExam(c.user, q.exam_id); const v = visible(c.user, exam);
-  let sql = `SELECT q.* FROM questions q WHERE ${v.sql} AND ${examFitSql('q')}`; const p = [...v.params, exam.id];
+  let sql = `SELECT q.* FROM questions q WHERE ${v.sql} AND ${examFitSql('q', exam.id)}`; const p = [...v.params, exam.id];
   if (q.subject) { if (!exam.subjects.includes(q.subject)) throw bad('Subject is not part of your exam.'); sql += ' AND q.subject=?'; p.push(q.subject); }
   if (q.topic) { sql += ' AND q.topic=?'; p.push(q.topic); }
   if (['easy', 'medium', 'hard'].includes(q.difficulty)) { sql += ' AND q.difficulty=?'; p.push(q.difficulty); }
@@ -868,7 +869,7 @@ route('POST', '/api/practice/answer', ONB, (c) => {
   const exam = requestExam(c.user, c.body.exam_id), { question_id, choice, time_ms } = c.body;
   const mode = ['practice', 'mistake', 'pyq'].includes(c.body.mode) ? c.body.mode : 'practice';
   const v = visible(c.user, exam);
-  const q = db.prepare(`SELECT q.* FROM questions q WHERE q.id=? AND ${v.sql} AND ${examFitSql('q')}`).get(+question_id, ...v.params, exam.id);
+  const q = db.prepare(`SELECT q.* FROM questions q WHERE q.id=? AND ${v.sql} AND ${examFitSql('q', exam.id)}`).get(+question_id, ...v.params, exam.id);
   if (!q) throw new HttpError(404, 'Question not found or not approved for this exam.');
   const opts = J(q.options);
   if (!Number.isInteger(choice) || choice < 0 || choice >= opts.length) throw bad('Please select an option.');
@@ -1653,6 +1654,38 @@ route('POST', '/api/admin/questions', ADM, (c) => {
     } catch (e) { errors.push({ index: i, error: e.message }); }
   });
   return { added: added.length, ids: added, errors };
+});
+route('POST', '/api/admin/questions/:id/exam-fit', ADM, (c) => {
+  const id = Number(c.params.id), b = c.body || {};
+  if (!Number.isSafeInteger(id) || id <= 0) throw bad('A valid question ID is required.');
+  if (b.review_confirmed !== true) throw bad('Confirm that you reviewed the question content, answer, syllabus fit and difficulty.');
+  const notes = String(b.review_notes || '').trim();
+  if (notes.length < 20) throw bad('Add review notes of at least 20 characters.');
+  const question = db.prepare('SELECT * FROM questions WHERE id=?').get(id);
+  if (!question) throw new HttpError(404, 'Question not found.');
+  const approved = (question.concept || '').startsWith('Exam-realism reviewed:') ||
+    db.prepare("SELECT id FROM questions WHERE id=? AND source_type='VERIFIED_PYQ' AND verified_at IS NOT NULL").get(id);
+  if (!approved) throw bad('Question must first pass its own exam-fit and answer-key review.');
+  const targetIds = [...new Set([question.exam_id, ...(Array.isArray(b.exam_ids) ? b.exam_ids : [])]
+    .map(x => String(x || '').trim()).filter(Boolean))];
+  if (!targetIds.length || targetIds.length > 10) throw bad('Select between 1 and 10 suitable exams.');
+  for (const targetId of targetIds) {
+    const target = loadExam(targetId);
+    if (!target) throw bad('Unknown or inactive target exam: ' + targetId);
+    const section = target.syllabus.find(x => x.subject === question.subject);
+    if (!section || !section.topics.includes(question.topic)) {
+      throw bad('Question subject/topic is not in the configured syllabus for ' + targetId + '. Update the syllabus only after verifying it.');
+    }
+    if (isExamFitHardExcluded(question, targetId)) {
+      throw bad('This subject/topic is explicitly excluded from ' + targetId + ' and cannot be shared into it.');
+    }
+    if (!isExamFitApprovedForExam({ ...question, concept: question.concept }, targetId) && targetId === question.exam_id) {
+      throw bad('Question does not pass the target exam-fit policy for its original exam.');
+    }
+  }
+  const concept = examFitSharedConcept(question.concept, targetIds, true);
+  db.prepare('UPDATE questions SET concept=? WHERE id=?').run(concept, id);
+  return { ok: true, question_id: id, eligible_exam_ids: targetIds, reviewed_by: String(c.user.email || '').toLowerCase(), review_notes: notes };
 });
 route('POST', '/api/admin/ca', ADM, (c) => {
   const b = c.body; if (!b.title || !b.summary || !CA_CATS.includes(b.category)) throw bad('title, summary and a valid category are required.');

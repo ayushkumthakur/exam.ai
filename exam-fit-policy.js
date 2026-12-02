@@ -3,6 +3,7 @@
 const { isVerifiedPyq, VERIFIED_PYQ_WHERE } = require('./pyq-record-policy');
 
 const EXAM_FIT_REVIEW_PREFIX = 'Exam-realism reviewed:';
+const EXAM_FIT_SHARED_MARKER = '|exam-fit-shared:';
 
 // Definite stage/syllabus exclusions. CSAT is a separate UPSC paper; these
 // GS-I exclusions must never leak into UPSC_CSE Prelims, even if mis-tagged.
@@ -44,9 +45,18 @@ function examFitHardExclusionSql(alias) {
 
 // Only item-level reviewed questions and fully source-verified PYQs enter normal
 // Practice and Mock selection. Exact exam ID and hard syllabus exclusions apply.
-function examFitSql(alias = 'q') {
+function examFitSql(alias = 'q', targetExamId) {
   if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(alias)) throw new Error('Invalid SQL alias');
-  return `${alias}.exam_id=? AND ${examFitHardExclusionSql(alias)} AND (
+  const examId = String(targetExamId || '');
+  if (!/^[A-Z0-9_]+$/.test(examId)) throw new Error('Invalid target exam ID');
+  const rule = EXAM_FIT_HARD_EXCLUSIONS[examId];
+  const checks = [];
+  if (rule?.subjects?.length) checks.push(`${alias}.subject IN (${rule.subjects.map(x => "'" + x.replace(/'/g, "''") + "'").join(',')})`);
+  for (const [subject, topics] of Object.entries(rule?.topicsBySubject || {})) {
+    checks.push(`(${alias}.subject='${subject.replace(/'/g, "''")}' AND ${alias}.topic IN (${topics.map(x => "'" + x.replace(/'/g, "''") + "'").join(',')}))`);
+  }
+  const exclusions = checks.length ? `NOT (${checks.join(' OR ')}) AND` : '';
+  return `(${alias}.exam_id=? OR ${alias}.concept LIKE '%${EXAM_FIT_SHARED_MARKER}${examId}|%') AND ${exclusions} (
     ${alias}.concept LIKE '${EXAM_FIT_REVIEW_PREFIX}%'
     OR ${alias}.id IN (SELECT id FROM questions WHERE ${VERIFIED_PYQ_WHERE})
   )`;
@@ -63,9 +73,29 @@ function isQuestionInTestExam(record, examId) {
   return !!record && !!String(examId || '').trim() && record.exam_id === examId;
 }
 
-function isExamFitApproved(record) {
-  if (!record || !String(record.exam_id || '').trim()) return false;
-  const rule = EXAM_FIT_HARD_EXCLUSIONS[record.exam_id];
+function examFitSharedConcept(concept, examIds, reviewed) {
+  if (reviewed !== true || !Array.isArray(examIds)) return String(concept || '');
+  const ids = [...new Set(examIds.map(id => String(id || '').trim()).filter(id => /^[A-Z0-9_]+$/.test(id)))];
+  if (!ids.length) return String(concept || '');
+  const value = String(concept || '').trim();
+  const base = value.startsWith(EXAM_FIT_REVIEW_PREFIX) ? value : examFitConcept(value, true);
+  const withoutMarkers = base.replace(/\s*\|exam-fit-shared:[A-Z0-9_]+\|/g, '').trim();
+  return withoutMarkers + ' ' + ids.map(id => EXAM_FIT_SHARED_MARKER + id + '|').join(' ');
+}
+
+function isExamFitHardExcluded(record, targetExamId) {
+  if (!record) return true;
+  const rule = EXAM_FIT_HARD_EXCLUSIONS[targetExamId];
+  if (!rule) return false;
+  if ((rule.subjects || []).includes(record.subject)) return true;
+  return !!(rule.topicsBySubject || {})[record.subject]?.includes(record.topic);
+}
+
+function isExamFitApprovedForExam(record, targetExamId) {
+  if (!record || !String(targetExamId || '').trim()) return false;
+  const shared = typeof record.concept === 'string' && record.concept.includes(EXAM_FIT_SHARED_MARKER + targetExamId + '|');
+  if (record.exam_id !== targetExamId && !shared) return false;
+  const rule = EXAM_FIT_HARD_EXCLUSIONS[targetExamId];
   if (rule) {
     if ((rule.subjects || []).includes(record.subject)) return false;
     if ((rule.topicsBySubject || {})[record.subject]?.includes(record.topic)) return false;
@@ -75,11 +105,19 @@ function isExamFitApproved(record) {
     record.concept.startsWith(EXAM_FIT_REVIEW_PREFIX);
 }
 
+function isExamFitApproved(record) {
+  return !!record && isExamFitApprovedForExam(record, record.exam_id);
+}
+
 module.exports = {
   EXAM_FIT_REVIEW_PREFIX,
+  EXAM_FIT_SHARED_MARKER,
   EXAM_FIT_HARD_EXCLUSIONS,
+  isExamFitHardExcluded,
   examFitSql,
   examFitConcept,
+  examFitSharedConcept,
   isExamFitApproved,
+  isExamFitApprovedForExam,
   isQuestionInTestExam
 };
