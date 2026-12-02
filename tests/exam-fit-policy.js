@@ -27,6 +27,8 @@ const sharedQuestion = { exam_id: 'SSC_CHSL', subject: 'Mathematics', topic: 'Pe
 assert.equal(isExamFitApprovedForExam(sharedQuestion, 'SSC_CHSL'), true);
 assert.equal(isExamFitApprovedForExam(sharedQuestion, 'RRB_NTPC'), true,
   'an explicitly reviewed shared question can be used by more than one suitable exam');
+assert.equal(isQuestionInTestExam(sharedQuestion, 'RRB_NTPC'), false,
+  'multi-exam practice eligibility must not rewrite legacy saved-test exam ownership');
 assert.equal(isExamFitApprovedForExam(sharedQuestion, 'UPSC_CSE'), false,
   'shared eligibility must be explicit, not inferred from similar exam labels');
 assert.equal(isExamFitApprovedForExam({ ...sharedQuestion, topic: 'Differential Calculus' }, 'RRB_NTPC'), false,
