@@ -1333,6 +1333,75 @@ route('GET', '/api/admin/duplicate-questions', ADM, () => {
     note: 'Exact normalized text matches only; questions are grouped within the same exam and subject. No questions are changed or deleted.'
   };
 });
+route('GET', '/api/admin/question-bank-quality', ADM, () => {
+  const exams = db.prepare("SELECT id,name,syllabus FROM exams WHERE active=1 ORDER BY name").all().map(row => ({
+    id: row.id, name: row.name, syllabus: (() => { try { return JSON.parse(row.syllabus || '[]'); } catch { return []; } })()
+  }));
+  const examMap = new Map(exams.map(exam => [exam.id, exam]));
+  const rows = db.prepare(`SELECT id,exam_id,subject,topic,difficulty,text,options,answer,explanation,source_type,verified_at,concept
+    FROM questions ORDER BY exam_id,subject,topic,id`).all();
+  const duplicateGroups = findDuplicateQuestionGroups(rows);
+  const duplicateIds = new Set();
+  for (const group of duplicateGroups) for (const question of group.questions) duplicateIds.add(Number(question.id));
+  const counts = { duplicate: duplicateIds.size, invalidOptions: 0, invalidAnswer: 0, missingExplanation: 0, syllabusMismatch: 0, missingQuestionText: 0, invalidDifficulty: 0 };
+  const flagged = [];
+  const topicCounts = new Map();
+  const examCounts = new Map();
+  const reviewed = q => String(q.concept || '').startsWith('Exam-realism reviewed:') ||
+    (q.source_type === 'VERIFIED_PYQ' && Number(q.verified_at) > 0);
+  for (const q of rows) {
+    const flags = [];
+    let options = [];
+    try { options = JSON.parse(q.options || '[]'); } catch { options = []; }
+    if (!String(q.text || '').trim()) { flags.push('Missing question text'); counts.missingQuestionText++; }
+    if (!Array.isArray(options) || options.length < 2 || options.length > 6 || options.some(x => !String(x || '').trim()) ||
+        new Set(options.map(x => String(x).trim().toLowerCase())).size !== options.length) {
+      flags.push('Options missing, invalid or duplicated'); counts.invalidOptions++;
+    }
+    if (!Number.isInteger(Number(q.answer)) || Number(q.answer) < 0 || Number(q.answer) >= options.length) {
+      flags.push('Answer index outside available options'); counts.invalidAnswer++;
+    }
+    if (!String(q.explanation || '').trim() || String(q.explanation || '').trim().length < 10) {
+      flags.push('Explanation missing or too short'); counts.missingExplanation++;
+    }
+    if (!['easy','medium','hard'].includes(String(q.difficulty || '').toLowerCase())) {
+      flags.push('Difficulty value invalid'); counts.invalidDifficulty++;
+    }
+    const exam = examMap.get(q.exam_id);
+    const section = exam?.syllabus?.find(item => item.subject === q.subject);
+    if (q.exam_id && (!exam || !section || !(section.topics || []).includes(q.topic))) {
+      flags.push('Exam / subject / topic does not match configured syllabus'); counts.syllabusMismatch++;
+    }
+    if (duplicateIds.has(Number(q.id))) flags.push('Possible exact duplicate');
+    if (flags.length) flagged.push({ id:q.id, examId:q.exam_id || 'Unassigned', subject:q.subject, topic:q.topic, text:String(q.text || '').slice(0,220), flags });
+    const key = [q.exam_id || 'UNASSIGNED',q.subject || 'Unassigned',q.topic || 'Unassigned'].join('::');
+    topicCounts.set(key,(topicCounts.get(key)||0)+1);
+    const ek = q.exam_id || 'UNASSIGNED';
+    if (!examCounts.has(ek)) examCounts.set(ek,{total:0,reviewed:0,pending:0,flagged:0});
+    const ec = examCounts.get(ek); ec.total++; if (reviewed(q)) ec.reviewed++; else ec.pending++;
+    if (flags.length) ec.flagged++;
+  }
+  const coverage = exams.map(exam => ({
+    id:exam.id,name:exam.name,
+    total:(examCounts.get(exam.id)||{}).total||0,
+    reviewed:(examCounts.get(exam.id)||{}).reviewed||0,
+    pendingReview:(examCounts.get(exam.id)||{}).pending||0,
+    flagged:(examCounts.get(exam.id)||{}).flagged||0,
+    subjects:(exam.syllabus||[]).map(section => ({
+      subject:section.subject,
+      total:[...topicCounts.entries()].filter(([key])=>key.startsWith(exam.id+'::'+section.subject+'::')).reduce((n,[,v])=>n+v,0),
+      topics:(section.topics||[]).map(topic=>({topic,count:topicCounts.get([exam.id,section.subject,topic].join('::'))||0}))
+    }))
+  }));
+  return {
+    totalQuestions:rows.length, reviewedQuestions:rows.filter(reviewed).length,
+    pendingReview:rows.filter(q=>!reviewed(q)).length,
+    flaggedQuestions:flagged.length, duplicateGroups:duplicateGroups.length,
+    qualityCounts:counts, coverage,
+    flaggedItems:flagged.slice(0,150), flaggedItemsTruncated:flagged.length>150,
+    note:'Read-only heuristic checks. Flags are review prompts, not proof that an answer is factually wrong. No question is edited or deleted. Review-pending means no recorded exam-realism review marker or verified-PYQ attestation.'
+  };
+});
 route('GET', '/api/admin/mock-bank-audit', ADM, () => {
   const priorityIds = ['UPSC_CSE', 'UPSC_CSAT', 'SSC_CGL', 'RBI_B'];
   const exams = priorityIds.map(id => loadExam(id)).filter(Boolean).map(exam => {

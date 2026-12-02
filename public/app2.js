@@ -688,6 +688,50 @@ async function pgAdmin() {
     }
   }
   loadDuplicateQuestions();
+  const questionQualityPanel = h('div', { class: 'stack' });
+  async function loadQuestionQuality() {
+    questionQualityPanel.replaceChildren(h('p', { class:'muted' }, 'Auditing question quality and topic coverage…'));
+    try {
+      const d = await get('/api/admin/question-bank-quality');
+      const metric = (label,value,note) => h('div',{class:'card stack',style:'gap:.2rem;min-width:0'},h('span',{class:'small muted'},label),h('h2',{},String(value ?? 0)),note?h('span',{class:'small muted'},note):null);
+      const select = h('select',{'aria-label':'Filter question coverage by exam',onchange:drawCoverage});
+      select.append(h('option',{value:''},'All exams'));
+      (d.coverage||[]).forEach(ex=>select.append(h('option',{value:ex.id},ex.name)));
+      const coverageTable = h('div',{class:'stack'});
+      function drawCoverage() {
+        const exams=(d.coverage||[]).filter(ex=>!select.value||ex.id===select.value);
+        coverageTable.replaceChildren(...exams.map(ex=>h('div',{class:'card stack',style:'gap:.45rem'},
+          h('div',{class:'row between',style:'flex-wrap:wrap'},h('b',{},ex.name),h('span',{class:'small muted'},ex.total+' questions · '+ex.pendingReview+' pending review')),
+          ...(ex.subjects||[]).map(sec=>h('div',{class:'stack',style:'gap:.2rem;border-top:1px solid var(--line);padding-top:.4rem'},
+            h('div',{class:'row between',style:'flex-wrap:wrap'},h('b',{},sec.subject),h('span',{class:'small muted'},sec.total+' questions')),
+            h('div',{class:'small muted'},(sec.topics||[]).map(t=>t.topic+': '+t.count).join(' · ')))))));
+      }
+      drawCoverage();
+      const flagged=(d.flaggedItems||[]).map(item=>h('div',{class:'card stack',style:'gap:.3rem'},
+        h('div',{class:'row between',style:'flex-wrap:wrap'},h('b',{},'#'+item.id+' · '+item.examId+' · '+item.subject),h('span',{class:'badge warn'},item.flags.length+' flag(s)')),
+        h('p',{class:'small'},item.text||'(Question text missing)'),
+        h('p',{class:'small muted'},(item.flags||[]).join(' · ')+' · '+(item.topic||'No topic'))));
+      questionQualityPanel.replaceChildren(
+        h('div',{class:'row between',style:'flex-wrap:wrap'},h('span',{class:'small muted'},'Read-only quality checks and bank coverage'),h('button',{class:'btn sm',onclick:loadQuestionQuality},'Rescan')),
+        h('div',{class:'grid g3'},
+          metric('Questions',d.totalQuestions,'Across all active exams'),
+          metric('Flagged for review',d.flaggedQuestions,'Heuristic checks only'),
+          metric('Pending manual review',d.pendingReview,'No recorded review marker'),
+          metric('Duplicate groups',d.duplicateGroups,'Exact normalized matches'),
+          metric('Invalid options',d.qualityCounts?.invalidOptions,'Missing / repeated choices'),
+          metric('Answer-index issues',d.qualityCounts?.invalidAnswer,'Outside available options'),
+          metric('Explanation issues',d.qualityCounts?.missingExplanation,'Missing or very short'),
+          metric('Syllabus mismatches',d.qualityCounts?.syllabusMismatch,'Against configured exam syllabus'),
+          metric('Reviewed questions',d.reviewedQuestions,'Review marker or verified PYQ attestation')),
+        h('p',{class:'small muted'},d.note||''),
+        h('div',{class:'card stack'},h('div',{class:'row between',style:'flex-wrap:wrap'},h('h3',{},'Exam-wise topic coverage'),select),coverageTable),
+        h('div',{class:'card stack'},h('div',{class:'row between',style:'flex-wrap:wrap'},h('h3',{},'Questions needing attention'),h('span',{class:'badge '+(flagged.length?'warn':'ok')},String(d.flaggedQuestions||0))),
+          flagged.length?h('div',{class:'stack'},flagged):h('p',{class:'info'},'No heuristic quality flags found.')),
+        d.flaggedItemsTruncated?h('p',{class:'small muted'},'Showing first 150 flagged records; summary counts include all records.'):null
+      );
+    } catch(e) { questionQualityPanel.replaceChildren(errBox(e,loadQuestionQuality)); }
+  }
+  loadQuestionQuality();
   const systemHealthPanel = h('div', { class: 'stack' });
   async function loadSystemHealth() {
     systemHealthPanel.replaceChildren(h('p', { class: 'muted' }, 'Checking server and database…'));
@@ -1059,6 +1103,7 @@ async function pgAdmin() {
     h('div', { class: 'card stack' }, h('h2', {}, 'Student engagement & performance'), engagementPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Student feedback inbox'), feedbackPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Duplicate question detector'), duplicateQuestionsPanel),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Question quality & bank coverage'), h('p', { class: 'small muted' }, 'See exam-wise topic counts, review backlog and question issues. All checks are read-only; nothing is automatically changed.'), questionQualityPanel),
      h('div', { class: 'card stack' }, h('h2', {}, 'Site health monitor'), systemHealthPanel),
      h('div', { class: 'card stack' }, h('h2', {}, 'Database backups'), h('p', { class: 'small muted' }, 'Admin-only SQLite snapshots. Create & download makes and verifies a fresh snapshot, then downloads an off-site copy to this device. Store downloaded files securely. Restore drills must use a separate test database—not the live database.'), backupsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'AI usage & health'), h('p', { class: 'small muted' }, 'Live in-memory usage counters, API/quota errors and key-rotation events. Counters reset when the server restarts.'), health),
