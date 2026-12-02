@@ -848,7 +848,11 @@ route('GET', '/api/practice/questions', ONB, (c) => {
   const offset = Math.max(Number.parseInt(q.offset, 10) || 0, 0); // Practice serves unseen questions first.
   // Never repeat a question the student has already answered correctly. Once unseen questions
   // are exhausted, only questions whose latest answer was wrong are eligible for a retry.
-  const unseenWhere = ' AND NOT EXISTS (SELECT 1 FROM answers a WHERE a.user_id=? AND a.exam_id=? AND a.question_id=q.id)';
+  // Practice history is deliberately isolated from Mock Test history. A correct Practice
+  // answer permanently removes that question from the student's normal Practice pool;
+  // a wrong latest Practice answer remains eligible for retry after unseen questions.
+  const practiceModes = "'practice','pyq','mistake'";
+  const unseenWhere = ` AND NOT EXISTS (SELECT 1 FROM answers a WHERE a.user_id=? AND a.exam_id=? AND a.question_id=q.id AND a.mode IN (${practiceModes}) AND a.correct IN (0,1))`;
   const unseenCount = db.prepare('SELECT COUNT(*) c FROM questions q WHERE ' + sql.slice(sql.indexOf('WHERE ') + 6) + unseenWhere).get(...p, c.user.id, exam.id).c;
   const unseenSql = sql + unseenWhere + ' ORDER BY q.id LIMIT ? OFFSET ?';
   const unseen = offset < unseenCount
@@ -858,7 +862,8 @@ route('GET', '/api/practice/questions', ONB, (c) => {
   if (candidates.length < limit && offset + candidates.length >= unseenCount) {
     const wrongSql = sql + ` AND EXISTS (
       SELECT 1 FROM answers a WHERE a.user_id=? AND a.exam_id=? AND a.question_id=q.id
-      AND a.id=(SELECT MAX(a2.id) FROM answers a2 WHERE a2.user_id=a.user_id AND a2.exam_id=a.exam_id AND a2.question_id=a.question_id)
+      AND a.mode IN ('practice','pyq','mistake')
+      AND a.id=(SELECT MAX(a2.id) FROM answers a2 WHERE a2.user_id=a.user_id AND a2.exam_id=a.exam_id AND a2.question_id=a.question_id AND a2.mode IN ('practice','pyq','mistake'))
       AND a.correct=0
     ) ORDER BY q.id LIMIT ? OFFSET ?`;
     const wrong = db.prepare(wrongSql).all(...p, c.user.id, exam.id, Math.min(limit * 5, 500), Math.max(0, offset - unseenCount));
