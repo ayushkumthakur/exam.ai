@@ -1484,7 +1484,6 @@ route('POST', '/api/admin/users/:id/permanent-delete', ADM, async (c) => {
   if (!target) throw new HttpError(404, 'Student account not found.');
   const email = String(target.email || '').trim().toLowerCase();
   if (target.role === 'admin') throw new HttpError(403, 'Administrator accounts are protected and cannot be deleted.');
-  if (email === 'arnav.shukla.mail@gmail.com') throw new HttpError(403, 'This protected student account cannot be deleted.');
   if (String(c.body.confirm_email || '').trim().toLowerCase() !== email) throw bad('Confirmation email does not match this account.');
   if (String(c.body.confirm_delete || '') !== 'DELETE') throw bad('Type DELETE exactly to confirm permanent deletion.');
 
