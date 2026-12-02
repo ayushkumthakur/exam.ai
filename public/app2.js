@@ -635,27 +635,39 @@ async function pgAdmin() {
   async function loadDuplicateQuestions() {
     duplicateQuestionsPanel.replaceChildren(h('p', { class: 'muted' }, 'Scanning question bank for exact duplicates…'));
     try {
-      const d = await get('/api/admin/duplicate-questions');
-      const items = d.items || [];
-      duplicateQuestionsPanel.replaceChildren(
-        h('div', { class: 'row between', style: 'flex-wrap:wrap' },
-          h('span', { class: 'small muted' }, (d.totalQuestions || 0) + ' questions scanned · exact matches within the same exam and subject'),
-          h('button', { class: 'btn sm', onclick: loadDuplicateQuestions }, 'Rescan')),
-        h('div', { class: 'grid g3' },
-          h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Duplicate groups'), h('h2', {}, String(d.duplicateGroups || 0))),
-          h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Extra repeated records'), h('h2', {}, String(d.duplicateRecords || 0))),
-          h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Questions scanned'), h('h2', {}, String(d.totalQuestions || 0)))),
-        items.length ? h('div', { class: 'stack' }, items.map(item =>
-          h('div', { class: 'card stack', style: 'gap:.35rem' },
-            h('div', { class: 'row between', style: 'flex-wrap:wrap' },
-              h('b', {}, item.examId + ' · ' + item.subject),
-              h('span', { class: 'badge warn' }, item.count + ' copies')),
-            h('p', { style: 'white-space:pre-wrap;overflow-wrap:anywhere' }, item.text),
-            h('p', { class: 'small muted' }, item.questions.map(q => '#' + q.id + (q.topic ? ' · ' + q.topic : '') + ' · ' + (q.sourceType || 'unknown')).join('  |  ')))))
-          : h('p', { class: 'info' }, 'No exact duplicate questions found.')),
-        d.truncated ? h('p', { class: 'small muted' }, 'Showing the first 100 duplicate groups. Refine the question bank and rescan for the full count.') : null,
-        h('p', { class: 'small muted' }, d.note || 'This is a read-only audit. Nothing is automatically deleted.'));
-    } catch (e) { duplicateQuestionsPanel.replaceChildren(errBox(e, loadDuplicateQuestions)); }
+      const data = await get('/api/admin/duplicate-questions');
+      const items = Array.isArray(data.items) ? data.items : [];
+      const summary = h('div', { class: 'grid g3' });
+      summary.append(
+        h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Duplicate groups'), h('h2', {}, String(data.duplicateGroups || 0))),
+        h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Extra repeated records'), h('h2', {}, String(data.duplicateRecords || 0))),
+        h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Questions scanned'), h('h2', {}, String(data.totalQuestions || 0)))
+      );
+      const list = h('div', { class: 'stack' });
+      for (const item of items) {
+        const details = h('p', { class: 'small muted' });
+        details.textContent = (item.questions || []).map(q => '#' + q.id + (q.topic ? ' · ' + q.topic : '') + ' · ' + (q.sourceType || 'unknown')).join(' | ');
+        list.append(h('div', { class: 'card stack', style: 'gap:.35rem' },
+          h('div', { class: 'row between', style: 'flex-wrap:wrap' },
+            h('b', {}, (item.examId || 'Exam') + ' · ' + (item.subject || 'Subject')),
+            h('span', { class: 'badge warn' }, String(item.count || 0) + ' copies')
+          ),
+          h('p', { style: 'white-space:pre-wrap;overflow-wrap:anywhere' }, item.text || ''),
+          details
+        ));
+      }
+      const header = h('div', { class: 'row between', style: 'flex-wrap:wrap' },
+        h('span', { class: 'small muted' }, String(data.totalQuestions || 0) + ' questions scanned · exact text matches within the same exam and subject'),
+        h('button', { class: 'btn sm', onclick: loadDuplicateQuestions }, 'Rescan')
+      );
+      duplicateQuestionsPanel.replaceChildren(header, summary);
+      if (items.length) duplicateQuestionsPanel.append(list);
+      else duplicateQuestionsPanel.append(h('p', { class: 'info' }, 'No exact duplicate questions found.'));
+      if (data.truncated) duplicateQuestionsPanel.append(h('p', { class: 'small muted' }, 'Showing first 100 duplicate groups.'));
+      duplicateQuestionsPanel.append(h('p', { class: 'small muted' }, data.note || 'Read-only audit. Nothing is automatically deleted.'));
+    } catch (error) {
+      duplicateQuestionsPanel.replaceChildren(errBox(error, loadDuplicateQuestions));
+    }
   }
   loadDuplicateQuestions();
   const systemHealthPanel = h('div', { class: 'stack' });
