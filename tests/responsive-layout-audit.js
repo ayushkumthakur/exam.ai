@@ -126,9 +126,9 @@ assert.match(homeProgressCss, /@media\s*\(max-width:\s*820px\)/);
 console.log('PASS student home progress snapshot uses existing progress API and responsive layout.');
 
 const mobileHome = read('public/mobile-home-compact.css');
-assert.match(html, /mobile-home-compact\\.css\\?v=\\d+/);
-assert.match(mobileHome, /\.dashboard-hero \\{[\\s\\S]*?min-height:\\s*0 !important/);
-assert.match(mobileHome, /\.dash-goal \\{[\\s\\S]*?margin:\\s*0 !important/);
-assert.match(mobileHome, /grid-template-columns:\\s*minmax\\(0, 1fr\\)/);
-assert.match(mobileHome, /env\\(safe-area-inset-bottom\\)/);
+assert.match(html, /mobile-home-compact\.css\?v=\d+/);
+assert.match(mobileHome, /\.dashboard-hero \{[\s\S]*?min-height:\s*0 !important/);
+assert.match(mobileHome, /\.dash-goal \{[\s\S]*?margin:\s*0 !important/);
+assert.match(mobileHome, /grid-template-columns:\s*minmax\(0, 1fr\)/);
+assert.match(mobileHome, /env\(safe-area-inset-bottom\)/);
 console.log('PASS screenshot-led mobile home compact layout and bottom navigation clearance audit.');
