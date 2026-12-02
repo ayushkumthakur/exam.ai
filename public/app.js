@@ -755,9 +755,10 @@ function runSession(questions, { mode = 'practice', onFinish, title, examId } = 
 function feedback(r, qn, options) {
   const wrap = h('div', {});
   wrap.append(h('div', { class: 'sol ' + (r.correct ? 'good' : 'badc') }, h('h4', {}, r.correct ? 'Correct ✓' : 'Not quite ✗'), h('div', {}, h('b', {}, 'Correct Answer: '), `${'ABCDEF'[r.correct_index]} — ${options[r.correct_index]}`)));
-  if (!r.correct && r.mistake) wrap.append(h('div', { class: 'sol badc' }, h('h4', {}, 'Mistake analysis'), h('p', {}, h('b', {}, 'Your Answer: '), r.mistake.your_answer), h('p', {}, h('b', {}, 'Correct Answer: '), r.mistake.correct_answer), h('p', {}, h('b', {}, 'Where You Went Wrong: '), r.mistake.where_wrong), h('p', {}, h('b', {}, 'Correct Concept: '), r.mistake.correct_concept), h('p', {}, h('b', {}, 'How to Avoid This Mistake: '), r.mistake.how_to_avoid)));
-  else { wrap.append(h('div', { class: 'sol' }, h('h4', {}, 'Why?'), h('p', {}, r.explanation))); if (r.concept) wrap.append(h('div', { class: 'sol' }, h('h4', {}, 'Concept'), h('p', {}, r.concept))); }
-  if (r.tip && r.correct) wrap.append(h('div', { class: 'sol' }, h('h4', {}, 'Exam Tip'), h('p', {}, r.tip)));
+  if (!r.correct && r.mistake) wrap.append(h('div', { class: 'sol badc' }, h('h4', {}, 'Mistake analysis'), h('p', {}, h('b', {}, 'Your Answer: '), r.mistake.your_answer), h('p', {}, h('b', {}, 'Correct Answer: '), r.mistake.correct_answer), h('p', {}, h('b', {}, 'Where You Went Wrong: '), r.mistake.where_wrong)));
+  if (r.explanation) wrap.append(h('div', { class: 'sol' }, h('h4', {}, r.correct ? 'Why this is correct' : 'Why the correct answer is right'), h('p', {}, r.explanation)));
+  if (r.concept || (!r.correct && r.mistake?.correct_concept)) wrap.append(h('div', { class: 'sol' }, h('h4', {}, 'Concept to remember'), h('p', {}, r.concept || r.mistake.correct_concept)));
+  if (r.tip || (!r.correct && r.mistake?.how_to_avoid)) wrap.append(h('div', { class: 'sol' }, h('h4', {}, 'Exam tip'), h('p', {}, r.tip || r.mistake.how_to_avoid)));
   return wrap;
 }
 function bookmarkBtn(kind, ref, title, body) {
@@ -1292,7 +1293,10 @@ async function pgResult(parts) {
         !ok ? h('button', { class: 'btn sm accent', onclick: () => go('#/tutor' + q({ ask: 'Explain this question step by step for ' + test.title + '. Question: ' + qn.text + '\nOptions: ' + qn.options.map((option, index) => 'ABCDEF'[index] + '. ' + option).join(' | ') + ' ' + (ch === undefined ? 'I skipped it. ' : 'My answer: ' + qn.options[ch] + '. ') + 'Correct answer: ' + qn.options[qn.answer] + '. Explain the concept and one common trap.' })) }, 'Ask AI to explain') : null);
       return h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('span', { class: 'row' }, h('b', {}, 'Q' + (i + 1)), srcBadge(qn), h('span', { class: 'badge' }, qn.topic)), h('span', { class: 'badge ' + (ch === undefined ? '' : ok ? 'ok' : 'bad') }, ch === undefined ? 'Skipped' : ok ? 'Correct' : 'Wrong')), h('div', { class: 'q-text' }, qn.text),
         h('div', {}, qn.options.map((o, k) => h('div', { class: 'opt ' + (k === qn.answer ? 'right' : k === ch ? 'wrong' : '') }, h('span', { class: 'k' }, 'ABCDEF'[k]), h('span', {}, o)))),
-        ok ? h('div', { class: 'sol' }, h('h4', {}, 'Why?'), h('p', {}, qn.explanation)) : h('div', { class: 'sol badc' }, h('h4', {}, 'Mistake analysis'), ch !== undefined ? h('p', {}, h('b', {}, 'Your Answer: '), qn.options[ch]) : null, h('p', {}, h('b', {}, 'Correct Answer: '), qn.options[qn.answer]), h('p', {}, h('b', {}, ch === undefined ? 'Why this is correct: ' : 'Where You Went Wrong: '), qn.explanation), qn.concept ? h('p', {}, h('b', {}, 'Correct Concept: '), qn.concept) : null, qn.tip ? h('p', {}, h('b', {}, 'How to Avoid This Mistake: '), qn.tip) : null),
+        !ok ? h('div', { class: 'sol badc' }, h('h4', {}, 'Mistake analysis'), ch !== undefined ? h('p', {}, h('b', {}, 'Your Answer: '), qn.options[ch]) : h('p', {}, 'You skipped this question.'), h('p', {}, h('b', {}, 'Correct Answer: '), qn.options[qn.answer])) : null,
+        qn.explanation ? h('div', { class: 'sol' }, h('h4', {}, 'Why this is correct'), h('p', {}, qn.explanation)) : null,
+        qn.concept ? h('div', { class: 'sol' }, h('h4', {}, 'Concept to remember'), h('p', {}, qn.concept)) : null,
+        qn.tip ? h('div', { class: 'sol' }, h('h4', {}, 'Exam tip'), h('p', {}, qn.tip)) : null,
         reviewActions); }));
 }
 
