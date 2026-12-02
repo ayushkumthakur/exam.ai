@@ -1137,7 +1137,9 @@ route('POST', '/api/ai/generate', ONB, (c) => guarded(c.user, 'gen', async () =>
   if (mistakes.length) focus += (focus ? '; ' : '') + 'recent mistakes were like: ' + mistakes.join(' | ');
   const r = await ai.generateQuestions({ examName: exam.name, subject, topic, difficulty, count, weakNote: focus, level: c.user.level });
   if (!r.ok) throw new HttpError(502, r.error === 'AI_INVALID' ? 'The AI response was not valid. Please try again.' : ai.friendlyError(r.error), { retry: true, code: r.error });
-  return { questions: storeAiQuestions(c.user, exam, r.questions).map(pubQ), dropped_invalid: r.dropped, label: 'AI Generated Practice' };
+  const stored = storeAiQuestions(c.user, exam, r.questions).filter(isExamFitApproved);
+  if (!stored.length) throw new HttpError(502, 'No question passed the independent exam-fit and answer-key review. Please retry; unreviewed questions were held back.');
+  return { questions: stored.map(pubQ), dropped_invalid: r.dropped + Math.max(0, r.questions.length - stored.length), label: 'AI Generated Practice · independently reviewed' };
 }));
 route('POST', '/api/ai/notes', ONB, (c) => guarded(c.user, 'notes', async () => {
   const exam = loadExam(c.user.exam_id), { kind, subject, topic } = c.body;
