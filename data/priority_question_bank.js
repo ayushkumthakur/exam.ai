@@ -664,6 +664,17 @@ function buildPriorityQuestionBank(exams, topics) {
   addForExam("SSC_CHSL","English","Grammar",englishQuestions("SSC_CHSL","English",120,23000,"ssc"));
   const chslFacts = Object.values(FACTS).flatMap((facts,di) => statementQuestions("SSC_CHSL","General Awareness",di === 5 ? "Science" : "Static GK",facts,24,24000+di*100)).slice(0,120);
   addForExam("SSC_CHSL","General Awareness","Static GK",chslFacts.map(q => ({...q,topic:q.topic==="Science"?"Science":"Static GK"})));
+  // SSC CHSL Tier-I expansion: add a second, distinct batch at 10+2 exam level.
+  // Keep English and Quant separate from railway banks; GA topics follow CHSL syllabus.
+  addForExam("SSC_CHSL","Quantitative Aptitude","Percentage",quantitativeQuestions("SSC_CHSL","Quantitative Aptitude",120,41000));
+  addForExam("SSC_CHSL","Reasoning","Series",reasoningQuestions("SSC_CHSL","Reasoning",120,42000));
+  addForExam("SSC_CHSL","English","Grammar",englishQuestions("SSC_CHSL","English",120,43000,"ssc"));
+  addForExam("SSC_CHSL","General Awareness","Static GK",statementQuestions("SSC_CHSL","General Awareness","Static GK",FACTS.GeneralAwareness,25,44000));
+  addForExam("SSC_CHSL","General Awareness","Indian History",statementQuestions("SSC_CHSL","General Awareness","Indian History",FACTS.History,25,44100));
+  addForExam("SSC_CHSL","General Awareness","Indian Geography",statementQuestions("SSC_CHSL","General Awareness","Indian Geography",FACTS.Geography,25,44200));
+  addForExam("SSC_CHSL","General Awareness","Indian Polity",statementQuestions("SSC_CHSL","General Awareness","Indian Polity",FACTS.Polity,25,44300));
+  addForExam("SSC_CHSL","General Awareness","Indian Economy",statementQuestions("SSC_CHSL","General Awareness","Indian Economy",FACTS.Economics,25,44400));
+  addForExam("SSC_CHSL","General Awareness","Science",statementQuestions("SSC_CHSL","General Awareness","Science",FACTS.RailwayPhysics,25,44500));
   // RRB NTPC CBT-1: original exam-level MCQs across all three sections.
   // Shared Reasoning and General Awareness items are also eligible for CHSL Practice.
   // Railway Mathematics stays mapped to NTPC only; no English section exists in CBT-1.
