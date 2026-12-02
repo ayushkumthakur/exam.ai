@@ -664,6 +664,17 @@ function buildPriorityQuestionBank(exams, topics) {
   addForExam("SSC_CHSL","English","Grammar",englishQuestions("SSC_CHSL","English",120,23000,"ssc"));
   const chslFacts = Object.values(FACTS).flatMap((facts,di) => statementQuestions("SSC_CHSL","General Awareness",di === 5 ? "Science" : "Static GK",facts,24,24000+di*100)).slice(0,120);
   addForExam("SSC_CHSL","General Awareness","Static GK",chslFacts.map(q => ({...q,topic:q.topic==="Science"?"Science":"Static GK"})));
+  // RRB NTPC CBT-1: original exam-level MCQs across all three sections.
+  // Shared Reasoning and General Awareness items are also eligible for CHSL Practice.
+  // Railway Mathematics stays mapped to NTPC only; no English section exists in CBT-1.
+  addForExam("RRB_NTPC","Mathematics","Percentage",quantitativeQuestions("RRB_NTPC","Mathematics",120,37000));
+  addForExam("RRB_NTPC","Reasoning","Series",reasoningQuestions("RRB_NTPC","Reasoning",120,38000));
+  addForExam("RRB_NTPC","General Awareness","Static GK",statementQuestions("RRB_NTPC","General Awareness","Static GK",FACTS.GeneralAwareness,25,39000));
+  addForExam("RRB_NTPC","General Awareness","Indian History",statementQuestions("RRB_NTPC","General Awareness","Indian History",FACTS.History,25,39100));
+  addForExam("RRB_NTPC","General Awareness","Indian Geography",statementQuestions("RRB_NTPC","General Awareness","Indian Geography",FACTS.Geography,25,39200));
+  addForExam("RRB_NTPC","General Awareness","Indian Polity",statementQuestions("RRB_NTPC","General Awareness","Indian Polity",FACTS.Polity,25,39300));
+  addForExam("RRB_NTPC","General Awareness","Indian Economy",statementQuestions("RRB_NTPC","General Awareness","Indian Economy",FACTS.Economics,25,39400));
+  addForExam("RRB_NTPC","General Awareness","Science",statementQuestions("RRB_NTPC","General Awareness","Science",FACTS.RailwayPhysics,25,39500));
   // RBI Grade B Phase-I: broad static/economy/financial awareness plus aptitude.
   const rbiFacts = Object.values(FACTS).concat([BANKING_FACTS]);
   const rbiGA = rbiFacts.flatMap((facts,di) => statementQuestions("RBI_B","General Awareness",di === 5 ? "Science" : "Static GK",facts,35,9000+di*100)).slice(0,240);
