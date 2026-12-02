@@ -1450,6 +1450,30 @@ route('GET', '/api/admin/users', ADM, (c) => {
     .map(u => ({ ...u, status: u.role === 'disabled' ? 'Account disabled' : (u.last_active_at && now() - u.last_active_at <= 5 * 60000) ? 'Active now' : 'Inactive' }));
   return { users, limit, offset, query, total: db.prepare(`SELECT COUNT(*) c FROM users u ${where}`).get(...params).c };
 });
+route('GET', '/api/admin/users/:id/activity', ADM, (c) => {
+  const id = Number.parseInt(c.params.id, 10);
+  if (!Number.isSafeInteger(id) || id < 1) throw bad('Invalid student account.');
+  const student = db.prepare('SELECT id,name,email,role,exam_id,created_at,last_login,last_active_at FROM users WHERE id=?').get(id);
+  if (!student) throw new HttpError(404, 'Student account not found.');
+  const events = [];
+  if (student.created_at) events.push({ type: 'account_created', label: 'Account created', detail: 'Student account registered', at: student.created_at });
+  if (student.last_login) events.push({ type: 'login', label: 'Last login', detail: 'Most recent successful sign-in', at: student.last_login });
+  if (student.last_active_at) events.push({ type: 'activity', label: 'Last activity', detail: 'Most recent authenticated activity recorded by the app', at: student.last_active_at });
+  const answers = db.prepare(`SELECT exam_id,subject,topic,correct,mode,created_at FROM answers
+    WHERE user_id=? ORDER BY created_at DESC LIMIT 20`).all(id);
+  for (const answer of answers) events.push({
+    type: 'answer', label: answer.correct ? 'Question answered correctly' : 'Question answered incorrectly',
+    detail: [answer.exam_id, answer.subject, answer.topic, answer.mode].filter(Boolean).join(' · '), at: answer.created_at
+  });
+  const tests = db.prepare(`SELECT exam_id,kind,title,submitted_at FROM tests
+    WHERE user_id=? AND submitted_at IS NOT NULL ORDER BY submitted_at DESC LIMIT 20`).all(id);
+  for (const test of tests) events.push({
+    type: 'test_submitted', label: 'Test submitted',
+    detail: [test.title || test.kind || 'Test', test.exam_id].filter(Boolean).join(' · '), at: test.submitted_at
+  });
+  events.sort((a, b) => b.at - a.at);
+  return { student, events: events.slice(0, 30), generatedAt: now() };
+});
 route('POST', '/api/admin/users/:id/delete', ADM, async (c) => {
   const id = Number.parseInt(c.params.id, 10);
   if (!Number.isSafeInteger(id) || id < 1) throw bad('Invalid student account.');
