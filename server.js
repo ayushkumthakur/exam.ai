@@ -6,6 +6,7 @@ const crypto = require('crypto');
 const zlib = require('zlib');
 const db = require('./db');
 const { normalizeQuestionStem, findDuplicateQuestionGroups } = require('./question-normalizer');
+const { buildWeaknessReport } = require('./weakness-finder');
 const { TOPICS, syllabusFor, NOTES } = require('./data/catalog');
 const ai = require('./ai');
 const { xmlField, feedEntries, feedLink, feedDate, feedSummary, isEnglishText } = require('./current-affairs-feed');
@@ -1029,6 +1030,7 @@ route('GET', '/api/progress', ONB, (c) => {
   if (rec) lines.push(rec);
   if (!lines.length) lines.push('No activity yet this week. Solve a few questions to get your first analysis.');
   return { week: { questions: thisW.n, accuracy: a1, minutes: Math.round(thisW.ms / 60000) }, prev_week: { questions: prevW.n, accuracy: a0 }, analyst: lines,
+    weakness_finder: buildWeaknessReport(db.prepare('SELECT subject,topic,attempted,correct,wrong_streak FROM topic_stats WHERE user_id=? AND exam_id=? AND attempted>=3').all(u.id, exam.id)),
     strongest: topics.slice(0, 3), weakest: topics.slice(-3).reverse(), by_subject: subj, last7: days, streak: streak(u.id),
     tests: db.prepare("SELECT id,title,result,submitted_at FROM tests WHERE user_id=? AND exam_id=? AND status='submitted' ORDER BY id DESC LIMIT 10").all(u.id, exam.id).map(r => { const x = J(r.result); return { id: r.id, title: r.title, score: x.score, max: x.max, accuracy: x.accuracy, at: r.submitted_at }; }).reverse() };
 });
