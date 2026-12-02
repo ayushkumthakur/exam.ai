@@ -522,6 +522,19 @@ async function pgProfile() {
   } }, h('div', {}, h('label', {}, 'New password'), newPassword), h('div', {}, h('label', {}, 'Confirm new password'), confirmPassword), passwordMsg, changePassword);
   const passwordSection = h('div', { class: 'card stack' }, h('h3', {}, 'Account security'),
     h('p', { class: 'muted small' }, 'Still signed in on this device? You can set a new password without remembering the old one. Use at least 8 characters (up to 128). This device remains signed in, while other device sessions are signed out.'), passwordForm);
+  const feedbackCategory = h('select', {}, [['bug','Report a problem'],['content','Question/content issue'],['suggestion','Suggest an improvement'],['other','Other']].map(([v,l]) => h('option', { value: v }, l)));
+  const feedbackMessage = h('textarea', { rows: 4, maxlength: 2000, placeholder: 'Tell us what happened or what would make the app better…', 'aria-label': 'Feedback message' });
+  const feedbackStatus = h('div');
+  const sendFeedback = h('button', { class: 'btn primary', style: 'align-self:flex-start', onclick: async () => {
+    sendFeedback.disabled = true; sendFeedback.textContent = 'Sending…';
+    try { await post('/api/feedback', { category: feedbackCategory.value, message: feedbackMessage.value });
+      feedbackMessage.value = ''; feedbackStatus.replaceChildren(h('div', { class: 'info', role: 'status' }, 'Thanks — your feedback has been sent to the admin team.'));
+    } catch (e) { feedbackStatus.replaceChildren(errBox(e)); }
+    finally { sendFeedback.disabled = false; sendFeedback.textContent = 'Send feedback'; }
+  } }, 'Send feedback');
+  const feedbackSection = h('div', { class: 'card stack' }, h('h3', {}, 'Feedback & support'),
+    h('p', { class: 'small muted' }, 'Report a bug, incorrect question, content issue or suggest an improvement. Your name and account email will be included so the admin team can follow up.'),
+    feedbackCategory, feedbackMessage, feedbackStatus, sendFeedback);
   const wipe = h('input', { type: 'checkbox', style: 'width:20px;min-height:20px' });
   const adminMsg = h('div');
   const adminSection = u.role === 'admin' ? null : (() => {
@@ -542,7 +555,8 @@ async function pgProfile() {
     passwordSection,
     h('div', { class: 'card stack' }, h('h3', {}, 'Reset preferences'), h('p', { class: 'muted small' }, 'Sends you back through setup. Your history stays unless you tick the box.'), h('label', { class: 'row', style: 'font-weight:500' }, wipe, 'Also permanently delete my history (answers, mistakes, tests, bookmarks, AI chats)'),
       h('button', { class: 'btn', style: 'align-self:flex-start', onclick: async () => { if (!confirm(wipe.checked ? 'This permanently deletes your history. Continue?' : 'Reset your preferences?')) return; try { await post('/api/me/reset', { confirm: true, wipe_history: wipe.checked }); S.user = (await get('/api/me')).user; route(); } catch (e) { toast(e.message); } } }, 'Reset preferences')),
-    adminSection,
+    feedbackSection,
+     adminSection,
     h('button', { class: 'btn', style: 'align-self:flex-start', onclick: async () => { await post('/api/auth/logout'); S.user = null; location.hash = '#/'; route(); } }, 'Log out'),
     h('p', { class: 'small muted' },
       h('a', { href: '/terms.html', target: '_blank', rel: 'noopener' }, 'Terms of Service'), ' · ',
@@ -617,6 +631,48 @@ async function pgAdmin() {
   loadAiHealth();
   const healthTimer = setInterval(loadAiHealth, 30000);
   onLeave(() => clearInterval(healthTimer));
+  const systemHealthPanel = h('div', { class: 'stack' });
+  async function loadSystemHealth() {
+    systemHealthPanel.replaceChildren(h('p', { class: 'muted' }, 'Checking server and database…'));
+    try {
+      const d = await get('/api/admin/system-health'), dbh = d.database || {}, mem = d.memory || {};
+      const bytes = n => n == null ? '—' : n < 1024*1024 ? Math.round(n/1024) + ' KB' : (n/1024/1024).toFixed(1) + ' MB';
+      const metric = (label, value, note) => h('div', { class: 'card stack', style: 'gap:.2rem;min-width:0' }, h('span', { class: 'small muted' }, label), h('b', {}, String(value)), note ? h('span', { class: 'small muted' }, note) : null);
+      systemHealthPanel.replaceChildren(
+        h('div', { class: 'row between', style: 'flex-wrap:wrap' }, h('span', { class: 'small muted' }, 'Live server + SQLite checks · refresh anytime'), h('button', { class: 'btn sm', onclick: loadSystemHealth }, 'Refresh')),
+        h('div', { class: 'grid g3' },
+          metric('Application server', d.server?.status === 'online' ? 'Online' : 'Unknown', 'Node ' + (d.server?.nodeVersion || '—')),
+          metric('Database', dbh.status || 'Unknown', 'SQLite integrity: ' + (dbh.integrity || '—')),
+          metric('Database size', bytes(dbh.sizeBytes), 'Persistent app.db file'),
+          metric('Uptime', Math.floor((d.server?.uptimeSeconds || 0)/60) + ' min', 'Since current process start'),
+          metric('Memory in use', bytes(mem.rssBytes), 'Process resident memory'),
+          metric('Heap used', bytes(mem.heapUsedBytes), 'Of ' + bytes(mem.heapTotalBytes) + ' allocated')),
+        h('p', { class: 'small muted' }, d.note || 'AI provider and backup status are displayed in their own panels.'));
+    } catch (e) { systemHealthPanel.replaceChildren(errBox(e, loadSystemHealth)); }
+  }
+  loadSystemHealth();
+  const systemHealthTimer = setInterval(loadSystemHealth, 60000);
+  onLeave(() => clearInterval(systemHealthTimer));
+  const feedbackPanel = h('div', { class: 'stack' });
+  async function loadStudentFeedback() {
+    feedbackPanel.replaceChildren(h('p', { class: 'muted' }, 'Loading student feedback…'));
+    try {
+      const d = await get('/api/admin/student-feedback'), items = d.items || [];
+      feedbackPanel.replaceChildren(
+        h('div', { class: 'row between', style: 'flex-wrap:wrap' }, h('span', { class: 'small muted' }, 'Latest 100 student submissions'), h('button', { class: 'btn sm', onclick: loadStudentFeedback }, 'Refresh')),
+        items.length ? h('div', { class: 'stack' }, items.map(item => {
+          const status = h('select', { value: item.status || 'open', 'aria-label': 'Feedback status', onchange: async e => {
+            try { await put('/api/admin/student-feedback/' + item.id, { status: e.target.value }); toast('Feedback status updated'); }
+            catch (err) { e.target.value = item.status || 'open'; toast(err.message); }
+          } }, [['open','Open'],['in_review','In review'],['resolved','Resolved']].map(([v,l]) => h('option', { value: v }, l)));
+          return h('div', { class: 'card stack', style: 'gap:.45rem' },
+            h('div', { class: 'row between', style: 'flex-wrap:wrap' }, h('b', {}, item.category === 'bug' ? 'Bug report' : item.category === 'content' ? 'Content issue' : item.category === 'suggestion' ? 'Suggestion' : 'Other feedback'), status),
+            h('p', { class: 'small muted' }, item.name + ' · ' + item.email + ' · ' + new Date(item.createdAt).toLocaleString()),
+            h('p', { style: 'white-space:pre-wrap;overflow-wrap:anywhere' }, item.message));
+        })) : h('p', { class: 'muted' }, 'No student feedback received yet.'));
+    } catch (e) { feedbackPanel.replaceChildren(errBox(e, loadStudentFeedback)); }
+  }
+  loadStudentFeedback();
   const studentsPanel = h('div', { class: 'stack' });
   async function loadStudents() {
     studentsPanel.replaceChildren(h('p', { class: 'muted' }, 'Loading student accounts…'));
@@ -918,7 +974,9 @@ async function pgAdmin() {
   return h('div', { class: 'stack' }, h('h1', {}, 'Admin'),
     h('div', { class: 'card stack' }, h('h2', {}, 'Student directory'), h('p', { class: 'small muted' }, 'Admin-only list of registered names, Gmail addresses, selected exam, join date and recent login status. Passwords and authentication tokens are never shown.'), studentSearch, studentsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Student engagement & performance'), engagementPanel),
-    h('div', { class: 'card stack' }, h('h2', {}, 'Database backups'), h('p', { class: 'small muted' }, 'Admin-only SQLite snapshots. Create & download makes and verifies a fresh snapshot, then downloads an off-site copy to this device. Store downloaded files securely. Restore drills must use a separate test database—not the live database.'), backupsPanel),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Student feedback inbox'), feedbackPanel),
+     h('div', { class: 'card stack' }, h('h2', {}, 'Site health monitor'), systemHealthPanel),
+     h('div', { class: 'card stack' }, h('h2', {}, 'Database backups'), h('p', { class: 'small muted' }, 'Admin-only SQLite snapshots. Create & download makes and verifies a fresh snapshot, then downloads an off-site copy to this device. Store downloaded files securely. Restore drills must use a separate test database—not the live database.'), backupsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'AI usage & health'), h('p', { class: 'small muted' }, 'Live in-memory usage counters, API/quota errors and key-rotation events. Counters reset when the server restarts.'), health),
     h('div', { class: 'card stack' }, h('h2', {}, 'Current-affairs feed health'), h('p', { class: 'small muted' }, 'Inspect feed failures and manually sync official sources. This is independent of the quota-dependent AI digest.'), caFeedPanel),
     h('div', { class: 'card' }, h('p', {}, `${st.users} users · ${st.exams} exams · ${st.open_reports} open report(s)`), h('p', { class: 'small muted' }, 'Questions: ' + st.questions.map(x => `${x.source_type} ${x.c}`).join(' · '))), out,

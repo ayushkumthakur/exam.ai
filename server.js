@@ -1175,8 +1175,40 @@ route('POST', '/api/ai/feedback', ONB, (c) => {
   db.prepare('INSERT INTO ai_feedback (user_id,conversation_id,kind,note,created_at) VALUES (?,?,?,?,?)').run(c.user.id, +c.body.conversation_id || null, kind, String(c.body.note || '').slice(0, 1000), now());
   return { ok: true };
 });
+route('POST', '/api/feedback', ONB, (c) => {
+  const category = String(c.body.category || '').trim(), message = String(c.body.message || '').trim();
+  if (!['bug', 'content', 'suggestion', 'other'].includes(category)) throw bad('Choose a feedback category.');
+  if (message.length < 10 || message.length > 2000) throw bad('Feedback must be between 10 and 2,000 characters.');
+  db.prepare("INSERT INTO ai_feedback (user_id,conversation_id,kind,note,created_at) VALUES (?,NULL,'app_feedback',?,?)")
+    .run(c.user.id, JSON.stringify({ category, message }), now());
+  return { ok: true };
+});
 
 // ---------- admin ----------
+route('GET', '/api/admin/system-health', ADM, () => {
+  const dbPath = path.join(process.env.DATA_DIR || path.join(__dirname, 'storage'), 'app.db');
+  let database = { status: 'error', integrity: 'not checked', sizeBytes: null };
+  try {
+    const check = db.prepare('PRAGMA quick_check').get(), integrity = String(check?.quick_check || 'unknown');
+    database = { status: integrity === 'ok' ? 'healthy' : 'warning', integrity, sizeBytes: fs.statSync(dbPath).size };
+  } catch (error) { database = { status: 'error', integrity: String(error.message || 'Database check failed').slice(0, 180), sizeBytes: null }; }
+  return { generatedAt: now(), server: { status: 'online', uptimeSeconds: Math.floor(process.uptime()), nodeVersion: process.version },
+    database, memory: { rssBytes: process.memoryUsage().rss, heapUsedBytes: process.memoryUsage().heapUsed, heapTotalBytes: process.memoryUsage().heapTotal },
+    note: 'Live process and SQLite checks. AI provider and backup health are shown in their dedicated admin panels.' };
+});
+route('GET', '/api/admin/student-feedback', ADM, () => ({
+  items: db.prepare("SELECT f.id,f.user_id,f.note,f.status,f.created_at,u.name,u.email FROM ai_feedback f JOIN users u ON u.id=f.user_id WHERE f.kind='app_feedback' ORDER BY f.created_at DESC LIMIT 100")
+    .all().map(row => { let details = {}; try { details = JSON.parse(row.note || '{}'); } catch {}
+      return { id: row.id, userId: row.user_id, name: row.name || 'Name not added', email: row.email,
+        category: details.category || 'other', message: details.message || '', status: row.status, createdAt: row.created_at }; })
+}));
+route('PUT', '/api/admin/student-feedback/:id', ADM, (c) => {
+  const status = String(c.body.status || '');
+  if (!['open', 'in_review', 'resolved'].includes(status)) throw bad('Invalid feedback status.');
+  const result = db.prepare("UPDATE ai_feedback SET status=? WHERE id=? AND kind='app_feedback'").run(status, +c.params.id);
+  if (!result.changes) throw new HttpError(404, 'Feedback item not found.');
+  return { ok: true, status };
+});
 route('GET', '/api/admin/ai-health', ADM, () => ({
   ...aiMetrics.snapshot(),
   integration: {
