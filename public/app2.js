@@ -1078,18 +1078,16 @@ async function pgAdmin() {
   }
   loadBackups();
   return h('div', { class: 'stack' }, h('h1', {}, 'Admin'),
+    h('h2', {}, 'Main'),
     h('div', { class: 'card stack' }, h('h2', {}, 'Student directory'), h('p', { class: 'small muted' }, 'Admin-only list of registered names, Gmail addresses, selected exam, join date and recent login status. Passwords and authentication tokens are never shown.'), studentSearch, studentsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Student engagement & performance'), engagementPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Student feedback inbox'), feedbackPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Question quality & bank coverage'), h('p', { class: 'small muted' }, 'See exam-wise topic counts, review backlog and question issues. All checks are read-only; nothing is automatically changed.'), questionQualityPanel),
-     h('div', { class: 'card stack' }, h('h2', {}, 'Site health monitor'), systemHealthPanel),
-     h('div', { class: 'card stack' }, h('h2', {}, 'Database backups'), h('p', { class: 'small muted' }, 'Admin-only SQLite snapshots. Create & download makes and verifies a fresh snapshot, then downloads an off-site copy to this device. Store downloaded files securely. Restore drills must use a separate test database—not the live database.'), backupsPanel),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Database backups'), h('p', { class: 'small muted' }, 'Admin-only SQLite snapshots. Create & download makes and verifies a fresh snapshot, then downloads an off-site copy to this device. Store downloaded files securely. Restore drills must use a separate test database—not the live database.'), backupsPanel),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Reported AI answers'), reports),
+    h('h2', {}, 'Advanced'),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Site health monitor'), systemHealthPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'AI usage & health'), h('p', { class: 'small muted' }, 'Live in-memory usage counters, API/quota errors and key-rotation events. Counters reset when the server restarts.'), health),
     h('div', { class: 'card stack' }, h('h2', {}, 'Current-affairs feed health'), h('p', { class: 'small muted' }, 'Inspect feed failures and manually sync official sources. This is independent of the quota-dependent AI digest.'), caFeedPanel),
-    h('div', { class: 'card' }, h('p', {}, `${st.users} users · ${st.exams} exams · ${st.open_reports} open report(s)`), h('p', { class: 'small muted' }, 'Questions: ' + st.questions.map(x => `${x.source_type} ${x.c}`).join(' · '))), out,
-    h('div', { class: 'card stack' }, h('h2', {}, 'Verified PYQ quality control'), h('p', { class: 'small muted' }, 'Use this audit to find missing provenance and coverage gaps before publishing PYQ material.'), pyqAuditPanel),
-    h('div', { class: 'card stack' }, h('h3', {}, 'Add questions / PYQ papers'), h('p', { class: 'small muted' }, pyqNote), qa, h('button', { class: 'btn primary', style: 'align-self:flex-start', onclick: run('/api/admin/questions', qa) }, 'Add questions')),
-    h('div', { class: 'card stack' }, h('h3', {}, 'Add or update an exam'), h('p', { class: 'small muted' }, 'Syllabus defaults to the standard topic list for each subject. Set verified:true only after checking the official notification.'), ea, h('button', { class: 'btn primary', style: 'align-self:flex-start', onclick: run('/api/admin/exams', ea) }, 'Save exam')),
-    h('div', { class: 'card stack' }, h('h3', {}, 'Add a current-affairs item'), ct, cs, h('div', { class: 'grid g3' }, cc, cd, csrc), h('button', { class: 'btn primary', style: 'align-self:flex-start', onclick: async () => { try { await post('/api/admin/ca', { title: ct.value, summary: cs.value, category: cc.value, event_date: cd.value || null, source: csrc.value || null, exams: 'ALL' }); toast('Added'); ct.value = cs.value = ''; } catch (e) { toast(e.message); } } }, 'Publish')),
-    h('div', { class: 'card' }, h('h3', {}, 'Reported AI answers'), reports));
+    h('div', { class: 'card stack' }, h('h2', {}, 'Verified PYQ quality control'), h('p', { class: 'small muted' }, 'Use this audit to find missing provenance and coverage gaps before publishing PYQ material.'), pyqAuditPanel));
 }
