@@ -59,6 +59,10 @@ function examFitConcept(concept, examFitReviewed) {
     : value;
 }
 
+function isQuestionInTestExam(record, examId) {
+  return !!record && !!String(examId || '').trim() && record.exam_id === examId;
+}
+
 function isExamFitApproved(record) {
   if (!record || !String(record.exam_id || '').trim()) return false;
   const rule = EXAM_FIT_HARD_EXCLUSIONS[record.exam_id];
@@ -76,5 +80,6 @@ module.exports = {
   EXAM_FIT_HARD_EXCLUSIONS,
   examFitSql,
   examFitConcept,
-  isExamFitApproved
+  isExamFitApproved,
+  isQuestionInTestExam
 };
