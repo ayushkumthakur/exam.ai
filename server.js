@@ -880,6 +880,30 @@ route('GET', '/api/tests/:id', ONB, (c) => {
   const t = db.prepare('SELECT * FROM tests WHERE id=? AND user_id=?').get(+c.params.id, c.user.id);
   if (!t) throw new HttpError(404, 'Test not found.'); return { test: testView(t, c.user) };
 });
+route('POST', '/api/tests/:id/answer', ONB, (c) => {
+  const t = db.prepare('SELECT * FROM tests WHERE id=? AND user_id=?').get(+c.params.id, c.user.id);
+  if (!t) throw new HttpError(404, 'Test not found.');
+  if (t.status !== 'active') throw bad('This test has already been submitted.');
+  const blueprint = J(t.blueprint) || {};
+  if (blueprint.mode !== 'practice') throw new HttpError(403, 'Instant feedback is available only in Practice Mode.');
+  const questionId = Number(c.body.question_id);
+  if (!J(t.question_ids).some(id => Number(id) === questionId)) throw new HttpError(404, 'Question not found in this test.');
+  const q = db.prepare('SELECT * FROM questions WHERE id=? AND exam_id=?').get(questionId, t.exam_id);
+  if (!q) throw new HttpError(404, 'Question not found.');
+  const options = J(q.options) || [];
+  const choice = c.body.choice;
+  if (!Number.isInteger(choice) || choice < 0 || choice >= options.length) throw bad('Please select a valid option.');
+  const correct = choice === Number(q.answer);
+  const result = { correct, correct_index: Number(q.answer), explanation: q.explanation, concept: q.concept, tip: q.tip };
+  if (!correct) result.mistake = {
+    your_answer: options[choice],
+    correct_answer: options[q.answer],
+    where_wrong: `You chose “${options[choice]}”. The correct option is “${options[q.answer]}”. ${q.explanation || ''}`,
+    correct_concept: q.concept || q.explanation,
+    how_to_avoid: q.tip || 'Read the question carefully and eliminate options before answering.'
+  };
+  return result;
+});
 route('PUT', '/api/tests/:id/save', ONB, (c) => {
   const t = db.prepare('SELECT * FROM tests WHERE id=? AND user_id=?').get(+c.params.id, c.user.id);
   if (!t) throw new HttpError(404, 'Test not found.'); if (t.status !== 'active') return { ok: true, status: t.status };
