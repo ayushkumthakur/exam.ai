@@ -77,8 +77,10 @@ function examFitSharedConcept(concept, examIds, reviewed) {
   if (reviewed !== true || !Array.isArray(examIds)) return String(concept || '');
   const ids = [...new Set(examIds.map(id => String(id || '').trim()).filter(id => /^[A-Z0-9_]+$/.test(id)))];
   if (!ids.length) return String(concept || '');
-  const base = examFitConcept(concept, true);
-  return base + ' ' + ids.map(id => EXAM_FIT_SHARED_MARKER + id + '|').join(' ');
+  const value = String(concept || '').trim();
+  const base = value.startsWith(EXAM_FIT_REVIEW_PREFIX) ? value : examFitConcept(value, true);
+  const withoutMarkers = base.replace(/\\s*\\|exam-fit-shared:[A-Z0-9_]+\\|/g, '').trim();
+  return withoutMarkers + ' ' + ids.map(id => EXAM_FIT_SHARED_MARKER + id + '|').join(' ');
 }
 
 function isExamFitApprovedForExam(record, targetExamId) {
