@@ -398,7 +398,7 @@ function validateQuestion(x, allowed) {
   const difficulty = String(x.difficulty || allowed.difficulty || '').toLowerCase().trim();
   if (text.length < 10) return null;
   // Generated MCQs are standalone: reject references to a missing passage/source.
-  if (/\\b(?:according to|based on) (?:the )?(?:passage|text|paragraph|article|excerpt)\\b|\\bmentioned (?:text|passage|initiative|scheme)\\b|\\bas stated above\\b|\\bthe (?:above|given) (?:text|passage)\\b/i.test(text)) return null;
+  if (/\b(?:according to|based on) (?:the )?(?:passage|text|paragraph|article|excerpt)\b|\bmentioned (?:text|passage|initiative|scheme)\b|\bas stated above\b|\bthe (?:above|given) (?:text|passage)\b/i.test(text)) return null;
   // Exam MCQs in this platform use four options; reject malformed output instead of
   // quietly accepting two-option questions that make a mock easier than the real paper.
   if (options.length !== 4 || options.some(o => !o) || new Set(options.map(normalizeChoice)).size !== 4) return null;
