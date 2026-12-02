@@ -37,7 +37,7 @@ for (const q of CSAT) {
   assert.ok(q.text && Array.isArray(q.options) && q.options.length === 4);
   assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length);
 }
-assert.equal(audit.pyq_labels_promoted, 0);
+assert.equal(audit.safety.pyq_labels_promoted, 0);
 assert.equal(audit.safety.student_data_modified, false);
 assert.equal(audit.safety.question_rows_deleted_or_rewritten, false);
 assert.equal(audit.confirmed_findings.find(x => x.id === 'SEMANTIC_CONTENT_REVIEW').status, 'pending_manual_item_review');
