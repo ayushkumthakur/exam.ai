@@ -524,13 +524,11 @@ async function pgHome() {
   const results = await Promise.all([
     get('/api/home'),
     get('/api/tests').catch(() => ({ tests: [] })),
-    get('/api/library').catch(() => ({ bookmarks: [], notes: [], saved_ca: [] })),
-    get('/api/progress').catch(() => null)
+    get('/api/library').catch(() => ({ bookmarks: [], notes: [], saved_ca: [] }))
   ]);
   const d = results[0];
   const testData = results[1];
   const libraryData = results[2];
-  const progressData = results[3];
   const reco = d.recommendation || {};
   const allTests = testData.tests || [];
   const submittedTests = allTests.filter(t => t.status === 'submitted');
@@ -597,8 +595,7 @@ async function pgHome() {
     h('span', { class: 'dash-hero-badge dash-target-badge' }, daysLabel));
   const heroActions = h('div', { class: 'dash-hero-actions' },
     h('a', { class: 'btn dash-primary-action', href: '#/practice?start=1' }, 'Start practice', h('span', { 'aria-hidden': 'true' }, '→')),
-    h('a', { class: 'btn dash-secondary-action', href: '#/tests' }, 'Take a mock test'),
-    h('a', { class: 'btn dash-secondary-action dash-ai-action', href: '#/tutor' }, svg(ICONS.tutor), ' Ask AI tutor'));
+    h('a', { class: 'btn dash-secondary-action', href: '#/tests' }, 'Take a mock test'));
   const heroGoal = h('div', { class: 'dash-goal' },
     h('div', { class: 'dash-goal-heading' },
       h('span', {}, svg(ICONS.dashboard), ' Today’s goal · ' + dailyGoal + ' questions'),
@@ -634,49 +631,6 @@ async function pgHome() {
     metric('TESTS TAKEN', String(submittedTests.length), 'Practice and mock', 'mock'),
     metric('BOOKMARKS', String(bookmarkCount), 'Saved to revise', 'bookmarks'));
 
-  const progressSnapshot = progressData ? (() => {
-    const week = progressData.week || {};
-    const days = Array.isArray(progressData.last7) ? progressData.last7 : [];
-    const maxDaily = Math.max(1, ...days.map(day => Number(day.n) || 0));
-    const subjects = [...(progressData.by_subject || [])]
-      .filter(subject => Number(subject.attempted) > 0)
-      .sort((a, b) => Number(b.attempted) - Number(a.attempted))
-      .slice(0, 4);
-    const accuracyLabel = week.accuracy == null ? 'Not enough data' : week.accuracy + '%';
-    const activity = days.map(day => {
-      const count = Math.max(0, Number(day.n) || 0);
-      const height = Math.max(5, Math.round(count / maxDaily * 100));
-      return h('div', { class: 'dash-progress-day', title: day.day + ': ' + count + ' questions' },
-        h('span', { class: 'dash-progress-bar', style: 'height:' + height + '%', 'aria-label': count + ' questions' }),
-        h('small', {}, String(day.day || '').slice(8)));
-    });
-    const subjectRows = subjects.length ? subjects.map(subject => {
-      const accuracy = subject.accuracy == null ? null : Math.max(0, Math.min(100, Number(subject.accuracy) || 0));
-      return h('div', { class: 'dash-progress-subject' },
-        h('div', { class: 'row between small' },
-          h('b', {}, subject.subject),
-          h('span', {}, accuracy == null ? '—' : accuracy + '%')),
-        h('div', { class: 'dash-progress-track', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100',
-          'aria-valuenow': String(accuracy || 0), 'aria-label': subject.subject + ' accuracy' },
-          h('span', { style: 'width:' + (accuracy || 0) + '%' })));
-    }) : [h('p', { class: 'muted small' }, 'Solve a few questions to see subject-wise progress here.')];
-    return h('section', { class: 'card dash-progress-snapshot' },
-      h('div', { class: 'dash-panel-head' },
-        h('div', {}, h('h2', {}, 'Your progress at a glance'), h('p', {}, 'A quick view of your latest learning activity.')),
-        h('a', { class: 'dash-inline-link', href: '#/progress' }, 'View full progress →')),
-      h('div', { class: 'dash-progress-metrics' },
-        h('div', {}, h('span', {}, 'THIS WEEK'), h('b', {}, String(week.questions || 0)), h('small', {}, 'questions solved')),
-        h('div', {}, h('span', {}, 'ACCURACY'), h('b', {}, accuracyLabel), h('small', {}, 'this week')),
-        h('div', {}, h('span', {}, 'STUDY TIME'), h('b', {}, String(week.minutes || 0) + 'm'), h('small', {}, 'this week'))),
-      h('div', { class: 'dash-progress-details' },
-        h('div', { class: 'dash-progress-activity' },
-          h('div', { class: 'dash-progress-subhead' }, h('b', {}, 'Last 7 days'), h('span', { class: 'muted small' }, 'Questions per day')),
-          h('div', { class: 'dash-progress-chart', role: 'img', 'aria-label': 'Daily questions solved in the last 7 days' }, activity)),
-        h('div', { class: 'dash-progress-subjects' },
-          h('div', { class: 'dash-progress-subhead' }, h('b', {}, 'Subject accuracy'), h('span', { class: 'muted small' }, 'Most practised')),
-          h('div', { class: 'stack' }, subjectRows))));
-  })() : null;
-
   const recommendHead = h('div', { class: 'dash-panel-head' },
     h('div', {}, h('h2', {}, 'What should I do now?'), h('p', {}, 'Your next best step, picked from your progress.')),
     h('a', { class: 'dash-inline-link', href: '#/tests' }, 'All tests →'));
@@ -690,10 +644,7 @@ async function pgHome() {
       String(reco.cta || 'Start now').replace(/\s*[→➜>]+\s*$/, ''), h('span', { 'aria-hidden': 'true' }, '→')));
   const recommendPanel = h('section', { class: 'card dash-panel' },
     recommendHead,
-    recommendRow,
-    h('div', { class: 'dash-panel-foot' },
-      h('a', { class: 'dash-secondary-link', href: '#/practice?start=1' }, 'Practice questions'),
-      h('a', { class: 'dash-secondary-link', href: '#/pyqs' }, 'Explore PYQs')));
+    recommendRow);
 
   const focusHead = h('div', { class: 'dash-panel-head' },
     h('div', {}, h('h2', {}, 'Your focus areas'), h('p', {}, 'Built from your practice and updated as you learn.')));
@@ -716,7 +667,7 @@ async function pgHome() {
       h('div', { class: 'dash-recent-list' }, rows));
   }
 
-  return h('div', { class: 'dashboard stack' }, hero, recommendPanel, examPicker, stats, progressSnapshot, columns, recentBlock);
+  return h('div', { class: 'dashboard stack' }, hero, examPicker, stats, recommendPanel, columns, recentBlock);
 }
 
 // ---------- question session runner (practice / mistakes / PYQ) ----------

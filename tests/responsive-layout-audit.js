@@ -54,6 +54,13 @@ assert.doesNotMatch(app, /\{ label: 'Vocabulary Lab'/);
 assert.ok(app.includes("['vocabulary', 'Vocabulary Lab']"), 'More page includes Vocabulary Lab');
 
 console.log('PASS Vocabulary Lab is grouped under More, not primary or desktop sidebar navigation.');
+
+const homeSource = app.slice(app.indexOf('async function pgHome()'), app.indexOf('// ---------- question session runner'));
+assert.doesNotMatch(homeSource, /get\('\/api\/progress'\)/, 'home avoids loading a duplicate detailed progress panel');
+assert.doesNotMatch(homeSource, /dash-ai-action/, 'AI Tutor remains in navigation without a duplicate home hero button');
+assert.doesNotMatch(homeSource, /dash-panel-foot/, 'recommendation panel has no duplicate practice/PYQ shortcuts');
+assert.match(homeSource, /return h\('div', \{ class: 'dashboard stack' \}, hero, examPicker, stats, recommendPanel, columns, recentBlock\)/);
+console.log('PASS home dashboard cleanup removes duplicated shortcuts and repeated progress panel while preserving core dashboard sections.');
 const vocabData = read('public/vocab_words.json');
 const styles = read('public/style.css');
 assert.match(app, /Vocabulary Lab/);
@@ -121,17 +128,14 @@ console.log('PASS dashboard CSS selectors match actual rendered dashboard markup
 
 const homeDashboard = read('public/app.js');
 const homeProgressCss = read('public/mobile-dashboard-polish.css');
-assert.match(homeDashboard, /get\('\/api\/progress'\)\.catch\(\(\) => null\)/);
-assert.match(homeDashboard, /Your progress at a glance/);
-assert.match(homeDashboard, /dash-progress-metrics/);
-assert.match(homeDashboard, /dash-progress-chart/);
-assert.match(homeDashboard, /Subject accuracy/);
-assert.match(homeDashboard, /progressSnapshot/);
-assert.match(homeProgressCss, /\.dash-progress-snapshot/);
-assert.match(homeProgressCss, /\.dash-progress-details/);
+const homeFunction = homeDashboard.slice(homeDashboard.indexOf('async function pgHome()'), homeDashboard.indexOf('// ---------- question session runner'));
+assert.doesNotMatch(homeFunction, /get\('\/api\/progress'\)/);
+assert.doesNotMatch(homeFunction, /Your progress at a glance/);
+assert.doesNotMatch(homeFunction, /dash-progress-metrics/);
+assert.doesNotMatch(homeFunction, /progressSnapshot/);
 assert.match(homeProgressCss, /@media\s*\(max-width:\s*820px\)/);
-console.log('PASS student home progress snapshot uses existing progress API and responsive layout.');
-
+console.log('PASS home page no longer duplicates the dedicated Progress page.');
+ 
 const mobileHome = read('public/mobile-home-compact.css');
 assert.match(html, /mobile-home-compact\.css\?v=\d+/);
 assert.match(mobileHome, /\.dashboard-hero \{[\s\S]*?min-height:\s*0 !important/);
