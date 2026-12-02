@@ -378,7 +378,9 @@ function renderShell(page, parts, params) {
     svg(ICONS[item.icon] || ICONS.more), h('span', {}, item.label));
   const search = h('form', { role: 'search', onsubmit: (e) => { e.preventDefault(); const v = e.target.q.value.trim(); if (v.length >= 2) go('#/search' + q({ q: v })); } },
     h('input', { name: 'q', type: 'search', placeholder: 'Search topics, questions, PYQs, notes…', 'aria-label': 'Search', value: page === 'search' ? params.get('q') || '' : '' }));
-  const theme = h('button', { class: 'iconbtn', type: 'button', title: 'Toggle light/dark mode', 'aria-label': 'Toggle light/dark mode', onclick: toggleTheme }, getTheme() === 'dark' ? '☀' : '☾');
+  const currentTheme = getTheme();
+  const nextThemeLabel = currentTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  const theme = h('button', { class: 'iconbtn theme-toggle', type: 'button', title: nextThemeLabel, 'aria-label': nextThemeLabel, 'aria-pressed': currentTheme === 'dark' ? 'true' : 'false', onclick: toggleTheme }, currentTheme === 'dark' ? '☀' : '☾');
   const profile = h('a', { class: 'profile-mini', href: '#/profile', title: 'Open profile' },
     h('span', { class: 'avatar' }, (S.user.name || S.user.email || 'S').slice(0,1).toUpperCase()),
     h('span', { class: 'profile-mini-text' }, S.user.name || S.user.email || 'Student'));

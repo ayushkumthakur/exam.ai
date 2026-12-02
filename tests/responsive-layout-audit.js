@@ -154,3 +154,18 @@ assert.ok(mobileComfort.includes('font-size: 16px !important'));
 assert.ok(mobileComfort.includes('overflow-x: auto'));
 assert.ok(mobileComfort.includes('prefers-reduced-motion'));
 console.log('PASS mobile app navigation, touch targets, reading comfort and overflow audit.');
+
+const premiumHomeCss = read('public/home-dashboard-premium.css');
+assert.ok(html.includes('home-dashboard-premium.css?v=2'));
+assert.match(premiumHomeCss, /\.dashboard\.stack/);
+assert.match(premiumHomeCss, /\.dashboard-hero::after/);
+assert.match(premiumHomeCss, /:root\[data-theme="dark"\]/);
+assert.match(premiumHomeCss, /@media\s*\(max-width:\s*820px\)/);
+assert.match(premiumHomeCss, /prefers-reduced-motion/);
+const themeRuntime = read('public/app.js');
+assert.match(themeRuntime, /localStorage\.getItem\('cea-theme'\)/);
+assert.match(themeRuntime, /localStorage\.setItem\('cea-theme', theme\)/);
+assert.match(themeRuntime, /Switch to light mode/);
+assert.match(themeRuntime, /Switch to dark mode/);
+assert.match(themeRuntime, /aria-pressed/);
+console.log('PASS premium home dashboard responsive styles and persistent accessible light/dark theme control.');
