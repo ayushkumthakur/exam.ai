@@ -82,6 +82,7 @@ function visible(user, exam, alias = 'q') {
   return { sql, params };
 }
 const { VERIFIED_PYQ_WHERE, isVerifiedPyq } = require('./pyq-record-policy');
+const { examFitSql, isExamFitApproved } = require('./exam-fit-policy');
 const pubQ = r => {
   const verified = isVerifiedPyq(r);
   return { id: r.id, subject: r.subject, topic: r.topic, difficulty: r.difficulty, text: r.text, options: J(r.options),
@@ -278,7 +279,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 
 function pickQuestions(user, exam, { subject, topic, difficulty, source, ids, limit, excludeSources, reviewedOnly = false }) {
   const v = visible(user, exam);
-  let sql = `SELECT q.* FROM questions q WHERE ${v.sql}`; const p = [...v.params];
+  let sql = `SELECT q.* FROM questions q WHERE ${v.sql} AND ${examFitSql('q')}`; const p = [...v.params, exam.id];
   if (subject) { sql += ' AND q.subject=?'; p.push(subject); }
   if (topic) { sql += ' AND q.topic=?'; p.push(topic); }
   if (difficulty && difficulty !== 'any') { sql += ' AND q.difficulty=?'; p.push(difficulty); }
@@ -451,7 +452,8 @@ async function buildTest(user, exam, b) {
     qs = pickQuestions(user, exam, { ids }); title = b.title ? String(b.title).slice(0, 80) : 'Quick Quiz';
   } else throw bad('Unknown test type.');
 
-  if (!qs.length) throw bad('No questions are available yet for this selection. Try another subject/topic, or generate questions with the AI Tutor.');
+  qs = qs.filter(question => question.exam_id === exam.id && isExamFitApproved(question));
+  if (!qs.length) throw bad('No exam-fit-approved questions are available for this selection yet. Unreviewed or shared questions are held back instead of being mixed into this exam.');
   const repeatedStems = findDuplicateQuestionStems(qs);
   if (repeatedStems.length) {
     const sample = repeatedStems.slice(0, 3).map(item => `Q${item.firstIndex + 1} and Q${item.duplicateIndex + 1}`).join(', ');
@@ -800,7 +802,7 @@ route('GET', '/api/practice/smart', ONB, (c) => {
 });
 route('GET', '/api/practice/questions', ONB, (c) => {
   const q = c.query, exam = requestExam(c.user, q.exam_id); const v = visible(c.user, exam);
-  let sql = `SELECT q.* FROM questions q WHERE ${v.sql}`; const p = [...v.params];
+  let sql = `SELECT q.* FROM questions q WHERE ${v.sql} AND ${examFitSql('q')}`; const p = [...v.params, exam.id];
   if (q.subject) { if (!exam.subjects.includes(q.subject)) throw bad('Subject is not part of your exam.'); sql += ' AND q.subject=?'; p.push(q.subject); }
   if (q.topic) { sql += ' AND q.topic=?'; p.push(q.topic); }
   if (['easy', 'medium', 'hard'].includes(q.difficulty)) { sql += ' AND q.difficulty=?'; p.push(q.difficulty); }
@@ -852,8 +854,8 @@ route('POST', '/api/practice/answer', ONB, (c) => {
   const exam = requestExam(c.user, c.body.exam_id), { question_id, choice, time_ms } = c.body;
   const mode = ['practice', 'mistake', 'pyq'].includes(c.body.mode) ? c.body.mode : 'practice';
   const v = visible(c.user, exam);
-  const q = db.prepare(`SELECT q.* FROM questions q WHERE q.id=? AND ${v.sql}`).get(+question_id, ...v.params);
-  if (!q) throw new HttpError(404, 'Question not found for your exam.');
+  const q = db.prepare(`SELECT q.* FROM questions q WHERE q.id=? AND ${v.sql} AND ${examFitSql('q')}`).get(+question_id, ...v.params, exam.id);
+  if (!q) throw new HttpError(404, 'Question not found or not approved for this exam.');
   const opts = J(q.options);
   if (!Number.isInteger(choice) || choice < 0 || choice >= opts.length) throw bad('Please select an option.');
   const correct = recordAnswer(c.user, exam, q, choice, Math.min(+time_ms || 0, 600000), mode);
