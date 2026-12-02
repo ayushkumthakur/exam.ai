@@ -1144,7 +1144,7 @@ async function pgTestTake(parts) {
   if (test.status !== 'active') { location.replace('#/result/' + test.id); return h('div'); }
   const blueprint = test.blueprint || {};
   const timedSections = blueprint.timedSections ? (blueprint.sections || []).filter(s => Number(s.durationSeconds) > 0) : [];
-  const st = { answers: { ...test.answers }, marked: new Set(test.marked.map(String)), times: { ...test.times }, idx: Math.min(test.current_idx || 0, test.questions.length - 1), dirty: false, submitting: false, paletteFilter: 'all', sectionId: null };
+  const st = { answers: { ...test.answers }, marked: new Set(test.marked.map(String)), times: { ...test.times }, idx: Math.min(test.current_idx || 0, test.questions.length - 1), dirty: false, submitting: false, paletteFilter: 'all', sectionId: null, feedback: {}, feedbackLoading: {}, checking: false };
   const skew = test.serverNow - Date.now(); // keeps the timer honest even if the device clock is off
   const remaining = () => Math.max(0, Math.round((test.deadline - (Date.now() + skew)) / 1000));
   const elapsed = () => Math.max(0, ((Date.now() + skew) - test.started_at) / 1000);
@@ -1176,8 +1176,31 @@ async function pgTestTake(parts) {
     const visibleIndexes = indexesFor(sec);
     if (timedSections.length && !visibleIndexes.includes(st.idx)) st.idx = visibleIndexes[0] ?? 0;
     const qn = test.questions[st.idx], letters = 'ABCDEF';
+    const practiceMode = blueprint.mode === 'practice';
+    if (practiceMode && st.answers[qn.id] !== undefined && !st.feedback[qn.id] && !st.feedbackLoading[qn.id]) {
+      st.feedbackLoading[qn.id] = true;
+      post('/api/tests/' + test.id + '/answer', { question_id: qn.id, choice: st.answers[qn.id] })
+        .then(result => { st.feedback[qn.id] = result; })
+        .catch(() => { toast('Could not load the explanation. Re-select your answer to retry.'); })
+        .finally(() => { delete st.feedbackLoading[qn.id]; if (test.questions[st.idx]?.id === qn.id) draw(); });
+    }
     body.replaceChildren(h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('div', { class: 'row' }, srcBadge(qn), h('span', { class: 'badge' }, qn.subject)), h('span', { class: 'muted small' }, `Question ${st.idx + 1} of ${test.questions.length}`)), sec ? h('div', { class: 'section-progress' }, h('b', {}, `Section ${sec.index + 1}: ${sec.name}`), h('span', {}, `${visibleIndexes.filter(i => st.answers[test.questions[i].id] !== undefined).length}/${visibleIndexes.length} answered · section locks when time expires`)) : null, h('div', { class: 'q-text' }, qn.text),
-      h('div', {}, qn.options.map((o, k) => h('button', { class: 'opt' + (st.answers[qn.id] === k ? ' sel' : ''), 'aria-pressed': st.answers[qn.id] === k, onclick: () => { st.answers[qn.id] = k; touch(); draw(); } }, h('span', { class: 'k' }, letters[k]), h('span', {}, o)))),
+      h('div', {}, qn.options.map((o, k) => {
+        const result = practiceMode ? st.feedback[qn.id] : null;
+        const optionClass = result ? (k === result.correct_index ? ' right' : (k === st.answers[qn.id] ? ' wrong' : '')) : (st.answers[qn.id] === k ? ' sel' : '');
+        return h('button', { class: 'opt' + optionClass, 'aria-pressed': st.answers[qn.id] === k, disabled: practiceMode && (!!result || !!st.feedbackLoading[qn.id]), onclick: () => {
+          if (practiceMode) {
+            if (st.feedback[qn.id] || st.feedbackLoading[qn.id]) return;
+            st.feedbackLoading[qn.id] = true; st.checking = true; draw();
+            post('/api/tests/' + test.id + '/answer', { question_id: qn.id, choice: k })
+              .then(result => { st.answers[qn.id] = k; st.feedback[qn.id] = result; touch(); })
+              .catch(error => toast(error.message || 'Could not check this answer. Please try again.'))
+              .finally(() => { delete st.feedbackLoading[qn.id]; st.checking = false; draw(); });
+          } else { st.answers[qn.id] = k; touch(); draw(); }
+        } }, h('span', { class: 'k' }, letters[k]), h('span', {}, o));
+      })),
+      practiceMode && st.feedbackLoading[qn.id] ? h('div', { class: 'sol' }, 'Checking your answer…') : null,
+      practiceMode && st.feedback[qn.id] ? feedback(st.feedback[qn.id], qn, qn.options) : null,
       h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { delete st.answers[qn.id]; touch(); draw(); } }, 'Clear'), h('button', { class: 'btn', onclick: () => { const k = String(qn.id); st.marked.has(k) ? st.marked.delete(k) : st.marked.add(k); touch(); draw(); } }, st.marked.has(String(qn.id)) ? '★ Unmark' : '☆ Mark for review'),
         h('span', { class: 'grow' }), h('button', { class: 'btn', disabled: st.idx === (visibleIndexes[0] ?? 0), onclick: () => move(-1) }, '← Prev'), h('button', { class: 'btn primary', disabled: st.idx === (visibleIndexes[visibleIndexes.length - 1] ?? test.questions.length - 1), onclick: () => move(1) }, 'Next →'))));
     const answered = Object.keys(st.answers).length;
