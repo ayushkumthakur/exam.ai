@@ -47,6 +47,13 @@ console.log('PASS account-security profile UI and authenticated password-change 
 
 const app = read('public/app.js');
 const app2 = read('public/app2.js');
+const navLine = app.split('\n').find(line => line.startsWith('const NAV ='));
+assert.ok(navLine, 'primary navigation definition exists');
+assert.doesNotMatch(navLine, /vocabulary/);
+assert.doesNotMatch(app, /\{ label: 'Vocabulary Lab'/);
+assert.ok(app.includes("['vocabulary', 'Vocabulary Lab']"), 'More page includes Vocabulary Lab');
+
+console.log('PASS Vocabulary Lab is grouped under More, not primary or desktop sidebar navigation.');
 const vocabData = read('public/vocab_words.json');
 const styles = read('public/style.css');
 assert.match(app, /Vocabulary Lab/);
