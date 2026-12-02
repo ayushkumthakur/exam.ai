@@ -82,7 +82,7 @@ function visible(user, exam, alias = 'q') {
   return { sql, params };
 }
 const { VERIFIED_PYQ_WHERE, isVerifiedPyq } = require('./pyq-record-policy');
-const { examFitSql, isExamFitApproved, examFitConcept } = require('./exam-fit-policy');
+const { examFitSql, isExamFitApproved, examFitConcept, isQuestionInTestExam } = require('./exam-fit-policy');
 const pubQ = r => {
   const verified = isVerifiedPyq(r);
   return { id: r.id, subject: r.subject, topic: r.topic, difficulty: r.difficulty, text: r.text, options: J(r.options),
@@ -534,8 +534,8 @@ function testView(t, user) {
   const blueprint = J(t.blueprint) || {};
   const base = { id: t.id, kind: t.kind, title: t.title, status: t.status, minutes: t.minutes, started_at: t.started_at, deadline, remaining_sec: Math.max(0, Math.round((deadline - now()) / 1000)),
     answers: J(t.answers), marked: J(t.marked), times: J(t.times), current_idx: t.current_idx, marking: J(t.marking), blueprint };
-  if (t.status === 'active') return { ...base, questions: ids.map(i => byId.get(i)).filter(Boolean).map(pubQ), serverNow: now() };
-  return { ...base, result: J(t.result), questions: ids.map(i => byId.get(i)).filter(Boolean).map(fullQ) };
+  if (t.status === 'active') return { ...base, questions: ids.map(i => byId.get(i)).filter(q => isQuestionInTestExam(q, t.exam_id)).map(pubQ), serverNow: now() };
+  return { ...base, result: J(t.result), questions: ids.map(i => byId.get(i)).filter(q => isQuestionInTestExam(q, t.exam_id)).map(fullQ) };
 }
 function scoreTest(t, exam, user, answers, times) {
   const ids = J(t.question_ids), mk = J(t.marking);
@@ -545,7 +545,7 @@ function scoreTest(t, exam, user, answers, times) {
   const subj = {}, topic = {}, slow = [];
   const timesVals = Object.values(times).filter(x => x > 0), avg = timesVals.length ? timesVals.reduce((a, b) => a + b, 0) / timesVals.length : 0;
   for (const id of ids) {
-    const q = byId.get(id); if (!q) continue;
+    const q = byId.get(id); if (!isQuestionInTestExam(q, t.exam_id)) continue;
     const m = mk[q.subject] || { marks: 1, negative: 0.25 }; max += m.marks;
     const ch = answers[id]; const ms = +times[id] || 0; totalMs += ms;
     const S = subj[q.subject] ||= { attempted: 0, correct: 0, total: 0, score: 0, max: 0 };
@@ -562,7 +562,7 @@ function scoreTest(t, exam, user, answers, times) {
   const strong = topics.filter(x => x.attempted >= 2 && x.accuracy >= 75).map(x => x.topic);
   // Avoid labelling a topic as weak from a single question; keep low-sample topics provisional.
   const weak = topics.filter(x => x.attempted >= 2 && x.accuracy < 50).sort((a, b) => a.accuracy - b.accuracy);
-  const total = ids.length, accuracy = acc(correct, attempted);
+  const total = ids.filter(id => isQuestionInTestExam(byId.get(id), t.exam_id)).length, accuracy = acc(correct, attempted);
   const wentWell = [], wentWrong = [];
   if (accuracy !== null && accuracy >= 75) wentWell.push(`Strong accuracy: ${accuracy}% of attempted questions were correct.`);
   if (strong.length) wentWell.push(`Solid topics: ${strong.join(', ')}.`);
