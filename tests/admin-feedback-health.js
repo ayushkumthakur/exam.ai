@@ -59,7 +59,7 @@ function sql(source) {
     const student = await request('POST', '/api/auth/signup', { email: studentEmail, password, confirm_password: password });
     assert.equal(student.status, 200, 'student fixture signup');
     const studentCookie = student.cookie, adminCookie = admin.cookie;
-    const onboarding = await request('POST', '/api/me/onboarding', { name: 'Feedback Test Student', exam_id: 'SSC_CHSL', level: 'beginner', target_date: '2027-06-01', daily_minutes: 60, stage: 'Preparing' }, studentCookie);
+    const onboarding = await request('POST', '/api/me/onboarding', { name: 'Feedback Test Student', exam_id: 'SSC_CHSL', level: 'Beginner', target_date: '2027-06-01', daily_minutes: 60, stage: 'Preparing' }, studentCookie);
     assert.equal(onboarding.status, 200, 'student fixture completes onboarding');
 
     let r = await request('POST', '/api/feedback', { category: 'suggestion', message: 'Please add a better explanation filter.' }, studentCookie);
