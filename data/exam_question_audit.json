@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-12-02",
+  "scope": "Static repository question-bank builders, imported content manifests, catalog syllabus visibility, practice selection rules and PYQ provenance gates. Production SQLite question rows have not been queried or modified.",
+  "safety": {
+    "student_data_modified": false,
+    "question_rows_deleted_or_rewritten": false,
+    "schema_changed": false,
+    "pyq_labels_promoted": 0,
+    "all_authored_seed_and_generated_banks_remain": "ADMIN_PRACTICE"
+  },
+  "confirmed_findings": [
+    {
+      "id": "UPSC_CSE_WORLD_HISTORY",
+      "exam_id": "UPSC_CSE",
+      "severity": "high",
+      "status": "fixed_in_this_branch",
+      "finding": "UPSC CSE is modelled as Prelims GS Paper I, but the shared History topic tree also exposed World History, a Mains GS-I area rather than a Prelims GS-I subject area.",
+      "change": "Exclude World History from the UPSC_CSE Prelims syllabus visibility map. Existing stored rows are retained and become unavailable through the normal syllabus visibility filter."
+    },
+    {
+      "id": "UPSC_CSAT_SECTION_FILTER",
+      "exam_id": "UPSC_CSAT",
+      "severity": "high",
+      "status": "fixed_in_this_branch",
+      "finding": "CSAT is a separate Paper II under the UPSC CSE account. The generic visibility filter applied the student's GS-I selected_subjects to CSAT, which could hide valid Paper II sections.",
+      "change": "CSAT visibility now uses its own paper syllabus and is not restricted by GS-I subject selections."
+    },
+    {
+      "id": "UPSC_CSAT_LEGACY_TOPIC_LABELS",
+      "exam_id": "UPSC_CSAT",
+      "severity": "medium",
+      "status": "fixed_in_this_branch",
+      "finding": "The authored CSAT bank uses the topic labels Logical Reasoning, Comprehension and Reading Comprehension; those labels were not all present in the catalog topic tree.",
+      "change": "Add these CSAT-specific legacy topic labels to the Paper II syllabus map so valid authored items remain visible."
+    },
+    {
+      "id": "PYQ_PROVENANCE",
+      "exam_id": "ALL",
+      "severity": "high",
+      "status": "confirmed_policy",
+      "finding": "Static authored seed, expanded, CSAT, priority and catalog-generated questions are explicitly ADMIN_PRACTICE. The existing official-source audit reports zero item-level verified PYQs in static seed banks.",
+      "change": "No item was relabelled as a PYQ. Exact question, options, year/paper/shift and official answer-key evidence are still required before any item can be marked VERIFIED_PYQ."
+    },
+    {
+      "id": "SEMANTIC_CONTENT_REVIEW",
+      "exam_id": "ALL",
+      "severity": "high",
+      "status": "pending_manual_item_review",
+      "finding": "Existing tests validate schema, answer indexes, source labels and that generated topics belong to each exam's topic tree. They do not establish that every question stem, all distractors and the answer are semantically correct and appropriate to the exact exam/level.",
+      "change": "Do not describe the whole question bank as fully verified. Run item-level content and answer-key review before assigning Verified or Out of Syllabus status."
+    },
+    {
+      "id": "PRODUCTION_DATABASE_SCOPE",
+      "exam_id": "ALL",
+      "severity": "medium",
+      "status": "not_inspected",
+      "finding": "Persistent production SQLite question rows may include imported/admin/AI items beyond the static repository banks. This pass did not query the production database.",
+      "change": "A separate read-only production snapshot/export audit is needed before making claims about every live question. Do not run migrations or destructive edits for the audit."
+    }
+  ],
+  "static_authored_file_counts": {
+    "data/seed_questions.js": 104,
+    "data/expanded_question_bank.js": 94,
+    "data/csat_questions.js": 52,
+    "content/upsc_cse_batch1.json": 32,
+    "content/ssc_chsl_batch1.json": 53,
+    "content/ssc_chsl_batch2.json": 24,
+    "content/ssc_chsl_similar_practice_papers_2025.json": 294
+  },
+  "next_required_audit": [
+    "Export production question rows read-only, without student answers or personal data.",
+    "Validate each question's subject and topic against the exact exam syllabus and stage/tier.",
+    "Check factual correctness, option quality, unique correct answer and explanation against authoritative references.",
+    "Compare claimed PYQs against the exact official paper and official final answer key, including year and shift where applicable.",
+    "Return a review manifest with question ID, exam, subject, topic, source, verdict, evidence and reviewer notes; do not auto-delete or rewrite items."
+  ]
+}

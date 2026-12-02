@@ -70,7 +70,9 @@ function requestExam(user, requestedId) {
 function visible(user, exam, alias = 'q') {
   const parts = [], params = [];
   const chosen = J(user.selected_subjects);
-  const allowedSyllabus = Array.isArray(chosen) && chosen.length ? exam.syllabus.filter(s => chosen.includes(s.subject)) : exam.syllabus;
+  // CSAT is a separate Paper II under the UPSC account; the student's GS-I subject selection must not hide its sections.
+  const allowedSyllabus = exam.id === 'UPSC_CSAT' ? exam.syllabus
+    : Array.isArray(chosen) && chosen.length ? exam.syllabus.filter(s => chosen.includes(s.subject)) : exam.syllabus;
   for (const s of allowedSyllabus) {
     parts.push(`(${alias}.subject=? AND ${alias}.topic IN (${s.topics.map(() => '?').join(',')}))`);
     params.push(s.subject, ...s.topics);

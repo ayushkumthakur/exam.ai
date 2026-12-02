@@ -140,7 +140,23 @@ const EXAMS = [
 const SUBJECT_ALIASES = { Mathematics: 'Mathematics' };
 
 function syllabusFor(exam) {
-  return exam.pattern.sections.map(s => ({ subject: s.subject, topics: TOPICS[s.subject] || ['General'] }));
+  return exam.pattern.sections.map(s => {
+    let topics = TOPICS[s.subject] || ['General'];
+    // UPSC CSE here is Prelims Paper I, not Mains GS-I: World History belongs
+    // to the Mains syllabus and must not leak into Prelims practice or mocks.
+    if (exam.id === 'UPSC_CSE' && s.subject === 'History') {
+      topics = topics.filter(topic => topic !== 'World History');
+    }
+    // CSAT Paper II has its own reasoning and comprehension syllabus. Include
+    // the legacy bank's exact topic labels so those valid practice items remain visible.
+    if (exam.id === 'UPSC_CSAT' && s.subject === 'Reasoning') {
+      topics = [...new Set([...topics, 'Logical Reasoning'])];
+    }
+    if (exam.id === 'UPSC_CSAT' && s.subject === 'English') {
+      topics = [...new Set([...topics, 'Comprehension', 'Reading Comprehension'])];
+    }
+    return { subject: s.subject, topics };
+  });
 }
 
 // Static, hand-checked revision notes (other topics fall back to AI-generated notes when AI is configured)
