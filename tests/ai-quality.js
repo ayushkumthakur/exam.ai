@@ -38,6 +38,9 @@ assert.match(tutorPrompt, /coaching solution.*memory alone is not sufficient/i,
   'AI Tutor rejects unofficial/memory-only proof of PYQ provenance');
 
 assert.ok(validateQuestion(base, allowed), 'valid four-option MCQ accepted');
+assert.equal(validateQuestion({ ...base, text: 'According to the text, how many start-ups were supported under the mentioned initiative?' }, allowed), null, 'questions referring to an unseen text or initiative are rejected');
+assert.equal(validateQuestion({ ...base, text: 'Based on the passage, which statement is correct about the scheme?' }, allowed), null, 'passage-dependent questions without an attached passage are rejected');
+assert.ok(validateQuestion({ ...base, text: 'How many start-ups were supported under the Atal Innovation Mission?' }, allowed), 'self-contained initiative question remains accepted');
 assert.equal(validateQuestion({ ...base, options: ['16', '16', '18', '20'] }, allowed), null, 'duplicate options rejected');
 assert.equal(validateQuestion({ ...base, options: ['A-B', 'a b', 'C', 'D'] }, allowed), null, 'punctuation/case-only duplicate options rejected');
 assert.equal(validateQuestion({ ...base, options: ['12', '', '16', '18'] }, allowed), null, 'empty option rejected');
