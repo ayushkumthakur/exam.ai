@@ -667,45 +667,6 @@ async function pgAdmin() {
   loadAiHealth();
   const healthTimer = setInterval(loadAiHealth, 30000);
   onLeave(() => clearInterval(healthTimer));
-  const duplicateQuestionsPanel = h('div', { class: 'stack' });
-  async function loadDuplicateQuestions() {
-    duplicateQuestionsPanel.replaceChildren(h('p', { class: 'muted' }, 'Scanning question bank for exact duplicates…'));
-    try {
-      const data = await get('/api/admin/duplicate-questions');
-      const items = Array.isArray(data.items) ? data.items : [];
-      const summary = h('div', { class: 'grid g3' });
-      summary.append(
-        h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Duplicate groups'), h('h2', {}, String(data.duplicateGroups || 0))),
-        h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Extra repeated records'), h('h2', {}, String(data.duplicateRecords || 0))),
-        h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Questions scanned'), h('h2', {}, String(data.totalQuestions || 0)))
-      );
-      const list = h('div', { class: 'stack' });
-      for (const item of items) {
-        const details = h('p', { class: 'small muted' });
-        details.textContent = (item.questions || []).map(q => '#' + q.id + (q.topic ? ' · ' + q.topic : '') + ' · ' + (q.sourceType || 'unknown')).join(' | ');
-        list.append(h('div', { class: 'card stack', style: 'gap:.35rem' },
-          h('div', { class: 'row between', style: 'flex-wrap:wrap' },
-            h('b', {}, (item.examId || 'Exam') + ' · ' + (item.subject || 'Subject')),
-            h('span', { class: 'badge warn' }, String(item.count || 0) + ' copies')
-          ),
-          h('p', { style: 'white-space:pre-wrap;overflow-wrap:anywhere' }, item.text || ''),
-          details
-        ));
-      }
-      const header = h('div', { class: 'row between', style: 'flex-wrap:wrap' },
-        h('span', { class: 'small muted' }, String(data.totalQuestions || 0) + ' questions scanned · exact text matches within the same exam and subject'),
-        h('button', { class: 'btn sm', onclick: loadDuplicateQuestions }, 'Rescan')
-      );
-      duplicateQuestionsPanel.replaceChildren(header, summary);
-      if (items.length) duplicateQuestionsPanel.append(list);
-      else duplicateQuestionsPanel.append(h('p', { class: 'info' }, 'No exact duplicate questions found.'));
-      if (data.truncated) duplicateQuestionsPanel.append(h('p', { class: 'small muted' }, 'Showing first 100 duplicate groups.'));
-      duplicateQuestionsPanel.append(h('p', { class: 'small muted' }, data.note || 'Read-only audit. Nothing is automatically deleted.'));
-    } catch (error) {
-      duplicateQuestionsPanel.replaceChildren(errBox(error, loadDuplicateQuestions));
-    }
-  }
-  loadDuplicateQuestions();
   const questionQualityPanel = h('div', { class: 'stack' });
   async function loadQuestionQuality() {
     questionQualityPanel.replaceChildren(h('p', { class:'muted' }, 'Auditing question quality and topic coverage…'));
@@ -1120,7 +1081,6 @@ async function pgAdmin() {
     h('div', { class: 'card stack' }, h('h2', {}, 'Student directory'), h('p', { class: 'small muted' }, 'Admin-only list of registered names, Gmail addresses, selected exam, join date and recent login status. Passwords and authentication tokens are never shown.'), studentSearch, studentsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Student engagement & performance'), engagementPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Student feedback inbox'), feedbackPanel),
-    h('div', { class: 'card stack' }, h('h2', {}, 'Duplicate question detector'), duplicateQuestionsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Question quality & bank coverage'), h('p', { class: 'small muted' }, 'See exam-wise topic counts, review backlog and question issues. All checks are read-only; nothing is automatically changed.'), questionQualityPanel),
      h('div', { class: 'card stack' }, h('h2', {}, 'Site health monitor'), systemHealthPanel),
      h('div', { class: 'card stack' }, h('h2', {}, 'Database backups'), h('p', { class: 'small muted' }, 'Admin-only SQLite snapshots. Create & download makes and verifies a fresh snapshot, then downloads an off-site copy to this device. Store downloaded files securely. Restore drills must use a separate test database—not the live database.'), backupsPanel),
