@@ -799,14 +799,38 @@ async function pgAdmin() {
             }
           }
         }, protectedAccount ? 'Protected' : 'Delete permanently');
-        return h('div', { class: 'row between', style: 'gap:.8rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.7rem 0' },
+        const activityPanel = h('div', { class: 'card stack', style: 'display:none;gap:.55rem' });
+        const activityButton = h('button', { class: 'btn sm', onclick: async () => {
+          const opening = activityPanel.style.display === 'none';
+          if (!opening) { activityPanel.style.display = 'none'; activityButton.textContent = 'View activity'; return; }
+          activityPanel.style.display = 'flex'; activityPanel.replaceChildren(h('p', { class: 'small muted' }, 'Loading activity…'));
+          activityButton.textContent = 'Hide activity';
+          try {
+            const report = await get('/api/admin/users/' + encodeURIComponent(student.id) + '/activity');
+            const events = report.events || [];
+            activityPanel.replaceChildren(
+              h('div', { class: 'row between', style: 'flex-wrap:wrap' },
+                h('b', {}, 'Activity timeline'),
+                h('span', { class: 'small muted' }, events.length + ' recent event(s) · newest first')),
+              events.length ? h('div', { class: 'stack', style: 'gap:.55rem' }, ...events.map(event =>
+                h('div', { class: 'row', style: 'gap:.65rem;align-items:flex-start;border-bottom:1px solid var(--line);padding:.45rem 0' },
+                  h('span', { class: 'badge' }, event.type === 'answer' ? 'Practice' : event.type === 'test_submitted' ? 'Test' : event.type === 'login' ? 'Login' : 'Account'),
+                  h('div', { class: 'stack', style: 'gap:.1rem;min-width:0' },
+                    h('b', {}, event.label),
+                    h('span', { class: 'small muted' }, event.detail || ''),
+                    h('span', { class: 'small muted' }, event.at ? new Date(event.at).toLocaleString() : 'Time unavailable'))))) :
+                h('p', { class: 'small muted' }, 'No recorded activity is available yet.')) ;
+          } catch (e) { activityPanel.replaceChildren(errBox(e, () => activityButton.click())); }
+        }}, 'View activity');
+        const studentRow = h('div', { class: 'row between', style: 'gap:.8rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.7rem 0' },
           h('div', { class: 'stack', style: 'gap:.15rem;min-width:0' },
             h('b', {}, student.name || 'Name not added'),
             h('span', { class: 'small muted', style: 'overflow-wrap:anywhere' }, student.email),
             h('span', { class: 'small muted' }, (student.exam_id || 'Exam not selected') + ' · Joined ' + (student.created_at ? new Date(student.created_at).toLocaleDateString() : 'Unknown')),
             h('span', { class: 'small muted' }, 'Last active: ' + (student.last_active_at ? (() => { const mins = Math.max(0, Math.floor((Date.now() - student.last_active_at) / 60000)); return mins < 1 ? 'Just now' : mins < 60 ? mins + ' min ago' : mins < 1440 ? Math.floor(mins / 60) + ' hr ago' : Math.floor(mins / 1440) + ' day(s) ago'; })() : student.last_login ? 'No activity recorded · Last login ' + new Date(student.last_login).toLocaleString() : 'Not recorded yet')),
             h('span', { class: 'badge ' + (disabledAccount ? 'bad' : student.status === 'Active now' ? 'ok' : '') }, disabledAccount ? 'Account disabled' : student.status)),
-          h('div', { class: 'row', style: 'gap:.4rem;flex-wrap:wrap' }, disableButton, deleteButton));
+          h('div', { class: 'row', style: 'gap:.4rem;flex-wrap:wrap' }, activityButton, disableButton, deleteButton));
+        return h('div', { class: 'stack', style: 'gap:.5rem' }, studentRow, activityPanel);
       });
       studentsPanel.replaceChildren(
         h('div', { class: 'row between', style: 'flex-wrap:wrap' }, h('span', { class: 'small muted' }, (d.total || 0) + ' account(s)'), h('button', { class: 'btn sm', onclick: loadStudents }, 'Refresh')),
