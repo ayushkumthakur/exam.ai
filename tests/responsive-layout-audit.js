@@ -144,3 +144,13 @@ assert.ok(testTakingCss.includes('.shell:has(.test-taking-screen) .bottom { disp
 assert.ok(testTakingCss.includes('grid-template-columns: repeat(6, minmax(0, 1fr)) !important;'));
 assert.match(testTakingCss, /#submitBtn/);
 console.log('PASS focused mobile test-taking layout: hides global bottom nav during exam, compacts header, stacks question and palette, and keeps controls touch-sized.');
+
+const mobileComfort = read('public/mobile-app-comfort.css');
+assert.match(html, /mobile-app-comfort\\.css\\?v=\\d+/);
+assert.match(mobileComfort, /grid-template-columns: repeat\\(5, minmax\\(0, 1fr\\)\\)/);
+assert.match(mobileComfort, /env\\(safe-area-inset-bottom\\)/);
+assert.match(mobileComfort, /min-height: 50px/);
+assert.match(mobileComfort, /font-size: 16px !important/);
+assert.match(mobileComfort, /overflow-x: auto/);
+assert.match(mobileComfort, /prefers-reduced-motion/);
+console.log('PASS mobile app navigation, touch targets, reading comfort and overflow audit.');
