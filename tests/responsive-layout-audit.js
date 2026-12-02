@@ -128,17 +128,14 @@ console.log('PASS dashboard CSS selectors match actual rendered dashboard markup
 
 const homeDashboard = read('public/app.js');
 const homeProgressCss = read('public/mobile-dashboard-polish.css');
-assert.match(homeDashboard, /get\('\/api\/progress'\)\.catch\(\(\) => null\)/);
-assert.match(homeDashboard, /Your progress at a glance/);
-assert.match(homeDashboard, /dash-progress-metrics/);
-assert.match(homeDashboard, /dash-progress-chart/);
-assert.match(homeDashboard, /Subject accuracy/);
-assert.match(homeDashboard, /progressSnapshot/);
-assert.match(homeProgressCss, /\.dash-progress-snapshot/);
-assert.match(homeProgressCss, /\.dash-progress-details/);
+const homeFunction = homeDashboard.slice(homeDashboard.indexOf('async function pgHome()'), homeDashboard.indexOf('// ---------- question session runner'));
+assert.doesNotMatch(homeFunction, /get\('\/api\/progress'\)/);
+assert.doesNotMatch(homeFunction, /Your progress at a glance/);
+assert.doesNotMatch(homeFunction, /dash-progress-metrics/);
+assert.doesNotMatch(homeFunction, /progressSnapshot/);
 assert.match(homeProgressCss, /@media\s*\(max-width:\s*820px\)/);
-console.log('PASS student home progress snapshot uses existing progress API and responsive layout.');
-
+console.log('PASS home page no longer duplicates the dedicated Progress page.');
+ 
 const mobileHome = read('public/mobile-home-compact.css');
 assert.match(html, /mobile-home-compact\.css\?v=\d+/);
 assert.match(mobileHome, /\.dashboard-hero \{[\s\S]*?min-height:\s*0 !important/);
