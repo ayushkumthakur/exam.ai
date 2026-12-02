@@ -83,7 +83,7 @@ function visible(user, exam, alias = 'q') {
   return { sql, params };
 }
 const { VERIFIED_PYQ_WHERE, isVerifiedPyq } = require('./pyq-record-policy');
-const { examFitSql, isExamFitApproved, isExamFitApprovedForExam, examFitConcept, examFitSharedConcept, isQuestionInTestExam } = require('./exam-fit-policy');
+const { examFitSql, isExamFitHardExcluded, isExamFitApproved, isExamFitApprovedForExam, examFitConcept, examFitSharedConcept, isQuestionInTestExam } = require('./exam-fit-policy');
 const pubQ = r => {
   const verified = isVerifiedPyq(r);
   return { id: r.id, subject: r.subject, topic: r.topic, difficulty: r.difficulty, text: r.text, options: J(r.options),
@@ -1675,6 +1675,9 @@ route('POST', '/api/admin/questions/:id/exam-fit', ADM, (c) => {
     const section = target.syllabus.find(x => x.subject === question.subject);
     if (!section || !section.topics.includes(question.topic)) {
       throw bad('Question subject/topic is not in the configured syllabus for ' + targetId + '. Update the syllabus only after verifying it.');
+    }
+    if (isExamFitHardExcluded(question, targetId)) {
+      throw bad('This subject/topic is explicitly excluded from ' + targetId + ' and cannot be shared into it.');
     }
     if (!isExamFitApprovedForExam({ ...question, concept: question.concept }, targetId) && targetId === question.exam_id) {
       throw bad('Question does not pass the target exam-fit policy for its original exam.');
