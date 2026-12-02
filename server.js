@@ -454,6 +454,16 @@ async function buildTest(user, exam, b) {
 
   qs = qs.filter(question => question.exam_id === exam.id && isExamFitApproved(question));
   if (!qs.length) throw bad('No exam-fit-approved questions are available for this selection yet. Unreviewed or shared questions are held back instead of being mixed into this exam.');
+  if (kind === 'full_mock' || kind === 'sectional') {
+    const selectedSubjects = Array.isArray(J(user.selected_subjects)) ? J(user.selected_subjects) : [];
+    const sections = exam.id.startsWith('CBSE_') && selectedSubjects.length
+      ? exam.pattern.sections.filter(section => selectedSubjects.includes(section.subject))
+      : exam.pattern.sections;
+    const required = kind === 'sectional'
+      ? Math.max(20, sections.filter(section => section.subject === b.subject).reduce((n, section) => n + section.questions, 0))
+      : sections.reduce((n, section) => n + section.questions, 0);
+    if (qs.length < required) throw bad('A complete exam-fit-approved paper is not available yet (' + qs.length + '/' + required + ' questions passed review). The mock was not started; unreviewed questions were not added to fill the gap.');
+  }
   const repeatedStems = findDuplicateQuestionStems(qs);
   if (repeatedStems.length) {
     const sample = repeatedStems.slice(0, 3).map(item => `Q${item.firstIndex + 1} and Q${item.duplicateIndex + 1}`).join(', ');
@@ -474,7 +484,7 @@ async function aiFillQuestions(user, exam, subject, topic, difficulty, count) {
   if (!info) return [];
   const topics = topic ? [topic] : info.topics;
   const out = [];
-  const max = Math.min(10, count);
+  const max = Math.min(100, count);
   for (let i = 0; i < max; i += 6) {
     const n = Math.min(6, max - i), tp = topics[Math.floor(i / 6) % topics.length];
     const rr = await ai.generateQuestions({ examName: exam.name, subject, topic: tp, difficulty: difficulty || 'any', count: n, level: user.level });
