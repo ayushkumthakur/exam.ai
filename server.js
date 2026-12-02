@@ -1270,6 +1270,69 @@ route('PUT', '/api/admin/student-feedback/:id', ADM, (c) => {
   if (!result.changes) throw new HttpError(404, 'Feedback item not found.');
   return { ok: true, status };
 });
+async function testProviderKey({ url, headers, body }) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12000);
+  try {
+    const response = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal: controller.signal });
+    if (response.ok) {
+      // Consume the response without retaining provider output or logging secrets.
+      await response.arrayBuffer();
+      return { status: 'working', message: 'Authentication and a small test request succeeded.' };
+    }
+    if (response.status === 401) return { status: 'invalid_key', message: 'The provider rejected this API key.' };
+    if (response.status === 403) return { status: 'permission_error', message: 'The key was rejected or lacks permission for this model/service.' };
+    if (response.status === 429) return { status: 'quota_exceeded', message: 'The provider rate limit or quota was reached.' };
+    if (response.status >= 500) return { status: 'provider_error', message: 'The provider is temporarily unavailable.' };
+    return { status: 'request_error', message: 'The provider rejected the test request (HTTP ' + response.status + '). Check the configured model and permissions.' };
+  } catch (error) {
+    return { status: error.name === 'AbortError' ? 'timeout' : 'connection_error',
+      message: error.name === 'AbortError' ? 'The provider test timed out.' : 'Could not connect to the provider.' };
+  } finally { clearTimeout(timer); }
+}
+route('POST', '/api/admin/ai-health/test', ADM, async () => {
+  const results = [];
+  const geminiModel = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const geminiKeys = [
+    ['Gemini key 1', process.env.GEMINI_API_KEY],
+    ['Gemini key 2', process.env.GEMINI_API_KEY_2],
+    ['Gemini key 3', process.env.GEMINI_API_KEY_3]
+  ];
+  for (const [label, rawKey] of geminiKeys) {
+    const key = String(rawKey || '').trim();
+    if (!key) { results.push({ name: label, status: 'not_configured', message: 'No key configured.' }); continue; }
+    const result = await testProviderKey({
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(geminiModel) + ':generateContent',
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+      body: { contents: [{ role: 'user', parts: [{ text: 'Reply with OK.' }] }], generationConfig: { maxOutputTokens: 8 } }
+    });
+    results.push({ name: label, ...result });
+  }
+  const groqKeys = [process.env.GROQ_API_KEY, process.env.GROQ_API_KEY_2]
+    .map(v => String(v || '').trim()).filter(Boolean);
+  if (!groqKeys.length) results.push({ name: 'Groq', status: 'not_configured', message: 'No key configured.' });
+  else {
+    const groqModel = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+    results.push({ name: 'Groq', ...await testProviderKey({
+      url: 'https://api.groq.com/openai/v1/chat/completions',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + groqKeys[0] },
+      body: { model: groqModel, messages: [{ role: 'user', content: 'Reply with OK.' }], max_tokens: 8 }
+    }) });
+  }
+  const cfAccount = String(process.env.CLOUDFLARE_ACCOUNT_ID || '').trim();
+  const cfToken = String(process.env.CLOUDFLARE_API_TOKEN || '').trim();
+  if (!cfAccount || !cfToken) results.push({ name: 'Cloudflare Workers AI', status: 'not_configured', message: 'Account ID and API token are both required.' });
+  else {
+    const cfModel = process.env.CLOUDFLARE_MODEL || '@cf/meta/llama-3.1-8b-instruct';
+    results.push({ name: 'Cloudflare Workers AI', ...await testProviderKey({
+      url: 'https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(cfAccount) + '/ai/run/' + encodeURIComponent(cfModel).replace(/%2F/g, '/'),
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + cfToken },
+      body: { prompt: 'Reply with OK.', max_tokens: 8 }
+    }) });
+  }
+  // Resend is intentionally not probed: current app code has no confirmed runtime email integration.
+  return { testedAt: now(), results, note: 'Resend is not tested because no active runtime integration was found. Secret values and provider response bodies are never returned.' };
+});
 route('GET', '/api/admin/ai-health', ADM, () => ({
   ...aiMetrics.snapshot(),
   integration: {

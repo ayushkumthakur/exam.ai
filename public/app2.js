@@ -625,6 +625,23 @@ async function pgAdmin() {
         h('div', { class: 'grid g3' }, metric('Requests', p.requests), metric('Successes', p.successes), metric('Failures', p.failures)),
         h('p', { class: 'small muted' }, 'Token counts · prompt: ' + (p.promptTokens || 0) + ' · output: ' + (p.outputTokens || 0) + ' · total: ' + (p.totalTokens || 0)),
         Object.keys(p.errors || {}).length ? h('p', { class: 'small' }, 'Errors: ' + Object.entries(p.errors).map(([k,v]) => k + ' × ' + v).join(' · ')) : h('p', { class: 'small muted' }, 'No recorded errors')));
+      const keyTestPanel = h('div', { class: 'stack' });
+      async function testApiKeys(button) {
+        button.disabled = true; button.textContent = 'Testing keys…';
+        keyTestPanel.replaceChildren(h('p', { class: 'small muted' }, 'Sending small authentication checks to each configured AI provider…'));
+        try {
+          const result = await post('/api/admin/ai-health/test', {});
+          const labels = { working: 'Working', invalid_key: 'Invalid key', permission_error: 'Permission error', quota_exceeded: 'Quota exceeded', provider_error: 'Provider unavailable', request_error: 'Request/model error', timeout: 'Timed out', connection_error: 'Connection error', not_configured: 'Not configured' };
+          const classes = { working: 'ok', invalid_key: 'bad', permission_error: 'bad', quota_exceeded: 'warn', provider_error: 'warn', request_error: 'warn', timeout: 'warn', connection_error: 'warn' };
+          keyTestPanel.replaceChildren(
+            h('div', { class: 'list' }, (result.results || []).map(item => h('div', { class: 'row between', style: 'gap:.7rem;align-items:flex-start;border-bottom:1px solid var(--line);padding:.55rem 0' },
+              h('div', { class: 'stack', style: 'gap:.15rem;min-width:0' }, h('b', {}, item.name), h('span', { class: 'small muted' }, item.message || '')),
+              h('span', { class: 'badge ' + (classes[item.status] || '') }, labels[item.status] || item.status))),
+            h('p', { class: 'small muted' }, result.note || 'Secret values are never shown.'));
+        } catch (error) { keyTestPanel.replaceChildren(errBox(error, () => testApiKeys(button))); }
+        finally { button.disabled = false; button.textContent = 'Test API Keys'; }
+      }
+      const testKeysButton = h('button', { class: 'btn sm', onclick: e => testApiKeys(e.currentTarget) }, 'Test API Keys');
       const recent = (d.recent || []).slice(0, 25);
       const logTable = recent.length ? h('div', { class: 'list' }, recent.map(e => h('div', { class: 'row between', style: 'border-bottom:1px solid var(--line);padding:.55rem 0' },
         h('div', { class: 'stack', style: 'gap:.1rem' },
@@ -639,6 +656,7 @@ async function pgAdmin() {
           h('p', { class: 'small muted' }, 'Selected provider: ' + String(integration.activeProvider || 'none') + ' · Model: ' + String(integration.activeModel || 'not configured')),
           ...['gemini','groq','anthropic'].map(name => h('div', { class: 'row between' }, h('span', {}, name.toUpperCase()), h('span', { class: 'badge ' + (integration.providers?.[name] ? 'ok' : '') }, integration.providers?.[name] ? 'Configured · secret hidden' : 'Not configured'))),
           h('p', { class: 'small muted' }, integration.fallbackPolicy || 'Provider fallback policy not reported.')),
+        h('div', { class: 'card stack' }, h('div', { class: 'row between', style: 'flex-wrap:wrap' }, h('h3', {}, 'Live API key validation'), testKeysButton), h('p', { class: 'small muted' }, 'Checks each Gemini key separately, plus Groq and Cloudflare. A tiny provider request may count toward provider usage. API secrets are never displayed.'), keyTestPanel),
         h('div', { class: 'grid g3' }, metric('AI requests', t.requests), metric('Successful', t.successes), metric('Failed', t.failures), metric('Key rotations', t.rotations), metric('Uptime', Math.floor((d.uptimeSeconds || 0) / 60) + ' min'), metric('Total tokens', t.totalTokens || 0)),
         h('div', { class: 'card stack' }, h('h3', {}, 'Gemini key status'), h('p', { class: 'small muted' }, 'Only configured/not-configured status is shown. API key values are never displayed.'), ...keyCards),
         ...providerCards,
