@@ -5,7 +5,7 @@ const path = require('path');
 const crypto = require('crypto');
 const zlib = require('zlib');
 const db = require('./db');
-const { normalizeQuestionStem } = require('./question-normalizer');
+const { normalizeQuestionStem, findDuplicateQuestionGroups } = require('./question-normalizer');
 const { TOPICS, syllabusFor, NOTES } = require('./data/catalog');
 const ai = require('./ai');
 const { xmlField, feedEntries, feedLink, feedDate, feedSummary, isEnglishText } = require('./current-affairs-feed');
@@ -1255,6 +1255,27 @@ route('GET', '/api/admin/backups/:file', ADM, (c) => {
   if (!/^app-\d{4}-\d{2}-\d{2}T[0-9.-]+Z(?:-\d+)?\.db$/.test(name)) throw new HttpError(404, 'Backup not found.');
   if (!dbBackup.listBackups().some(item => item.file === name)) throw new HttpError(404, 'Backup not found.');
   return { __backupDownload: name };
+});
+route('GET', '/api/admin/duplicate-questions', ADM, () => {
+  const rows = db.prepare('SELECT id,exam_id,subject,topic,text,source_type FROM questions ORDER BY exam_id,subject,id').all();
+  const groups = findDuplicateQuestionGroups(rows);
+  const items = groups.slice(0, 100).map(group => ({
+    examId: group.examId || 'Unassigned exam',
+    subject: group.subject || 'Unassigned subject',
+    text: String(group.text || '').slice(0, 500),
+    count: group.questions.length,
+    questions: group.questions.map(q => ({
+      id: q.id, topic: q.topic, sourceType: q.source_type
+    }))
+  }));
+  return {
+    totalQuestions: rows.length,
+    duplicateGroups: groups.length,
+    duplicateRecords: groups.reduce((sum, group) => sum + group.questions.length - 1, 0),
+    items,
+    truncated: groups.length > items.length,
+    note: 'Exact normalized text matches only; questions are grouped within the same exam and subject. No questions are changed or deleted.'
+  };
 });
 route('GET', '/api/admin/mock-bank-audit', ADM, () => {
   const priorityIds = ['UPSC_CSE', 'UPSC_CSAT', 'SSC_CGL', 'RBI_B'];
