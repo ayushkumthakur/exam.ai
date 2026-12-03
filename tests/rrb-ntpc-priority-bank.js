@@ -6,8 +6,14 @@ const exam = EXAMS.find(x => x.id === 'RRB_NTPC');
 assert.ok(exam, 'RRB NTPC CBT-1 must exist');
 assert.deepEqual(exam.pattern.sections.map(s => s.subject), ['General Awareness','Mathematics','Reasoning']);
 const bank = buildPriorityQuestionBank(EXAMS, TOPICS).filter(q => q.exam_id === 'RRB_NTPC');
+assert.ok(bank.filter(q => q.subject === 'Mathematics').length >= 120,
+  'NTPC Mathematics bank must contain at least 120 questions across syllabus topics');
+for (const topic of ['Percentage','Profit & Loss','Ratio & Proportion','Simple & Compound Interest','Averages','Time & Work','Time Speed Distance','Number System','Algebra','Data Interpretation']) {
+  assert.ok(bank.filter(q => q.subject === 'Mathematics' && q.topic === topic).length >= 12,
+    'Mathematics/' + topic + ' needs at least 12 questions');
+}
 for (const [subject, topic, min] of [
-  ['Mathematics','Percentage',120],
+  ['Mathematics','Percentage',12],
   ['Reasoning','Series',24],
   ['Reasoning','Coding-Decoding',24],
   ['General Awareness','Static GK',25],
