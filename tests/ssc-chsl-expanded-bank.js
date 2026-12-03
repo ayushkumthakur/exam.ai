@@ -9,7 +9,7 @@ const bank = buildPriorityQuestionBank(EXAMS, TOPICS).filter(q => q.exam_id === 
 for (const [subject, topic, min] of [
   ['Quantitative Aptitude','Percentage',12],
   ['Reasoning','Series',24],
-  ['English','Grammar',60],
+  ['English','Grammar',40],
   ['General Awareness','Static GK',15],
   ['General Awareness','Indian History',15],
   ['General Awareness','Indian Geography',15],
