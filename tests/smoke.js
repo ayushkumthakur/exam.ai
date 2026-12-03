@@ -30,20 +30,20 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   }
   ok(seeded === 60, 'admin can add practice questions (60 seeded)');
   // Custom mock creation must use reviewed questions, not the broader practice-only pool.
-  const reviewedChslIds = [];
-  for (let offset = 0; offset < 10000 && reviewedChslIds.length < 8; offset += 100) {
+  const reviewedQuantIds = [];
+  for (let offset = 0; offset < 10000 && reviewedQuantIds.length < 8; offset += 100) {
     const page = await api('GET', '/api/admin/questions?limit=100&offset=' + offset);
     if (page.status !== 200) break;
     const pageQuestions = page.data.questions || [];
     if (!pageQuestions.length) break;
     for (const question of pageQuestions) {
-      if (question.exam_id === 'SSC_CHSL' &&
+      if (question.subject === 'Quantitative Aptitude' &&
           String(question.concept || '').startsWith('Exam-realism reviewed:') &&
-          !reviewedChslIds.includes(question.id)) reviewedChslIds.push(question.id);
+          !reviewedQuantIds.includes(question.id)) reviewedQuantIds.push(question.id);
     }
     if (pageQuestions.length < 100) break;
   }
-  ok(reviewedChslIds.length >= 8, 'smoke fixture locates the curated exam-fit-reviewed CHSL questions');
+  ok(reviewedQuantIds.length >= 8, 'smoke fixture locates curated reviewed Quantitative Aptitude questions');
   await api('POST', '/api/auth/logout', {});
   cookie = '';
   const pw = 'Test@12345';
@@ -121,7 +121,17 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
       'incomplete or duplicate-filled full mock is rejected instead of being mislabeled');
   }
   // Practice includes unreviewed material; a mock must select only reviewed/verified rows.
-  const flowIds = reviewedChslIds.slice(0, 20);
+  // Intersect admin-reviewed IDs with the active CHSL practice pool so other exams cannot leak in.
+  const flowIds = [];
+  for (let offset = 0; offset < 1000 && flowIds.length < 2; offset += 100) {
+    const page = await api('GET', '/api/practice/questions?subject=Quantitative%20Aptitude&limit=100&offset=' + offset);
+    if (page.status !== 200) break;
+    for (const question of page.data.questions || []) {
+      if (reviewedQuantIds.includes(question.id) && !flowIds.includes(question.id)) flowIds.push(question.id);
+    }
+    if (flowIds.length >= 2 || (page.data.questions || []).length < 100) break;
+  }
+  ok(flowIds.length >= 2, 'custom mock fixture selects only reviewed questions visible to the active CHSL exam');
   r = flowIds.length > 0
     ? await api('POST', '/api/tests/create', { kind: 'custom', question_ids: flowIds, title: 'Smoke test flow' })
     : { status: 400, data: { error: 'No unique practice questions available for test-flow smoke coverage.' } };
