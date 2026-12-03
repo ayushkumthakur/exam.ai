@@ -636,7 +636,7 @@ async function pgAdmin() {
           keyTestPanel.replaceChildren(
             h('div', { class: 'list' }, (result.results || []).map(item => h('div', { class: 'row between', style: 'gap:.7rem;align-items:flex-start;border-bottom:1px solid var(--line);padding:.55rem 0' },
               h('div', { class: 'stack', style: 'gap:.15rem;min-width:0' }, h('b', {}, item.name), h('span', { class: 'small muted' }, item.message || '')),
-              h('span', { class: 'badge ' + (classes[item.status] || '') }, labels[item.status] || item.status))),
+              h('span', { class: 'badge ' + (classes[item.status] || '') }, labels[item.status] || item.status)))),
             h('p', { class: 'small muted' }, result.note || 'Secret values are never shown.'));
         } catch (error) { keyTestPanel.replaceChildren(errBox(error, () => testApiKeys(button))); }
         finally { button.disabled = false; button.textContent = 'Test API Keys'; }
