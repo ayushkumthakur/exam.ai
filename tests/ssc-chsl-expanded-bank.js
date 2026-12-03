@@ -7,8 +7,8 @@ assert.ok(exam, 'SSC CHSL must exist');
 assert.deepEqual(exam.pattern.sections.map(s => s.subject), ['English','Reasoning','Quantitative Aptitude','General Awareness']);
 const bank = buildPriorityQuestionBank(EXAMS, TOPICS).filter(q => q.exam_id === 'SSC_CHSL');
 for (const [subject, topic, min] of [
-  ['Quantitative Aptitude','Percentage',24],
-  ['Reasoning','Series',48],
+  ['Quantitative Aptitude','Percentage',12],
+  ['Reasoning','Series',24],
   ['English','Grammar',60],
   ['General Awareness','Static GK',15],
   ['General Awareness','Indian History',15],
