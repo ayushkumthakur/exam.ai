@@ -230,7 +230,7 @@ assert.ok(reviewedPriority.every(q => q.source_type === 'ADMIN_PRACTICE'), 'revi
 assert.equal(new Set(reviewedPriority.map(q => q.exam_id + '|' + q.subject + '|' + q.text)).size, reviewedPriority.length,
   'reviewed question stems must be unique within each exam section');
 for (const q of reviewedPriority) {
-  assert.ok(['UPSC_CSE','UPSC_CSAT','SSC_CGL','RBI_B'].includes(q.exam_id), 'reviewed layer is limited to priority exams');
+  assert.ok(EXAMS.some(exam => exam.id === q.exam_id), 'reviewed layer questions must use a valid catalog exam ID');
   assert.equal(new Set(q.options.map(option => String(option).trim().toLowerCase())).size, 4,
     'reviewed question options must be unique: ' + q.text.slice(0,90));
   assert.ok(q.options.every(option => String(option).trim().length > 0), 'reviewed options must not be empty');
