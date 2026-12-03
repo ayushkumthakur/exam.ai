@@ -34,11 +34,14 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   for (let offset = 0; offset < 10000 && reviewedChslIds.length < 8; offset += 100) {
     const page = await api('GET', '/api/admin/questions?limit=100&offset=' + offset);
     if (page.status !== 200) break;
-    for (const question of page.data.questions || []) {
+    const pageQuestions = page.data.questions || [];
+    if (!pageQuestions.length) break;
+    for (const question of pageQuestions) {
       if (question.exam_id === 'SSC_CHSL' &&
           String(question.concept || '').startsWith('Exam-realism reviewed:') &&
           !reviewedChslIds.includes(question.id)) reviewedChslIds.push(question.id);
     }
+    if (pageQuestions.length < 100) break;
   }
   ok(reviewedChslIds.length >= 8, 'smoke fixture locates the curated exam-fit-reviewed CHSL questions');
   await api('POST', '/api/auth/logout', {});
