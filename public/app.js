@@ -230,7 +230,7 @@ function renderOnboarding() {
       steps(0),
       h('h1', {}, 'Choose your exam first'),
       h('p', { class: 'muted' }, 'This is your main preference. It controls the syllabus, subjects, questions, tests, PYQ hub and study plan.'),
-      h('input', { type: 'search', placeholder: 'Search UPSC, SSC, RRB, NDA, Banking…', 'aria-label': 'Search exam', oninput: e => { filter = e.target.value.toLowerCase(); draw(); } }),
+      h('input', { type: 'search', placeholder: 'Search UPSC, SSC, RRB, IGNOU BSCM, NDA, Banking…', 'aria-label': 'Search exam', oninput: e => { filter = e.target.value.toLowerCase(); draw(); } }),
       chips, grid,
       h('div', { class: 'row', style: 'justify-content:flex-end' }, next)
     );
@@ -544,7 +544,7 @@ async function pgHome() {
   const shortcutSpecs = [
     ['UPSC_CSE', 'UPSC'], ['SSC_CGL', 'SSC CGL'], ['NDA', 'NDA'], ['CDS', 'CDS'], ['CAPF', 'CAPF'],
     ['SSC_CHSL', 'SSC CHSL'], ['IBPS_PO', 'IBPS'], ['RRB_NTPC', 'RRB'],
-    ['JEE_MAIN', 'JEE'], ['NEET', 'NEET'], ['CUET', 'CUET'], ['CLAT', 'CLAT'], ['BSCM_SEM1', 'BSCM']
+    ['JEE_MAIN', 'JEE'], ['NEET', 'NEET'], ['CUET', 'CUET'], ['CLAT', 'CLAT']
   ];
   const chipExams = shortcutSpecs.map(([id, label]) => {
     const exam = S.exams.find(e => e.id === id);
