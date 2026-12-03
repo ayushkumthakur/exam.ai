@@ -11,15 +11,13 @@ for (const [subject, topic, min] of [
   ['Reasoning','Series',24],
   ['English','Grammar',40],
   ['General Awareness','Static GK',15],
-  ['General Awareness','Indian History',15],
-  ['General Awareness','Indian Geography',15],
-  ['General Awareness','Indian Polity',15],
-  ['General Awareness','Indian Economy',15],
   ['General Awareness','Science',15]
 ]) {
   assert.ok(bank.filter(q => q.subject === subject && q.topic === topic).length >= min,
     subject + '/' + topic + ' should have an expanded CHSL question pool');
 }
+assert.ok(bank.filter(q => q.subject === 'General Awareness').length >= 100,
+  'CHSL General Awareness must have at least 100 syllabus-mapped questions across its allowed topics');
 for (const q of bank) {
   assert.equal(q.source_type, 'ADMIN_PRACTICE');
   assert.equal(q.pyq_year ?? null, null);
