@@ -544,7 +544,7 @@ async function pgHome() {
   const shortcutSpecs = [
     ['UPSC_CSE', 'UPSC'], ['SSC_CGL', 'SSC CGL'], ['NDA', 'NDA'], ['CDS', 'CDS'], ['CAPF', 'CAPF'],
     ['SSC_CHSL', 'SSC CHSL'], ['IBPS_PO', 'IBPS'], ['RRB_NTPC', 'RRB'],
-    ['JEE_MAIN', 'JEE'], ['NEET', 'NEET'], ['CUET', 'CUET'], ['CLAT', 'CLAT']
+    ['JEE_MAIN', 'JEE'], ['NEET', 'NEET'], ['CUET', 'CUET'], ['CLAT', 'CLAT'], ['BSCM_SEM1', 'BSCM']
   ];
   const chipExams = shortcutSpecs.map(([id, label]) => {
     const exam = S.exams.find(e => e.id === id);
@@ -1050,8 +1050,8 @@ async function pgTests(parts, params) {
     get('/api/pyq/papers' + q({ exam_id: examId })).catch(() => ({ papers: [] }))
   ]); const exam = ex.exam;
   const availablePyqPapers = (pyqData.papers || []).filter(p => p.complete);
-  const availableSubjects = examId === 'RRB_GROUP_D' ? exam.syllabus.map(section => section.subject) : (Array.isArray(S.user.selected_subjects) && S.user.selected_subjects.length ? S.user.selected_subjects : exam.subjects);
-  const o = { kind: 'full_mock', subject: availableSubjects[0], topic: '', count: 20, difficulty: 'any', minutes: '', mode: 'real', year: '', paper: '', shift: '' }; const form = h('div', { class: 'card stack mock-builder' });
+  const availableSubjects = ['RRB_GROUP_D','BSCM_SEM1'].includes(examId) ? exam.syllabus.map(section => section.subject) : (Array.isArray(S.user.selected_subjects) && S.user.selected_subjects.length ? S.user.selected_subjects : exam.subjects);
+  const o = { kind: 'full_mock', subject: availableSubjects[0], topic: '', count: 20, difficulty: 'any', minutes: '', mode: examId === 'BSCM_SEM1' ? 'practice' : 'real', year: '', paper: '', shift: '' }; const form = h('div', { class: 'card stack mock-builder' });
   const KINDS = [['full_mock', 'Full Mock'], ['sectional', 'Sectional Mock'], ['subject', 'Subject Test'], ['topic', 'Topic Test'], ['pyq', 'PYQ Test'], ['pyq_pattern', 'PYQ Pattern Mock'], ['ai_mock', 'AI Generated Mock'], ['weak_topic', 'Weak Topic Test']];
   function draw() {
     const realMode = o.kind === 'full_mock' && o.mode === 'real';
