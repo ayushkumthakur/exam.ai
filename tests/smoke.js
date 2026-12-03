@@ -29,6 +29,18 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     if (q.status === 200) seeded++;
   }
   ok(seeded === 60, 'admin can add practice questions (60 seeded)');
+  // Custom mock creation must use reviewed questions, not the broader practice-only pool.
+  const reviewedChslIds = [];
+  for (let offset = 0; offset < 10000 && reviewedChslIds.length < 8; offset += 100) {
+    const page = await api('GET', '/api/admin/questions?limit=100&offset=' + offset);
+    if (page.status !== 200) break;
+    for (const question of page.data.questions || []) {
+      if (question.exam_id === 'SSC_CHSL' &&
+          String(question.concept || '').startsWith('Exam-realism reviewed:') &&
+          !reviewedChslIds.includes(question.id)) reviewedChslIds.push(question.id);
+    }
+  }
+  ok(reviewedChslIds.length >= 8, 'smoke fixture locates the curated exam-fit-reviewed CHSL questions');
   await api('POST', '/api/auth/logout', {});
   cookie = '';
   const pw = 'Test@12345';
@@ -105,18 +117,12 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     ok(fullMock.status === 400 && /complete|repeated question/i.test(fullMock.data.error || ''),
       'incomplete or duplicate-filled full mock is rejected instead of being mislabeled');
   }
-  const flowQuestions = largerPracticeSet.data.questions;
-  const uniqueFlowQuestions = [];
-  const flowStems = new Set();
-  for (const q of flowQuestions) {
-    const stem = String(q.text || '').normalize('NFKC').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim().replace(/\\s+/g, ' ');
-    if (stem && !flowStems.has(stem)) { flowStems.add(stem); uniqueFlowQuestions.push(q); }
-  }
-  const flowIds = uniqueFlowQuestions.slice(0, 20).map(q => q.id);
+  // Practice includes unreviewed material; a mock must select only reviewed/verified rows.
+  const flowIds = reviewedChslIds.slice(0, 20);
   r = flowIds.length > 0
     ? await api('POST', '/api/tests/create', { kind: 'custom', question_ids: flowIds, title: 'Smoke test flow' })
     : { status: 400, data: { error: 'No unique practice questions available for test-flow smoke coverage.' } };
-  ok(r.status === 200 && Number.isInteger(r.data.id), `create unique-question test (HTTP ${r.status}${r.data.error ? `: ${r.data.error}` : ''})`);
+  ok(r.status === 200 && Number.isInteger(r.data.id), `create exam-fit-reviewed custom test (HTTP ${r.status}${r.data.error ? `: ${r.data.error}` : ''})`);
   if (r.status !== 200 || !Number.isInteger(r.data.id)) {
     console.error('Unique-question test creation response:', JSON.stringify(r.data));
   } else {
