@@ -42,9 +42,9 @@ const TOPICS = {
   Physics: ['Mechanics','Heat & Thermodynamics','Optics','Electricity & Magnetism','Modern Physics'],
   Chemistry: ['Physical Chemistry','Organic Chemistry','Inorganic Chemistry'],
   Biology: ['Cell Biology','Human Physiology','Genetics','Plant Biology'],
-  Botany: ['Microbes','Algae','Fungi','Bryophytes','Pteridophytes'],
-  Chemistry: ['Atomic Structure','Chemical Bonding','Stereochemistry','Organic Reactions','Hydrocarbons'],
-  'General Psychology': ['Foundations and Methods','Biological Bases','Attention and Perception','Learning and Memory','Motivation, Emotion and Personality'],
+  'Botany (BBYCT-131)': ['Microbes','Algae','Fungi','Bryophytes','Pteridophytes'],
+  'Chemistry (BCHCT-131)': ['Atomic Structure','Chemical Bonding','Stereochemistry','Organic Reactions','Hydrocarbons'],
+  'General Psychology (BPCG-171)': ['Foundations and Methods','Biological Bases','Attention and Perception','Learning and Memory','Motivation, Emotion and Personality'],
   'Banking Awareness': ['Banking Basics','RBI & Monetary Policy','Financial Institutions'],
   'Computer Awareness': ['Fundamentals','Hardware & Software','Networking & Internet'],
   Defence: ['Armed Forces','Defence Exercises','Defence Technology'],
@@ -136,7 +136,7 @@ const EXAMS = [
   ['CLAT','CLAT (UG)','Other',P(120,[S('English',28,1,0.25),S('General Awareness',35,1,0.25),S('Legal Aptitude',35,1,0.25),S('Reasoning',28,1,0.25),S('Mathematics',14,1,0.25)])],
   ['STATE_PCS','State PCS (Prelims)','Other',P(120,[S('History',30,2,0.667),S('Geography',25,2,0.667),S('Polity',25,2,0.667),S('Economics',20,2,0.667)])],
   ['STATE_POLICE','State Police','Other',P(120,[S('General Awareness',50,1,0.25),S('Reasoning',50,1,0.25),S('Mathematics',50,1,0.25)])],
-  ['BSCM_SEM1','IGNOU BSCM — Semester 1','University',P(60,[S('Botany',15,1,0),S('Chemistry',15,1,0),S('General Psychology',15,1,0)], 'Syllabus-mapped revision mock for the three Semester 1 theory courses: BBYCT-131, BCHCT-131 and BPCG-171. Practice mode is recommended. The starter bank contains authored revision MCQs, not verified official PYQs. Practical courses and Semester 2 subjects are excluded.')],
+  ['BSCM_SEM1','IGNOU BSCM — Semester 1','University',P(60,[S('Botany (BBYCT-131)',15,1,0),S('Chemistry (BCHCT-131)',15,1,0),S('General Psychology (BPCG-171)',15,1,0)], 'Syllabus-mapped revision mock for the three Semester 1 theory courses: BBYCT-131, BCHCT-131 and BPCG-171. Practice mode is recommended. The starter bank contains authored revision MCQs, not verified official PYQs. Practical courses and Semester 2 subjects are excluded.')],
   ['OTHER_GEN','Other Competitive Exam (General)','Other',P(90,[S('General Awareness',30,1,0.25),S('Reasoning',30,1,0.25),S('Quantitative Aptitude',20,1,0.25),S('English',20,1,0.25)])],
 ].map(([id,name,category,pattern]) => ({ id, name, category, pattern, verified: false }));
 
