@@ -43,10 +43,12 @@ const futureDated = chsl.papers.flatMap(p => p.questions.map(q => ({paper:p,q}))
   .filter(({paper,q}) => /December 2025/i.test(q.text || '') && /Nov 2025/i.test(paper.label || ''));
 assert.ok(futureDated.length >= 1, 'November 2025-labelled set must flag its December 2025 event question');
 
-// NTPC must not be described as a dedicated priority bank until a dedicated branch exists.
+// NTPC now has a small curated reviewed layer in the priority bank; keep it explicitly exam-scoped.
 const priority = buildPriorityQuestionBank(EXAMS, TOPICS);
-assert.equal(priority.filter(q => q.exam_id === 'RRB_NTPC').length, 0,
-  'current priority bank has no dedicated NTPC branch; shared catalog-derived rows need separate review');
+const ntpcPriority = priority.filter(q => q.exam_id === 'RRB_NTPC');
+assert.ok(ntpcPriority.length >= 7, 'NTPC priority bank must retain its curated reviewed questions');
+assert.ok(ntpcPriority.every(q => q.source_type === 'ADMIN_PRACTICE'), 'NTPC reviewed originals must remain practice, not verified PYQs');
+assert.ok(ntpcPriority.every(q => TOPICS[q.subject]?.includes(q.topic)), 'NTPC reviewed questions must stay within its syllabus');
 for (const q of priority.filter(q => ['UPSC_CSE','SSC_CHSL'].includes(q.exam_id))) {
   assert.equal(q.source_type, 'ADMIN_PRACTICE');
   assert.equal(q.pyq_year ?? null, null);

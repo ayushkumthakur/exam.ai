@@ -27,7 +27,7 @@ assert.match(examFitSql('q', 'UPSC_CSE'), /q\.subject IN \('Quantitative Aptitud
 assert.match(examFitSql('q', 'RRB_NTPC'), /Differential Calculus/);
 const chslPractice = practiceExamFitSql('q', 'SSC_CHSL');
 assert.deepEqual(chslPractice.params, ['SSC_CHSL', 'RRB_NTPC']);
-assert.match(chslPractice.sql, /q\\.exam_id IN \\(\\?,\\?\\)/);
+assert.match(chslPractice.sql, /q\.exam_id IN \(\?,\?\)/);
 assert.doesNotMatch(chslPractice.sql, /Exam-realism reviewed/);
 const ntpcPractice = practiceExamFitSql('q', 'RRB_NTPC');
 assert.deepEqual(ntpcPractice.params, ['RRB_NTPC', 'SSC_CHSL']);

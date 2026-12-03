@@ -24,11 +24,23 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   let ar = await api('POST', '/api/auth/signup', { email: adminEmail, password: pw0, confirm_password: pw0 });
   if (ar.status === 409) ar = await api('POST', '/api/auth/login', { email: adminEmail, password: pw0 });
   let seeded = 0;
+  const reviewedSmokeIds = [];
   for (let i = 0; i < 60; i++) {
-    const q = await api('POST', '/api/admin/questions', { exam_id: 'SSC_CHSL', subject: 'Quantitative Aptitude', topic: 'Percentage', difficulty: 'easy', text: `Smoke question ${Date.now()}-${i}: what is ${10 + i}% of 200?`, options: [String(2 * (10 + i)), String(3 * (10 + i)), String(4 * (10 + i)), String(5 * (10 + i))], answer: 0, explanation: `${10 + i}% of 200 equals ${10 + i} x 2 = ${2 * (10 + i)}.`, source_type: 'ADMIN_PRACTICE' });
-    if (q.status === 200) seeded++;
+    const q = await api('POST', '/api/admin/questions', {
+      exam_id: 'SSC_CHSL', subject: 'Quantitative Aptitude', topic: 'Percentage', difficulty: 'easy',
+      text: `Smoke question ${Date.now()}-${i}: what is ${10 + i}% of 200?`,
+      options: [String(2 * (10 + i)), String(3 * (10 + i)), String(4 * (10 + i)), String(5 * (10 + i))],
+      answer: 0, explanation: `${10 + i}% of 200 equals ${10 + i} x 2 = ${2 * (10 + i)}.`,
+      concept: i < 20 ? 'Exam-realism reviewed: isolated smoke fixture; syllabus, options and answer checked.' : 'Smoke test practice fixture',
+      source_type: 'ADMIN_PRACTICE'
+    });
+    if (q.status === 200) {
+      seeded++;
+      if (i < 20 && Number.isInteger(q.data.ids?.[0])) reviewedSmokeIds.push(q.data.ids[0]);
+    }
   }
   ok(seeded === 60, 'admin can add practice questions (60 seeded)');
+  ok(reviewedSmokeIds.length === 20, 'smoke fixture creates 20 explicitly reviewed CHSL questions');
   await api('POST', '/api/auth/logout', {});
   cookie = '';
   const pw = 'Test@12345';
@@ -105,18 +117,12 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     ok(fullMock.status === 400 && /complete|repeated question/i.test(fullMock.data.error || ''),
       'incomplete or duplicate-filled full mock is rejected instead of being mislabeled');
   }
-  const flowQuestions = largerPracticeSet.data.questions;
-  const uniqueFlowQuestions = [];
-  const flowStems = new Set();
-  for (const q of flowQuestions) {
-    const stem = String(q.text || '').normalize('NFKC').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, ' ').trim().replace(/\\s+/g, ' ');
-    if (stem && !flowStems.has(stem)) { flowStems.add(stem); uniqueFlowQuestions.push(q); }
-  }
-  const flowIds = uniqueFlowQuestions.slice(0, 20).map(q => q.id);
+  // The custom-test lifecycle fixture uses only the 20 reviewed CHSL questions created above.
+  const flowIds = reviewedSmokeIds.slice(0, 20);
   r = flowIds.length > 0
     ? await api('POST', '/api/tests/create', { kind: 'custom', question_ids: flowIds, title: 'Smoke test flow' })
     : { status: 400, data: { error: 'No unique practice questions available for test-flow smoke coverage.' } };
-  ok(r.status === 200 && Number.isInteger(r.data.id), `create unique-question test (HTTP ${r.status}${r.data.error ? `: ${r.data.error}` : ''})`);
+  ok(r.status === 200 && Number.isInteger(r.data.id), `create exam-fit-reviewed custom test (HTTP ${r.status}${r.data.error ? `: ${r.data.error}` : ''})`);
   if (r.status !== 200 || !Number.isInteger(r.data.id)) {
     console.error('Unique-question test creation response:', JSON.stringify(r.data));
   } else {
