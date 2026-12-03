@@ -8,7 +8,11 @@ const ANTHROPIC_KEY = () => process.env.ANTHROPIC_API_KEY;
 const ANTHROPIC_MODEL = () => process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-5';
 const GROQ_KEY = () => [process.env.GROQ_API_KEY, process.env.GROQ_API_KEY_2]
   .map(key => typeof key === 'string' ? key.trim() : '').find(Boolean) || '';
-const GROQ_MODEL = () => process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+const GROQ_MODEL = () => {
+  const configured = String(process.env.GROQ_MODEL || '').trim();
+  // Groq retired Llama 3.3 70B on 2026-08-16; transparently migrate this legacy default.
+  return !configured || configured === 'llama-3.3-70b-versatile' ? 'openai/gpt-oss-120b' : configured;
+};
 const CLOUDFLARE_ACCOUNT_ID = () => String(process.env.CLOUDFLARE_ACCOUNT_ID || '').trim();
 const CLOUDFLARE_API_TOKEN = () => String(process.env.CLOUDFLARE_API_TOKEN || '').trim();
 const CLOUDFLARE_MODEL = () => process.env.CLOUDFLARE_MODEL || '@cf/meta/llama-3.1-8b-instruct';
