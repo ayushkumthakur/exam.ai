@@ -346,11 +346,12 @@ if (qCount === 0) {
 {
   const CHSL1 = require('./content/ssc_chsl_batch1.json');
   const CHSL2 = require('./content/ssc_chsl_batch2.json');
+  const CHSL3 = require('./content/ssc_chsl_batch3.json');
   const ins = db.prepare(`INSERT INTO questions
     (exam_id,subject,topic,difficulty,text,options,answer,explanation,concept,tip,source_type,created_at)
     SELECT ?,?,?,?,?,?,?,?,?,?,'ADMIN_PRACTICE',?
     WHERE NOT EXISTS (SELECT 1 FROM questions WHERE exam_id=? AND text=?)`);
-  for (const batch of [CHSL1, CHSL2]) {
+  for (const batch of [CHSL1, CHSL2, CHSL3]) {
     for (const q of batch.questions) {
       ins.run('SSC_CHSL', q.subject, q.topic, q.difficulty, q.text, JSON.stringify(q.options),
         q.answer, q.explanation, q.concept, q.tip, now(), 'SSC_CHSL', q.text);
