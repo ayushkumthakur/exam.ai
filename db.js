@@ -24,7 +24,12 @@ for (const suffix of ['', '-wal', '-shm', '-journal']) {
 const db = new DatabaseSync(dbPath);
 try { fs.chmodSync(dbPath, 0o600); }
 catch (error) { console.error('[db] Could not set app.db permissions:', error.message); }
-db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+// Without a busy_timeout, any other process briefly holding a write lock (the
+// db-backup snapshot job, or the outgoing container during a Railway deploy
+// overlapping with the incoming one) makes SQLite throw "database is locked"
+// immediately instead of waiting — which crashed the whole server on boot
+// during migrations on 2026-12-01 and 2026-12-02. Wait up to 8s instead.
+db.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 8000;');
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS users (
