@@ -1342,7 +1342,7 @@ route('POST', '/api/admin/ai-health/test', ADM, async () => {
   checks.push(async () => {
     const key = String(process.env.OPENROUTER_API_KEY || '').trim();
     if (!key) return { name: 'OpenRouter', status: 'not_configured', message: 'No key configured.' };
-    const model = process.env.OPENROUTER_MODEL || 'meta-llama/llama-3.1-8b-instruct:free';
+    const model = process.env.OPENROUTER_MODEL || 'openrouter/free';
     return { name: 'OpenRouter', ...await testProviderKey({
       url: 'https://openrouter.ai/api/v1/chat/completions',
       headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key },

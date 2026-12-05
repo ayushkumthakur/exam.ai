@@ -17,7 +17,12 @@ const CLOUDFLARE_ACCOUNT_ID = () => String(process.env.CLOUDFLARE_ACCOUNT_ID || 
 const CLOUDFLARE_API_TOKEN = () => String(process.env.CLOUDFLARE_API_TOKEN || '').trim();
 const CLOUDFLARE_MODEL = () => process.env.CLOUDFLARE_MODEL || '@cf/meta/llama-3.1-8b-instruct';
 const OPENROUTER_KEY = () => String(process.env.OPENROUTER_API_KEY || '').trim();
-const OPENROUTER_MODEL = () => process.env.OPENROUTER_MODEL || 'meta-llama/llama-3.1-8b-instruct:free';
+// 'openrouter/free' is OpenRouter's own router: it auto-picks whichever free
+// model is currently available, instead of naming one specific free model
+// whose id/availability on OpenRouter's catalog changes over time (the
+// previous hardcoded default, meta-llama/llama-3.1-8b-instruct:free, had
+// already been dropped from the free-models catalog and returned HTTP 404).
+const OPENROUTER_MODEL = () => process.env.OPENROUTER_MODEL || 'openrouter/free';
 
 function configuredProviders() {
   return [
