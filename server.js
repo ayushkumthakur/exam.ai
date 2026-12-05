@@ -1291,45 +1291,55 @@ async function testProviderKey({ url, headers, body }) {
   } finally { clearTimeout(timer); }
 }
 route('POST', '/api/admin/ai-health/test', ADM, async () => {
-  const results = [];
+  // Each provider check is independent and can take up to testProviderKey's own
+  // 12s timeout. Running them one after another (the original implementation)
+  // could stack up to ~60s for a single request, which looked "stuck" in the
+  // admin UI and made the browser give up before the response ever arrived
+  // (seen in production as the request being cancelled mid-flight). Running
+  // them concurrently instead caps the whole check at ~12s.
   const geminiModel = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
   const geminiKeys = [
     ['Gemini key 1', process.env.GEMINI_API_KEY],
     ['Gemini key 2', process.env.GEMINI_API_KEY_2],
     ['Gemini key 3', process.env.GEMINI_API_KEY_3]
   ];
-  for (const [label, rawKey] of geminiKeys) {
+  const checks = geminiKeys.map(([label, rawKey]) => async () => {
     const key = String(rawKey || '').trim();
-    if (!key) { results.push({ name: label, status: 'not_configured', message: 'No key configured.' }); continue; }
-    const result = await testProviderKey({
+    if (!key) return { name: label, status: 'not_configured', message: 'No key configured.' };
+    return { name: label, ...await testProviderKey({
       url: 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(geminiModel) + ':generateContent',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
       body: { contents: [{ role: 'user', parts: [{ text: 'Reply with OK.' }] }], generationConfig: { maxOutputTokens: 8 } }
-    });
-    results.push({ name: label, ...result });
-  }
-  const groqKeys = [process.env.GROQ_API_KEY, process.env.GROQ_API_KEY_2]
-    .map(v => String(v || '').trim()).filter(Boolean);
-  if (!groqKeys.length) results.push({ name: 'Groq', status: 'not_configured', message: 'No key configured.' });
-  else {
-    const groqModel = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
-    results.push({ name: 'Groq', ...await testProviderKey({
+    }) };
+  });
+  checks.push(async () => {
+    const groqKeys = [process.env.GROQ_API_KEY, process.env.GROQ_API_KEY_2]
+      .map(v => String(v || '').trim()).filter(Boolean);
+    if (!groqKeys.length) return { name: 'Groq', status: 'not_configured', message: 'No key configured.' };
+    // Groq retired llama-3.3-70b-versatile on 2026-08-16; match the same
+    // fallback migration ai.js's real Groq integration already does, so this
+    // test can't fail against a model the app itself no longer calls.
+    const configuredGroqModel = String(process.env.GROQ_MODEL || '').trim();
+    const groqModel = !configuredGroqModel || configuredGroqModel === 'llama-3.3-70b-versatile'
+      ? 'openai/gpt-oss-120b' : configuredGroqModel;
+    return { name: 'Groq', ...await testProviderKey({
       url: 'https://api.groq.com/openai/v1/chat/completions',
       headers: { 'content-type': 'application/json', authorization: 'Bearer ' + groqKeys[0] },
       body: { model: groqModel, messages: [{ role: 'user', content: 'Reply with OK.' }], max_tokens: 8 }
-    }) });
-  }
-  const cfAccount = String(process.env.CLOUDFLARE_ACCOUNT_ID || '').trim();
-  const cfToken = String(process.env.CLOUDFLARE_API_TOKEN || '').trim();
-  if (!cfAccount || !cfToken) results.push({ name: 'Cloudflare Workers AI', status: 'not_configured', message: 'Account ID and API token are both required.' });
-  else {
+    }) };
+  });
+  checks.push(async () => {
+    const cfAccount = String(process.env.CLOUDFLARE_ACCOUNT_ID || '').trim();
+    const cfToken = String(process.env.CLOUDFLARE_API_TOKEN || '').trim();
+    if (!cfAccount || !cfToken) return { name: 'Cloudflare Workers AI', status: 'not_configured', message: 'Account ID and API token are both required.' };
     const cfModel = process.env.CLOUDFLARE_MODEL || '@cf/meta/llama-3.1-8b-instruct';
-    results.push({ name: 'Cloudflare Workers AI', ...await testProviderKey({
+    return { name: 'Cloudflare Workers AI', ...await testProviderKey({
       url: 'https://api.cloudflare.com/client/v4/accounts/' + encodeURIComponent(cfAccount) + '/ai/run/' + encodeURIComponent(cfModel).replace(/%2F/g, '/'),
       headers: { 'content-type': 'application/json', authorization: 'Bearer ' + cfToken },
       body: { prompt: 'Reply with OK.', max_tokens: 8 }
-    }) });
-  }
+    }) };
+  });
+  const results = await Promise.all(checks.map(fn => fn()));
   // Resend is intentionally not probed: current app code has no confirmed runtime email integration.
   return { testedAt: now(), results, note: 'Resend is not tested because no active runtime integration was found. Secret values and provider response bodies are never returned.' };
 });
