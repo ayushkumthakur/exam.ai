@@ -1339,6 +1339,16 @@ route('POST', '/api/admin/ai-health/test', ADM, async () => {
       body: { prompt: 'Reply with OK.', max_tokens: 8 }
     }) };
   });
+  checks.push(async () => {
+    const key = String(process.env.OPENROUTER_API_KEY || '').trim();
+    if (!key) return { name: 'OpenRouter', status: 'not_configured', message: 'No key configured.' };
+    const model = process.env.OPENROUTER_MODEL || 'meta-llama/llama-3.1-8b-instruct:free';
+    return { name: 'OpenRouter', ...await testProviderKey({
+      url: 'https://openrouter.ai/api/v1/chat/completions',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key },
+      body: { model, messages: [{ role: 'user', content: 'Reply with OK.' }], max_tokens: 8 }
+    }) };
+  });
   const results = await Promise.all(checks.map(fn => fn()));
   // Resend is intentionally not probed: current app code has no confirmed runtime email integration.
   return { testedAt: now(), results, note: 'Resend is not tested because no active runtime integration was found. Secret values and provider response bodies are never returned.' };
@@ -1353,7 +1363,8 @@ route('GET', '/api/admin/ai-health', ADM, () => ({
       gemini: !!String(process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY_2 || process.env.GEMINI_API_KEY_3 || '').trim(),
       groq: !!String(process.env.GROQ_API_KEY || process.env.GROQ_API_KEY_2 || '').trim(),
       anthropic: !!String(process.env.ANTHROPIC_API_KEY || '').trim(),
-      cloudflare: !!String(process.env.CLOUDFLARE_ACCOUNT_ID || '').trim() && !!String(process.env.CLOUDFLARE_API_TOKEN || '').trim()
+      cloudflare: !!String(process.env.CLOUDFLARE_ACCOUNT_ID || '').trim() && !!String(process.env.CLOUDFLARE_API_TOKEN || '').trim(),
+      openrouter: !!String(process.env.OPENROUTER_API_KEY || '').trim()
     },
     fallbackPolicy: 'Text requests use configured providers; Gemini grounded current affairs and image/document inputs remain on compatible providers.'
   }

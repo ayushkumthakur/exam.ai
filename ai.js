@@ -16,13 +16,16 @@ const GROQ_MODEL = () => {
 const CLOUDFLARE_ACCOUNT_ID = () => String(process.env.CLOUDFLARE_ACCOUNT_ID || '').trim();
 const CLOUDFLARE_API_TOKEN = () => String(process.env.CLOUDFLARE_API_TOKEN || '').trim();
 const CLOUDFLARE_MODEL = () => process.env.CLOUDFLARE_MODEL || '@cf/meta/llama-3.1-8b-instruct';
+const OPENROUTER_KEY = () => String(process.env.OPENROUTER_API_KEY || '').trim();
+const OPENROUTER_MODEL = () => process.env.OPENROUTER_MODEL || 'meta-llama/llama-3.1-8b-instruct:free';
 
 function configuredProviders() {
   return [
     ...(GEMINI_KEY() ? ['gemini'] : []),
     ...(GROQ_KEY() ? ['groq'] : []),
     ...(ANTHROPIC_KEY() ? ['anthropic'] : []),
-    ...(CLOUDFLARE_ACCOUNT_ID() && CLOUDFLARE_API_TOKEN() ? ['cloudflare'] : [])
+    ...(CLOUDFLARE_ACCOUNT_ID() && CLOUDFLARE_API_TOKEN() ? ['cloudflare'] : []),
+    ...(OPENROUTER_KEY() ? ['openrouter'] : [])
   ];
 }
 function activeProvider() {
@@ -34,7 +37,7 @@ const aiEnabled = () => !!activeProvider();
 const aiProvider = () => activeProvider() || PROVIDER();
 const aiModel = () => {
   const p = activeProvider();
-  return p === 'anthropic' ? ANTHROPIC_MODEL() : p === 'groq' ? GROQ_MODEL() : p === 'cloudflare' ? CLOUDFLARE_MODEL() : GEMINI_MODEL();
+  return p === 'anthropic' ? ANTHROPIC_MODEL() : p === 'groq' ? GROQ_MODEL() : p === 'cloudflare' ? CLOUDFLARE_MODEL() : p === 'openrouter' ? OPENROUTER_MODEL() : GEMINI_MODEL();
 };
 
 function isValidISODate(value) {
@@ -239,6 +242,57 @@ async function callGroq({ system, messages, maxTokens = 1500, timeoutMs = 45000,
 }
 
 
+async function callOpenRouter({ system, messages, maxTokens = 1500, timeoutMs = 45000, grounded = false }) {
+  if (!OPENROUTER_KEY()) return { ok: false, error: 'AI_NOT_CONFIGURED' };
+  // Text-only fallback here, same constraint as Groq/Cloudflare: free OpenRouter
+  // models are not guaranteed to support images/documents or search grounding.
+  if (grounded || (messages || []).some(m => Array.isArray(m.content) &&
+    m.content.some(part => part && part.type !== 'text'))) {
+    return { ok: false, error: 'AI_UNSUPPORTED_CONTENT' };
+  }
+  const chatMessages = [];
+  if (String(system || '').trim()) chatMessages.push({ role: 'system', content: String(system) });
+  for (const m of messages || []) {
+    const role = m.role === 'assistant' ? 'assistant' : 'user';
+    const content = Array.isArray(m.content)
+      ? m.content.filter(part => part && part.type === 'text').map(part => String(part.text || '')).join('\n')
+      : String(m.content ?? '');
+    chatMessages.push({ role, content });
+  }
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), timeoutMs);
+  try {
+    aiMetrics.record({ type: 'request', provider: 'openrouter', model: OPENROUTER_MODEL() });
+    const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST', signal: ctl.signal,
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + OPENROUTER_KEY() },
+      body: JSON.stringify({
+        model: OPENROUTER_MODEL(), messages: chatMessages,
+        max_tokens: Math.min(12000, Math.max(256, +maxTokens || 1500)), temperature: 0.15
+      })
+    });
+    if (!r.ok) {
+      const error = 'AI_HTTP_' + r.status;
+      aiMetrics.record({ type: 'error', provider: 'openrouter', model: OPENROUTER_MODEL(), error });
+      return { ok: false, error };
+    }
+    const j = await r.json();
+    const text = String(j.choices?.[0]?.message?.content || '').trim();
+    if (!text) {
+      aiMetrics.record({ type: 'error', provider: 'openrouter', model: OPENROUTER_MODEL(), error: 'AI_EMPTY' });
+      return { ok: false, error: 'AI_EMPTY' };
+    }
+    const usage = j.usage || {};
+    aiMetrics.record({ type: 'success', provider: 'openrouter', model: OPENROUTER_MODEL(),
+      promptTokens: usage.prompt_tokens, outputTokens: usage.completion_tokens, totalTokens: usage.total_tokens });
+    return { ok: true, text, provider: 'openrouter', model: OPENROUTER_MODEL() };
+  } catch (e) {
+    const error = e.name === 'AbortError' ? 'AI_TIMEOUT' : 'AI_NETWORK';
+    aiMetrics.record({ type: 'error', provider: 'openrouter', model: OPENROUTER_MODEL(), error });
+    return { ok: false, error };
+  } finally { clearTimeout(t); }
+}
+
 async function callCloudflare({ system, messages, maxTokens = 1500, timeoutMs = 45000, grounded = false }) {
   if (!CLOUDFLARE_ACCOUNT_ID() || !CLOUDFLARE_API_TOKEN()) return { ok: false, error: 'AI_NOT_CONFIGURED' };
   // Workers AI fallback is text-only and cannot provide Google Search grounding.
@@ -293,14 +347,15 @@ async function callCloudflare({ system, messages, maxTokens = 1500, timeoutMs = 
 async function callClaude(opts) {
   const primary = activeProvider();
   if (!primary) return { ok: false, error: 'AI_NOT_CONFIGURED' };
-  const call = { gemini: callGemini, groq: callGroq, anthropic: callAnthropic, cloudflare: callCloudflare };
+  const call = { gemini: callGemini, groq: callGroq, anthropic: callAnthropic, cloudflare: callCloudflare, openrouter: callOpenRouter };
+  const textOnlyProviders = ['groq', 'cloudflare', 'openrouter'];
   const retryable = error => error === 'AI_TIMEOUT' || error === 'AI_NETWORK' ||
     ['AI_HTTP_401', 'AI_HTTP_403', 'AI_HTTP_429'].includes(error) || /^AI_HTTP_5\d\d$/.test(error || '');
   const hasNonTextContent = (opts.messages || []).some(m => Array.isArray(m.content) &&
     m.content.some(part => part && part.type !== 'text'));
-  const providerOrder = [primary, ...['gemini', 'groq', 'anthropic', 'cloudflare'].filter(p => p !== primary && configuredProviders().includes(p))]
-    .filter(p => !(['groq', 'cloudflare'].includes(p) && (opts.grounded || hasNonTextContent)));
-  if (!providerOrder.length && ['groq', 'cloudflare'].includes(primary) && (opts.grounded || hasNonTextContent)) {
+  const providerOrder = [primary, ...['gemini', 'groq', 'anthropic', 'cloudflare', 'openrouter'].filter(p => p !== primary && configuredProviders().includes(p))]
+    .filter(p => !(textOnlyProviders.includes(p) && (opts.grounded || hasNonTextContent)));
+  if (!providerOrder.length && textOnlyProviders.includes(primary) && (opts.grounded || hasNonTextContent)) {
     return { ok: false, error: 'AI_UNSUPPORTED_CONTENT' };
   }
   let firstError = null;
@@ -631,4 +686,4 @@ Quality rules: every MCQ must be fully self-contained and understandable without
   return { ok: true, questions: good, dropped: arr.length - good.length, verification: 'single-pass' };
 }
 
-module.exports = { callClaude, callGemini, callGroq, callAnthropic, callCloudflare, aiEnabled, aiProvider, aiModel, friendlyError, buildTutorMessages, TUTOR_SYSTEM, ANSWER_EVAL_SYSTEM, generateQuestions, generateCurrentAffairs, extractJson, validateQuestion, isValidISODate, nonUpscExamCalibration, nonUpscDifficultyCalibration, questionTextKey, areDuplicateQuestions, priorityExamCalibration, priorityDifficultyCalibration };
+module.exports = { callClaude, callGemini, callGroq, callAnthropic, callCloudflare, callOpenRouter, aiEnabled, aiProvider, aiModel, friendlyError, buildTutorMessages, TUTOR_SYSTEM, ANSWER_EVAL_SYSTEM, generateQuestions, generateCurrentAffairs, extractJson, validateQuestion, isValidISODate, nonUpscExamCalibration, nonUpscDifficultyCalibration, questionTextKey, areDuplicateQuestions, priorityExamCalibration, priorityDifficultyCalibration };
