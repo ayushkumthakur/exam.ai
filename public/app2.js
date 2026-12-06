@@ -702,6 +702,12 @@ async function pgAdmin() {
           metric('Syllabus mismatches',d.qualityCounts?.syllabusMismatch,'Against configured exam syllabus'),
           metric('Reviewed questions',d.reviewedQuestions,'Review marker or verified PYQ attestation')),
         h('p',{class:'small muted'},d.note||''),
+        h('div',{class:'card stack'},
+          h('div',{class:'row between',style:'flex-wrap:wrap'},h('h3',{},'Exam & topic coverage'),select),
+          coverageTable),
+        h('div',{class:'card stack'},
+          h('div',{class:'row between',style:'flex-wrap:wrap'},h('h3',{},'Questions flagged for manual review'),h('span',{class:'badge warn'},String(d.flaggedQuestions||0)+' flagged')),
+          flagged.length ? h('div',{class:'stack'},flagged) : h('p',{class:'small muted'},'No structural quality flags found. This does not verify factual correctness.')),
         d.flaggedItemsTruncated?h('p',{class:'small muted'},'Showing first 150 flagged records; summary counts include all records.'):null
       );
     } catch(e) { questionQualityPanel.replaceChildren(errBox(e,loadQuestionQuality)); }
