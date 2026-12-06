@@ -8,5 +8,8 @@ assert.ok(server.includes('findDuplicateQuestionGroups(rows)'), 'audit must reus
 assert.ok(server.includes('Review-pending means no recorded exam-realism review marker'), 'review backlog definition must be explicit');
 assert.ok(adminUi.includes('Question quality & bank coverage'), 'admin dashboard must expose quality and coverage');
 assert.ok(adminUi.includes('Pending manual review'), 'dashboard must show review backlog');
+assert.ok(adminUi.includes('Exam & topic coverage'), 'dashboard must render exam/topic coverage details');
+assert.ok(adminUi.includes('Questions flagged for manual review'), 'dashboard must render individual flagged questions');
+assert.ok(adminUi.includes('coverageTable'), 'dashboard must expose the populated coverage table');
 assert.ok(!adminUi.includes('Exam-wise topic coverage'), 'removed exam-wise topic coverage panel must stay absent');
 console.log('Admin question-bank quality and coverage integration checks passed.');
