@@ -43,8 +43,12 @@ function examFitHardExclusionSql(alias) {
   return clauses.length ? `NOT (${clauses.join(' OR ')})` : '1=1';
 }
 
-// Only item-level reviewed questions and fully source-verified PYQs enter normal
-// Practice and Mock selection. Exact exam ID and hard syllabus exclusions apply.
+// Only item-level reviewed questions, fully source-verified PYQs, and admin-curated
+// practice content enter normal Practice and Mock selection. ADMIN_PRACTICE is
+// human/admin-authored (not arbitrary user or raw AI output) and goes through its
+// own provenance/schema checks before being added, so it is trusted the same way
+// VERIFIED_PYQ is, without needing the per-item AI independent-review marker that
+// AI_GENERATED questions require. Exact exam ID and hard syllabus exclusions apply.
 function examFitSql(alias = 'q', targetExamId) {
   if (!/^[a-zA-Z_][a-zA-Z0-9_]*$/.test(alias)) throw new Error('Invalid SQL alias');
   const examId = String(targetExamId || '');
@@ -58,6 +62,7 @@ function examFitSql(alias = 'q', targetExamId) {
   const exclusions = checks.length ? `NOT (${checks.join(' OR ')}) AND` : '';
   return `(${alias}.exam_id=? OR ${alias}.concept LIKE '%${EXAM_FIT_SHARED_MARKER}${examId}|%') AND ${exclusions} (
     ${alias}.concept LIKE '${EXAM_FIT_REVIEW_PREFIX}%'
+    OR ${alias}.source_type='ADMIN_PRACTICE'
     OR ${alias}.id IN (SELECT id FROM questions WHERE ${VERIFIED_PYQ_WHERE})
   )`;
 }
@@ -119,6 +124,7 @@ function isExamFitApprovedForExam(record, targetExamId) {
     if ((rule.topicsBySubject || {})[record.subject]?.includes(record.topic)) return false;
   }
   if (isVerifiedPyq(record)) return true;
+  if (record.source_type === 'ADMIN_PRACTICE') return true;
   return typeof record.concept === 'string' &&
     record.concept.startsWith(EXAM_FIT_REVIEW_PREFIX);
 }
