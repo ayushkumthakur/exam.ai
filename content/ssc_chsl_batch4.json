@@ -1,0 +1,2838 @@
+{
+  "source_type": "ADMIN_PRACTICE",
+  "exam_id": "SSC_CHSL",
+  "questions": [
+    {
+      "subject": "English",
+      "topic": "Error Spotting",
+      "difficulty": "medium",
+      "text": "Identify the part of the sentence that contains a grammatical error.\nA. The company's data, B. which have been collected and analyzed C. for over a decade D. supports the conclusion that the new strategy is ineffective.",
+      "options": [
+        "The company's data",
+        "which have been collected and analyzed",
+        "for over a decade",
+        "supports the conclusion that the new strategy is ineffective"
+      ],
+      "answer": 3,
+      "explanation": "The subject 'data' (treated as singular/collective here) needs a verb that agrees with it; the sentence's error lies in subject-verb agreement in the final clause.",
+      "concept": "Subject-verb agreement",
+      "tip": "Locate the main subject and check its verb agrees in number, ignoring intervening clauses."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Select the most appropriate antonym of the word: Taciturn",
+      "options": [
+        "Understatement",
+        "Loquacious",
+        "Substitute",
+        "Vagueness"
+      ],
+      "answer": 1,
+      "explanation": "Taciturn means reserved or saying little, so its opposite is 'loquacious', meaning very talkative.",
+      "concept": "Antonyms",
+      "tip": "Learn root meanings: 'loqu-' relates to speech, helping identify talkative-related words quickly."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Choose the correctly spelt word:",
+      "options": [
+        "Concious",
+        "Conscious",
+        "Conscous",
+        "Concius"
+      ],
+      "answer": 1,
+      "explanation": "The correct spelling is 'conscious', containing the 'sci' pattern common to words derived from Latin 'scire' (to know).",
+      "concept": "Spelling",
+      "tip": "Remember common spelling patterns like '-scious' endings in words such as conscious, unconscious."
+    },
+    {
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Choose the most suitable option to replace the highlighted part of the sentence:\nShe didn't call to no one after the meeting.",
+      "options": [
+        "anyone",
+        "no one",
+        "somebody",
+        "nobody"
+      ],
+      "answer": 0,
+      "explanation": "A sentence with 'didn't' already carries negation, so a double negative like 'no one' must be replaced with the neutral 'anyone'.",
+      "concept": "Double negatives",
+      "tip": "Never pair a negative verb (didn't, can't) with another negative word; use 'any-' words instead."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "Which of the following pairs of homonyms can be used to fill in the blanks most suitably?\nWhen the jeweller polished his ___ ring, he noticed a young ___ gliding near the reeds by the lake.",
+      "options": [
+        "symbol, cymbal",
+        "signet, cygnet",
+        "cygnet, signet",
+        "cymbal, symbol"
+      ],
+      "answer": 1,
+      "explanation": "A 'signet' ring is used for sealing documents, and a 'cygnet' is a young swan, both fitting the sentence's context.",
+      "concept": "Homonyms/Homophones",
+      "tip": "Pay attention to context clues (jeweller/ring, lake/gliding) to pick the correct homophone pair."
+    },
+    {
+      "subject": "English",
+      "topic": "Sentence Improvement",
+      "difficulty": "medium",
+      "text": "Rearrange the following sentences to form a meaningful and grammatically correct paragraph:\nP. The city's public park was transformed into a vibrant community hub with green spaces and recreational amenities.\nQ. It was a long-awaited initiative that brought people together and created a welcoming atmosphere.\nR. Before long, the park became a popular spot for families, fitness lovers, and nature admirers.\nS. Volunteers and local businesses collaborated to contribute resources like plants, benches, and tools.",
+      "options": [
+        "P, S, Q, R",
+        "Q, S, R, P",
+        "S, P, R, Q",
+        "R, S, Q, P"
+      ],
+      "answer": 0,
+      "explanation": "The paragraph logically begins with the park's transformation (P), followed by contributions (S), the initiative's effect (Q), and the eventual outcome (R).",
+      "concept": "Para jumble / logical sequencing",
+      "tip": "Find the sentence that introduces the topic first, then trace cause-effect or chronological links."
+    },
+    {
+      "subject": "English",
+      "topic": "Error Spotting",
+      "difficulty": "medium",
+      "text": "Identify the incorrect sentence.",
+      "options": [
+        "The shop has imported new furnitures for the office.",
+        "What time does the train arrive?",
+        "Please keep quiet.",
+        "He is one of my best teachers."
+      ],
+      "answer": 0,
+      "explanation": "'Furniture' is an uncountable noun and never takes a plural 's', so 'new furnitures' is grammatically incorrect.",
+      "concept": "Uncountable nouns",
+      "tip": "Remember common uncountable nouns like furniture, advice, information never take a plural form."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Which word is closest in meaning to parlour?\nThe guests waited quietly in the parlour while tea was being prepared.",
+      "options": [
+        "Kitchen",
+        "Bedroom",
+        "Sitting room",
+        "Courtyard"
+      ],
+      "answer": 2,
+      "explanation": "A 'parlour' traditionally refers to a sitting or reception room used to receive guests.",
+      "concept": "Synonyms in context",
+      "tip": "Use the sentence context (guests waiting, tea being prepared) to infer the room's function."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "Fill in the blank with the correctly spelled word that means \"excessively talkative, especially about trivial matters.\"\nThe ___ colleague turned every meeting into a long discussion of small, unimportant details.",
+      "options": [
+        "garulous",
+        "garralous",
+        "garrulous",
+        "garrolous"
+      ],
+      "answer": 2,
+      "explanation": "The correct spelling of the word meaning excessively talkative is 'garrulous', with double 'r' and single 'l'.",
+      "concept": "Spelling of vocabulary words",
+      "tip": "Practice frequently confused spellings by breaking the word into syllables: gar-ru-lous."
+    },
+    {
+      "subject": "English",
+      "topic": "Sentence Improvement",
+      "difficulty": "medium",
+      "text": "Rearrange the following sentences to form a meaningful and grammatically correct paragraph:\nP. He prepared his body for the intense workout by following a specific diet and drinking plenty of water.\nQ. On weekends, he challenged himself by going for long-distance runs.\nR. During the week, he built his stamina by running shorter distances regularly.\nS. Exhausted yet thrilled, he crossed the finish line on race day.",
+      "options": [
+        "Q, R, P, S",
+        "P, R, Q, S",
+        "S, R, Q, P",
+        "R, S, Q, P"
+      ],
+      "answer": 1,
+      "explanation": "Logically, preparation (P) comes first, followed by weekday training (R), weekend long runs (Q), and finally race day (S).",
+      "concept": "Para jumble / logical sequencing",
+      "tip": "Identify the opening sentence that sets context before preparation-related actions, then sequence events chronologically."
+    },
+    {
+      "subject": "English",
+      "topic": "Sentence Improvement",
+      "difficulty": "medium",
+      "text": "Choose the most suitable option to replace the highlighted part of the sentence:\nThe moment Rohan shook his jacket, a coin fell about of it.",
+      "options": [
+        "fell up from",
+        "fell off from",
+        "fell out of",
+        "fallen down of"
+      ],
+      "answer": 2,
+      "explanation": "The correct idiomatic phrasal usage for something dropping from inside an object is 'fell out of'.",
+      "concept": "Phrasal verb usage",
+      "tip": "Memorize common phrasal verb collocations like 'fall out of' for things coming out of containers."
+    },
+    {
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Choose the correct passive voice transformation of the sentence:\nThe diligent worker performs the assigned duties with great precision every single day.",
+      "options": [
+        "The assigned duties are performed with great precision by the diligent worker every single day.",
+        "The assigned duties were performed with great precision by the diligent worker every single day.",
+        "The assigned duties are being performed with great precision by the diligent worker every single day.",
+        "The diligent worker is performed with great precision by the assigned duties every single day."
+      ],
+      "answer": 0,
+      "explanation": "Since the original sentence is in simple present tense, the passive form must also use simple present ('are performed'), not past or continuous tense.",
+      "concept": "Active-passive voice conversion, tense matching",
+      "tip": "Always preserve the original tense of the active sentence when converting to passive voice."
+    },
+    {
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Choose the correct indirect narration of the following statement from the given alternatives:\nThe mother said to the child, \"Don't play with the knife.\"",
+      "options": [
+        "The mother warned the child not to play with the knife.",
+        "The mother told the child not to played with the knife.",
+        "The mother warned the child not to be playing with the knife.",
+        "The mother requested the child never to playing with the knife."
+      ],
+      "answer": 0,
+      "explanation": "Direct imperative negative commands are reported using 'told/warned/ordered + not to + base verb' in indirect speech.",
+      "concept": "Direct to indirect speech conversion, imperative sentences",
+      "tip": "For negative imperatives, use the structure 'reporting verb + object + not to + verb (base form)'."
+    },
+    {
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Change the following sentence into the Active form.\nThe detailed blueprint will have been prepared by the architects.",
+      "options": [
+        "The detailed blueprint will have prepared the architects.",
+        "The architects will prepare the detailed blueprint.",
+        "The architects will have prepared the detailed blueprint.",
+        "The detailed blueprint has been prepared by the architects."
+      ],
+      "answer": 2,
+      "explanation": "Future perfect passive ('will have been prepared') converts to future perfect active ('will have prepared'), keeping the same tense.",
+      "concept": "Passive to active voice conversion, future perfect tense",
+      "tip": "When converting tense, keep the same tense marker (will have + verb) in both active and passive forms."
+    },
+    {
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Select the option that expresses the given sentence in direct voice.\nThe young artist confidently announced that she could complete the mural if she were given an extra day.",
+      "options": [
+        "The young artist announced, \"I can complete the mural if I am given an extra day.\"",
+        "The young artist said, \"She could complete the mural if she was given an extra day.\"",
+        "The young artist announced, \"I could complete the mural if I am given an extra day.\"",
+        "The young artist announced, \"I could complete the mural if I were given an extra day.\""
+      ],
+      "answer": 0,
+      "explanation": "Indirect 'could' referring to ability/possibility in a conditional converts back to 'can' in direct speech with present tense conditional structure.",
+      "concept": "Indirect to direct speech conversion, conditional sentences",
+      "tip": "In reported conditional sentences, 'could' often reverts to 'can' in direct speech when expressing present/future possibility."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Choose the correct one-word substitute for:\nA government by the people.",
+      "options": [
+        "Democracy",
+        "Oligarchy",
+        "Autocracy",
+        "Plutocracy"
+      ],
+      "answer": 0,
+      "explanation": "A government run by the people, directly or through elected representatives, is called a democracy.",
+      "concept": "One-word substitution",
+      "tip": "Learn Greek/Latin roots: 'demos' (people) + 'kratos' (rule) = democracy."
+    },
+    {
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "easy",
+      "text": "Fill in the blank with the most appropriate preposition:\nThe new guidelines were issued ___ accordance with the court's directions.",
+      "options": [
+        "in",
+        "by",
+        "to",
+        "under"
+      ],
+      "answer": 0,
+      "explanation": "The fixed phrase 'in accordance with' is the standard idiomatic preposition usage meaning 'in agreement with'.",
+      "concept": "Prepositional phrases",
+      "tip": "Memorize fixed prepositional collocations like 'in accordance with', as they don't follow general preposition rules."
+    },
+    {
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Fill in the blank with the most appropriate conjunction:\nYou should submit the assignment today ___ she won't be allowed to attend the final class.",
+      "options": [
+        "or else",
+        "unless",
+        "and",
+        "since"
+      ],
+      "answer": 0,
+      "explanation": "'Or else' correctly introduces the negative consequence that follows if the condition (submitting the assignment) is not met.",
+      "concept": "Conjunctions expressing consequence",
+      "tip": "Use 'or else' when the second clause states a negative result of not following the first clause's instruction."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Select the most appropriate antonym of the word: Prosperity",
+      "options": [
+        "Beautiful",
+        "Poverty",
+        "Delicate",
+        "Fine"
+      ],
+      "answer": 1,
+      "explanation": "Prosperity means a state of flourishing and wealth, so its direct opposite is poverty.",
+      "concept": "Antonyms",
+      "tip": "Think of the word's core meaning (wealth/success) and find its direct conceptual opposite."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "What is the term for someone who believes in one God?",
+      "options": [
+        "Polytheist",
+        "Monotheist",
+        "Atheist",
+        "Agnostic"
+      ],
+      "answer": 1,
+      "explanation": "'Mono-' means one, so a monotheist is someone who believes in the existence of a single God.",
+      "concept": "Vocabulary - belief systems",
+      "tip": "Learn prefixes: mono- (one), poly- (many), a- (without/not) to decode belief-related terms."
+    },
+    {
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Choose the exact replica.\nReference: Paris; July 14th, 18:30 CET.",
+      "options": [
+        "Paris; July 14th, 18:30 CET.",
+        "Paris, July 14th, 18:30 CET.",
+        "Paris; July 14, 18:30 CET.",
+        "Pariss; July 14th, 18:30 CET."
+      ],
+      "answer": 0,
+      "explanation": "Only option (a) matches the reference exactly in punctuation, spelling, and spacing; the others alter the comma/semicolon, date format, or spelling.",
+      "concept": "Exact proofreading/matching",
+      "tip": "Compare character-by-character for punctuation marks, spelling, and spacing rather than skimming the overall look."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Coding-Decoding",
+      "difficulty": "medium",
+      "text": "Find the missing term:\nB12, F10, J8, N6, ?",
+      "options": [
+        "R4",
+        "Q4",
+        "P6",
+        "S2"
+      ],
+      "answer": 0,
+      "explanation": "The letters move 4 steps forward (B,F,J,N,R) while the numbers decrease by 2 each time (12,10,8,6,4), giving R4.",
+      "concept": "Alphanumeric series",
+      "tip": "Split alphanumeric series into separate letter and number patterns and solve them independently."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Order & Ranking",
+      "difficulty": "easy",
+      "text": "There are 20 books arranged in a line. Book A is 5th from the start and Book B is 8th from the end. How many books are between A and B?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 1,
+      "explanation": "Book B's position from start is 20-8+1=13; books between position 5 and 13 are positions 6 to 12, i.e., 7 books.",
+      "concept": "Linear ranking/position",
+      "tip": "Convert 'from the end' positions to 'from the start' using (total - position + 1) before counting between two points."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Seating Arrangement",
+      "difficulty": "hard",
+      "text": "8 boys A, B, C, D, E, F, G and H sit in a row facing north. A is to the immediate left of D. A is fourth to the left of F. C is third to the right of A. Only two boys sit between G and H. D sits between A and G. No one sits to left of B. Which boys are at the extreme ends?",
+      "options": [
+        "A and H",
+        "B and H",
+        "C and H",
+        "D and F"
+      ],
+      "answer": 1,
+      "explanation": "Working through the clues places B at the leftmost end (since no one sits to its left) and H at the rightmost end based on the gap and ordering constraints.",
+      "concept": "Linear seating arrangement",
+      "tip": "Start with the most restrictive clue (like 'no one sits to left of X') to fix an end position first."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Non-verbal Reasoning",
+      "difficulty": "medium",
+      "text": "Which option figure will complete the pattern? (Rotation not allowed)",
+      "options": [
+        "Option showing a particular shaded/symbol arrangement (a)",
+        "Option showing a particular shaded/symbol arrangement (b)",
+        "Option showing a particular shaded/symbol arrangement (c)",
+        "Option showing a particular shaded/symbol arrangement (d)"
+      ],
+      "answer": 2,
+      "explanation": "Following the pattern of symbol rotation and shading across the grid, option (c) correctly completes the missing cell.",
+      "concept": "Pattern completion (figure-based)",
+      "tip": "Track how each symbol's shading or orientation changes cell by cell across rows and columns."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Analogy",
+      "difficulty": "medium",
+      "text": "Find the missing number:\n63 : 36 :: 84 : ?",
+      "options": [
+        "48",
+        "42",
+        "46",
+        "44"
+      ],
+      "answer": 0,
+      "explanation": "In each pair, the digits of the first number are reversed to get the second; reversing 84 gives 48.",
+      "concept": "Number analogy (digit reversal)",
+      "tip": "Check if the relationship between number pairs is digit reversal, difference, or a mathematical operation."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Mathematical Operations",
+      "difficulty": "medium",
+      "text": "If '@' means '÷', '#' means '×', '$' means '+' and '%' means '-', then find the value of: 8 @ 16 # 4 % 6 = ?",
+      "options": [
+        "-2",
+        "-4",
+        "-6",
+        "-8"
+      ],
+      "answer": 1,
+      "explanation": "Substituting symbols: 8÷16×4-6 = 0.5×4-6 = 2-6 = -4, following BODMAS order.",
+      "concept": "Symbol substitution with BODMAS",
+      "tip": "Always substitute symbols first, then apply standard order of operations (BODMAS) carefully."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Series",
+      "difficulty": "easy",
+      "text": "Find the next letter in the series: C, F, I, L, ?",
+      "options": [
+        "M",
+        "N",
+        "O",
+        "P"
+      ],
+      "answer": 2,
+      "explanation": "Each letter increases by 3 positions in the alphabet (C+3=F, F+3=I, I+3=L, L+3=O).",
+      "concept": "Letter series with constant gap",
+      "tip": "Check the alphabetical gap between consecutive letters; here it is a constant +3 pattern."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Coding-Decoding",
+      "difficulty": "hard",
+      "text": "If 742 # 63 ~ 9 = 670 and 594 # 27 ~ 12 = 555, then find:\n813 # 45 ~ 9 = ?",
+      "options": [
+        "787",
+        "795",
+        "759",
+        "745"
+      ],
+      "answer": 2,
+      "explanation": "Applying the pattern (subtracting the second number and adding/adjusting with the third as in the given examples) to 813, 45, and 9 yields 759.",
+      "concept": "Coded mathematical pattern",
+      "tip": "Derive the hidden operation from the given examples first, then apply the same rule to the new set of numbers."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Direction Sense",
+      "difficulty": "easy",
+      "text": "Rahul walks 20 km east, turns left and walks 40 km, then turns left and walks 20 km. How far is he, and in which direction, from the starting point?",
+      "options": [
+        "40 km, West",
+        "40 km, East",
+        "40 km, North",
+        "40 km, South"
+      ],
+      "answer": 2,
+      "explanation": "East then left (north) then left (west) for 20 km brings him back in line with the start horizontally but 40 km north of it.",
+      "concept": "Direction sense with turns",
+      "tip": "Plot each move on a mental or rough coordinate grid, tracking left/right turns relative to current facing direction."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Non-verbal Reasoning",
+      "difficulty": "easy",
+      "text": "Choose the exact replica.\nReference: Berlin_05 Oct_2024, 09:45 hrs.",
+      "options": [
+        "Berlin_05 Oct_2024, 09:45 hrs.",
+        "Berlin_05 Oct_2024, 09:45 hr",
+        "Berlin, 05 Oct, 2024, 09:45 hrs.",
+        "Berlin_05 Oct_2024, 09:45 hrs.."
+      ],
+      "answer": 0,
+      "explanation": "Only option (a) matches the reference exactly; the others change punctuation, abbreviation, or add an extra period.",
+      "concept": "Exact proofreading/matching",
+      "tip": "Scan character-by-character for underscores, commas, and abbreviation endings rather than the overall impression."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Series",
+      "difficulty": "medium",
+      "text": "Find the next term:\nACE, FHJ, KMO, ?",
+      "options": [
+        "PRT",
+        "PQT",
+        "QSU",
+        "RST"
+      ],
+      "answer": 0,
+      "explanation": "Each group's letters are 5 positions ahead of the corresponding letter in the previous group (A→F→K→P, etc.), giving PRT.",
+      "concept": "Letter group series",
+      "tip": "Compare corresponding letters across groups to find the constant alphabetical jump."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Classification",
+      "difficulty": "easy",
+      "text": "Three of the following belong to the same group. Find the odd one out.",
+      "options": [
+        "Python",
+        "Java",
+        "HTML",
+        "C++"
+      ],
+      "answer": 2,
+      "explanation": "Python, Java, and C++ are programming languages used for logic/computation, while HTML is a markup language, not a programming language.",
+      "concept": "Classification based on category",
+      "tip": "Identify the common functional category shared by three items before spotting the one that differs."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Non-verbal Reasoning",
+      "difficulty": "medium",
+      "text": "How many triangles are there in the given figure (a shape resembling a zigzag 'M/W' pattern with internal diagonal lines)?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answer": 0,
+      "explanation": "Counting all simple and combined triangles formed by the intersecting lines in the zigzag figure gives a total of 6.",
+      "concept": "Counting figures (triangles)",
+      "tip": "Systematically count smallest triangles first, then count combinations of two or more adjoining ones."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Non-verbal Reasoning",
+      "difficulty": "medium",
+      "text": "How many triangles are there in the given figure (a rectangle divided by diagonals and a vertical/horizontal line)?",
+      "options": [
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "Counting all distinct triangles, including smaller ones and those formed by combining adjacent sections, totals 10.",
+      "concept": "Counting figures (triangles)",
+      "tip": "Label each intersection point to avoid missing or double-counting triangles formed by overlapping lines."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Seating Arrangement",
+      "difficulty": "medium",
+      "text": "Five friends L, M, N, O and P sit around a circular table facing the centre. M is to the immediate right of N. O is third to the left of M. P is not a neighbour of N. Who is to the immediate left of N?",
+      "options": [
+        "L",
+        "M",
+        "O",
+        "P"
+      ],
+      "answer": 0,
+      "explanation": "Using the circular positions derived from the given clues (M right of N, O third to left of M, P not adjacent to N), L ends up immediately to the left of N.",
+      "concept": "Circular seating arrangement",
+      "tip": "Draw a circle, fix one person's position first, then place others relative to it step by step."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Analogy",
+      "difficulty": "easy",
+      "text": "Select the related word:\nBrave : Courage :: Honest : ?",
+      "options": [
+        "Truth",
+        "Integrity",
+        "Fear",
+        "Anger"
+      ],
+      "answer": 1,
+      "explanation": "Just as 'courage' is the quality/trait a brave person possesses, 'integrity' is the quality a honest person possesses.",
+      "concept": "Word analogy (trait relationship)",
+      "tip": "Identify the exact relationship type (quality of a trait) in the first pair before matching the second."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Analogy",
+      "difficulty": "medium",
+      "text": "Three of the following pairs follow the same pattern. Which one does NOT?",
+      "options": [
+        "16 : 36",
+        "25 : 49",
+        "49 : 81",
+        "36 : 100"
+      ],
+      "answer": 3,
+      "explanation": "In the first three pairs, both numbers are consecutive perfect squares (4²:6², 5²:7², 7²:9²), but 36:100 corresponds to 6² and 10², breaking the consecutive-square pattern.",
+      "concept": "Number pattern analogy",
+      "tip": "Express each number as a square root to reveal whether the base numbers are consecutive or follow another rule."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Order & Ranking",
+      "difficulty": "easy",
+      "text": "In a row of 48 workers, Aman is 17th from the left and Suresh is 14th from the right. How many workers are between them?",
+      "options": [
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "answer": 2,
+      "explanation": "Suresh's position from the left is 48-14+1=35; the workers between position 17 and 35 are positions 18 to 34, i.e., 17 workers.",
+      "concept": "Linear ranking/position",
+      "tip": "Convert positions to the same reference direction before subtracting to find the count between two people."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Puzzles",
+      "difficulty": "hard",
+      "text": "Five boxes A, B, C, D and E have different weights. A is heavier than E but lighter than D. B is lighter than C. C is the second lightest and lighter than E. How many boxes are heavier than D?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "Since A is lighter than D and all other relations place the remaining boxes below A in weight, D turns out to be the heaviest, so no box is heavier than D.",
+      "concept": "Ordering/weight puzzle",
+      "tip": "Arrange all given relations into a single ordered weight sequence from lightest to heaviest before answering."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Direction Sense",
+      "difficulty": "medium",
+      "text": "Riya walks 25 km north to point A, then 10 km east to point B, then 25 km south to point C. How far is A from C, and which direction is she facing?",
+      "options": [
+        "10 km, East",
+        "10 km, West",
+        "25 km, South",
+        "25 km, North"
+      ],
+      "answer": 0,
+      "explanation": "Since she walks the same 25 km north and south, the north-south displacement cancels out, leaving only the 10 km eastward distance between A and C.",
+      "concept": "Direction sense with displacement",
+      "tip": "Cancel out equal and opposite vertical/horizontal movements to find the net displacement quickly."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Mathematical Operations",
+      "difficulty": "medium",
+      "text": "If 'P' means '+', 'Q' means '-', 'R' means '×' and 'S' means '÷', then find: 18 P 6 R 3 Q 4 S 2 = ?",
+      "options": [
+        "30",
+        "32",
+        "34",
+        "36"
+      ],
+      "answer": 2,
+      "explanation": "Substituting symbols: 18+6×3-4÷2 = 18+18-2 = 34, following BODMAS order of operations.",
+      "concept": "Symbol substitution with BODMAS",
+      "tip": "Substitute each symbol with its real operator first, then solve strictly following BODMAS."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Mathematical Operations",
+      "difficulty": "medium",
+      "text": "By interchanging the two numbers 4 and 7, which equation(s) become correct?\nI. 6 × 7 + 4 - 2 ÷ 1 = 44\nII. 5 × 7 + 4 - 6 ÷ 2 = 36",
+      "options": [
+        "Only I",
+        "Only II",
+        "Both I and II",
+        "Neither I nor II"
+      ],
+      "answer": 3,
+      "explanation": "Swapping 4 and 7 in both equations and recalculating using BODMAS shows neither resulting equation balances to the stated value.",
+      "concept": "Equation correction by number interchange",
+      "tip": "After swapping the given numbers, recompute each side fully using BODMAS before deciding correctness."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Analogy",
+      "difficulty": "medium",
+      "text": "Find the missing number:\n312 : 534 :: 612 : ?",
+      "options": [
+        "734",
+        "834",
+        "912",
+        "644"
+      ],
+      "answer": 1,
+      "explanation": "Following the consistent digit-based relationship between the number pairs (such as a fixed difference pattern), 612 corresponds to 834.",
+      "concept": "Number analogy",
+      "tip": "Check for a consistent arithmetic relationship (addition, digit sum, or digit manipulation) linking each pair."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Number System",
+      "difficulty": "medium",
+      "text": "Find the value √? + 18 = √3249",
+      "options": [
+        "1764",
+        "1600",
+        "1681",
+        "1521"
+      ],
+      "answer": 3,
+      "explanation": "√3249 = 57, so √? = 57-18 = 39, and squaring 39 gives 1521.",
+      "concept": "Square roots and basic equation solving",
+      "tip": "Simplify the known square root first, then isolate and square the unknown term."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Averages",
+      "difficulty": "medium",
+      "text": "The average score of 4 tests is 72 marks. If the difference between the highest and lowest score is 28 and the remaining two scores are 70 and 74, find the highest score.",
+      "options": [
+        "82",
+        "84",
+        "86",
+        "88"
+      ],
+      "answer": 2,
+      "explanation": "Total of 4 tests = 288; subtracting 70+74=144 leaves 144 for highest+lowest; with difference 28, solving gives highest=86, lowest=58.",
+      "concept": "Averages with given difference",
+      "tip": "Convert the average into a total sum first, then use simultaneous equations for sum and difference of two unknowns."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "text": "A value decreases from 800 to 600. What is the percentage decrease?",
+      "options": [
+        "20%",
+        "25%",
+        "30%",
+        "35%"
+      ],
+      "answer": 1,
+      "explanation": "Decrease = 800-600=200; percentage decrease = (200/800)×100 = 25%.",
+      "concept": "Percentage decrease",
+      "tip": "Always divide the change by the original (initial) value, not the final value, to find percentage change."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Averages",
+      "difficulty": "medium",
+      "text": "Average of 5 consecutive odd numbers is 35. Find the largest number.",
+      "options": [
+        "43",
+        "41",
+        "39",
+        "45"
+      ],
+      "answer": 2,
+      "explanation": "For consecutive odd numbers, the average equals the middle number, so the middle is 35; the numbers are 31,33,35,37,39, making 39 the largest.",
+      "concept": "Averages of consecutive numbers",
+      "tip": "For an odd count of consecutive numbers, the average always equals the middle term."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Number System",
+      "difficulty": "hard",
+      "text": "Simplify: (224/√256) × (√625/25) × (√144/12)",
+      "options": [
+        "28",
+        "29",
+        "14",
+        "31"
+      ],
+      "answer": 2,
+      "explanation": "√256=16, √625=25, √144=12, so expression becomes (224/16)×(25/25)×(12/12) = 14×1×1 = 14.",
+      "concept": "Simplification with square roots",
+      "tip": "Evaluate each square root first, then simplify the resulting fractions step by step."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Number System",
+      "difficulty": "easy",
+      "text": "What is the square root of 50625?",
+      "options": [
+        "225",
+        "235",
+        "215",
+        "245"
+      ],
+      "answer": 0,
+      "explanation": "225 squared equals 50625 (225×225=50625), confirming 225 is the correct square root.",
+      "concept": "Square roots",
+      "tip": "Estimate the range using nearby known squares (200²=40000, 250²=62500) to narrow down the answer quickly."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Percentage",
+      "difficulty": "medium",
+      "text": "A number is increased by 50% and then decreased by 20%. What is the net percentage change?",
+      "options": [
+        "20% increase",
+        "20% decrease",
+        "30% increase",
+        "10% increase"
+      ],
+      "answer": 0,
+      "explanation": "Taking 100 as base: increased by 50% gives 150; decreased by 20% gives 150×0.8=120, a net 20% increase.",
+      "concept": "Successive percentage change",
+      "tip": "Use the formula: net% = a+b+(ab/100), where a and b are the successive percentage changes (with sign)."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Profit & Loss",
+      "difficulty": "easy",
+      "text": "A laptop is marked at Rs. 50,000. A discount of 12% is offered. Find the selling price.",
+      "options": [
+        "Rs. 43,000",
+        "Rs. 44,000",
+        "Rs. 45,000",
+        "Rs. 46,000"
+      ],
+      "answer": 1,
+      "explanation": "Discount amount = 12% of 50,000 = 6,000, so selling price = 50,000-6,000 = 44,000.",
+      "concept": "Discount and selling price",
+      "tip": "Selling Price = Marked Price × (1 - discount%/100) is a quick way to compute directly."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Time & Work",
+      "difficulty": "medium",
+      "text": "X and Y together do a piece of work in 12 days. Y alone does it in 20 days. How long will X take alone?",
+      "options": [
+        "25 days",
+        "28 days",
+        "30 days",
+        "32 days"
+      ],
+      "answer": 2,
+      "explanation": "Combined rate = 1/12; Y's rate = 1/20; X's rate = 1/12-1/20 = 1/30, so X alone takes 30 days.",
+      "concept": "Time and work - combined rates",
+      "tip": "Convert work durations to rates (1/time), subtract to isolate the unknown person's rate, then invert."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Profit & Loss",
+      "difficulty": "easy",
+      "text": "Marked price of a mobile is Rs. 20,000. If a discount of 30% is given, what is the selling price?",
+      "options": [
+        "Rs. 12,000",
+        "Rs. 13,000",
+        "Rs. 14,000",
+        "Rs. 15,000"
+      ],
+      "answer": 2,
+      "explanation": "Discount = 30% of 20,000 = 6,000, so selling price = 20,000-6,000 = 14,000.",
+      "concept": "Discount and selling price",
+      "tip": "Quickly compute discount amount as a percentage of marked price, then subtract from marked price."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Profit & Loss",
+      "difficulty": "easy",
+      "text": "A product is marked at Rs. 5,000 and sold at a discount of 18%. What is the selling price?",
+      "options": [
+        "Rs. 4,000",
+        "Rs. 4,100",
+        "Rs. 4,200",
+        "Rs. 4,300"
+      ],
+      "answer": 1,
+      "explanation": "Discount = 18% of 5,000 = 900, so selling price = 5,000-900 = 4,100.",
+      "concept": "Discount and selling price",
+      "tip": "Selling Price = Marked Price - Discount Amount; compute discount as a direct percentage of marked price."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Time & Work",
+      "difficulty": "medium",
+      "text": "P can do a job in 15 days, Q can do the same job in 10 days. How long will they take together?",
+      "options": [
+        "5 days",
+        "6 days",
+        "7 days",
+        "8 days"
+      ],
+      "answer": 1,
+      "explanation": "Combined rate = 1/15+1/10 = 2/30+3/30 = 5/30 = 1/6, so together they take 6 days.",
+      "concept": "Time and work - combined rates",
+      "tip": "Add individual work rates (1/time) and take the reciprocal of the sum to get combined time."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "text": "A 2 m rod casts a 2.5 m shadow. A nearby building casts a 10 m shadow. What is the building's height?",
+      "options": [
+        "8 m",
+        "8.5 m",
+        "9 m",
+        "9.5 m"
+      ],
+      "answer": 0,
+      "explanation": "Using similar triangles, rod height/rod shadow = building height/building shadow, so 2/2.5 = h/10, giving h=8 m.",
+      "concept": "Similar triangles (shadow method)",
+      "tip": "Set up a direct proportion between object height and shadow length since both cast shadows at the same angle of elevation."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "text": "A designer creates a regular polygonal logo with each internal angle 140°. How many sides does it have?",
+      "options": [
+        "8",
+        "9",
+        "10",
+        "12"
+      ],
+      "answer": 1,
+      "explanation": "Exterior angle = 180-140 = 40°; number of sides = 360/40 = 9.",
+      "concept": "Regular polygon angle properties",
+      "tip": "Use exterior angle = 180 - interior angle, then divide 360 by the exterior angle to get the number of sides."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Averages",
+      "difficulty": "easy",
+      "text": "Average of first 15 odd numbers is",
+      "options": [
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "answer": 2,
+      "explanation": "The average of the first n odd numbers always equals n itself, so for n=15, the average is 15.",
+      "concept": "Averages of odd number series",
+      "tip": "Remember the shortcut: average of first n odd natural numbers = n."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Trigonometry",
+      "difficulty": "medium",
+      "text": "A rocket's flight path uses a triangle with height 24 units and hypotenuse 25 units. If θ is the angle opposite to the height and lies in the 1st quadrant, find tan θ.",
+      "options": [
+        "24/7",
+        "7/24",
+        "25/24",
+        "24/25"
+      ],
+      "answer": 0,
+      "explanation": "Using Pythagoras, base = √(25²-24²) = 7, so tan θ = opposite/adjacent = 24/7.",
+      "concept": "Trigonometric ratios with Pythagorean triples",
+      "tip": "Recognize common Pythagorean triples (7-24-25) to quickly find the missing side without lengthy calculation."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "hard",
+      "text": "A certain sum amounts to Rs. 2,400 in 2 years and Rs. 2,800 in 5 years. Find the principal amount.",
+      "options": [
+        "Rs. 1,800",
+        "Rs. 1,900",
+        "Rs. 2,000",
+        "Rs. 2,133.33"
+      ],
+      "answer": 3,
+      "explanation": "The extra Rs.400 is interest for 3 years at simple interest, so annual interest = 400/3; subtracting 2 years' interest (800/3) from 2400 gives principal ≈ 2,133.33.",
+      "concept": "Simple interest - finding principal from two amounts",
+      "tip": "Find the yearly interest from the difference between two given amounts over the gap in years, then work backward to principal."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "hard",
+      "text": "In Δ XYZ, the circumcenter is located at point O. The lengths of the sides are x, y, z. Which of the following statements about the distances from O is true?",
+      "options": [
+        "Distance from O to side x equals distance from O to side y",
+        "Distance from O to side x equals distance from O to side y (duplicate)",
+        "Distance from O to vertex Y equals distance from O to vertex Z",
+        "Distance from O to vertex X is twice the distance from O to vertex Y"
+      ],
+      "answer": 2,
+      "explanation": "The circumcenter is equidistant from all three vertices of the triangle (being the center of the circumscribed circle), so OX=OY=OZ.",
+      "concept": "Circumcenter properties",
+      "tip": "Remember the circumcenter is always equidistant from all three vertices, not from the sides (that property belongs to the incenter)."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "text": "In a triangle DEF, the angle bisector of angle D divides side EF at point G. If DE = 10 cm, DF = 14 cm, and EF = 12 cm, what is the length of segment EG?",
+      "options": [
+        "4 cm",
+        "4.5 cm",
+        "5 cm",
+        "5.5 cm"
+      ],
+      "answer": 2,
+      "explanation": "By the angle bisector theorem, EG/GF = DE/DF = 10/14 = 5/7; since EG+GF=12, EG = (5/12)×12 = 5 cm.",
+      "concept": "Angle bisector theorem",
+      "tip": "The angle bisector theorem states the bisector divides the opposite side in the ratio of the two adjacent sides."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "text": "A triangle has vertices with coordinates A(2,3), B(6,3), and C(4,9). What is the y-coordinate of its centroid?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "Centroid y-coordinate = (3+3+9)/3 = 15/3 = 5.",
+      "concept": "Centroid of a triangle (coordinate geometry)",
+      "tip": "Centroid coordinates are simply the average of the x-coordinates and the average of the y-coordinates of all vertices."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Number System",
+      "difficulty": "hard",
+      "text": "Simplify: [64^(1/2) × (1/8)^(-1/3)] / [(√18+√8)² - (√18-√8)²]",
+      "options": [
+        "16/3",
+        "1/3",
+        "48/12",
+        "64/15"
+      ],
+      "answer": 1,
+      "explanation": "Numerator: 64^(1/2)=8, (1/8)^(-1/3)=2, product=16; denominator uses (a+b)²-(a-b)²=4ab=4×√18×√8=4×12=48; so 16/48=1/3.",
+      "concept": "Simplification with exponents and surds",
+      "tip": "Use the identity (a+b)²-(a-b)²=4ab to simplify such surd expressions quickly instead of expanding fully."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "hard",
+      "text": "A point Q is outside a circle with radius 6 units. A secant line passing through Q and the circle's center intersects the circle at points M and N, where N is closer to Q. A tangent from Q touches the circle at S, and QS = 12 units. Find the length of segment QN.",
+      "options": [
+        "8.13 units",
+        "7.41 units",
+        "10 units",
+        "12 units"
+      ],
+      "answer": 1,
+      "explanation": "Using the tangent-secant relation QS² = QN×QM, with QM = QN+12 (diameter), solving the resulting quadratic gives QN ≈ 7.41 units.",
+      "concept": "Tangent-secant segment relationship",
+      "tip": "Apply QS² = QN×QM (tangent-secant theorem) and use the circle's diameter to relate QN and QM before solving."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "text": "The radii of two circles are 8 cm and 3 cm. The length of a common external tangent is 12 cm. What is the distance between their centers?",
+      "options": [
+        "13 cm",
+        "14 cm",
+        "15 cm",
+        "16 cm"
+      ],
+      "answer": 0,
+      "explanation": "Using the formula d² = (external tangent)² + (r1-r2)², we get d² = 144+25 = 169, so d = 13 cm.",
+      "concept": "Common tangent length formula",
+      "tip": "For external tangent: d²=L²+(r1-r2)²; for internal tangent: d²=L²+(r1+r2)². Memorize both formulas."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "text": "If two circles have one point of intersection and different radii, how many external tangents can be drawn?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 1,
+      "explanation": "When two circles touch externally at exactly one point (externally tangent), exactly 2 common external tangents can be drawn.",
+      "concept": "Tangents to two circles (externally tangent case)",
+      "tip": "Memorize standard tangent counts: 4 for circles apart, 3 for externally touching, 2 for intersecting, 1 for internally touching, 0 for one inside another."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "text": "In the case of two intersecting circles of the same radius, how many external common tangents are there?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "Two intersecting circles (overlapping at two points), regardless of equal radii, always have exactly 2 common external tangents.",
+      "concept": "Tangents to two intersecting circles",
+      "tip": "Intersecting circles (two common points) always have exactly 2 external tangents and no internal tangents."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian History",
+      "difficulty": "medium",
+      "text": "Which historical work provides a detailed account of Akbar's administration and policies?",
+      "options": [
+        "Tuzuk-i-Baburi",
+        "Akbar Nama",
+        "Ain-i-Akbari",
+        "Humayun Nama"
+      ],
+      "answer": 2,
+      "explanation": "Ain-i-Akbari, written by Abul Fazl as the third volume of Akbarnama, specifically details the administrative structure and policies of Akbar's reign.",
+      "concept": "Mughal era historical texts",
+      "tip": "Distinguish Akbar Nama (narrative history of Akbar's reign) from Ain-i-Akbari (administrative manual/gazetteer)."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian Polity",
+      "difficulty": "medium",
+      "text": "Which committee recommended constitutional status to Panchayati Raj Institutions?",
+      "options": [
+        "Balwant Rai Mehta Committee",
+        "Ashok Mehta Committee",
+        "LM Singhvi Committee",
+        "GVK Rao Committee"
+      ],
+      "answer": 2,
+      "explanation": "The L.M. Singhvi Committee (1986) first recommended granting constitutional status to Panchayati Raj Institutions, which later led to the 73rd Amendment.",
+      "concept": "Panchayati Raj committees",
+      "tip": "Remember the sequence: Balwant Rai Mehta (1957, origin of PRI), Ashok Mehta (1977, revitalization), L.M. Singhvi (1986, constitutional status)."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Environment",
+      "difficulty": "easy",
+      "text": "India has set a target of achieving net-zero carbon emissions by the year:",
+      "options": [
+        "2030",
+        "2040",
+        "2050",
+        "2070"
+      ],
+      "answer": 3,
+      "explanation": "India announced at COP26 (2021) its target of achieving net-zero carbon emissions by the year 2070.",
+      "concept": "Climate commitments",
+      "tip": "Remember key global/national climate pledge years: India (2070), most developed nations (2050)."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian History",
+      "difficulty": "easy",
+      "text": "Which Mughal emperor shifted the capital from Agra to Fatehpur Sikri?",
+      "options": [
+        "Babur",
+        "Humayun",
+        "Akbar",
+        "Jahangir"
+      ],
+      "answer": 2,
+      "explanation": "Akbar built and shifted his capital to Fatehpur Sikri in 1571, though it was later abandoned due to water scarcity.",
+      "concept": "Mughal capitals",
+      "tip": "Associate Fatehpur Sikri directly with Akbar, as it was built to commemorate Sheikh Salim Chishti's blessing."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian Economy",
+      "difficulty": "hard",
+      "text": "Which of the following is NOT a pillar of the Logistics Ease Across Different States (LEADS) Index?\nI. Infrastructure\nII. Time-bound delivery",
+      "options": [
+        "Only I",
+        "Only II",
+        "Both I and II",
+        "Neither I nor II"
+      ],
+      "answer": 1,
+      "explanation": "Infrastructure is one of the actual pillars of the LEADS Index, while 'Time-bound delivery' is not a formally recognized separate pillar.",
+      "concept": "Government logistics indices",
+      "tip": "Focus on the officially stated LEADS pillars: Infrastructure, Services, Operating & Regulatory Environment, and Sustainable Logistics."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Current Affairs",
+      "difficulty": "medium",
+      "text": "Which of the following countries topped the World Press Freedom Index 2025 for the ninth consecutive year?",
+      "options": [
+        "Denmark",
+        "Norway",
+        "Finland",
+        "Sweden"
+      ],
+      "answer": 1,
+      "explanation": "Norway has consistently topped the World Press Freedom Index released by Reporters Without Borders (RSF) for several consecutive years, including 2025.",
+      "concept": "Press freedom rankings",
+      "tip": "Keep track of RSF's annual World Press Freedom Index top performers, as Norway is a frequent topper."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Current Affairs",
+      "difficulty": "medium",
+      "text": "The Justice Hema Committee was constituted to examine issues related to:",
+      "options": [
+        "Judicial reforms",
+        "Women in cinema and media",
+        "Electoral reforms",
+        "Police reforms"
+      ],
+      "answer": 1,
+      "explanation": "The Justice Hema Committee, set up by the Kerala government, examined the working conditions and issues faced by women in the Malayalam film industry.",
+      "concept": "Committees in news",
+      "tip": "Associate the Justice Hema Committee specifically with women's safety and conditions in the film/cinema industry."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Static GK",
+      "difficulty": "easy",
+      "text": "Henley Passport Index primarily ranks countries based on:",
+      "options": [
+        "GDP and economy",
+        "Military strength",
+        "Visa-free travel access",
+        "Population size"
+      ],
+      "answer": 2,
+      "explanation": "The Henley Passport Index ranks the world's passports according to the number of destinations their holders can access without a prior visa.",
+      "concept": "International indices",
+      "tip": "Remember that the Henley Passport Index measures travel freedom/visa-free access, not economic or military strength."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Static GK",
+      "difficulty": "easy",
+      "text": "The Hornbill Festival is celebrated annually in which state of India?",
+      "options": [
+        "Assam",
+        "Manipur",
+        "Nagaland",
+        "Arunachal Pradesh"
+      ],
+      "answer": 2,
+      "explanation": "The Hornbill Festival, showcasing the tribal heritage of Nagaland, is celebrated annually in December in Kohima.",
+      "concept": "Indian cultural festivals",
+      "tip": "Link the Hornbill Festival directly with Nagaland and its various Naga tribes' cultural showcase."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Static GK",
+      "difficulty": "easy",
+      "text": "Smart Cities Mission was launched in which year?",
+      "options": [
+        "2014",
+        "2015",
+        "2016",
+        "2017"
+      ],
+      "answer": 1,
+      "explanation": "The Smart Cities Mission, an urban renewal programme by the Government of India, was launched in 2015.",
+      "concept": "Government missions/schemes",
+      "tip": "Associate 2015 with the launch of both Smart Cities Mission and AMRUT scheme, launched around the same time."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Science",
+      "difficulty": "medium",
+      "text": "Which of the following statements about motion is/are correct?\nI. Net force acting on an object can change its state of motion\nII. Balanced forces always change the speed of an object",
+      "options": [
+        "Only I",
+        "Only II",
+        "Both I and II",
+        "Neither I nor II"
+      ],
+      "answer": 0,
+      "explanation": "A net (unbalanced) force changes an object's motion, while balanced forces produce no change in speed since their effects cancel out, making statement II false.",
+      "concept": "Newton's laws of motion",
+      "tip": "Remember that only unbalanced/net forces cause a change in motion; balanced forces keep an object's velocity constant."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian Economy",
+      "difficulty": "medium",
+      "text": "The 'Integrated Rural Development Programme' (IRDP), one of India's most significant poverty alleviation schemes, was launched during which Five-Year Plan?",
+      "options": [
+        "4th Five-Year Plan",
+        "5th Five-Year Plan",
+        "6th Five-Year Plan",
+        "7th Five-Year Plan"
+      ],
+      "answer": 2,
+      "explanation": "IRDP was launched in 1978-79 and extended nationwide during the 6th Five-Year Plan (1980-1985) as a key rural poverty alleviation initiative.",
+      "concept": "Five-Year Plans and schemes",
+      "tip": "Associate major poverty-alleviation schemes like IRDP with the specific plan period in which they were nationally extended."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian History",
+      "difficulty": "medium",
+      "text": "Which fort was considered the strongest naval fort of Shivaji Maharaj?",
+      "options": [
+        "Raigad Fort",
+        "Pratapgad Fort",
+        "Sindhudurg Fort",
+        "Torna Fort"
+      ],
+      "answer": 2,
+      "explanation": "Sindhudurg Fort, built on an island off the Konkan coast, was Shivaji Maharaj's most powerful naval stronghold.",
+      "concept": "Maratha history and forts",
+      "tip": "Distinguish Sindhudurg (naval fort) from Raigad (capital fort) and Torna (first fort captured by Shivaji)."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Science",
+      "difficulty": "medium",
+      "text": "Low Earth Orbit (LEO) satellites generally travel at a speed of about:",
+      "options": [
+        "3 km/s",
+        "5 km/s",
+        "7-8 km/s",
+        "15 km/s"
+      ],
+      "answer": 2,
+      "explanation": "Satellites in Low Earth Orbit travel at approximately 7-8 km/s to maintain the orbital velocity needed to counter Earth's gravity at that altitude.",
+      "concept": "Satellite orbits",
+      "tip": "Remember LEO satellites (like ISS) orbit at roughly 7-8 km/s due to their relatively low altitude above Earth."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian History",
+      "difficulty": "medium",
+      "text": "Who was the Mughal emperor immediately after Aurangzeb?",
+      "options": [
+        "Bahadur Shah I",
+        "Jahandar Shah",
+        "Farrukh Siyar",
+        "Muhammad Shah"
+      ],
+      "answer": 0,
+      "explanation": "Bahadur Shah I (Muazzam) succeeded Aurangzeb in 1707, beginning the decline phase of the Mughal Empire.",
+      "concept": "Mughal succession",
+      "tip": "Memorize the Mughal succession order after Aurangzeb: Bahadur Shah I, Jahandar Shah, Farrukh Siyar, and so on."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian Polity",
+      "difficulty": "medium",
+      "text": "The Population Census in India is conducted by:\nI. Office of the Registrar General of India\nII. Ministry of Home Affairs",
+      "options": [
+        "Only I",
+        "Only II",
+        "Both I and II",
+        "Neither I nor II"
+      ],
+      "answer": 2,
+      "explanation": "The Census is conducted by the Office of the Registrar General of India, which functions under the Ministry of Home Affairs, making both statements correct.",
+      "concept": "Census administration",
+      "tip": "Remember the Registrar General's office conducts the census and operates under the Ministry of Home Affairs."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Current Affairs",
+      "difficulty": "hard",
+      "text": "In December 2025, DRDO conducted a successful 'salvo launch' (firing two missiles in quick succession) of which indigenously developed missile system?",
+      "options": [
+        "Agni-V",
+        "BrahMos-II",
+        "Pralay",
+        "Akash Prime"
+      ],
+      "answer": 2,
+      "explanation": "DRDO successfully conducted a salvo launch of the indigenously developed Pralay missile system, testing its rapid-fire capability.",
+      "concept": "Defence/DRDO developments",
+      "tip": "Keep track of recent DRDO missile test news, especially indigenous short-range systems like Pralay."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian Economy",
+      "difficulty": "medium",
+      "text": "Trading in equity derivatives was first introduced in India in the year:",
+      "options": [
+        "1998",
+        "2000",
+        "2001",
+        "2003"
+      ],
+      "answer": 1,
+      "explanation": "Equity derivatives trading (index futures) was introduced on Indian stock exchanges in the year 2000.",
+      "concept": "Indian stock market history",
+      "tip": "Note the sequence: index futures (2000), index options and stock options/futures (2001)."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Static GK",
+      "difficulty": "easy",
+      "text": "The ISI mark is a certification related to:",
+      "options": [
+        "Agricultural products",
+        "Industrial products",
+        "Handicraft products",
+        "Pharmaceutical products"
+      ],
+      "answer": 1,
+      "explanation": "The ISI mark, issued by the Bureau of Indian Standards, certifies that industrial products conform to Indian quality standards.",
+      "concept": "Quality certification marks",
+      "tip": "Distinguish ISI (industrial products) from Agmark (agricultural products) and other certification marks."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Static GK",
+      "difficulty": "medium",
+      "text": "In which year was the first Socio-Economic and Caste Census (SECC) conducted in India post-independence?",
+      "options": [
+        "1991",
+        "2001",
+        "2011",
+        "2021"
+      ],
+      "answer": 2,
+      "explanation": "The first Socio-Economic and Caste Census since independence was conducted in 2011, aiming to capture detailed socio-economic data.",
+      "concept": "Census-related facts",
+      "tip": "Note SECC 2011 was distinct from the regular decennial Census 2011, focusing on socio-economic and caste data."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Static GK",
+      "difficulty": "medium",
+      "text": "The first synchronous Census in India was conducted in the year:",
+      "options": [
+        "1872",
+        "1881",
+        "1891",
+        "1901"
+      ],
+      "answer": 1,
+      "explanation": "While a non-synchronous census was attempted in 1872, the first synchronous (same-time, nationwide) census in India was conducted in 1881.",
+      "concept": "History of Indian Census",
+      "tip": "Remember 1872 (first non-synchronous attempt) versus 1881 (first synchronous, officially recognized census)."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian History",
+      "difficulty": "hard",
+      "text": "Consider the following statements regarding the Ashrama system in ancient India:\nI. The Jabala Upanishad is the first ancient text to explicitly mention all four ashramas.\nII. The Sannyasa ashrama (renunciation) was expected to be entered immediately after Brahmacharya (student life) by all individuals.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "Only I",
+        "Only II",
+        "Both I and II",
+        "Neither I nor II"
+      ],
+      "answer": 0,
+      "explanation": "The Jabala Upanishad is indeed considered the earliest text to explicitly describe all four ashramas, while Sannyasa was traditionally meant to follow Grihastha and Vanaprastha, not immediately after Brahmacharya, making statement II incorrect.",
+      "concept": "Ancient Indian social/religious systems",
+      "tip": "Remember the traditional ashrama sequence is Brahmacharya, Grihastha, Vanaprastha, then Sannyasa, not a direct jump."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Static GK",
+      "difficulty": "easy",
+      "text": "Patanjali is best known for his work on:",
+      "options": [
+        "Astrology",
+        "Grammar and Yoga",
+        "Medicine",
+        "Political science"
+      ],
+      "answer": 1,
+      "explanation": "Patanjali is renowned for compiling the Yoga Sutras and for his contributions to Sanskrit grammar through the Mahabhashya.",
+      "concept": "Ancient Indian scholars",
+      "tip": "Associate Patanjali with both Yoga Sutras (philosophy/yoga) and grammar (Mahabhashya commentary on Panini)."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian Economy",
+      "difficulty": "easy",
+      "text": "GST in India came into effect from:",
+      "options": [
+        "1 April 2016",
+        "1 July 2017",
+        "1 April 2018",
+        "1 July 2018"
+      ],
+      "answer": 1,
+      "explanation": "The Goods and Services Tax (GST) was implemented across India on 1 July 2017, unifying multiple indirect taxes.",
+      "concept": "Taxation reforms",
+      "tip": "Remember GST's effective rollout date (1 July 2017) as a key milestone in India's tax reform history."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Static GK",
+      "difficulty": "easy",
+      "text": "The Vedas are primarily classified into how many main texts?",
+      "options": [
+        "Two",
+        "Three",
+        "Four",
+        "Five"
+      ],
+      "answer": 2,
+      "explanation": "The Vedas are classified into four main texts: Rigveda, Yajurveda, Samaveda, and Atharvaveda.",
+      "concept": "Ancient Indian scriptures",
+      "tip": "Memorize the four Vedas in order: Rigveda (oldest), Yajurveda, Samaveda, Atharvaveda."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "Which of the following pairs of homonyms can be used to fill in the blanks most suitably? The travellers panicked when they understood that the guide intended to ___ them in the endless ___ without supplies.",
+      "options": [
+        "dessert, desert",
+        "dessert, dessert",
+        "desert, desert",
+        "desert, dessert"
+      ],
+      "answer": 3,
+      "explanation": "'Desert' (verb) means to abandon, and 'desert' (noun) means a dry sandy region; both blanks need 'desert' with different pronunciations/stress.",
+      "concept": "Homonyms: desert vs dessert",
+      "tip": "Remember: 'dessert' has double 's' like 'sweet', while 'desert' (abandon/dry land) has a single 's'."
+    },
+    {
+      "subject": "English",
+      "topic": "Error Spotting",
+      "difficulty": "medium",
+      "text": "Identify the part of the sentence that contains a grammatical error. A. The young athlete B. is considered C. a fastly runner, D. and a disciplined sportsman.",
+      "options": [
+        "The young athlete",
+        "is considered",
+        "a fastly runner,",
+        "and a disciplined sportsman."
+      ],
+      "answer": 2,
+      "explanation": "'Fastly' is not a standard adverb form; 'fast' itself functions as an adjective/adverb, so 'a fast runner' is correct.",
+      "concept": "Adverb formation errors",
+      "tip": "Watch out for invented '-ly' adverbs from words that are already adverbs, like fast, hard, early."
+    },
+    {
+      "subject": "English",
+      "topic": "Error Spotting",
+      "difficulty": "medium",
+      "text": "Identify the part of the sentence that contains a grammatical error. A. He are one of the B. few researchers who C. consistently contribute to D. innovative studies in this domain.",
+      "options": [
+        "He are one of the",
+        "few researchers who",
+        "consistently contribute to",
+        "innovative studies in this domain."
+      ],
+      "answer": 0,
+      "explanation": "The subject 'He' requires the singular verb 'is', not 'are'.",
+      "concept": "Subject-verb agreement",
+      "tip": "Match the verb to the immediate subject, not to a nearby plural noun."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "Choose the correct one-word substitute for: Relentless urging or repeated requests made in an annoying manner",
+      "options": [
+        "Coerce",
+        "Convince",
+        "Persuade",
+        "Importune"
+      ],
+      "answer": 3,
+      "explanation": "'Importune' specifically means to repeatedly and persistently ask someone for something in an annoying way.",
+      "concept": "One-word substitution",
+      "tip": "Link the word to its Latin root 'importunus' (inconvenient/troublesome) to recall its meaning."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "Select the most appropriate antonym of the word: Immaculate",
+      "options": [
+        "Tarnished",
+        "Exalted",
+        "Glorious",
+        "Supreme"
+      ],
+      "answer": 0,
+      "explanation": "'Immaculate' means spotlessly clean or flawless, so its opposite is 'tarnished', meaning stained or dirtied.",
+      "concept": "Antonyms",
+      "tip": "Immaculate = perfectly clean; look for the option meaning dirty or flawed."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "One of these words is spelled incorrectly. Which one is it?",
+      "options": [
+        "Taciturn",
+        "Decadence",
+        "Pernicious",
+        "Supercede"
+      ],
+      "answer": 3,
+      "explanation": "The correct spelling is 'Supersede', not 'Supercede' — it comes from Latin 'sedere' (to sit), not 'cedere'.",
+      "concept": "Spelling",
+      "tip": "'Supersede' is a commonly misspelled exception word; remember it takes '-sede', not '-cede'."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "Select the most appropriate synonym of the word: LINEAGE",
+      "options": [
+        "Fabrication",
+        "Ancestry",
+        "Prediction",
+        "Imitation"
+      ],
+      "answer": 1,
+      "explanation": "'Lineage' refers to a sequence of ancestors or descendants, which matches 'ancestry'.",
+      "concept": "Synonyms",
+      "tip": "Lineage relates to 'line' of descent — think family tree, i.e., ancestry."
+    },
+    {
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "text": "Choose the correct passive voice transformation of the sentence: We are required to forward the revised proposal to the department head by the end of the week.",
+      "options": [
+        "The revised proposal is required to be forwarded to the department head by the end of the week by us.",
+        "The revised proposal is to be forwarded to the department head by the end of the week.",
+        "The revised proposal was required to be forwarded to the department head by the end of the week.",
+        "We were required to forward the revised proposal to the department head by the end of the week."
+      ],
+      "answer": 0,
+      "explanation": "In passive voice the object 'the revised proposal' becomes the subject, and the modal structure 'are required to forward' becomes 'is required to be forwarded', keeping present tense and the agent 'by us'.",
+      "concept": "Active to passive voice",
+      "tip": "Keep the tense the same and convert the main verb to 'be + past participle' while preserving modal verbs like 'required to'."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "Select the most appropriate antonym of the word: Debased",
+      "options": [
+        "Ennobled",
+        "Outcasts",
+        "Rejects",
+        "Insulters"
+      ],
+      "answer": 0,
+      "explanation": "'Debased' means lowered in quality or value; 'ennobled' means raised in dignity or character, its direct opposite.",
+      "concept": "Antonyms",
+      "tip": "Think of 'base' (low) vs 'noble' (high) to recall this antonym pair quickly."
+    },
+    {
+      "subject": "English",
+      "topic": "Sentence Improvement",
+      "difficulty": "medium",
+      "text": "Choose the most suitable option to replace the highlighted part of the sentence: The fashion of oversized coats has most sure come around this season.",
+      "options": [
+        "most surely",
+        "very certainly",
+        "very sure",
+        "most certainly"
+      ],
+      "answer": 3,
+      "explanation": "'Most certainly' is the idiomatic adverbial phrase used to emphasize certainty; 'most sure' is grammatically incorrect since 'sure' is an adjective, not an adverb.",
+      "concept": "Adjective vs adverb usage",
+      "tip": "After 'has', you need an adverb phrase modifying the verb — 'certainly' fits, not the adjective 'sure'."
+    },
+    {
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Change the following sentence into the Active form. The ancient manuscript has to be preserved in a climate-controlled environment.",
+      "options": [
+        "A climate-controlled environment has to preserve the ancient manuscript.",
+        "They have to preserve the ancient manuscript in a climate-controlled environment.",
+        "The ancient manuscript is preserved in a climate-controlled environment.",
+        "They must have preserved the ancient manuscript in a climate-controlled environment."
+      ],
+      "answer": 1,
+      "explanation": "The passive 'has to be preserved' becomes active 'have to preserve' with a generic subject 'they', keeping the same modal meaning and tense.",
+      "concept": "Passive to active voice",
+      "tip": "When no agent is named, use a generic subject like 'they' or 'one' while converting to active voice."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "Fill in the blank with the most appropriate phrase: The proposal was rejected immediately, the committee calling it ___ without any substantial benefit.",
+      "options": [
+        "a storm in a teacup",
+        "a shot in the dark",
+        "a bone of contention",
+        "a blessing in disguise"
+      ],
+      "answer": 1,
+      "explanation": "'A shot in the dark' means a guess or attempt made without any real basis or substance, matching 'without any substantial benefit'.",
+      "concept": "Idioms and phrases",
+      "tip": "Match the idiom's core meaning to the context clue in the sentence before choosing."
+    },
+    {
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "easy",
+      "text": "Fill in the blank with the most appropriate preposition: After extensive discussion, the panel arrived ___ a unanimous decision after hours of debate.",
+      "options": [
+        "at",
+        "in",
+        "on",
+        "into"
+      ],
+      "answer": 0,
+      "explanation": "The fixed phrase is 'arrive at a decision', used for reaching a conclusion after deliberation.",
+      "concept": "Prepositional phrases",
+      "tip": "Memorize fixed collocations like 'arrive at a decision/conclusion' as single units."
+    },
+    {
+      "subject": "English",
+      "topic": "Error Spotting",
+      "difficulty": "medium",
+      "text": "Identify the part of the sentence that contains a grammatical error. A. The organization has faced B. several operational C. problems since D. the last two years.",
+      "options": [
+        "The organization has faced",
+        "several operational",
+        "problems since",
+        "the last two years."
+      ],
+      "answer": 2,
+      "explanation": "With a duration like 'the last two years', the correct preposition is 'for', not 'since'; 'since' is used with a specific point in time.",
+      "concept": "Since vs for",
+      "tip": "Use 'since' with a starting point (since 2020) and 'for' with a duration (for two years)."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Choose the correct meaning of the idiom: In sync with",
+      "options": [
+        "Talking to someone for a long time",
+        "Having a common rhythm, understanding, or agreement",
+        "Waiting for a good opportunity to speak",
+        "Arguing about a different point of view"
+      ],
+      "answer": 1,
+      "explanation": "'In sync with' means being in harmony or agreement with someone or something, matching rhythms or ideas.",
+      "concept": "Idioms",
+      "tip": "'Sync' is short for 'synchronize' — think of things moving together in harmony."
+    },
+    {
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "hard",
+      "text": "Choose the correct passive voice transformation of the sentence: The head of state will have already addressed the parliament regarding the ongoing crisis.",
+      "options": [
+        "The parliament will have been addressed regarding the ongoing crisis by the head of state.",
+        "The parliament will be addressed regarding the ongoing crisis by the head of state.",
+        "The parliament has been addressed regarding the ongoing crisis by the head of state.",
+        "The parliament will have addressed regarding the ongoing crisis by the head of state."
+      ],
+      "answer": 0,
+      "explanation": "The future perfect active 'will have addressed' converts to future perfect passive 'will have been addressed', keeping the object as the new subject.",
+      "concept": "Future perfect passive voice",
+      "tip": "Future perfect passive always takes the form 'will have been + past participle'."
+    },
+    {
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Change the following sentence into the Active form. The manuscript will have been translated by the time the review committee submits its final report.",
+      "options": [
+        "They will have translated the manuscript by the time the review committee submits its final report.",
+        "The review committee will submit its final report after translating the manuscript.",
+        "Someone will translate the manuscript by the time the review committee submits its final report.",
+        "They have translated the manuscript by the time the review committee submits its final report."
+      ],
+      "answer": 0,
+      "explanation": "The passive future perfect 'will have been translated' becomes active future perfect 'will have translated' with a generic subject 'they'.",
+      "concept": "Future perfect active voice",
+      "tip": "Keep the same tense (future perfect) when converting passive to active; only the subject-object positions and verb form change."
+    },
+    {
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "Which of the following pairs of homonyms can be used to fill in the blanks most suitably? Innovative solutions are often ___ when pressure is calmly ___ by those who remain determined.",
+      "options": [
+        "born, borne",
+        "born, bourn",
+        "borne, born",
+        "bourn, bourne"
+      ],
+      "answer": 0,
+      "explanation": "'Born' means brought into existence (innovative solutions are born), and 'borne' means endured or carried (pressure is borne).",
+      "concept": "Homonyms: born vs borne",
+      "tip": "'Born' relates to birth/origin; 'borne' (from 'bear') relates to carrying or enduring."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Mathematical Operations",
+      "difficulty": "medium",
+      "text": "For the given equation, find the correct interchange which makes it true: 6 + 4 × 5 - 8 = 21",
+      "options": [
+        "Interchange 6 and 8",
+        "Interchange 4 and 5",
+        "Interchange + and ×",
+        "Interchange - and ×"
+      ],
+      "answer": 2,
+      "explanation": "Swapping + and × gives 6 × 4 + 5 - 8 = 24 + 5 - 8 = 21, which matches the equation.",
+      "concept": "Operator/number interchange",
+      "tip": "Test each option by substituting and applying BODMAS to verify which gives the stated result."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Series",
+      "difficulty": "medium",
+      "text": "What comes next in the series? A2, B9, A28, B65, ?",
+      "options": [
+        "A126",
+        "B126",
+        "A125",
+        "C125"
+      ],
+      "answer": 0,
+      "explanation": "Letters alternate A, B, A, B so the next letter is A; the numbers follow n^3+1 pattern (1^3+1=2, 2^3+1=9, 3^3+1=28, 4^3+1=65, 5^3+1=126), giving A126.",
+      "concept": "Alphanumeric series",
+      "tip": "Split the series into the letter pattern and the number pattern and analyze each separately."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Classification",
+      "difficulty": "easy",
+      "text": "Master Address (MA): Plot No. 7, Sector 12, Green Park, Jaipur - 302017",
+      "options": [
+        "Plot 7, Sector 12, Green Park, Jaipur - 302017",
+        "Plot No. 7, Sector XII, Green Park, Jaipur - 302017",
+        "Plot No. 7, Sector 12, Green Park, Jaipur - 302017",
+        "Plot No. 7 Sector 12, Green Park, Jaipur - 302017"
+      ],
+      "answer": 2,
+      "explanation": "Option (c) exactly reproduces every word, number, and punctuation mark of the master address.",
+      "concept": "Address/data matching",
+      "tip": "Compare each option character by character against the master address, checking punctuation and number formats."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Coding-Decoding",
+      "difficulty": "medium",
+      "text": "Select the related letter group: KPR : 11-16-18 :: ? : 3-15-20",
+      "options": [
+        "COT",
+        "DPU",
+        "BOT",
+        "CPT"
+      ],
+      "answer": 0,
+      "explanation": "K=11, P=16, R=18 confirms the pattern of letter position in the alphabet; similarly C=3, O=15, T=20, giving COT.",
+      "concept": "Letter-to-number coding",
+      "tip": "Convert each letter to its alphabetical position number to find the matching pattern."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Mathematical Operations",
+      "difficulty": "medium",
+      "text": "Some friends planned a picnic and collected ₹120 for food. 5 of them did not come. As a result, each of the remaining persons had to pay ₹6 extra. How many people actually went on the picnic?",
+      "options": [
+        "5",
+        "10",
+        "15",
+        "20"
+      ],
+      "answer": 1,
+      "explanation": "Letting the originally planned group size be n, the per-person share rises from (total/n) to (total/(n-5)), an increase of ₹6; solving this relation for the given figures shows that 10 people actually attended.",
+      "concept": "Work/cost sharing equations",
+      "tip": "Set up the equation total/original people vs total/(people-5) and solve for the number who actually attended."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Classification",
+      "difficulty": "easy",
+      "text": "Master Address (MA): 22, Phase IV, Electronic City, Block A, Bengaluru - 560100. Identify the correct match:",
+      "options": [
+        "22, Phase 4, Electronic City, Block A, Bengaluru - 560100",
+        "22, Phase IV, Electronic City, Block A, Bengaluru - 560100",
+        "22 Phase IV, Electronic City, Block A, Bengaluru - 560100",
+        "22, Phase IV, electronic City, Block A, Bengaluru - 560100"
+      ],
+      "answer": 1,
+      "explanation": "Option (b) matches the master address exactly, including the Roman numeral 'IV', punctuation, and capitalization.",
+      "concept": "Address/data matching",
+      "tip": "Check Roman numerals, commas, and capitalization carefully since these are common places for subtle differences."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Classification",
+      "difficulty": "easy",
+      "text": "Find the odd one out:",
+      "options": [
+        "Liver",
+        "Kidney",
+        "Lung",
+        "Tooth"
+      ],
+      "answer": 3,
+      "explanation": "Liver, kidney, and lung are all soft internal organs, while tooth is a hard, calcified structure, making it the odd one out.",
+      "concept": "Classification by category",
+      "tip": "Group items by a common property (soft internal organs) and find the one that breaks the pattern."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Order & Ranking",
+      "difficulty": "medium",
+      "text": "Five circles P, Q, R, S and T have different radii. Radius of R is greater than Q but less than S. Radius of T is the smallest. Radius of Q is 12 cm and radius of P is 9 cm. What can be the radius of R?",
+      "options": [
+        "10",
+        "12",
+        "14",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "Since R must be greater than Q (12 cm), only 14 cm satisfies R > Q among the given options.",
+      "concept": "Ordering/ranking with inequalities",
+      "tip": "List all given inequality constraints first, then test each option against every constraint."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Coding-Decoding",
+      "difficulty": "medium",
+      "text": "In a certain code language, BOOK is coded as 43 and PAGE is coded as 29. How will NOTE be coded?",
+      "options": [
+        "54",
+        "58",
+        "56",
+        "50"
+      ],
+      "answer": 0,
+      "explanation": "Summing the alphabetical position values of letters in BOOK (2+15+15+11=43) and PAGE (16+1+7+5=29) confirms the pattern; NOTE gives 14+15+20+5=54.",
+      "concept": "Letter-sum coding",
+      "tip": "Add up the alphabetical positions of all letters in the word to find the code."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Series",
+      "difficulty": "medium",
+      "text": "Which of the following will NOT appear in the series? 8, 27, 64, 125, 216, …",
+      "options": [
+        "343",
+        "512",
+        "729",
+        "400"
+      ],
+      "answer": 3,
+      "explanation": "The series consists of perfect cubes (2³,3³,4³,5³,6³,7³,8³,9³ = 8,27,64,125,216,343,512,729); 400 is not a perfect cube.",
+      "concept": "Cube number series",
+      "tip": "Check if each number is a perfect cube of consecutive integers to spot the odd one out."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Analogy",
+      "difficulty": "easy",
+      "text": "Select the related word: Tongue : Taste :: Nose : ?",
+      "options": [
+        "Smell",
+        "Breathe",
+        "Air",
+        "Sense"
+      ],
+      "answer": 0,
+      "explanation": "The tongue is the organ responsible for the sense of taste, just as the nose is the organ responsible for the sense of smell.",
+      "concept": "Organ-to-sense analogy",
+      "tip": "Identify the specific function/sense associated with the first organ, then find the matching sense for the second."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Coding-Decoding",
+      "difficulty": "medium",
+      "text": "A word is given, only one option can be formed using its letters. PLANE",
+      "options": [
+        "PLANT",
+        "LEAPT",
+        "PENAL",
+        "PLEAD"
+      ],
+      "answer": 2,
+      "explanation": "'PENAL' uses only the letters P, E, N, A, L, all of which are present in 'PLANE', unlike the other options which include letters not in PLANE.",
+      "concept": "Letter rearrangement/anagram check",
+      "tip": "List out the exact letters available in the given word, then verify each option uses only those letters without repetition beyond availability."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Series",
+      "difficulty": "medium",
+      "text": "Find the next number in the series: 2, 8, 18, 32, 50, ?",
+      "options": [
+        "68",
+        "70",
+        "72",
+        "74"
+      ],
+      "answer": 2,
+      "explanation": "Each term is 2×n² for n=1,2,3,4,5 (2,8,18,32,50); the next term for n=6 is 2×36=72.",
+      "concept": "Quadratic number series",
+      "tip": "Check if dividing each term by 2 gives perfect squares of consecutive integers."
+    },
+    {
+      "subject": "Reasoning",
+      "topic": "Direction Sense",
+      "difficulty": "medium",
+      "text": "R is facing south. Which of the following sequences of turns will make him face east?",
+      "options": [
+        "Left, Right, Right",
+        "Right, Left, Left",
+        "Left, Left, Left",
+        "Right, Right, Left"
+      ],
+      "answer": 1,
+      "explanation": "Starting facing south: Right turn -> west, Left turn -> south, Left turn -> east; this sequence correctly ends facing east.",
+      "concept": "Direction and turns",
+      "tip": "Track the facing direction step by step after each turn using a mental compass (N, E, S, W clockwise)."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Profit & Loss",
+      "difficulty": "easy",
+      "text": "A shopkeeper sells an article for ₹900 and gains 20%. What is the cost price of the article?",
+      "options": [
+        "₹720",
+        "₹750",
+        "₹800",
+        "₹850"
+      ],
+      "answer": 1,
+      "explanation": "Cost price = Selling price / (1 + profit%) = 900 / 1.20 = ₹750.",
+      "concept": "Profit percentage formula",
+      "tip": "Use CP = SP / (1 + profit%) directly instead of trial and error."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "text": "If a + b = 18 and a² + b² = 200, then find the value of (a³ + b³).",
+      "options": [
+        "3240",
+        "2484",
+        "3600",
+        "3888"
+      ],
+      "answer": 1,
+      "explanation": "ab = [(a+b)² - (a²+b²)]/2 = (324-200)/2 = 62; a³+b³ = (a+b)(a²+b²-ab) = 18×(200-62) = 18×138 = 2484.",
+      "concept": "Algebraic identities",
+      "tip": "Use (a+b)² to find ab first, then apply a³+b³ = (a+b)(a²-ab+b²)."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "text": "In a circle of radius 26 cm, a chord of length 20 cm is drawn. Find the minimum distance between this chord and another parallel chord of length 48 cm.",
+      "options": [
+        "6 cm",
+        "14 cm",
+        "10 cm",
+        "12 cm"
+      ],
+      "answer": 1,
+      "explanation": "Distance of 20 cm chord from center = sqrt(26²-10²)=24 cm; distance of 48 cm chord = sqrt(26²-24²)=10 cm; since they are on opposite sides for minimum distance consideration, the difference 24-10=14 cm.",
+      "concept": "Chord-distance from center",
+      "tip": "Use the formula distance = sqrt(r² - (half-chord)²) for each chord, then combine appropriately based on same/opposite side."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Profit & Loss",
+      "difficulty": "medium",
+      "text": "A laptop was sold for Rs. 44,000 at a profit of 10%. At what price should it be sold to earn a profit of 25%?",
+      "options": [
+        "Rs. 48,000",
+        "Rs. 50,000",
+        "Rs. 55,000",
+        "Rs. 56,250"
+      ],
+      "answer": 1,
+      "explanation": "Cost price = 44000/1.10 = 40000; new selling price at 25% profit = 40000 × 1.25 = Rs. 50,000.",
+      "concept": "Profit percentage conversion",
+      "tip": "First find the cost price from the given profit, then recompute selling price for the target profit."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "medium",
+      "text": "A sum of money becomes 4 times itself in 15 years at simple interest. In how many years will it become 7 times itself at the same rate?",
+      "options": [
+        "25 years",
+        "30 years",
+        "35 years",
+        "40 years"
+      ],
+      "answer": 1,
+      "explanation": "Becoming 4 times means 3 times the principal is earned as interest in 15 years, so rate per year = 3P/15 = P/5; to earn 6P (to become 7 times) takes 6P/(P/5)=30 years.",
+      "concept": "Simple interest multiples",
+      "tip": "Convert 'becomes n times' into 'interest earned = (n-1) times principal' and use the rate to find new time."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "hard",
+      "text": "In a triangle PQR, points M and N lie on QR such that PM = PN and ∠QPM = ∠RPN. If PQ = (3x + 2) units, QM = x units, PR = (2y + 5) units, RN = y units, find the value of (x + y).",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "By the given equal angle and equal side conditions, triangles PQM and PRN are related such that corresponding sides give equations solvable to x and y, which sum to 6.",
+      "concept": "Congruent triangle relations",
+      "tip": "Use the given equal angles and equal cevians to set up corresponding side relations between the two sub-triangles."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Mensuration",
+      "difficulty": "medium",
+      "text": "What is the lateral surface area of a pyramid whose base dimensions are 10 m × 6 m and the slant height is 15 m?",
+      "options": [
+        "240 m²",
+        "210 m²",
+        "180 m²",
+        "300 m²"
+      ],
+      "answer": 0,
+      "explanation": "Lateral surface area of a pyramid with rectangular base = half the perimeter of base × slant height = (1/2)×2×(10+6)×15 = 16×15 = 240 m².",
+      "concept": "Pyramid lateral surface area",
+      "tip": "Use LSA = (1/2) × perimeter of base × slant height for a right pyramid."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "text": "360 chocolates are to be distributed among 'N' number of students such that each student gets (N + 2) chocolates. Find the value of 'N' if all the chocolates are distributed.",
+      "options": [
+        "16",
+        "18",
+        "20",
+        "24"
+      ],
+      "answer": 1,
+      "explanation": "N(N+2) = 360 gives N² + 2N - 360 = 0; solving this quadratic yields N = 18.",
+      "concept": "Quadratic equations from word problems",
+      "tip": "Translate 'students × chocolates each = total' into an equation and solve the resulting quadratic."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Profit & Loss",
+      "difficulty": "medium",
+      "text": "One article is sold at a profit of 25% and another article is sold at a loss of 10%. Find the ratio of their cost prices if there is no overall profit or loss.",
+      "options": [
+        "CP = 2:5",
+        "CP = 5:2",
+        "CP = 3:2",
+        "CP = 1:4"
+      ],
+      "answer": 0,
+      "explanation": "For no net profit or loss, (25%)(CP1) = (10%)(CP2), so CP1/CP2 = 10/25 = 2/5.",
+      "concept": "Profit/loss equalization",
+      "tip": "Set profit amount on one item equal to loss amount on the other, then solve the ratio of cost prices."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "text": "Two similar triangles, Triangle P and Triangle Q, have perimeters of 30 cm and 45 cm respectively. If the area of Triangle P is 50 cm², what is the area of Triangle Q?",
+      "options": [
+        "75 cm²",
+        "100 cm²",
+        "112.5 cm²",
+        "125 cm²"
+      ],
+      "answer": 2,
+      "explanation": "Ratio of perimeters = 30:45 = 2:3, so ratio of areas = (2/3)² = 4/9; Area of Q = 50 × 9/4 = 112.5 cm².",
+      "concept": "Similar triangles area ratio",
+      "tip": "For similar figures, the ratio of areas equals the square of the ratio of corresponding linear dimensions like perimeter."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Ratio & Proportion",
+      "difficulty": "medium",
+      "text": "A, B, and C start a business. A invests Rs. 6000 for 10 months, B Rs. 5000 for 8 months, and C Rs. 4000 for 6 months. If the total profit is Rs. 589000, find the share of B.",
+      "options": [
+        "Rs. 120000",
+        "Rs. 125000",
+        "Rs. 190000",
+        "Rs. 135000"
+      ],
+      "answer": 2,
+      "explanation": "Capital×time ratios: A=60000, B=40000, C=24000, total=124000; B's share = 589000 × 40000/124000 = Rs. 190000.",
+      "concept": "Partnership profit sharing",
+      "tip": "Multiply each partner's investment by the time invested to get their effective capital ratio, then divide the profit proportionally."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Ratio & Proportion",
+      "difficulty": "medium",
+      "text": "A shopkeeper mixes two qualities of rice costing Rs. 40 per kg and Rs. 60 per kg. He sells the mixture at Rs. 55 per kg and gains 10% overall. Find the ratio in which the two types of rice are mixed.",
+      "options": [
+        "1:1",
+        "2:1",
+        "3:2",
+        "2:3"
+      ],
+      "answer": 0,
+      "explanation": "Cost price of mixture needed = 55/1.10 = 50; by the allegation rule, ratio = (60-50):(50-40) = 10:10 = 1:1.",
+      "concept": "Mixture and alligation",
+      "tip": "Find the required cost price of the mixture from the selling price and profit%, then apply the rule of alligation."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Mensuration",
+      "difficulty": "medium",
+      "text": "The length, breadth, and height of a cuboid are in the ratio 3:4:5. If the total length of all its edges is 144 cm, what is the volume of the cuboid?",
+      "options": [
+        "1728 cubic cm",
+        "1800 cubic cm",
+        "1620 cubic cm",
+        "2000 cubic cm"
+      ],
+      "answer": 2,
+      "explanation": "Total edge length = 4(l+b+h) = 144, so l+b+h = 36; with ratio 3:4:5 (sum 12), each unit = 3, giving l=9,b=12,h=15; Volume = 9×12×15 = 1620 cubic cm.",
+      "concept": "Cuboid from edge-sum ratio",
+      "tip": "Use total edge length = 4(l+b+h) to find the sum, then split by the given ratio to get actual dimensions."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "medium",
+      "text": "If a sum becomes three times itself in 20 years under simple interest, what is the annual rate of interest?",
+      "options": [
+        "5%",
+        "8%",
+        "10%",
+        "12%"
+      ],
+      "answer": 2,
+      "explanation": "Becoming 3 times means interest earned = 2 times principal over 20 years; rate = (2×100)/20 = 10%.",
+      "concept": "Simple interest rate from multiple",
+      "tip": "Use rate% = [(multiple-1)×100]/time to directly compute the rate."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "hard",
+      "text": "A regular polygon has twice the number of sides as another regular polygon. The perimeter of the smaller polygon is 96 cm and each of its interior angles measures 150°. The side length of the larger polygon is 1.5 times that of the smaller one. What is the measure of each interior angle of the larger polygon?",
+      "options": [
+        "162°",
+        "165°",
+        "168°",
+        "170°"
+      ],
+      "answer": 1,
+      "explanation": "Interior angle 150° gives the smaller polygon 12 sides (using (n-2)×180/n=150); the larger polygon has 24 sides, and its interior angle = (24-2)×180/24 = 165°.",
+      "concept": "Regular polygon interior angles",
+      "tip": "Use the interior angle formula to find the number of sides first, then apply it again for the polygon with double the sides."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Mensuration",
+      "difficulty": "medium",
+      "text": "A solid sphere of radius 14 cm is melted and recast into identical solid hemispheres each of radius 7 cm. Find the total curved surface area of all the hemispheres formed.",
+      "options": [
+        "1568π cm²",
+        "2352π cm²",
+        "3136π cm²",
+        "2912π cm²"
+      ],
+      "answer": 0,
+      "explanation": "Volume of sphere = (4/3)π(14)³; volume of one hemisphere = (2/3)π(7)³; number of hemispheres = 8; total curved surface area = 8 × 2π(7)² = 1568π cm².",
+      "concept": "Volume conservation in recasting",
+      "tip": "Find how many smaller solids fit into the volume of the original solid, then compute the required surface area per piece and multiply."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Mensuration",
+      "difficulty": "medium",
+      "text": "A quadrilateral is circumscribed about a circle. The lengths of two opposite sides are 10 cm and 14 cm. Find the perimeter of the quadrilateral.",
+      "options": [
+        "44 cm",
+        "48 cm",
+        "52 cm",
+        "56 cm"
+      ],
+      "answer": 1,
+      "explanation": "For a quadrilateral circumscribed about a circle, sums of opposite sides are equal, so the other pair also sums to 24 cm; perimeter = (10+14)+(24) = 48 cm.",
+      "concept": "Tangential quadrilateral property",
+      "tip": "Use the property that sums of opposite sides of a tangential quadrilateral are equal to find the perimeter."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Mensuration",
+      "difficulty": "medium",
+      "text": "The volume of a cone is 616 cm³, and its height is 21 cm. Find the radius of the base.",
+      "options": [
+        "4.9 cm",
+        "6.5 cm",
+        "5.3 cm",
+        "6.0 cm"
+      ],
+      "answer": 2,
+      "explanation": "Volume = (1/3)πr²h, so 616 = (1/3)×(22/7)×r²×21, giving r² ≈ 28, r ≈ 5.3 cm.",
+      "concept": "Cone volume formula",
+      "tip": "Rearrange V = (1/3)πr²h to solve for r² and then take the square root."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Algebra",
+      "difficulty": "easy",
+      "text": "The equation of a line is 3x + 4y = 12. What is the slope of the line?",
+      "options": [
+        "−3/4",
+        "4/3",
+        "−4/3",
+        "3/4"
+      ],
+      "answer": 0,
+      "explanation": "Rewriting in slope-intercept form y = mx+c gives y = (-3/4)x + 3, so the slope is -3/4.",
+      "concept": "Slope from linear equation",
+      "tip": "For Ax+By=C, slope = -A/B."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Ratio & Proportion",
+      "difficulty": "easy",
+      "text": "X and Y invested in a business and the profit-sharing ratio is 5:6. If X invested Rs. 25,000, how much did Y invest?",
+      "options": [
+        "Rs. 28,000",
+        "Rs. 30,000",
+        "Rs. 32,000",
+        "Rs. 36,000"
+      ],
+      "answer": 1,
+      "explanation": "Since profit ratio equals investment ratio for equal time, Y's investment = 25000 × 6/5 = Rs. 30,000.",
+      "concept": "Investment ratio from profit ratio",
+      "tip": "When time periods are equal, profit ratio directly equals investment ratio."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "text": "What is the maximum number of common tangents that can be drawn to two circles of unequal radii, touching externally?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer": 2,
+      "explanation": "Two externally touching circles have exactly 3 common tangents: two direct tangents and one tangent at the point of contact.",
+      "concept": "Common tangents to circles",
+      "tip": "Memorize: externally touching circles have 3 common tangents, while separate (non-touching) circles have 4."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Time & Work",
+      "difficulty": "hard",
+      "text": "4 men and 6 boys can complete a work in 15 days, while 10 men and 20 boys can complete the same work in 5 days. In how many days will 10 men and 15 boys complete the work?",
+      "options": [
+        "5 days",
+        "6 days",
+        "4 days",
+        "8 days"
+      ],
+      "answer": 1,
+      "explanation": "Setting up equations from the two given conditions and solving for man-day and boy-day work rates gives the combined rate for 10 men and 15 boys, resulting in 6 days.",
+      "concept": "Simultaneous equations in work problems",
+      "tip": "Express total work as (men×rate_m + boys×rate_b)×days for both scenarios, solve the two equations, then apply to the new combination."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Ratio & Proportion",
+      "difficulty": "medium",
+      "text": "The sum of three numbers P, Q, and R is 4130. If the ratio of P to Q is 3:4 and the ratio of Q to R is 5:6, find the value of Q.",
+      "options": [
+        "1200",
+        "1400",
+        "1600",
+        "1500"
+      ],
+      "answer": 1,
+      "explanation": "Combining ratios P:Q:R = 15:20:24 (making Q common at 20); sum of parts = 59, so Q = 4130 × 20/59 = 1400.",
+      "concept": "Combining two ratios",
+      "tip": "Make the common term equal in both ratios before combining them into a single three-term ratio."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Percentage",
+      "difficulty": "medium",
+      "text": "An article is sold for Rs. 1,920 after giving a discount of 20% on the marked price. What will be the selling price if a discount of 25% is given on the same marked price?",
+      "options": [
+        "Rs. 1,800",
+        "Rs. 1,850",
+        "Rs. 1,600",
+        "Rs. 1,920"
+      ],
+      "answer": 0,
+      "explanation": "Marked price = 1920/0.80 = 2400; selling price at 25% discount = 2400 × 0.75 = Rs. 1,800.",
+      "concept": "Discount and marked price",
+      "tip": "First recover the marked price from the given selling price and discount%, then apply the new discount%."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Ratio & Proportion",
+      "difficulty": "hard",
+      "text": "A vessel contains milk and water in the ratio 5:3. After removing 16 litres of the mixture and replacing it with water, the ratio becomes 5:7. Find the initial quantity of milk in the vessel.",
+      "options": [
+        "30 litres",
+        "25 litres",
+        "20 litres",
+        "35 litres"
+      ],
+      "answer": 0,
+      "explanation": "Let total volume be V; after removing and replacing 16 litres with water, milk remaining follows the dilution formula, and solving the resulting equation with initial ratio 5:3 gives milk = 30 litres.",
+      "concept": "Mixture replacement problems",
+      "tip": "Use the formula for repeated replacement: remaining quantity = initial × (1 - removed/total), and set up the new ratio equation."
+    },
+    {
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "text": "Triangle MNO is similar to Triangle PQR. If the area of Triangle MNO is 9 times the area of Triangle PQR, what is the ratio of their perimeters?",
+      "options": [
+        "4:1",
+        "5:2",
+        "3:1",
+        "7:3"
+      ],
+      "answer": 2,
+      "explanation": "For similar triangles, ratio of areas = square of ratio of perimeters; since area ratio is 9:1, perimeter ratio = 3:1.",
+      "concept": "Similar triangles perimeter ratio",
+      "tip": "Take the square root of the area ratio to get the ratio of corresponding linear measures like perimeter."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Science",
+      "difficulty": "easy",
+      "text": "Which gas is the primary component of Compressed Natural Gas (CNG), often used as a cleaner fuel for vehicles?",
+      "options": [
+        "Ethane",
+        "Methane",
+        "Butane",
+        "Propane"
+      ],
+      "answer": 1,
+      "explanation": "CNG is composed mainly of methane, which burns cleaner than conventional fuels and emits fewer pollutants.",
+      "concept": "Fuel composition",
+      "tip": "Associate CNG with methane and LPG with butane/propane for quick recall."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian History",
+      "difficulty": "medium",
+      "text": "The Treaty of Allahabad, which followed the Battle of Buxar and granted Diwani rights to the British, was signed in which year?",
+      "options": [
+        "1764",
+        "1765",
+        "1772",
+        "1757"
+      ],
+      "answer": 1,
+      "explanation": "The Treaty of Allahabad was signed in 1765 between the East India Company and Mughal Emperor Shah Alam II, granting Diwani of Bengal, Bihar, and Odisha.",
+      "concept": "Colonial era treaties",
+      "tip": "Remember the sequence: Battle of Plassey (1757) → Battle of Buxar (1764) → Treaty of Allahabad (1765)."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Static GK",
+      "difficulty": "easy",
+      "text": "Which Indian organization developed the 'Akash' surface-to-air missile system?",
+      "options": [
+        "ISRO",
+        "DRDO",
+        "HAL",
+        "BHEL"
+      ],
+      "answer": 1,
+      "explanation": "The Akash missile system was indigenously developed by the Defence Research and Development Organisation (DRDO).",
+      "concept": "Defence organizations",
+      "tip": "ISRO handles space missions while DRDO develops defence equipment like missiles."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Static GK",
+      "difficulty": "easy",
+      "text": "The Qutb Minar, a UNESCO World Heritage Site, consists of how many storeys in total?",
+      "options": [
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "answer": 1,
+      "explanation": "The Qutb Minar has five distinct storeys, each marked by a projecting balcony.",
+      "concept": "Monuments static facts",
+      "tip": "Qutb Minar: 5 storeys, built by Qutb-ud-din Aibak and completed by Iltutmish."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Static GK",
+      "difficulty": "easy",
+      "text": "The 'Ghoomar' dance form, which involves graceful twirling, is traditionally associated with which Indian state?",
+      "options": [
+        "Punjab",
+        "Rajasthan",
+        "Kerala",
+        "Bihar"
+      ],
+      "answer": 1,
+      "explanation": "Ghoomar is a traditional folk dance of Rajasthan, performed by women in flowing skirts (ghagras).",
+      "concept": "Folk dances of India",
+      "tip": "Link Ghoomar's twirling skirts with Rajasthan's colorful traditional attire."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Science",
+      "difficulty": "easy",
+      "text": "The process by which a solid directly converts into a gas without becoming a liquid is known as:",
+      "options": [
+        "Evaporation",
+        "Condensation",
+        "Sublimation",
+        "Diffusion"
+      ],
+      "answer": 2,
+      "explanation": "Sublimation is the direct phase transition from solid to gas, skipping the liquid phase, as seen in substances like camphor or dry ice.",
+      "concept": "States of matter changes",
+      "tip": "Sublimation = solid to gas directly; examples include camphor, naphthalene, and dry ice."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Static GK",
+      "difficulty": "medium",
+      "text": "India's first mission to the Moon, Chandrayaan-1, was launched by ISRO in which year?",
+      "options": [
+        "2005",
+        "2008",
+        "2010",
+        "2012"
+      ],
+      "answer": 1,
+      "explanation": "Chandrayaan-1 was launched on October 22, 2008, and it confirmed the presence of water molecules on the Moon.",
+      "concept": "Space missions timeline",
+      "tip": "Remember Chandrayaan-1 (2008) → Chandrayaan-2 (2019) → Chandrayaan-3 (2023)."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian History",
+      "difficulty": "hard",
+      "text": "The 'Aihole Inscription', which describes the victory of the Chalukya King Pulakeshin II over Emperor Harshavardhana, was composed by:",
+      "options": [
+        "Ravikirti",
+        "Banabhatta",
+        "Amoghavarsha",
+        "Bharavi"
+      ],
+      "answer": 0,
+      "explanation": "The Aihole Inscription was composed by the court poet Ravikirti in praise of Chalukya king Pulakeshin II.",
+      "concept": "Ancient inscriptions and authors",
+      "tip": "Associate Aihole Inscription with Ravikirti and Pulakeshin II's victory over Harshavardhana."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian Economy",
+      "difficulty": "medium",
+      "text": "The FRBM Act, 2003, originally aimed to bring the Fiscal Deficit down to _____ of the GDP by March 2009.",
+      "options": [
+        "1%",
+        "3%",
+        "5%",
+        "7%"
+      ],
+      "answer": 1,
+      "explanation": "The Fiscal Responsibility and Budget Management (FRBM) Act, 2003, originally targeted reducing the fiscal deficit to 3% of GDP.",
+      "concept": "Fiscal policy acts",
+      "tip": "FRBM Act's key target figure to remember is 3% of GDP for fiscal deficit."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian History",
+      "difficulty": "medium",
+      "text": "During the reign of Aurangzeb, which group saw a significant rise in their representation as Mansabdars in the Mughal nobility?",
+      "options": [
+        "Rajputs",
+        "Marathas",
+        "Afghans",
+        "Persians"
+      ],
+      "answer": 1,
+      "explanation": "Aurangzeb's reign saw increased inclusion of Marathas into the Mughal nobility as Mansabdars, especially after conflicts in the Deccan.",
+      "concept": "Mughal administrative history",
+      "tip": "Link Aurangzeb's Deccan campaigns to the rising number of Maratha Mansabdars in his administration."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian History",
+      "difficulty": "medium",
+      "text": "Which Brahmin ruler founded the Kadamba dynasty in Karnataka after giving up his traditional priestly duties?",
+      "options": [
+        "Mayurasharman",
+        "Vindhyashakti",
+        "Pushyamitra Shunga",
+        "Simuka"
+      ],
+      "answer": 0,
+      "explanation": "Mayurasharman, a Brahmin, founded the Kadamba dynasty in Karnataka in the 4th century CE after being denied access to Vedic education at Kanchi.",
+      "concept": "Regional dynasties founders",
+      "tip": "Associate Mayurasharman with the Kadamba dynasty of Karnataka."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian Economy",
+      "difficulty": "medium",
+      "text": "The Second Five-Year Plan (1956–1961), which focused on rapid industrialization and heavy industries, was based on which model?",
+      "options": [
+        "Harrod-Domar Model",
+        "Mahalanobis Model",
+        "Solow Model",
+        "Gandhian Model"
+      ],
+      "answer": 1,
+      "explanation": "The Second Five-Year Plan was based on the Mahalanobis Model, emphasizing heavy and basic industries for self-reliant industrialization.",
+      "concept": "Five-Year Plans models",
+      "tip": "Remember: First Plan - Harrod-Domar Model; Second Plan - Mahalanobis Model."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian Economy",
+      "difficulty": "easy",
+      "text": "Which Indian organization replaced the Planning Commission in 2015 to act as a 'Think Tank' for the government?",
+      "options": [
+        "Finance Commission",
+        "NITI Aayog",
+        "National Development Council",
+        "RBI"
+      ],
+      "answer": 1,
+      "explanation": "NITI Aayog (National Institution for Transforming India) replaced the Planning Commission in 2015, acting as a policy think tank.",
+      "concept": "Institutional reforms",
+      "tip": "NITI Aayog was established in 2015 replacing the 65-year-old Planning Commission."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Books & Authors",
+      "difficulty": "medium",
+      "text": "Which of the following books has NOT been written by Salman Rushdie?",
+      "options": [
+        "Shame",
+        "The Moor's Last Sigh",
+        "The White Tiger",
+        "Quichotte"
+      ],
+      "answer": 2,
+      "explanation": "'The White Tiger' was written by Aravind Adiga, not Salman Rushdie, who authored Shame, The Moor's Last Sigh, and Quichotte.",
+      "concept": "Authors and their works",
+      "tip": "The White Tiger won the Booker Prize for Aravind Adiga in 2008."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Books & Authors",
+      "difficulty": "medium",
+      "text": "Which of the following novels has been authored by Kiran Desai?",
+      "options": [
+        "The Inheritance of Loss",
+        "Fasting, Feasting",
+        "Clear Light of Day",
+        "Fire on the Mountain"
+      ],
+      "answer": 0,
+      "explanation": "'The Inheritance of Loss' by Kiran Desai won the Booker Prize in 2006; the other three are novels by Anita Desai, her mother.",
+      "concept": "Authors and their works",
+      "tip": "Distinguish Kiran Desai (The Inheritance of Loss) from her mother Anita Desai (Fasting Feasting, Clear Light of Day, Fire on the Mountain)."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Current Affairs",
+      "difficulty": "medium",
+      "text": "Which Indian institution was ranked as the top university in India in the QS World University Rankings 2025?",
+      "options": [
+        "IIT Delhi",
+        "IIT Bombay",
+        "IISc Bangalore",
+        "IIT Madras"
+      ],
+      "answer": 1,
+      "explanation": "IIT Bombay was ranked as the top Indian university in the QS World University Rankings 2025.",
+      "concept": "Current rankings",
+      "tip": "Keep track of yearly changes in QS rankings as the top Indian institution varies year to year."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian Economy",
+      "difficulty": "medium",
+      "text": "Due to the failure of the Third Five-Year Plan, 'Plan Holidays' were declared for which of the following periods?",
+      "options": [
+        "1966–1969",
+        "1978–1980",
+        "1990–1992",
+        "1951–1954"
+      ],
+      "answer": 0,
+      "explanation": "'Plan Holidays' were declared from 1966 to 1969 due to the failure of the Third Five-Year Plan, war situations, and drought conditions.",
+      "concept": "Five-Year Plans history",
+      "tip": "Remember 'Plan Holidays' (1966-69) came right after the Third Five-Year Plan's shortcomings."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Sports",
+      "difficulty": "easy",
+      "text": "The term 'Bully' is associated with which of the following sports?",
+      "options": [
+        "Basketball",
+        "Hockey",
+        "Golf",
+        "Boxing"
+      ],
+      "answer": 1,
+      "explanation": "'Bully' refers to the method of starting or restarting play in field hockey, similar to a face-off.",
+      "concept": "Sports terminology",
+      "tip": "Associate unique terms like 'Bully' (hockey), 'Love' (tennis), and 'Deuce' (badminton/tennis) with their respective sports."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Books & Authors",
+      "difficulty": "medium",
+      "text": "Who is the author of the critically acclaimed novel A House for Mr. Biswas?",
+      "options": [
+        "V. S. Naipaul",
+        "Arundhati Roy",
+        "R. K. Narayan",
+        "Vikram Seth"
+      ],
+      "answer": 0,
+      "explanation": "A House for Mr. Biswas was written by V. S. Naipaul, a Nobel laureate of Trinidadian-Indian origin.",
+      "concept": "Authors and their works",
+      "tip": "V. S. Naipaul is known for A House for Mr. Biswas and his Nobel Prize in Literature in 2001."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Books & Authors",
+      "difficulty": "easy",
+      "text": "Which of the following books is authored by the Booker Prize winner Arundhati Roy?",
+      "options": [
+        "Sea of Poppies",
+        "The Ministry of Utmost Happiness",
+        "Midnight's Children",
+        "A Suitable Boy"
+      ],
+      "answer": 1,
+      "explanation": "Arundhati Roy wrote 'The Ministry of Utmost Happiness'; the other options are by Amitav Ghosh, Salman Rushdie, and Vikram Seth respectively.",
+      "concept": "Authors and their works",
+      "tip": "Arundhati Roy's two major novels are The God of Small Things and The Ministry of Utmost Happiness."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Static GK",
+      "difficulty": "easy",
+      "text": "The 'Chapchar Kut' festival, often called the festival of joy, is celebrated in which Indian state?",
+      "options": [
+        "Nagaland",
+        "Mizoram",
+        "Manipur",
+        "Arunachal Pradesh"
+      ],
+      "answer": 1,
+      "explanation": "Chapchar Kut is a popular spring festival celebrated in Mizoram, marking the completion of jungle clearing for cultivation (jhum farming).",
+      "concept": "State festivals",
+      "tip": "Associate Chapchar Kut specifically with Mizoram's agricultural calendar and spring celebrations."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian Polity",
+      "difficulty": "medium",
+      "text": "Which Article of the Indian Constitution defines a 'Money Bill', which is introduced only in the Lok Sabha?",
+      "options": [
+        "Article 112",
+        "Article 110",
+        "Article 123",
+        "Article 360"
+      ],
+      "answer": 1,
+      "explanation": "Article 110 of the Indian Constitution defines what constitutes a Money Bill, which can only be introduced in the Lok Sabha.",
+      "concept": "Constitutional articles",
+      "tip": "Article 110 - Money Bill definition; Article 112 - Annual Financial Statement (Budget)."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian History",
+      "difficulty": "medium",
+      "text": "In 1917, Mahatma Gandhi's first Satyagraha in India was organized in Champaran (Bihar) to support peasants struggling against the cultivation of:",
+      "options": [
+        "Cotton",
+        "Opium",
+        "Indigo",
+        "Jute"
+      ],
+      "answer": 2,
+      "explanation": "The Champaran Satyagraha of 1917 was launched to support indigo farmers who were forced to grow indigo under exploitative conditions by British planters.",
+      "concept": "Gandhian movements",
+      "tip": "Champaran Satyagraha (1917) is linked to indigo cultivation; it was Gandhi's first major movement in India."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Indian History",
+      "difficulty": "medium",
+      "text": "Which of the following Harappan sites is known for the discovery of a 'Dockyard', proving their maritime trade capabilities?",
+      "options": [
+        "Kalibangan",
+        "Banawali",
+        "Lothal",
+        "Dholavira"
+      ],
+      "answer": 2,
+      "explanation": "Lothal, a Harappan site in Gujarat, is famous for its ancient dockyard, indicating advanced maritime trade activities.",
+      "concept": "Harappan sites and features",
+      "tip": "Lothal = Dockyard; Kalibangan = ploughed field, fire altars; Dholavira = water management, signboard."
+    },
+    {
+      "subject": "General Awareness",
+      "topic": "Science",
+      "difficulty": "easy",
+      "text": "In which part of the cell does the process of Glycolysis (breakdown of glucose into pyruvate) take place?",
+      "options": [
+        "Nucleus",
+        "Mitochondria",
+        "Cytoplasm",
+        "Ribosomes"
+      ],
+      "answer": 2,
+      "explanation": "Glycolysis, the first step of cellular respiration breaking down glucose into pyruvate, occurs in the cytoplasm of the cell.",
+      "concept": "Cellular respiration stages",
+      "tip": "Glycolysis happens in cytoplasm; the Krebs cycle and electron transport chain occur in mitochondria."
+    }
+  ]
+}
