@@ -357,10 +357,19 @@ if (qCount === 0) {
     (exam_id,subject,topic,difficulty,text,options,answer,explanation,concept,tip,source_type,created_at)
     SELECT ?,?,?,?,?,?,?,?,?,?,'ADMIN_PRACTICE',?
     WHERE NOT EXISTS (SELECT 1 FROM questions WHERE exam_id=? AND text=?)`);
+  // These batches sometimes need a content correction after being seeded (e.g. a wrong
+  // answer-key or a garbled explanation found during a later quality pass). The text is
+  // the only stable key we have for already-seeded rows, so on every boot also sync the
+  // editable fields for existing rows to whatever the JSON currently says, instead of only
+  // inserting brand-new ones. Scoped to source_type='ADMIN_PRACTICE' so this never touches
+  // a verified PYQ or AI-generated row that happens to share the same question text.
+  const upd = db.prepare(`UPDATE questions SET subject=?,topic=?,difficulty=?,options=?,answer=?,explanation=?,concept=?,tip=?
+    WHERE exam_id=? AND text=? AND source_type='ADMIN_PRACTICE'`);
   for (const batch of [CHSL1, CHSL2, CHSL3, CHSL4]) {
     for (const q of batch.questions) {
       ins.run('SSC_CHSL', q.subject, q.topic, q.difficulty, q.text, JSON.stringify(q.options),
         q.answer, q.explanation, q.concept, q.tip, now(), 'SSC_CHSL', q.text);
+      upd.run(q.subject, q.topic, q.difficulty, JSON.stringify(q.options), q.answer, q.explanation, q.concept, q.tip, 'SSC_CHSL', q.text);
     }
   }
 }
