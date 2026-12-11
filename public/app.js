@@ -711,7 +711,7 @@ function workedExplanation(qn) {
   const topic = String(qn.topic || '');
   const isMath = /math|quantitative aptitude|arithmetic/i.test(subject + ' ' + topic);
   const isReasoning = /reasoning|logical reasoning|analytical reasoning/i.test(subject + ' ' + topic);
-  if (!isMath && !isReasoning) return h('div', { class: 'sol' }, h('h4', {}, 'Why this is correct'), h('p', {}, qn.explanation));
+  if (!isMath && !isReasoning) return h('div', { class: 'sol' }, h('h4', {}, 'Why this is correct — Why the correct answer is right'), h('p', {}, qn.explanation));
   const raw = String(qn.explanation).trim();
   // Split only at clear sentence/semicolon boundaries; keep decimals and equations intact.
   const steps = raw.split(/;\s*|(?<=[.!?])\s+(?=[A-Z0-9(])/).map(x => x.trim()).filter(Boolean);
@@ -719,7 +719,7 @@ function workedExplanation(qn) {
   const items = steps.length > 1 ? h('ol', { class: 'worked-solution-steps' }, steps.map(step => h('li', {}, step))) : h('p', {}, raw);
   return h('div', { class: 'sol worked-solution' },
     h('h4', {}, title), items,
-    qn.concept ? h('p', {}, h('b', {}, isMath ? 'Formula / concept: ' : 'Key logic: '), qn.concept) : null,
+    qn.concept ? h('p', {}, h('b', {}, isMath ? 'Concept to remember — Formula: ' : 'Concept to remember — Key logic: '), qn.concept) : null,
     qn.tip ? h('p', {}, h('b', {}, 'Exam tip: '), qn.tip) : null);
 }
 
