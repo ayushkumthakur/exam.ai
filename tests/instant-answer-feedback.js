@@ -15,7 +15,7 @@ assert.ok(practiceFeedback.includes('r.concept'), 'practice feedback must pass t
 assert.ok(practiceFeedback.includes('r.tip'), 'practice feedback must pass through the exam tip');
 
 const workedStart = app.indexOf('function workedExplanation(qn)');
-const workedEnd = app.indexOf('\\nfunction feedback', workedStart);
+const workedEnd = app.indexOf('\nfunction feedback', workedStart);
 assert.ok(workedStart >= 0 && workedEnd > workedStart, 'shared worked-explanation renderer must exist');
 const worked = app.slice(workedStart, workedEnd);
 for (const label of ['Why this is correct', 'Why the correct answer is right', 'Step-by-step solution', 'Reasoning breakdown', 'Concept to remember', 'Exam tip']) {
