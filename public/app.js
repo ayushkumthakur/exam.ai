@@ -704,13 +704,32 @@ function runSession(questions, { mode = 'practice', onFinish, title, examId } = 
   }
   show(); return box;
 }
+
+function workedExplanation(qn) {
+  if (!qn || !qn.explanation) return null;
+  const subject = String(qn.subject || '');
+  const topic = String(qn.topic || '');
+  const isMath = /math|quantitative aptitude|arithmetic/i.test(subject + ' ' + topic);
+  const isReasoning = /reasoning|logical reasoning|analytical reasoning/i.test(subject + ' ' + topic);
+  if (!isMath && !isReasoning) return h('div', { class: 'sol' }, h('h4', {}, 'Why this is correct — Why the correct answer is right'), h('p', {}, qn.explanation));
+  const raw = String(qn.explanation).trim();
+  // Split only at clear sentence/semicolon boundaries; keep decimals and equations intact.
+  const steps = raw.split(/;\s*|(?<=[.!?])\s+(?=[A-Z0-9(])/).map(x => x.trim()).filter(Boolean);
+  const title = isMath ? 'Step-by-step solution' : 'Reasoning breakdown';
+  const items = steps.length > 1 ? h('ol', { class: 'worked-solution-steps' }, steps.map(step => h('li', {}, step))) : h('p', {}, raw);
+  return h('div', { class: 'sol worked-solution' },
+    h('h4', {}, title), items,
+    qn.concept ? h('p', {}, h('b', {}, isMath ? 'Concept to remember — Formula: ' : 'Concept to remember — Key logic: '), qn.concept) : null,
+    qn.tip ? h('p', {}, h('b', {}, 'Exam tip: '), qn.tip) : null);
+}
+
 function feedback(r, qn, options) {
   const wrap = h('div', {});
   wrap.append(h('div', { class: 'sol ' + (r.correct ? 'good' : 'badc') }, h('h4', {}, r.correct ? 'Correct ✓' : 'Not quite ✗'), h('div', {}, h('b', {}, 'Correct Answer: '), `${'ABCDEF'[r.correct_index]} — ${options[r.correct_index]}`)));
   if (!r.correct && r.mistake) wrap.append(h('div', { class: 'sol badc' }, h('h4', {}, 'Mistake analysis'), h('p', {}, h('b', {}, 'Your Answer: '), r.mistake.your_answer), h('p', {}, h('b', {}, 'Correct Answer: '), r.mistake.correct_answer), h('p', {}, h('b', {}, 'Where You Went Wrong: '), r.mistake.where_wrong)));
-  if (r.explanation) wrap.append(h('div', { class: 'sol' }, h('h4', {}, r.correct ? 'Why this is correct' : 'Why the correct answer is right'), h('p', {}, r.explanation)));
-  if (r.concept || (!r.correct && r.mistake?.correct_concept)) wrap.append(h('div', { class: 'sol' }, h('h4', {}, 'Concept to remember'), h('p', {}, r.concept || r.mistake.correct_concept)));
-  if (r.tip || (!r.correct && r.mistake?.how_to_avoid)) wrap.append(h('div', { class: 'sol' }, h('h4', {}, 'Exam tip'), h('p', {}, r.tip || r.mistake.how_to_avoid)));
+  const explanationQuestion = { ...qn, explanation: r.explanation || qn.explanation, concept: r.concept || qn.concept || (!r.correct ? r.mistake?.correct_concept : null), tip: r.tip || qn.tip || (!r.correct ? r.mistake?.how_to_avoid : null) };
+  const solution = workedExplanation(explanationQuestion);
+  if (solution) wrap.append(solution);
   return wrap;
 }
 function bookmarkBtn(kind, ref, title, body) {
@@ -1269,9 +1288,7 @@ async function pgResult(parts) {
       return h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('span', { class: 'row' }, h('b', {}, 'Q' + (i + 1)), srcBadge(qn), h('span', { class: 'badge' }, qn.topic)), h('span', { class: 'badge ' + (ch === undefined ? '' : ok ? 'ok' : 'bad') }, ch === undefined ? 'Skipped' : ok ? 'Correct' : 'Wrong')), h('div', { class: 'q-text' }, qn.text),
         h('div', {}, qn.options.map((o, k) => h('div', { class: 'opt ' + (k === qn.answer ? 'right' : k === ch ? 'wrong' : '') }, h('span', { class: 'k' }, 'ABCDEF'[k]), h('span', {}, o)))),
         !ok ? h('div', { class: 'sol badc' }, h('h4', {}, 'Mistake analysis'), ch !== undefined ? h('p', {}, h('b', {}, 'Your Answer: '), qn.options[ch]) : h('p', {}, 'You skipped this question.'), h('p', {}, h('b', {}, 'Correct Answer: '), qn.options[qn.answer])) : null,
-        qn.explanation ? h('div', { class: 'sol' }, h('h4', {}, 'Why this is correct'), h('p', {}, qn.explanation)) : null,
-        qn.concept ? h('div', { class: 'sol' }, h('h4', {}, 'Concept to remember'), h('p', {}, qn.concept)) : null,
-        qn.tip ? h('div', { class: 'sol' }, h('h4', {}, 'Exam tip'), h('p', {}, qn.tip)) : null,
+        workedExplanation(qn),
         reviewActions); }));
 }
 

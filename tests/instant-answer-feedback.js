@@ -6,23 +6,28 @@ const start = app.indexOf('function feedback(r, qn, options)');
 const end = app.indexOf('\nfunction bookmarkBtn', start);
 assert.ok(start >= 0 && end > start, 'practice feedback renderer must exist');
 const practiceFeedback = app.slice(start, end);
-for (const label of ['Correct ✓', 'Not quite ✗', 'Correct Answer:', 'Why the correct answer is right', 'Concept to remember', 'Exam tip']) {
+for (const label of ['Correct ✓', 'Not quite ✗', 'Correct Answer:']) {
   assert.ok(practiceFeedback.includes(label), `practice feedback should show ${label}`);
 }
-assert.ok(practiceFeedback.includes('r.explanation'), 'practice feedback must show the stored explanation');
-assert.ok(practiceFeedback.includes('r.concept'), 'practice feedback must show the concept');
-assert.ok(practiceFeedback.includes('r.tip'), 'practice feedback must show the exam tip');
+assert.ok(practiceFeedback.includes('workedExplanation(explanationQuestion)'), 'practice feedback must use the shared worked-explanation renderer');
+assert.ok(practiceFeedback.includes('r.explanation'), 'practice feedback must pass through the stored explanation');
+assert.ok(practiceFeedback.includes('r.concept'), 'practice feedback must pass through the concept');
+assert.ok(practiceFeedback.includes('r.tip'), 'practice feedback must pass through the exam tip');
+
+const workedStart = app.indexOf('function workedExplanation(qn)');
+const workedEnd = app.indexOf('\nfunction feedback', workedStart);
+assert.ok(workedStart >= 0 && workedEnd > workedStart, 'shared worked-explanation renderer must exist');
+const worked = app.slice(workedStart, workedEnd);
+for (const label of ['Why this is correct', 'Why the correct answer is right', 'Step-by-step solution', 'Reasoning breakdown', 'Concept to remember', 'Exam tip']) {
+  assert.ok(worked.includes(label), `worked explanation should support ${label}`);
+}
 
 const resultStart = app.indexOf('async function pgResult(parts)');
 const resultEnd = app.indexOf('\nboot();', resultStart);
 assert.ok(resultStart >= 0 && resultEnd > resultStart, 'mock-test result review must exist');
 const resultReview = app.slice(resultStart, resultEnd);
-for (const label of ['Mistake analysis', 'Why this is correct', 'Concept to remember', 'Exam tip']) {
-  assert.ok(resultReview.includes(label), `mock review should show ${label}`);
-}
-assert.ok(resultReview.includes('qn.explanation'), 'mock review must show the stored explanation');
-assert.ok(resultReview.includes('qn.concept'), 'mock review must show the concept');
-assert.ok(resultReview.includes('qn.tip'), 'mock review must show the exam tip');
+assert.ok(resultReview.includes('Mistake analysis'), 'mock review should show mistake analysis');
+assert.ok(resultReview.includes('workedExplanation(qn)'), 'mock review must use the shared worked-explanation renderer');
 console.log('PASS instant answer feedback and post-mock explanation coverage.');
 
 const server = fs.readFileSync('server.js', 'utf8');

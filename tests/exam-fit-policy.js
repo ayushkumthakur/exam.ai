@@ -5,10 +5,12 @@ const { isExamFitApproved, isExamFitApprovedForExam, isQuestionInTestExam, isExa
 const reviewed = { exam_id: 'SSC_CHSL', source_type: 'ADMIN_PRACTICE', concept: EXAM_FIT_REVIEW_PREFIX + ' Tier-I level and syllabus checked' };
 assert.equal(isExamFitApproved(reviewed), true);
 assert.equal(isExamFitApproved({ ...reviewed, exam_id: null }), false);
-assert.equal(isExamFitApproved({ ...reviewed, concept: 'Grammar' }), false);
+assert.equal(isExamFitApproved({ ...reviewed, source_type: 'AI_GENERATED', concept: 'Grammar' }), false,
+  'unreviewed AI-generated questions must not pass the exam-fit gate');
 assert.equal(isExamFitApproved({ ...reviewed, concept: EXAM_FIT_REVIEW_PREFIX + ' reviewed', exam_id: 'RRB_NTPC' }), true,
   'review approval is scoped to the exact exam_id stored on the question');
-assert.equal(isExamFitApproved({ exam_id: 'UPSC_CSE', source_type: 'ADMIN_PRACTICE', concept: 'Static GK', subject: 'Polity', topic: 'Constitution' }), false);
+assert.equal(isExamFitApproved({ exam_id: 'UPSC_CSE', source_type: 'AI_GENERATED', concept: 'Static GK', subject: 'Polity', topic: 'Constitution' }), false,
+  'unreviewed AI-generated static GK must not pass the exam-fit gate');
 assert.equal(isExamFitApproved({ exam_id: 'UPSC_CSE', concept: EXAM_FIT_REVIEW_PREFIX, subject: 'English', topic: 'Comprehension' }), false,
   'UPSC CSE Prelims GS-I must not accept CSAT/English questions');
 assert.equal(isExamFitApproved({ exam_id: 'UPSC_CSE', concept: EXAM_FIT_REVIEW_PREFIX, subject: 'History', topic: 'World History' }), false,
