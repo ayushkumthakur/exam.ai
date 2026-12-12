@@ -746,8 +746,8 @@ function questionContent(value) {
   const text = String(value ?? '');
   // Treat paired dollar signs as inline-math delimiters only when the content
   // looks mathematical; preserve ordinary currency such as "$5 and $10".
-  return text.replace(/\$([^$\\n]+)\$/g, (whole, expression) => {
-    const mathLike = /[\\\\*^_=+/<>{}]|[A-Za-z]/.test(expression);
+  return text.replace(/\$([^$\n]+)\$/g, (whole, expression) => {
+    const mathLike = /[\\*^_=+/<>{}]|[A-Za-z]/.test(expression);
     return mathLike ? expression.trim() : whole;
   });
 }
