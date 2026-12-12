@@ -783,23 +783,30 @@ function simpleMathExplanation(qn) {
     const match = prompt.match(/\b(\d{2,})\s*[*?]\s*(\d+)\b/);
     if (!match) return null;
     const digits = (match[1] + '*' + match[2]).split('');
+    let oddBase = 0, evenBase = 0, missingOdd = false;
     const candidates = [];
+    digits.slice().reverse().forEach((ch, index) => {
+      if (ch === '*') missingOdd = index % 2 === 0;
+      else if (index % 2 === 0) oddBase += Number(ch);
+      else evenBase += Number(ch);
+    });
     for (let digit = 0; digit <= 9; digit++) {
-      const filled = digits.map(ch => ch === '*' ? String(digit) : ch);
-      let odd = 0, even = 0;
-      filled.slice().reverse().forEach((ch, index) => {
-        if (index % 2 === 0) odd += Number(ch);
-        else even += Number(ch);
-      });
-      if ((odd - even) % 11 === 0) candidates.push({ digit, odd, even });
+      const odd = oddBase + (missingOdd ? digit : 0);
+      const even = evenBase + (missingOdd ? 0 : digit);
+      if ((odd - even) % 11 === 0) candidates.push({ digit });
     }
     if (candidates.length !== 1) return null;
     const answer = candidates[0];
+    const oddExpression = missingOdd ? 'x + ' + oddBase : String(oddBase);
+    const evenExpression = missingOdd ? String(evenBase) : 'x + ' + evenBase;
+    const difference = missingOdd
+      ? oddBase + ' − (' + evenExpression + ')'
+      : evenBase + ' − (' + oddExpression + ')';
     return h('div', { class: 'sol worked-solution simple-solution' },
       h('h4', {}, 'Simple solution'),
       h('p', {}, 'Rule: The difference between alternate-place sums must be 0 or a multiple of 11.'),
-      h('p', {}, 'Odd-place sum = 17; even-place sum = x + 9.'),
-      h('p', {}, '17 − (x + 9) = 0, so x = ' + answer.digit + '.'),
+      h('p', {}, 'Odd-place sum = ' + oddExpression + '; even-place sum = ' + evenExpression + '.'),
+      h('p', {}, difference + ' = 0, so x = ' + answer.digit + '.'),
       h('p', {}, h('b', {}, 'Answer: '), String(answer.digit)));
   }
 
@@ -889,7 +896,9 @@ function mistakeTakeaway(mistake, explanation) {
   if (!steps.length) return '';
   const last = steps[steps.length - 1];
   if (/^(?:answer|final answer)\s*:/i.test(last)) return '';
-  return last.length <= 180 ? last : '';
+  const formula = steps.find(step => /\b(?:sum|total)\s*=/i.test(step));
+  const takeaway = formula && formula !== last ? formula + ' ' + last : last;
+  return takeaway.length <= 220 ? takeaway : '';
 }
 
 function feedback(r, qn, options) {
