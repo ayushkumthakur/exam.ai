@@ -41,7 +41,7 @@ assert.equal(formatNumericPowers('7^{-2}'), '7⁻²');
 const formatterStart = app.indexOf('function questionContent(value) {');
 const formatterEnd = app.lastIndexOf('}', app.indexOf('function workedExplanation', formatterStart));
 assert.ok(formatterStart >= 0 && formatterEnd > formatterStart, 'question text formatter must exist');
-const questionContent = new Function(app.slice(formatterStart, formatterEnd + 1) + '; return questionContent;')();
+const questionContent = new Function('formatNumericPowers', app.slice(formatterStart, formatterEnd + 1) + '; return questionContent;')(formatNumericPowers);
 const dollar = String.fromCharCode(36);
 assert.equal(questionContent('If the number ' + dollar + '42573*5' + dollar + ' is divisible by 11'), 'If the number 42573*5 is divisible by 11');
 assert.equal(questionContent('Simplify ' + dollar + 'x^2+2x' + dollar), 'Simplify x²+2x', 'format the exponent without consuming the following plus operator');
