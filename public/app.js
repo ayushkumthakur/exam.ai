@@ -746,8 +746,15 @@ function explanationText(value) {
   if (!parts.length) return [h('span', {}, '')];
   return parts.map(part => {
     const match = /^\${1,2}([\s\S]*?)\${1,2}$/.exec(part);
-    const math = !!match || /\\(?:Rightarrow|rightarrow|times|text|frac|sqrt|cdot|div|leq|geq|neq)\b|\\%/.test(part);
-    return render(match ? match[1] : part, math);
+    const expression = match ? match[1].trim() : '';
+    const delimitedMath = !!match && (
+      /[+*/^_=<>]/.test(expression) ||
+      /\\(?:Rightarrow|rightarrow|times|text|frac|sqrt|cdot|div|leq|geq|neq)\b|\\%/.test(expression) ||
+      /^[A-Za-z]$/.test(expression) ||
+      /^\d+(?:\.\d+)?$/.test(expression)
+    );
+    const rawMath = !match && /\\(?:Rightarrow|rightarrow|times|text|frac|sqrt|cdot|div|leq|geq|neq)\b|\\%/.test(part);
+    return render(delimitedMath ? match[1] : part, delimitedMath || rawMath);
   });
 }
 
