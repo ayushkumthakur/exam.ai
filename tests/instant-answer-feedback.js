@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const app = fs.readFileSync('public/app.js', 'utf8');
 
-const questionFormatterMatch = app.match(/function questionContent\\(value\\) \\{[\\s\\S]*?\\n\\}/);
+const questionFormatterMatch = app.match(/function questionContent\(value\) \{[\s\S]*?\n\}/);
 assert.ok(questionFormatterMatch, 'question text formatter must exist');
 const questionContent = new Function(questionFormatterMatch[0] + '; return questionContent;')();
 assert.equal(questionContent('If the number $42573*5$ is divisible by 11'), 'If the number 42573*5 is divisible by 11');
@@ -72,6 +72,7 @@ assert.equal(questionContent('Solve $x$ for the given equation.'), 'Solve x for 
 assert.equal(questionContent('The $ symbol is used in economics.'), 'The $ symbol is used in economics.', 'unpaired dollar signs must remain unchanged');
 assert.ok(app.includes('questionContent(qn.text)'), 'question cards and review should format inline maths in question text');
 assert.ok(app.includes('questionContent(o)'), 'answer options should format inline maths');
+
 
 const start = app.indexOf('function feedback(r, qn, options)');
 const end = app.indexOf('\nfunction bookmarkBtn', start);
