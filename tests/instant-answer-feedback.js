@@ -3,10 +3,13 @@ const fs = require('node:fs');
 const app = fs.readFileSync('public/app.js', 'utf8');
 
 
-const simpleMathMatch = app.match(/function simpleMathExplanation\\(qn\\) \\{[\\s\\S]*?\\n\\}/);
-assert.ok(simpleMathMatch, 'simple local maths explanation helper must exist');
-const simpleMathExplanation = new Function('h', simpleMathMatch[0] + '; return simpleMathExplanation;')(
+const simpleMathStart = app.indexOf('function simpleMathExplanation(qn) {');
+const simpleMathEnd = app.indexOf('\\n}\\n\\nfunction workedExplanation', simpleMathStart);
+assert.ok(simpleMathStart >= 0 && simpleMathEnd > simpleMathStart, 'simple local maths explanation helper must exist');
+const simpleMathSource = app.slice(simpleMathStart, simpleMathEnd + 2);
+const simpleMathExplanation = new Function('h', simpleMathSource + '; return simpleMathExplanation;')(
   (tag, props, ...children) => ({ tag, props, children })
+);
 );
 const simpleSolution = simpleMathExplanation({
   text: 'If the number 42573*5 is completely divisible by 11, find the missing digit.',
