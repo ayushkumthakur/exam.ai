@@ -891,7 +891,7 @@ function workedExplanation(qn) {
 
 function mistakeTakeaway(mistake, explanation) {
   const concept = String(mistake?.correct_concept || '').trim();
-  if (concept && concept.length <= 180 && !/\bStep\s+\d+\s*:/i.test(concept) && !/\b(?:wait|let'?s|another question)\b/i.test(concept)) return concept;
+  if (concept && concept.length <= 180 && !/\bStep\s+\d+\s*:/i.test(concept) && !/\b(?:wait|let'?s|another question)\b/i.test(concept) && !/^(?:answer|final answer)\s*:/i.test(concept)) return concept;
   const steps = compactExplanationSteps(explanation);
   if (!steps.length) return '';
   const last = steps[steps.length - 1];
