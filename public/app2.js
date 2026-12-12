@@ -665,7 +665,8 @@ async function pgAdmin() {
     } catch (e) { health.replaceChildren(errBox(e, loadAiHealth)); }
   }
   loadAiHealth();
-  const healthTimer = setInterval(loadAiHealth, 30000);
+  // Do not keep polling the server while the admin tab is in the background.
+  const healthTimer = setInterval(() => { if (!document.hidden) loadAiHealth(); }, 30000);
   onLeave(() => clearInterval(healthTimer));
   const questionQualityPanel = h('div', { class: 'stack' });
   async function loadQuestionQuality() {
@@ -727,7 +728,7 @@ async function pgAdmin() {
     } catch (e) { systemHealthPanel.replaceChildren(errBox(e, loadSystemHealth)); }
   }
   loadSystemHealth();
-  const systemHealthTimer = setInterval(loadSystemHealth, 60000);
+  const systemHealthTimer = setInterval(() => { if (!document.hidden) loadSystemHealth(); }, 60000);
   onLeave(() => clearInterval(systemHealthTimer));
   const feedbackPanel = h('div', { class: 'stack' });
   async function loadStudentFeedback() {
@@ -842,7 +843,7 @@ async function pgAdmin() {
           } catch (e) { activityPanel.replaceChildren(errBox(e, () => activityButton.click())); }
         }}, 'View activity');
         const studentRow = h('div', { class: 'row between', style: 'gap:.8rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.7rem 0' },
-          h('div', { class: 'stack', style: 'gap:.15rem;min-width:0' },
+          h('div', { class: 'admin-student-details', style: 'display:flex;flex-direction:column;gap:.15rem;min-width:0' },
             h('b', {}, student.name || 'Name not added'),
             h('span', { class: 'small muted', style: 'overflow-wrap:anywhere' }, student.email),
             h('span', { class: 'small muted' }, (student.exam_id || 'Exam not selected') + ' · Joined ' + (student.created_at ? new Date(student.created_at).toLocaleDateString() : 'Unknown')),

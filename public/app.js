@@ -1,6 +1,19 @@
 'use strict';
 // ---------- helpers ----------
 const $ = (s, el = document) => el.querySelector(s);
+// The DOM's own append/prepend/replaceChildren turn null, undefined and false into the
+// visible text "null"/"undefined"/"false". Screens build their children with
+// `condition ? node : null`, so drop those empty values before they reach the page.
+function withoutEmptyKids(nodes) { return nodes.filter(node => node != null && node !== false); }
+if (typeof Element !== 'undefined') {
+  for (const method of ['append', 'prepend', 'replaceChildren']) {
+    const native = Element.prototype[method];
+    if (typeof native !== 'function' || native.ceaSkipsEmptyKids) continue;
+    const patched = function (...nodes) { return native.apply(this, withoutEmptyKids(nodes)); };
+    patched.ceaSkipsEmptyKids = true;
+    Element.prototype[method] = patched;
+  }
+}
 function h(tag, attrs, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
@@ -851,6 +864,28 @@ function simpleMathExplanation(qn) {
   return null;
 }
 
+// A saved explanation that only says the source had no worked solution is not a solution.
+// Showing it under "Step-by-step solution" misleads the student, so treat it as missing.
+function isPlaceholderExplanation(raw) {
+  return /worked explanation was not provided|answer key of the supplied pdf|explanation (?:is )?not (?:available|provided)/i.test(String(raw || ''));
+}
+// Split a saved explanation into readable steps. Real line breaks win; otherwise split on
+// semicolons and sentence ends, but never after an abbreviation such as "Rs.", "i.e." or
+// "S.I." (that used to cut "Rs. 50,000" into two separate steps).
+function splitExplanationSteps(raw) {
+  const text = String(raw || '').trim();
+  if (!text) return [];
+  const lines = text.split(/\r?\n+/).map(part => part.trim()).filter(Boolean);
+  if (lines.length > 1) return lines;
+  const abbreviation = /(?:\b(?:Rs|Re|i\.e|e\.g|viz|approx|no|nos|vs|etc|cf|fig|eq|st|dr|mr|mrs|ms)\.|\b(?:[A-Z]\.){2,})$/i;
+  const steps = [];
+  for (const part of text.split(/;\s*|(?<=[.!?])\s+(?=[A-Z0-9(₹])/).map(piece => piece.trim()).filter(Boolean)) {
+    if (steps.length && abbreviation.test(steps[steps.length - 1])) steps[steps.length - 1] += ' ' + part;
+    else steps.push(part);
+  }
+  return steps;
+}
+
 function workedExplanation(qn) {
   if (!qn) return null;
   const subject = String(qn.subject || '');
@@ -863,7 +898,7 @@ function workedExplanation(qn) {
   }
 
   const raw = String(qn.explanation || '').trim();
-  if (!raw) return null;
+  if (!raw || isPlaceholderExplanation(raw)) return null;
   if (!isMath && !isReasoning) {
     return h('div', { class: 'sol' },
       h('h4', {}, 'Why this is correct'),
@@ -876,9 +911,7 @@ function workedExplanation(qn) {
   // steps on their own lines); otherwise fall back to semicolon/sentence boundaries
   // so a single-line explanation still renders as readable steps instead of one
   // dense block of text.
-  const newlineParts = raw.split(/\r?\n+/).map(part => part.trim()).filter(Boolean);
-  const paragraphs = newlineParts.length > 1 ? newlineParts
-    : raw.split(/;\s*|(?<=[.!?])\s+(?=[A-Z0-9(])/).map(part => part.trim()).filter(Boolean);
+  const paragraphs = splitExplanationSteps(raw);
   const title = isMath ? 'Step-by-step solution' : 'Reasoning explanation';
   const concept = String(qn.concept || '').trim();
   const tip = String(qn.tip || '').trim();

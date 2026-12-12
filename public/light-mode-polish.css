@@ -101,3 +101,8 @@
   :root[data-theme="light"] .dash-panel,
   :root[data-theme="light"] .dash-stat { box-shadow:0 4px 16px rgba(31,55,93,.045); }
 }
+
+/* The Study Plan banner stays dark in light mode, so its heading and intro must stay light.
+   The generic light-mode h1/p colours above made them unreadable on the dark banner. */
+:root[data-theme="light"] .plan-hero h1 { color:#fff; }
+:root[data-theme="light"] .plan-hero p { color:rgba(246,251,255,.86); }
