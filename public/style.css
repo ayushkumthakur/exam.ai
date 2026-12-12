@@ -98,6 +98,7 @@ label{display:block;font-weight:600;font-size:.9rem;margin:.9rem 0 .3rem}
 .sol{border-left:4px solid var(--brand-2);padding:.4rem .9rem;margin:.8rem 0;background:var(--bg);border-radius:0 10px 10px 0}
 .sol.good{border-color:var(--ok)}.sol.badc{border-color:var(--bad)}
 .sol h4{margin:.1rem 0 .2rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.sol p{white-space:pre-wrap}
 .md p{margin:.3em 0}.md ul,.md ol{margin:.3em 0 .5em 1.2em;padding:0}.md h3,.md h4{margin:.8em 0 .2em}
 .chat{display:flex;flex-direction:column;gap:.8rem}
 .msg{max-width:92%;padding:.7rem .9rem;border-radius:14px}

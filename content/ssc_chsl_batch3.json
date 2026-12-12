@@ -750,7 +750,7 @@
     "810000"
    ],
    "answer": 3,
-   "explanation": "Volume = 12 × 9 × 7.5 = 810 cubic metres; since 1 cubic metre = 1000 litres, the tank holds 810000 litres.",
+   "explanation": "Volume = 12 × 9 × 7.5 = 810 cubic metres\nsince 1 cubic metre = 1000 litres, the tank holds 810000 litres.",
    "concept": "Volume of cuboid",
    "tip": "Volume of a cuboid = length × breadth × height; convert cubic metres to litres by multiplying by 1000."
   },
@@ -814,7 +814,7 @@
     "40"
    ],
    "answer": 3,
-   "explanation": "Sum of chemistry marks = 43+35+22+40+52+48 = 240; average = 240/6 = 40.",
+   "explanation": "Sum of chemistry marks = 43+35+22+40+52+48 = 240\naverage = 240/6 = 40.",
    "concept": "Average calculation from table",
    "tip": "Sum all given values in the relevant column/row and divide by the number of entries."
   },
@@ -830,7 +830,7 @@
     "₹225"
    ],
    "answer": 3,
-   "explanation": "Let SP of one article be x. Total SP of 70 articles = 70x. Loss = SP of 5 articles = 5x. So, CP = SP + Loss → 16875 = 70x + 5x = 75x, giving x = 225.",
+   "explanation": "Let SP of one article be x.\nTotal SP of 70 articles = 70x.\nLoss = SP of 5 articles = 5x.\nSo, CP = SP + Loss → 16875 = 70x + 5x = 75x, giving x = 225.",
    "concept": "Profit and loss with loss expressed in units sold",
    "tip": "Translate 'loss equal to selling price of n articles' into the equation CP = SP(total) + SP(n articles)."
   },
@@ -910,7 +910,7 @@
     "30°"
    ],
    "answer": 2,
-   "explanation": "Let each equal angle be x. Unequal angle = 5(2x) = 10x. Sum of angles: x+x+10x=180 → 12x=180 → x=15°.",
+   "explanation": "Let each equal angle be x.\nUnequal angle = 5(2x) = 10x.\nSum of angles: x+x+10x=180 → 12x=180 → x=15°.",
    "concept": "Angle sum property of triangle",
    "tip": "Use the fact that the sum of all interior angles of a triangle is always 180°."
   },
@@ -926,7 +926,7 @@
     "1,500"
    ],
    "answer": 3,
-   "explanation": "Let CP = x. SP at 10% loss = 0.9x; SP at 8% gain = 1.08x. Difference = 1.08x - 0.9x = 0.18x = 270, so x = 1500.",
+   "explanation": "Let CP = x.\nSP at 10% loss = 0.9x\nSP at 8% gain = 1.08x.\nDifference = 1.08x - 0.9x = 0.18x = 270, so x = 1500.",
    "concept": "Profit-loss difference equation",
    "tip": "The extra amount needed to move from a loss percentage to a gain percentage equals the difference of the two percentages applied to cost price."
   },
@@ -942,7 +942,7 @@
     "1"
    ],
    "answer": 3,
-   "explanation": "Since cos65°=sin25° and cos55°=sin35° (co-function identities), the first two terms each equal 1, giving 1+1=2; and tan50°×cot50°=1 (as cot is reciprocal of tan), so 2-1=1.",
+   "explanation": "Since cos65°=sin25° and cos55°=sin35° (co-function identities), the first two terms each equal 1, giving 1+1=2\nand tan50°×cot50°=1 (as cot is reciprocal of tan), so 2-1=1.",
    "concept": "Co-function and reciprocal trigonometric identities",
    "tip": "Use cos(90°-θ)=sinθ and tanθ×cotθ=1 to simplify such expressions quickly."
   },
@@ -974,7 +974,7 @@
     "40"
    ],
    "answer": 3,
-   "explanation": "Let CP=100. Required SP for 5% gain = 105. If marked price is M, then M×0.75 = 105, so M = 140, i.e. 40% above cost price.",
+   "explanation": "Let CP=100. Required SP for 5% gain = 105. If marked price is M, then M×0.75 = 105, so M = 140, i.e.\n40% above cost price.",
    "concept": "Markup and discount relationship",
    "tip": "Use MP × (1 - discount%) = SP, and SP relates to CP via the required profit%."
   },
@@ -990,7 +990,7 @@
     "0"
    ],
    "answer": 3,
-   "explanation": "Since sin65° = cos25°, Sin²65° = Cos²25°; so the numerator becomes Cos²25° - Cos²25° = 0, making the entire fraction equal to 0.",
+   "explanation": "Since sin65° = cos25°, Sin²65° = Cos²25°\nso the numerator becomes Cos²25° - Cos²25° = 0, making the entire fraction equal to 0.",
    "concept": "Co-function identity application",
    "tip": "Recognise sin(90°-θ)=cosθ to simplify expressions with complementary angles."
   },
@@ -1102,7 +1102,7 @@
     "4(bc + ab)"
    ],
    "answer": 2,
-   "explanation": "Using (x+y)²-(x-y)² = 4xy with x=(a+c) and y=b: (a+c+b)²-(a+c-b)² = 4b(a+c) = 4ab+4bc. Adding 4ac gives 4ab+4bc+4ac = 4(ab+bc+ac).",
+   "explanation": "Using (x+y)²-(x-y)² = 4xy with x=(a+c) and y=b: (a+c+b)²-(a+c-b)² = 4b(a+c) = 4ab+4bc.\nAdding 4ac gives 4ab+4bc+4ac = 4(ab+bc+ac).",
    "concept": "Difference of squares identity",
    "tip": "Apply (x+y)² - (x-y)² = 4xy by grouping terms appropriately before expanding."
   },
@@ -1118,7 +1118,7 @@
     "Second offer"
    ],
    "answer": 2,
-   "explanation": "Calculating the effective single discount for each: (i) 36.25%, (ii) 37%, (iii) 38.25%, (iv) 36%. The third offer gives the highest overall discount, making it best for the customer.",
+   "explanation": "Calculating the effective single discount for each: (i) 36.25%, (ii) 37%, (iii) 38.25%, (iv) 36%.\nThe third offer gives the highest overall discount, making it best for the customer.",
    "concept": "Successive discounts calculation",
    "tip": "Effective discount of successive percentages a% and b% = a + b - (ab/100); compare all options to find the maximum."
   },
@@ -2286,7 +2286,7 @@
     "1244"
    ],
    "answer": 1,
-   "explanation": "Dividing the equation by x gives x + 1/x = 5√5. Then x - 1/x = √((x+1/x)² - 4) = √(125 - 4) = √121 = 11 (taking the positive value since x > 0 is the larger root). So x³ - 1/x³ = (x-1/x)³ + 3(x-1/x) = 11³ + 3×11 = 1331 + 33 = 1364.",
+   "explanation": "Dividing the equation by x gives x + 1/x = 5√5. Then x - 1/x = √((x+1/x)² - 4) = √(125 - 4) = √121 = 11 (taking the positive value since x > 0 is the larger root).\nSo x³ - 1/x³ = (x-1/x)³ + 3(x-1/x) = 11³ + 3×11 = 1331 + 33 = 1364.",
    "concept": "Algebraic identities",
    "tip": "Use the identity a³ - b³ = (a-b)³ + 3ab(a-b) with a=x, b=1/x after first finding (x - 1/x) from the given quadratic."
   },
@@ -2334,7 +2334,7 @@
     "486 cm²"
    ],
    "answer": 3,
-   "explanation": "Side = cube root of 729 = 9 cm. Total surface area = 6 × side² = 6 × 81 = 486 cm².",
+   "explanation": "Side = cube root of 729 = 9 cm.\nTotal surface area = 6 × side² = 6 × 81 = 486 cm².",
    "concept": "Mensuration of a cube",
    "tip": "Find the side length by taking the cube root of the volume first, then apply the surface area formula 6a²."
   },
@@ -2382,7 +2382,7 @@
     "1386 cm²"
    ],
    "answer": 3,
-   "explanation": "Circumference = 2πr = 132, so r = 132×7/(2×22) = 21 cm. Area = πr² = (22/7)×21² = 22×63 = 1386 cm².",
+   "explanation": "Circumference = 2πr = 132, so r = 132×7/(2×22) = 21 cm.\nArea = πr² = (22/7)×21² = 22×63 = 1386 cm².",
    "concept": "Mensuration of a circle",
    "tip": "Find the radius from the circumference first, then substitute it into the area formula πr²."
   },
@@ -2398,7 +2398,7 @@
     "50 km/h"
    ],
    "answer": 0,
-   "explanation": "Total distance = 3×60 + 4×50 + 5×50 = 180+200+250 = 630 km. Total time = 3+4+5 = 12 hours. Average speed = 630/12 = 52.5 km/h.",
+   "explanation": "Total distance = 3×60 + 4×50 + 5×50 = 180+200+250 = 630 km.\nTotal time = 3+4+5 = 12 hours.\nAverage speed = 630/12 = 52.5 km/h.",
    "concept": "Average speed (total distance / total time)",
    "tip": "Average speed is always total distance divided by total time, never a simple average of the individual speeds."
   },
@@ -2414,7 +2414,7 @@
     "18 days"
    ],
    "answer": 2,
-   "explanation": "Total provision units = 70×36 = 2520 man-days. With 120 boys, days = 2520/120 = 21 days.",
+   "explanation": "Total provision units = 70×36 = 2520 man-days.\nWith 120 boys, days = 2520/120 = 21 days.",
    "concept": "Work and time (men-days concept)",
    "tip": "Use the constant 'total work = men × days' relationship; find total man-days first, then divide by the new number of men."
   },
@@ -2510,7 +2510,7 @@
     "0.7835"
    ],
    "answer": 2,
-   "explanation": "The numerator (0.25)^4+2(0.25)^2+1 is (0.25²+1)², so numerator overall = (0.25²+1)² - 0.25². Using a²-b² form with a=(0.25²+1), b=0.25: numerator = (0.25²+1+0.25)(0.25²+1-0.25). Dividing by the denominator (0.25²+0.25+1) cancels that factor, leaving (0.25²-0.25+1) = 0.0625-0.25+1 = 0.8125.",
+   "explanation": "The numerator (0.25)^4+2(0.25)^2+1 is (0.25²+1)², so numerator overall = (0.25²+1)² - 0.25². Using a²-b² form with a=(0.25²+1), b=0.25: numerator = (0.25²+1+0.25)(0.25²+1-0.25).\nDividing by the denominator (0.25²+0.25+1) cancels that factor, leaving (0.25²-0.25+1) = 0.0625-0.25+1 = 0.8125.",
    "concept": "Algebraic simplification using identities",
    "tip": "Recognise the a⁴+2a²+1 pattern as (a²+1)², then factor using difference of squares to simplify quickly."
   },
@@ -2542,7 +2542,7 @@
     "(a² + 1) / 2a"
    ],
    "answer": 3,
-   "explanation": "Since Sec²θ - Tan²θ = 1, (Secθ-Tanθ)(Secθ+Tanθ)=1, so Secθ-Tanθ = 1/a. Adding this to Tanθ+Secθ=a: 2Secθ = a + 1/a = (a²+1)/a, so Secθ = (a²+1)/(2a).",
+   "explanation": "Since Sec²θ - Tan²θ = 1, (Secθ-Tanθ)(Secθ+Tanθ)=1, so Secθ-Tanθ = 1/a.\nAdding this to Tanθ+Secθ=a: 2Secθ = a + 1/a = (a²+1)/a, so Secθ = (a²+1)/(2a).",
    "concept": "Trigonometric identities",
    "tip": "Use the identity sec²θ - tan²θ = 1 to find the second equation (secθ - tanθ), then add/subtract with the given equation to isolate secθ."
   },
@@ -2574,7 +2574,7 @@
     "17.5 m"
    ],
    "answer": 0,
-   "explanation": "63 km/h = 63×(5/18) m/s = 17.5 m/s. Distance in 10 seconds = 17.5×10 = 175 m.",
+   "explanation": "63 km/h = 63×(5/18) m/s = 17.5 m/s.\nDistance in 10 seconds = 17.5×10 = 175 m.",
    "concept": "Unit conversion (speed and distance)",
    "tip": "Convert km/h to m/s by multiplying by 5/18 before calculating distance for a time given in seconds."
   },
@@ -3870,7 +3870,7 @@
     "103"
    ],
    "answer": 2,
-   "explanation": "Volume of the cone = (1/3)π(12²)(24) = 1152π; volume of one sphere = (4/3)π(2³) = (32/3)π; number of spheres = 1152π ÷ (32/3)π = 1152×3/32 = 108.",
+   "explanation": "Volume of the cone = (1/3)π(12²)(24) = 1152π\nvolume of one sphere = (4/3)π(2³) = (32/3)π\nnumber of spheres = 1152π ÷ (32/3)π = 1152×3/32 = 108.",
    "concept": "Volume conservation on melting solids",
    "tip": "Equate the total volume of the original solid to the combined volume of the new solids and divide to find the count."
   },
@@ -3886,7 +3886,7 @@
     "11/36"
    ],
    "answer": 3,
-   "explanation": "CotØ.SinØ.CosØ simplifies to Cos²Ø; since SinØ=5/6, Cos²Ø = 1-(5/6)² = 1-25/36 = 11/36.",
+   "explanation": "CotØ.SinØ.CosØ simplifies to Cos²Ø\nsince SinØ=5/6, Cos²Ø = 1-(5/6)² = 1-25/36 = 11/36.",
    "concept": "Trigonometric identity simplification",
    "tip": "Simplify CotØ.SinØ as CosØ first, so the whole expression reduces to Cos²Ø, then use Sin²Ø+Cos²Ø=1."
   },
@@ -3902,7 +3902,7 @@
     "41%"
    ],
    "answer": 1,
-   "explanation": "Let marked price = 100; at 25% discount, SP=75, and since profit is 80%, CP = 75/1.8 ≈ 41.67; at 40% discount, new SP=60, giving new profit% = (60-41.67)/41.67×100 ≈ 44%.",
+   "explanation": "Let marked price = 100\nat 25% discount, SP=75, and since profit is 80%, CP = 75/1.8 ≈ 41.67\nat 40% discount, new SP=60, giving new profit% = (60-41.67)/41.67×100 ≈ 44%.",
    "concept": "Marked price, discount and profit relation",
    "tip": "Set the marked price as 100, derive the cost price from the first discount-profit scenario, then apply the second discount to find the new profit percentage."
   },
@@ -3918,7 +3918,7 @@
     "₹33,000"
    ],
    "answer": 1,
-   "explanation": "Since royalty (15%) = ₹22,500, 1% = ₹1,500; paper cost (25%) = 25×1500 = ₹37,500.",
+   "explanation": "Since royalty (15%) = ₹22,500, 1% = ₹1,500\npaper cost (25%) = 25×1500 = ₹37,500.",
    "concept": "Pie-chart percentage-to-value scaling",
    "tip": "Use the given percentage-value pair to find the value of 1%, then scale it up to find any other slice's value."
   },
@@ -3934,7 +3934,7 @@
     "300"
    ],
    "answer": 3,
-   "explanation": "Let the cask capacity be V; after two replacements, wine fraction = (1-75/V)(1-60/V) = 3/5, and solving this equation gives V=300 litres.",
+   "explanation": "Let the cask capacity be V\nafter two replacements, wine fraction = (1-75/V)(1-60/V) = 3/5, and solving this equation gives V=300 litres.",
    "concept": "Successive dilution/replacement formula",
    "tip": "Apply the repeated-replacement formula (1-x/V) for each draw-and-replace step and multiply the fractions together."
   },
@@ -3966,7 +3966,7 @@
     "65"
    ],
    "answer": 3,
-   "explanation": "Since each number leaves remainder 57, their sum leaves remainder 2×57=114 before reduction; 114 mod divisor = 49 means the divisor divides (114-49)=65 exactly, and since the divisor must exceed 57, it is 65.",
+   "explanation": "Since each number leaves remainder 57, their sum leaves remainder 2×57=114 before reduction\n114 mod divisor = 49 means the divisor divides (114-49)=65 exactly, and since the divisor must exceed 57, it is 65.",
    "concept": "Remainder arithmetic with sums",
    "tip": "When two numbers share the same remainder, their sum's remainder relates to twice that remainder reduced modulo the divisor."
   },
@@ -3998,7 +3998,7 @@
     "33% decrease"
    ],
    "answer": 2,
-   "explanation": "CSA=2πrh; new CSA=1.2(2πrh) with h'=0.96h gives r'=1.25r. Volume=πr²h; new volume=π(1.25r)²(0.96h)=1.5πr²h, a 50% increase.",
+   "explanation": "CSA=2πrh\nnew CSA=1.2(2πrh) with h'=0.96h gives r'=1.25r.\nVolume=πr²h\nnew volume=π(1.25r)²(0.96h)=1.5πr²h, a 50% increase.",
    "concept": "CSA-volume relation of a cylinder",
    "tip": "Express the new radius in terms of the old one using the CSA ratio, then substitute into the volume formula."
   },
@@ -4014,7 +4014,7 @@
     "Company C, by 15%"
    ],
    "answer": 2,
-   "explanation": "Profit% = (Income-Expenditure)/Expenditure × 100; for Company B this is (50-40)/40×100 = 25%, the highest among the three companies.",
+   "explanation": "Profit% = (Income-Expenditure)/Expenditure × 100\nfor Company B this is (50-40)/40×100 = 25%, the highest among the three companies.",
    "concept": "Percentage profit from a bar graph",
    "tip": "Compute profit percentage on expenditure for each company separately before comparing."
   },
@@ -4030,7 +4030,7 @@
     "348"
    ],
    "answer": 2,
-   "explanation": "When Prakash covers 1000 m, Ved covers 720 m; Ved:Rahul ratio is 1000:900, so when Ved runs 720 m, Rahul runs 720×900/1000=648 m, meaning Prakash beats Rahul by 1000-648=352 m.",
+   "explanation": "When Prakash covers 1000 m, Ved covers 720 m\nVed:Rahul ratio is 1000:900, so when Ved runs 720 m, Rahul runs 720×900/1000=648 m, meaning Prakash beats Rahul by 1000-648=352 m.",
    "concept": "Races - beating by a distance",
    "tip": "Convert each 'beats by' statement into a speed ratio, then chain the ratios to compare the first and last runners."
   },
@@ -4046,7 +4046,7 @@
     "70"
    ],
    "answer": 3,
-   "explanation": "In ΔLON, LO=√(29²-20²)=21. Since LN bisects ∠OLM, sin(∠OLN)=20/29=sin(∠NLM), so MN=20 and LM=√(29²-20²)=21; perimeter of ΔLMN = 21+20+29 = 70.",
+   "explanation": "In ΔLON, LO=√(29²-20²)=21. Since LN bisects ∠OLM, sin(∠OLN)=20/29=sin(∠NLM), so MN=20 and LM=√(29²-20²)=21\nperimeter of ΔLMN = 21+20+29 = 70.",
    "concept": "Right triangles sharing a hypotenuse with an angle bisector",
    "tip": "Use the equal angles created by the bisector to transfer the same sine ratio from one triangle to the other."
   },
@@ -4062,7 +4062,7 @@
     "46"
    ],
    "answer": 2,
-   "explanation": "x²+1/x² = √(194+2) = 14, and x+1/x = √(14+2) = 4; then x³+1/x³ = (x+1/x)³-3(x+1/x) = 64-12 = 52, so the total is 52+4 = 56.",
+   "explanation": "x²+1/x² = √(194+2) = 14, and x+1/x = √(14+2) = 4\nthen x³+1/x³ = (x+1/x)³-3(x+1/x) = 64-12 = 52, so the total is 52+4 = 56.",
    "concept": "Nested surds in algebraic identities",
    "tip": "Work backwards from x⁴+1/x⁴ to x²+1/x² to x+1/x using the identity a²+1/a² = (a+1/a)²-2 at each step."
   },
@@ -4078,7 +4078,7 @@
     "₹1,750"
    ],
    "answer": 0,
-   "explanation": "Since profit at ₹1,600 equals loss at ₹1,400, CP is the average: (1600+1400)/2 = ₹1,500; for a 20% profit, selling price = 1500×1.2 = ₹1,800.",
+   "explanation": "Since profit at ₹1,600 equals loss at ₹1,400, CP is the average: (1600+1400)/2 = ₹1,500\nfor a 20% profit, selling price = 1500×1.2 = ₹1,800.",
    "concept": "Cost price from equal profit and loss",
    "tip": "When profit at one price equals loss at another, the cost price is simply the average of the two prices."
   },
@@ -4094,7 +4094,7 @@
     "30%"
    ],
    "answer": 2,
-   "explanation": "SI for 2 years=500 so SI per year=250, giving Pr/100=250 i.e. Pr=25000; CI-SI=P(r/100)²=50, so P r²=500000; dividing by Pr=25000 gives r=20%.",
+   "explanation": "SI for 2 years=500 so SI per year=250, giving Pr/100=250 i.e.\nPr=25000\nCI-SI=P(r/100)²=50, so P r²=500000\ndividing by Pr=25000 gives r=20%.",
    "concept": "Difference between CI and SI over 2 years",
    "tip": "Use SI to find P×r first, then use the CI-SI difference formula P(r/100)² to isolate the rate."
   },
@@ -4110,7 +4110,7 @@
     "35"
    ],
    "answer": 2,
-   "explanation": "Radii are 25 and 29; the distance from each centre to the chord is √(25²-20²)=15 and √(29²-20²)=21, and since the centres lie on opposite sides of the chord, the distance between centres = 15+21 = 36.",
+   "explanation": "Radii are 25 and 29\nthe distance from each centre to the chord is √(25²-20²)=15 and √(29²-20²)=21, and since the centres lie on opposite sides of the chord, the distance between centres = 15+21 = 36.",
    "concept": "Common chord of two intersecting circles",
    "tip": "Drop a perpendicular from each centre to the common chord, find each half-distance using the Pythagorean theorem, then add them."
   },
@@ -4126,7 +4126,7 @@
     "110"
    ],
    "answer": 0,
-   "explanation": "Total of 42 innings = 1260; total of remaining 40 innings = 28×40 = 1120, so the two excluded innings sum to 140; with max-min=100, solving gives max=120 and min=20.",
+   "explanation": "Total of 42 innings = 1260\ntotal of remaining 40 innings = 28×40 = 1120, so the two excluded innings sum to 140\nwith max-min=100, solving gives max=120 and min=20.",
    "concept": "Averages with excluded extreme values",
    "tip": "Find the sum of the two excluded innings by subtracting the reduced total from the original total, then use the max-min difference to solve for each value."
   },
@@ -4142,7 +4142,7 @@
     "25"
    ],
    "answer": 0,
-   "explanation": "Total man-days available = 500×25 = 12500; with 625 cadets now, the provisions last 12500/625 = 20 days.",
+   "explanation": "Total man-days available = 500×25 = 12500\nwith 625 cadets now, the provisions last 12500/625 = 20 days.",
    "concept": "Man-days with a change in group size",
    "tip": "Convert the provision into total man-days first, then divide by the new number of people to find the new duration."
   },
@@ -4158,7 +4158,7 @@
     "60°"
    ],
    "answer": 2,
-   "explanation": "Sum of angles = 180°: (5x-60)+(2x+40)+(3x-80)=180 gives 10x-100=180, so x=28; thus ∠A = 5(28)-60 = 80°.",
+   "explanation": "Sum of angles = 180°: (5x-60)+(2x+40)+(3x-80)=180 gives 10x-100=180, so x=28\nthus ∠A = 5(28)-60 = 80°.",
    "concept": "Angle sum property of a triangle",
    "tip": "Add all three given angle expressions, set the sum equal to 180°, and solve for the variable."
   },
@@ -4190,7 +4190,7 @@
     "3.8 cm"
    ],
    "answer": 0,
-   "explanation": "For two externally tangent circles, the external common tangent length = 2√(Rr); so 16=2√(20r) gives 64=20r, hence r=3.2 cm.",
+   "explanation": "For two externally tangent circles, the external common tangent length = 2√(Rr)\nso 16=2√(20r) gives 64=20r, hence r=3.2 cm.",
    "concept": "External common tangent of two tangent circles",
    "tip": "Recall the formula (length)² = 4Rr for the external common tangent of two externally touching circles."
   },
@@ -4206,7 +4206,7 @@
     "21"
    ],
    "answer": 0,
-   "explanation": "ab+bc+ca = [(a+b+c)²-(a²+b²+c²)]/2 = (25-15)/2 = 5, so a²+b²+c²-ab-bc-ca = 15-5 = 10; a³+b³+c³-3abc = (a+b+c)(10) = 50, and 50-27 = 23.",
+   "explanation": "ab+bc+ca = [(a+b+c)²-(a²+b²+c²)]/2 = (25-15)/2 = 5, so a²+b²+c²-ab-bc-ca = 15-5 = 10\na³+b³+c³-3abc = (a+b+c)(10) = 50, and 50-27 = 23.",
    "concept": "Identity for sum of cubes minus 3abc",
    "tip": "Use the identity a³+b³+c³-3abc=(a+b+c)(a²+b²+c²-ab-bc-ca) and find ab+bc+ca from the two given sums."
   },
@@ -4238,7 +4238,7 @@
     "√(830/23)"
    ],
    "answer": 2,
-   "explanation": "(x+y)² = x²+y²+2xy = 427+404 = 831, and (x-y)² = x²+y²-2xy = 427-404 = 23; so the ratio squared is 831/23, giving √(831/23).",
+   "explanation": "(x+y)² = x²+y²+2xy = 427+404 = 831, and (x-y)² = x²+y²-2xy = 427-404 = 23\nso the ratio squared is 831/23, giving √(831/23).",
    "concept": "Ratio of sum and difference from x²+y² and xy",
    "tip": "Build (x+y)² and (x-y)² separately using x²+y² and 2xy, then take the square root of their ratio."
   },
@@ -5342,7 +5342,7 @@
     "31 1/8 %"
    ],
    "answer": 2,
-   "explanation": "Hindi+Maths = 72+88 = 160 and English+S.S. = 52+59 = 111; the percentage less is (160−111)/160 × 100 = 30.625% = 30 5/8%.",
+   "explanation": "Hindi+Maths = 72+88 = 160 and English+S.S.\n= 52+59 = 111\nthe percentage less is (160−111)/160 × 100 = 30.625% = 30 5/8%.",
    "concept": "Percentage decrease between two data sums",
    "tip": "Compute both totals first, then apply the percentage-decrease formula relative to the larger (base) total."
   },
@@ -5390,7 +5390,7 @@
     "₹5,014 2/3"
    ],
    "answer": 0,
-   "explanation": "If A's cost price is x, B buys at 1.33x; selling at a 25% loss gives C's price as 0.75 × 1.33x = 0.9975x = 3059, so x = 3059/0.9975 ≈ ₹3,066 2/3.",
+   "explanation": "If A's cost price is x, B buys at 1.33x\nselling at a 25% loss gives C's price as 0.75 × 1.33x = 0.9975x = 3059, so x = 3059/0.9975 ≈ ₹3,066 2/3.",
    "concept": "Successive profit and loss (chain transactions)",
    "tip": "Apply profit/loss multipliers successively to the original cost price to connect it to the final selling price."
   },
@@ -5406,7 +5406,7 @@
     "9 9/16"
    ],
    "answer": 3,
-   "explanation": "Dividing by 4 gives y − 1/y = 11/4; squaring and adding 2 gives y² + 1/y² = (11/4)² + 2 = 121/16 + 32/16 = 153/16 = 9 9/16.",
+   "explanation": "Dividing by 4 gives y − 1/y = 11/4\nsquaring and adding 2 gives y² + 1/y² = (11/4)² + 2 = 121/16 + 32/16 = 153/16 = 9 9/16.",
    "concept": "Algebraic identities (a−1/a)² relation",
    "tip": "Use the identity (a − 1/a)² = a² + 1/a² − 2 to connect a linear expression to a quadratic one."
   },
@@ -5422,7 +5422,7 @@
     "−59049"
    ],
    "answer": 2,
-   "explanation": "With a = y−1/y = −9, y²+1/y² = a²+2 = 83 and y³−1/y³ = a³+3a = −756; then y⁵−1/y⁵ = (y²+1/y²)(y³−1/y³) − (y−1/y) = 83×(−756) − (−9) = −62739.",
+   "explanation": "With a = y−1/y = −9, y²+1/y² = a²+2 = 83 and y³−1/y³ = a³+3a = −756\nthen y⁵−1/y⁵ = (y²+1/y²)(y³−1/y³) − (y−1/y) = 83×(−756) − (−9) = −62739.",
    "concept": "Algebraic identities for higher powers",
    "tip": "Build up from a = y−1/y using standard identities for squares and cubes before combining them for the fifth power."
   },
@@ -5486,7 +5486,7 @@
     "4√5 m²"
    ],
    "answer": 0,
-   "explanation": "The third side is 20−5−6=9; using Heron's formula with s=10, Area=√(10×5×4×1)=√200=10√2 m².",
+   "explanation": "The third side is 20−5−6=9\nusing Heron's formula with s=10, Area=√(10×5×4×1)=√200=10√2 m².",
    "concept": "Heron's formula for triangle area",
    "tip": "Find the missing side from the perimeter first, then apply Heron's formula using the semi-perimeter."
   },
@@ -5518,7 +5518,7 @@
     "45%"
    ],
    "answer": 2,
-   "explanation": "Taking income as 100, original savings=25; new income=120, new expenditure=1.1×75=82.5, new savings=37.5; increase=(37.5−25)/25×100=50%.",
+   "explanation": "Taking income as 100, original savings=25\nnew income=120, new expenditure=1.1×75=82.5, new savings=37.5\nincrease=(37.5−25)/25×100=50%.",
    "concept": "Percentage change in savings (income minus expenditure)",
    "tip": "Assume a convenient base value like 100 for income, then track expenditure and savings through the percentage changes."
   },
@@ -5534,7 +5534,7 @@
     "30 days"
    ],
    "answer": 3,
-   "explanation": "If B's rate is 1/x, A's rate is 2/x; combined rate 3/x = 1/20 gives x=60, so A alone takes 60/2=30 days.",
+   "explanation": "If B's rate is 1/x, A's rate is 2/x\ncombined rate 3/x = 1/20 gives x=60, so A alone takes 60/2=30 days.",
    "concept": "Time and work with efficiency ratio",
    "tip": "Convert the efficiency ratio into work-rate fractions and use the combined rate equation to find individual times."
   },
@@ -5566,7 +5566,7 @@
     "68 km/h"
    ],
    "answer": 1,
-   "explanation": "Time for first leg=210/70=3h, time for second leg=170/85=2h; average speed = total distance/total time = 380/5 = 76 km/h.",
+   "explanation": "Time for first leg=210/70=3h, time for second leg=170/85=2h\naverage speed = total distance/total time = 380/5 = 76 km/h.",
    "concept": "Average speed (total distance over total time)",
    "tip": "Never average the two speeds directly; always compute total distance divided by total time."
   },
@@ -5598,7 +5598,7 @@
     "3"
    ],
    "answer": 1,
-   "explanation": "Since 54°+36°=90°, sec54°=cosec36° making the first term 1; since 70°+20°=90°, tan70°=cot20° making the second term 1; so the expression is 1+1−2(1)=0.",
+   "explanation": "Since 54°+36°=90°, sec54°=cosec36° making the first term 1\nsince 70°+20°=90°, tan70°=cot20° making the second term 1\nso the expression is 1+1−2(1)=0.",
    "concept": "Co-function identities (sin-cos, tan-cot, sec-cosec)",
    "tip": "Look for complementary angle pairs (summing to 90°) to simplify trigonometric ratios using co-function identities."
   },
@@ -5662,7 +5662,7 @@
     "18"
    ],
    "answer": 2,
-   "explanation": "Since the angle bisector from A is also perpendicular to BC, triangle ABC is isosceles with AB=AC and P is the midpoint of BC, giving x=3y and 4x=5y+21; solving gives y=3, x=9, so x+y=12.",
+   "explanation": "Since the angle bisector from A is also perpendicular to BC, triangle ABC is isosceles with AB=AC and P is the midpoint of BC, giving x=3y and 4x=5y+21\nsolving gives y=3, x=9, so x+y=12.",
    "concept": "Isosceles triangle property (angle bisector perpendicular to base)",
    "tip": "When the angle bisector from a vertex is also the perpendicular to the opposite side, the triangle must be isosceles with that side bisected."
   },
@@ -5694,7 +5694,7 @@
     "350 m"
    ],
    "answer": 1,
-   "explanation": "Relative speed = (80−26) km/h = 54 km/h = 15 m/s; combined length = speed × time = 15×30 = 450 m.",
+   "explanation": "Relative speed = (80−26) km/h = 54 km/h = 15 m/s\ncombined length = speed × time = 15×30 = 450 m.",
    "concept": "Relative speed for trains moving in the same direction",
    "tip": "For same-direction crossing, use the difference of speeds (converted to m/s) and multiply by the crossing time."
   },
@@ -6878,7 +6878,7 @@
     "28,840"
    ],
    "answer": 1,
-   "explanation": "SI on ₹4,400 at 10% for 12 years = 4400+4400×0.10×12 = 4400+5280 = 9680; SI on ₹7,500 at 8% for 12 years = 7500+7500×0.08×12 = 7500+7200 = 14700; total = 9680+14700 = 24,380.",
+   "explanation": "SI on ₹4,400 at 10% for 12 years = 4400+4400×0.10×12 = 4400+5280 = 9680\nSI on ₹7,500 at 8% for 12 years = 7500+7500×0.08×12 = 7500+7200 = 14700\ntotal = 9680+14700 = 24,380.",
    "concept": "Simple interest",
    "tip": "Calculate the maturity amount (principal + interest) separately for each investment, then add them."
   },
@@ -6910,7 +6910,7 @@
     "11:00 A.M."
    ],
    "answer": 0,
-   "explanation": "By 8:54 A.M. the first man has covered 30×(24/60)=12 km, leaving 169 km; combined speed is 65 km/h, so they meet after 169/65=2.6 hours = 2h36min after 8:54, i.e., 11:30 A.M.",
+   "explanation": "By 8:54 A.M.\nthe first man has covered 30×(24/60)=12 km, leaving 169 km\ncombined speed is 65 km/h, so they meet after 169/65=2.6 hours = 2h36min after 8:54, i.e., 11:30 A.M.",
    "concept": "Relative speed (opposite direction)",
    "tip": "When two bodies start at different times, first find the distance covered by the one that started earlier before the second one starts, then use relative speed on the remaining distance."
   },
@@ -6942,7 +6942,7 @@
     "21 : 17"
    ],
    "answer": 0,
-   "explanation": "Let ages be 5x and 3x; 5x×3x=960 gives x²=64, x=8, so ages are 40 and 24; after 6 years, 46:30 = 23:15.",
+   "explanation": "Let ages be 5x and 3x\n5x×3x=960 gives x²=64, x=8, so ages are 40 and 24\nafter 6 years, 46:30 = 23:15.",
    "concept": "Ratio with product condition",
    "tip": "Express ages as multiples of a common variable using the ratio, solve for the variable using the product, then add the years before simplifying the new ratio."
   },
@@ -6958,7 +6958,7 @@
     "35.65%"
    ],
    "answer": 2,
-   "explanation": "Let MP=100; CP=72, SP=100-6=94; profit%=(94-72)/72×100=22/72×100≈30.56%.",
+   "explanation": "Let MP=100\nCP=72, SP=100-6=94\nprofit%=(94-72)/72×100=22/72×100≈30.56%.",
    "concept": "Profit/loss with marked price and discount",
    "tip": "Assume marked price as 100 to convert percentage relationships into simple numbers, then compute profit % as (SP−CP)/CP×100."
   },
@@ -6974,7 +6974,7 @@
     "1 / (6a − 7b)"
    ],
    "answer": 2,
-   "explanation": "36a²−49b² is a difference of squares = (6a+7b)(6a−7b); dividing by (6a+7b) leaves (6a−7b).",
+   "explanation": "36a²−49b² is a difference of squares = (6a+7b)(6a−7b)\ndividing by (6a+7b) leaves (6a−7b).",
    "concept": "Algebraic factorisation (difference of squares)",
    "tip": "Recognise a²−b² patterns and factorise as (a+b)(a−b) before cancelling common factors."
   },
@@ -7038,7 +7038,7 @@
     "2019"
    ],
    "answer": 3,
-   "explanation": "Qual/App %: 2016=9.6%, 2017≈10.7%, 2018≈9.2%, 2019≈13.9%, 2020≈13.3%; the highest is 2019 at about 13.9%.",
+   "explanation": "Qual/App %: 2016=9.6%, 2017≈10.7%, 2018≈9.2%, 2019≈13.9%, 2020≈13.3%\nthe highest is 2019 at about 13.9%.",
    "concept": "Table-based percentage comparison",
    "tip": "Compute the qualified-to-applied ratio for each year individually and compare them rather than comparing raw numbers."
   },
@@ -7054,7 +7054,7 @@
     "52,380"
    ],
    "answer": 2,
-   "explanation": "(4/5)×(5/6)×(1/8)×N=4365 simplifies to N/12=4365, so N=52380; 65% of 52380 = 34,047.",
+   "explanation": "(4/5)×(5/6)×(1/8)×N=4365 simplifies to N/12=4365, so N=52380\n65% of 52380 = 34,047.",
    "concept": "Fraction and percentage of a number",
    "tip": "Simplify the chain of fractions into a single fraction of N first, solve for N, then compute the required percentage."
   },
@@ -7086,7 +7086,7 @@
     "9 1/9"
    ],
    "answer": 0,
-   "explanation": "From 3y+3/y=8, dividing by 3: y+1/y=8/3; squaring: y²+1/y²=(8/3)²−2=64/9−2=46/9=5 1/9.",
+   "explanation": "From 3y+3/y=8, dividing by 3: y+1/y=8/3\nsquaring: y²+1/y²=(8/3)²−2=64/9−2=46/9=5 1/9.",
    "concept": "Algebraic identity (a+1/a)² = a²+1/a²+2",
    "tip": "Simplify the given expression to the standard form (y+1/y) first before squaring to find y²+1/y²."
   },
@@ -7102,7 +7102,7 @@
     "2√5"
    ],
    "answer": 1,
-   "explanation": "Squaring and adding (4sinθ+5cosθ)² and (4cosθ−5sinθ)² gives 16+25=41 using sin²+cos²=1; so 9+(4cosθ−5sinθ)²=41, giving (4cosθ−5sinθ)²=32, so the value is √32=4√2.",
+   "explanation": "Squaring and adding (4sinθ+5cosθ)² and (4cosθ−5sinθ)² gives 16+25=41 using sin²+cos²=1\nso 9+(4cosθ−5sinθ)²=41, giving (4cosθ−5sinθ)²=32, so the value is √32=4√2.",
    "concept": "Sum-of-squares trick in trigonometry",
    "tip": "Square both the given and required expressions and add them; cross terms cancel using sin²θ+cos²θ=1, leaving a solvable equation."
   },
@@ -7118,7 +7118,7 @@
     "584 cm²"
    ],
    "answer": 1,
-   "explanation": "Radius=7cm; TSA of solid hemisphere=3πr²=3×(22/7)×49=462 cm².",
+   "explanation": "Radius=7cm\nTSA of solid hemisphere=3πr²=3×(22/7)×49=462 cm².",
    "concept": "Mensuration (hemisphere)",
    "tip": "Use the formula TSA of a solid hemisphere = 3πr², not 2πr² (curved surface only)."
   },
@@ -7134,7 +7134,7 @@
     "13 3/14 days"
    ],
    "answer": 2,
-   "explanation": "Total work = 30×5×18 = 2700 woman-hours; with 21 women working 8 hours/day, days = 2700/(21×8) = 2700/168 = 16 1/14 days.",
+   "explanation": "Total work = 30×5×18 = 2700 woman-hours\nwith 21 women working 8 hours/day, days = 2700/(21×8) = 2700/168 = 16 1/14 days.",
    "concept": "Work-hours proportionality",
    "tip": "Use the relation M1×H1×D1 = M2×H2×D2 (men/women × hours/day × days) to solve such combined work problems."
   },
@@ -7150,7 +7150,7 @@
     "4 cm"
    ],
    "answer": 1,
-   "explanation": "Radius=5cm; half-chord=3cm, so distance of each chord from centre=√(5²−3²)=4cm; since the chords are equal and on opposite sides, total distance between them=4+4=8cm.",
+   "explanation": "Radius=5cm\nhalf-chord=3cm, so distance of each chord from centre=√(5²−3²)=4cm\nsince the chords are equal and on opposite sides, total distance between them=4+4=8cm.",
    "concept": "Chords equidistant from centre",
    "tip": "Use the Pythagorean relation (radius² = half-chord² + distance-from-centre²) for each chord, then add the two distances if the chords are on opposite sides."
   },
@@ -7182,7 +7182,7 @@
     "53/28"
    ],
    "answer": 3,
-   "explanation": "Using cosec θ+cot θ = 1/(cosec θ−cot θ) = 2/7 (from cosec²θ−cot²θ=1); adding cosecθ−cotθ=7/2 and cosecθ+cotθ=2/7, then dividing by 2 gives cosecθ=(7/2+2/7)/2=53/28.",
+   "explanation": "Using cosec θ+cot θ = 1/(cosec θ−cot θ) = 2/7 (from cosec²θ−cot²θ=1)\nadding cosecθ−cotθ=7/2 and cosecθ+cotθ=2/7, then dividing by 2 gives cosecθ=(7/2+2/7)/2=53/28.",
    "concept": "Cosec-cot identity",
    "tip": "Use cosec²θ−cot²θ=1 to find cosecθ+cotθ as the reciprocal of the given cosecθ−cotθ, then average the two to isolate cosecθ."
   },
@@ -7198,7 +7198,7 @@
     "12,87,495"
    ],
    "answer": 3,
-   "explanation": "Population after 2011 and 2012: 1250000×1.02×1.02=1300500; after a 1% decrease in 2013: 1300500×0.99=12,87,495.",
+   "explanation": "Population after 2011 and 2012: 1250000×1.02×1.02=1300500\nafter a 1% decrease in 2013: 1300500×0.99=12,87,495.",
    "concept": "Successive percentage change",
    "tip": "Apply each year's percentage change successively to the running population, multiplying by (1 ± rate/100) each time."
   },
@@ -7214,7 +7214,7 @@
     "51 kg"
    ],
    "answer": 0,
-   "explanation": "Total increase in weight = 30×0.2kg = 6kg; new student's weight = 48.5+6 = 54.5 kg.",
+   "explanation": "Total increase in weight = 30×0.2kg = 6kg\nnew student's weight = 48.5+6 = 54.5 kg.",
    "concept": "Average with replacement",
    "tip": "The change in total = number of items × change in average; add this change to the weight of the replaced item to get the new item's weight."
   },
@@ -7230,7 +7230,7 @@
     "45°"
    ],
    "answer": 0,
-   "explanation": "By congruence, ∠A corresponds to ∠P; since angles of ΔPQR sum to 180° with ∠Q=35° and ∠R=90°, ∠P=180−35−90=55°, so ∠A=55°.",
+   "explanation": "By congruence, ∠A corresponds to ∠P\nsince angles of ΔPQR sum to 180° with ∠Q=35° and ∠R=90°, ∠P=180−35−90=55°, so ∠A=55°.",
    "concept": "Congruent triangles (corresponding angles)",
    "tip": "In congruent triangles, corresponding angles (matched by the order of vertices in the congruence statement) are equal."
   },
@@ -7246,7 +7246,7 @@
     "17.35 cm²"
    ],
    "answer": 1,
-   "explanation": "Perimeter = 2r + arc length, so arc length = 15.5−10 = 5.5 cm; area of sector = (1/2) × r × arc length = 0.5×5×5.5 = 13.75 cm².",
+   "explanation": "Perimeter = 2r + arc length, so arc length = 15.5−10 = 5.5 cm\narea of sector = (1/2) × r × arc length = 0.5×5×5.5 = 13.75 cm².",
    "concept": "Sector perimeter and area",
    "tip": "Use perimeter = 2r + arc length to find the arc length first, then area of sector = (1/2) × radius × arc length."
   },
@@ -7262,7 +7262,7 @@
     "4"
    ],
    "answer": 0,
-   "explanation": "Divisibility by 12 needs divisibility by 4 (last two digits 40, which is divisible by 4, satisfied for any *) and by 3 (digit sum 3+*+7+4+4+0=18+*, divisible by 3 when * is a multiple of 3); the least such value is 0.",
+   "explanation": "Divisibility by 12 needs divisibility by 4 (last two digits 40, which is divisible by 4, satisfied for any *) and by 3 (digit sum 3+*+7+4+4+0=18+*, divisible by 3 when * is a multiple of 3)\nthe least such value is 0.",
    "concept": "Divisibility rules (3 and 4 combined)",
    "tip": "For divisibility by 12, check divisibility by both 3 (digit sum) and 4 (last two digits) separately, then find the smallest digit satisfying both."
   },

@@ -734,7 +734,7 @@
     "88"
    ],
    "answer": 2,
-   "explanation": "Total of 4 tests = 288; subtracting 70+74=144 leaves 144 for highest+lowest; with difference 28, solving gives highest=86, lowest=58.",
+   "explanation": "Total of 4 tests = 288\nsubtracting 70+74=144 leaves 144 for highest+lowest\nwith difference 28, solving gives highest=86, lowest=58.",
    "concept": "Averages with given difference",
    "tip": "Convert the average into a total sum first, then use simultaneous equations for sum and difference of two unknowns."
   },
@@ -750,7 +750,7 @@
     "35%"
    ],
    "answer": 1,
-   "explanation": "Decrease = 800-600=200; percentage decrease = (200/800)×100 = 25%.",
+   "explanation": "Decrease = 800-600=200\npercentage decrease = (200/800)×100 = 25%.",
    "concept": "Percentage decrease",
    "tip": "Always divide the change by the original (initial) value, not the final value, to find percentage change."
   },
@@ -766,7 +766,7 @@
     "45"
    ],
    "answer": 2,
-   "explanation": "For consecutive odd numbers, the average equals the middle number, so the middle is 35; the numbers are 31,33,35,37,39, making 39 the largest.",
+   "explanation": "For consecutive odd numbers, the average equals the middle number, so the middle is 35\nthe numbers are 31,33,35,37,39, making 39 the largest.",
    "concept": "Averages of consecutive numbers",
    "tip": "For an odd count of consecutive numbers, the average always equals the middle term."
   },
@@ -814,7 +814,7 @@
     "10% increase"
    ],
    "answer": 0,
-   "explanation": "Taking 100 as base: increased by 50% gives 150; decreased by 20% gives 150×0.8=120, a net 20% increase.",
+   "explanation": "Taking 100 as base: increased by 50% gives 150\ndecreased by 20% gives 150×0.8=120, a net 20% increase.",
    "concept": "Successive percentage change",
    "tip": "Use the formula: net% = a+b+(ab/100), where a and b are the successive percentage changes (with sign)."
   },
@@ -846,7 +846,7 @@
     "32 days"
    ],
    "answer": 2,
-   "explanation": "Combined rate = 1/12; Y's rate = 1/20; X's rate = 1/12-1/20 = 1/30, so X alone takes 30 days.",
+   "explanation": "Combined rate = 1/12\nY's rate = 1/20\nX's rate = 1/12-1/20 = 1/30, so X alone takes 30 days.",
    "concept": "Time and work - combined rates",
    "tip": "Convert work durations to rates (1/time), subtract to isolate the unknown person's rate, then invert."
   },
@@ -926,7 +926,7 @@
     "12"
    ],
    "answer": 1,
-   "explanation": "Exterior angle = 180-140 = 40°; number of sides = 360/40 = 9.",
+   "explanation": "Exterior angle = 180-140 = 40°\nnumber of sides = 360/40 = 9.",
    "concept": "Regular polygon angle properties",
    "tip": "Use exterior angle = 180 - interior angle, then divide 360 by the exterior angle to get the number of sides."
   },
@@ -974,7 +974,7 @@
     "Rs. 2,133.33"
    ],
    "answer": 3,
-   "explanation": "The extra Rs.400 is interest for 3 years at simple interest, so annual interest = 400/3; subtracting 2 years' interest (800/3) from 2400 gives principal ≈ 2,133.33.",
+   "explanation": "The extra Rs.400 is interest for 3 years at simple interest, so annual interest = 400/3\nsubtracting 2 years' interest (800/3) from 2400 gives principal ≈ 2,133.33.",
    "concept": "Simple interest - finding principal from two amounts",
    "tip": "Find the yearly interest from the difference between two given amounts over the gap in years, then work backward to principal."
   },
@@ -1006,7 +1006,7 @@
     "5.5 cm"
    ],
    "answer": 2,
-   "explanation": "By the angle bisector theorem, EG/GF = DE/DF = 10/14 = 5/7; since EG+GF=12, EG = (5/12)×12 = 5 cm.",
+   "explanation": "By the angle bisector theorem, EG/GF = DE/DF = 10/14 = 5/7\nsince EG+GF=12, EG = (5/12)×12 = 5 cm.",
    "concept": "Angle bisector theorem",
    "tip": "The angle bisector theorem states the bisector divides the opposite side in the ratio of the two adjacent sides."
   },
@@ -1038,7 +1038,7 @@
     "64/15"
    ],
    "answer": 1,
-   "explanation": "Numerator: 64^(1/2)=8, (1/8)^(-1/3)=2, product=16; denominator uses (a+b)²-(a-b)²=4ab=4×√18×√8=4×12=48; so 16/48=1/3.",
+   "explanation": "Numerator: 64^(1/2)=8, (1/8)^(-1/3)=2, product=16\ndenominator uses (a+b)²-(a-b)²=4ab=4×√18×√8=4×12=48\nso 16/48=1/3.",
    "concept": "Simplification with exponents and surds",
    "tip": "Use the identity (a+b)²-(a-b)²=4ab to simplify such surd expressions quickly instead of expanding fully."
   },
@@ -2046,7 +2046,7 @@
     "3888"
    ],
    "answer": 1,
-   "explanation": "ab = [(a+b)² - (a²+b²)]/2 = (324-200)/2 = 62; a³+b³ = (a+b)(a²+b²-ab) = 18×(200-62) = 18×138 = 2484.",
+   "explanation": "ab = [(a+b)² - (a²+b²)]/2 = (324-200)/2 = 62\na³+b³ = (a+b)(a²+b²-ab) = 18×(200-62) = 18×138 = 2484.",
    "concept": "Algebraic identities",
    "tip": "Use (a+b)² to find ab first, then apply a³+b³ = (a+b)(a²-ab+b²)."
   },
@@ -2062,7 +2062,7 @@
     "12 cm"
    ],
    "answer": 1,
-   "explanation": "Distance of 20 cm chord from center = sqrt(26²-10²)=24 cm; distance of 48 cm chord = sqrt(26²-24²)=10 cm; since they are on opposite sides for minimum distance consideration, the difference 24-10=14 cm.",
+   "explanation": "Distance of 20 cm chord from center = sqrt(26²-10²)=24 cm\ndistance of 48 cm chord = sqrt(26²-24²)=10 cm\nsince they are on opposite sides for minimum distance consideration, the difference 24-10=14 cm.",
    "concept": "Chord-distance from center",
    "tip": "Use the formula distance = sqrt(r² - (half-chord)²) for each chord, then combine appropriately based on same/opposite side."
   },
@@ -2078,7 +2078,7 @@
     "Rs. 56,250"
    ],
    "answer": 1,
-   "explanation": "Cost price = 44000/1.10 = 40000; new selling price at 25% profit = 40000 × 1.25 = Rs. 50,000.",
+   "explanation": "Cost price = 44000/1.10 = 40000\nnew selling price at 25% profit = 40000 × 1.25 = Rs.\n50,000.",
    "concept": "Profit percentage conversion",
    "tip": "First find the cost price from the given profit, then recompute selling price for the target profit."
   },
@@ -2094,7 +2094,7 @@
     "40 years"
    ],
    "answer": 1,
-   "explanation": "Becoming 4 times means 3 times the principal is earned as interest in 15 years, so rate per year = 3P/15 = P/5; to earn 6P (to become 7 times) takes 6P/(P/5)=30 years.",
+   "explanation": "Becoming 4 times means 3 times the principal is earned as interest in 15 years, so rate per year = 3P/15 = P/5\nto earn 6P (to become 7 times) takes 6P/(P/5)=30 years.",
    "concept": "Simple interest multiples",
    "tip": "Convert 'becomes n times' into 'interest earned = (n-1) times principal' and use the rate to find new time."
   },
@@ -2142,7 +2142,7 @@
     "24"
    ],
    "answer": 1,
-   "explanation": "N(N+2) = 360 gives N² + 2N - 360 = 0; solving this quadratic yields N = 18.",
+   "explanation": "N(N+2) = 360 gives N² + 2N - 360 = 0\nsolving this quadratic yields N = 18.",
    "concept": "Quadratic equations from word problems",
    "tip": "Translate 'students × chocolates each = total' into an equation and solve the resulting quadratic."
   },
@@ -2174,7 +2174,7 @@
     "125 cm²"
    ],
    "answer": 2,
-   "explanation": "Ratio of perimeters = 30:45 = 2:3, so ratio of areas = (2/3)² = 4/9; Area of Q = 50 × 9/4 = 112.5 cm².",
+   "explanation": "Ratio of perimeters = 30:45 = 2:3, so ratio of areas = (2/3)² = 4/9\nArea of Q = 50 × 9/4 = 112.5 cm².",
    "concept": "Similar triangles area ratio",
    "tip": "For similar figures, the ratio of areas equals the square of the ratio of corresponding linear dimensions like perimeter."
   },
@@ -2190,7 +2190,7 @@
     "Rs. 135000"
    ],
    "answer": 2,
-   "explanation": "Capital×time ratios: A=60000, B=40000, C=24000, total=124000; B's share = 589000 × 40000/124000 = Rs. 190000.",
+   "explanation": "Capital×time ratios: A=60000, B=40000, C=24000, total=124000\nB's share = 589000 × 40000/124000 = Rs.\n190000.",
    "concept": "Partnership profit sharing",
    "tip": "Multiply each partner's investment by the time invested to get their effective capital ratio, then divide the profit proportionally."
   },
@@ -2206,7 +2206,7 @@
     "2:3"
    ],
    "answer": 0,
-   "explanation": "Cost price of mixture needed = 55/1.10 = 50; by the allegation rule, ratio = (60-50):(50-40) = 10:10 = 1:1.",
+   "explanation": "Cost price of mixture needed = 55/1.10 = 50\nby the allegation rule, ratio = (60-50):(50-40) = 10:10 = 1:1.",
    "concept": "Mixture and alligation",
    "tip": "Find the required cost price of the mixture from the selling price and profit%, then apply the rule of alligation."
   },
@@ -2222,7 +2222,7 @@
     "2000 cubic cm"
    ],
    "answer": 2,
-   "explanation": "Total edge length = 4(l+b+h) = 144, so l+b+h = 36; with ratio 3:4:5 (sum 12), each unit = 3, giving l=9,b=12,h=15; Volume = 9×12×15 = 1620 cubic cm.",
+   "explanation": "Total edge length = 4(l+b+h) = 144, so l+b+h = 36\nwith ratio 3:4:5 (sum 12), each unit = 3, giving l=9,b=12,h=15\nVolume = 9×12×15 = 1620 cubic cm.",
    "concept": "Cuboid from edge-sum ratio",
    "tip": "Use total edge length = 4(l+b+h) to find the sum, then split by the given ratio to get actual dimensions."
   },
@@ -2238,7 +2238,7 @@
     "12%"
    ],
    "answer": 2,
-   "explanation": "Becoming 3 times means interest earned = 2 times principal over 20 years; rate = (2×100)/20 = 10%.",
+   "explanation": "Becoming 3 times means interest earned = 2 times principal over 20 years\nrate = (2×100)/20 = 10%.",
    "concept": "Simple interest rate from multiple",
    "tip": "Use rate% = [(multiple-1)×100]/time to directly compute the rate."
   },
@@ -2254,7 +2254,7 @@
     "170°"
    ],
    "answer": 1,
-   "explanation": "Interior angle 150° gives the smaller polygon 12 sides (using (n-2)×180/n=150); the larger polygon has 24 sides, and its interior angle = (24-2)×180/24 = 165°.",
+   "explanation": "Interior angle 150° gives the smaller polygon 12 sides (using (n-2)×180/n=150)\nthe larger polygon has 24 sides, and its interior angle = (24-2)×180/24 = 165°.",
    "concept": "Regular polygon interior angles",
    "tip": "Use the interior angle formula to find the number of sides first, then apply it again for the polygon with double the sides."
   },
@@ -2270,7 +2270,7 @@
     "2912π cm²"
    ],
    "answer": 0,
-   "explanation": "Volume of sphere = (4/3)π(14)³; volume of one hemisphere = (2/3)π(7)³; number of hemispheres = 8; total curved surface area = 8 × 2π(7)² = 1568π cm².",
+   "explanation": "Volume of sphere = (4/3)π(14)³\nvolume of one hemisphere = (2/3)π(7)³\nnumber of hemispheres = 8\ntotal curved surface area = 8 × 2π(7)² = 1568π cm².",
    "concept": "Volume conservation in recasting",
    "tip": "Find how many smaller solids fit into the volume of the original solid, then compute the required surface area per piece and multiply."
   },
@@ -2286,7 +2286,7 @@
     "56 cm"
    ],
    "answer": 1,
-   "explanation": "For a quadrilateral circumscribed about a circle, sums of opposite sides are equal, so the other pair also sums to 24 cm; perimeter = (10+14)+(24) = 48 cm.",
+   "explanation": "For a quadrilateral circumscribed about a circle, sums of opposite sides are equal, so the other pair also sums to 24 cm\nperimeter = (10+14)+(24) = 48 cm.",
    "concept": "Tangential quadrilateral property",
    "tip": "Use the property that sums of opposite sides of a tangential quadrilateral are equal to find the perimeter."
   },
@@ -2334,7 +2334,7 @@
     "Rs. 36,000"
    ],
    "answer": 1,
-   "explanation": "Since profit ratio equals investment ratio for equal time, Y's investment = 25000 × 6/5 = Rs. 30,000.",
+   "explanation": "Since profit ratio equals investment ratio for equal time, Y's investment = 25000 × 6/5 = Rs.\n30,000.",
    "concept": "Investment ratio from profit ratio",
    "tip": "When time periods are equal, profit ratio directly equals investment ratio."
   },
@@ -2366,7 +2366,7 @@
     "8 days"
    ],
    "answer": 1,
-   "explanation": "Let a man's 1-day work be m and a boy's 1-day work be b. From (4m+6b)×15=W and (10m+20b)×5=W: 60m+90b = 50m+100b, which gives 10m=10b, i.e. m=b. So W = 60m+90m = 150m. The work rate of 10 men and 15 boys = 10m+15b = 10m+15m = 25m, so they take W/(25m) = 150m/25m = 6 days.",
+   "explanation": "Let a man's 1-day work be m and a boy's 1-day work be b.\nFrom (4m+6b)×15=W and (10m+20b)×5=W: 60m+90b = 50m+100b, which gives 10m=10b, i.e.\nm=b.\nSo W = 60m+90m = 150m.\nThe work rate of 10 men and 15 boys = 10m+15b = 10m+15m = 25m, so they take W/(25m) = 150m/25m = 6 days.",
    "concept": "Simultaneous equations in work problems",
    "tip": "Express total work as (men×rate_m + boys×rate_b)×days for both scenarios, solve the two equations, then apply to the new combination."
   },
@@ -2382,7 +2382,7 @@
     "1500"
    ],
    "answer": 1,
-   "explanation": "Combining ratios P:Q:R = 15:20:24 (making Q common at 20); sum of parts = 59, so Q = 4130 × 20/59 = 1400.",
+   "explanation": "Combining ratios P:Q:R = 15:20:24 (making Q common at 20)\nsum of parts = 59, so Q = 4130 × 20/59 = 1400.",
    "concept": "Combining two ratios",
    "tip": "Make the common term equal in both ratios before combining them into a single three-term ratio."
   },
@@ -2398,7 +2398,7 @@
     "Rs. 1,920"
    ],
    "answer": 0,
-   "explanation": "Marked price = 1920/0.80 = 2400; selling price at 25% discount = 2400 × 0.75 = Rs. 1,800.",
+   "explanation": "Marked price = 1920/0.80 = 2400\nselling price at 25% discount = 2400 × 0.75 = Rs.\n1,800.",
    "concept": "Discount and marked price",
    "tip": "First recover the marked price from the given selling price and discount%, then apply the new discount%."
   },
@@ -2414,7 +2414,7 @@
     "35 litres"
    ],
    "answer": 0,
-   "explanation": "Let the total volume be V, with milk:water = 5:3, so milk = 5V/8. After removing 16 L of mixture and replacing it with water, milk fraction becomes (5/8)×(1-16/V). The new ratio 5:7 means milk is 5/12 of the total, so (5/8)×(1-16/V) = 5/12, giving 1-16/V = 2/3, so 16/V = 1/3 and V = 48 L. Initial milk = (5/8)×48 = 30 litres.",
+   "explanation": "Let the total volume be V, with milk:water = 5:3, so milk = 5V/8. After removing 16 L of mixture and replacing it with water, milk fraction becomes (5/8)×(1-16/V).\nThe new ratio 5:7 means milk is 5/12 of the total, so (5/8)×(1-16/V) = 5/12, giving 1-16/V = 2/3, so 16/V = 1/3 and V = 48 L.\nInitial milk = (5/8)×48 = 30 litres.",
    "concept": "Mixture replacement problems",
    "tip": "Use the formula for repeated replacement: remaining quantity = initial × (1 - removed/total), and set up the new ratio equation."
   },
@@ -2430,7 +2430,7 @@
     "7:3"
    ],
    "answer": 2,
-   "explanation": "For similar triangles, ratio of areas = square of ratio of perimeters; since area ratio is 9:1, perimeter ratio = 3:1.",
+   "explanation": "For similar triangles, ratio of areas = square of ratio of perimeters\nsince area ratio is 9:1, perimeter ratio = 3:1.",
    "concept": "Similar triangles perimeter ratio",
    "tip": "Take the square root of the area ratio to get the ratio of corresponding linear measures like perimeter."
   },
