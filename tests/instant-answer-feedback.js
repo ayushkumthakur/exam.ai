@@ -18,7 +18,7 @@ const simpleSolution = simpleMathExplanation({
 function flattenNode(node) {
   if (node == null) return '';
   if (typeof node === 'string' || typeof node === 'number') return String(node);
-  if (Array.isArray(node)) return node.map(flattenNode).join(' ');
+  if (Array.isArray(node)) return node.map(flattenNode).join('');
   return flattenNode(node.children || []);
 }
 const simpleSolutionText = flattenNode(simpleSolution);
