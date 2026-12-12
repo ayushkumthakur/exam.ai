@@ -1396,8 +1396,11 @@ async function pgResult(parts) {
         !ok ? h('button', { class: 'btn sm accent', onclick: () => go('#/tutor' + q({ ask: 'Explain this question step by step for ' + test.title + '. Question: ' + qn.text + '\nOptions: ' + qn.options.map((option, index) => 'ABCDEF'[index] + '. ' + option).join(' | ') + ' ' + (ch === undefined ? 'I skipped it. ' : 'My answer: ' + qn.options[ch] + '. ') + 'Correct answer: ' + qn.options[qn.answer] + '. Explain the concept and one common trap.' })) }, 'Ask AI to explain') : null);
       return h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('span', { class: 'row' }, h('b', {}, 'Q' + (i + 1)), srcBadge(qn), h('span', { class: 'badge' }, qn.topic)), h('span', { class: 'badge ' + (ch === undefined ? '' : ok ? 'ok' : 'bad') }, ch === undefined ? 'Skipped' : ok ? 'Correct' : 'Wrong')), h('div', { class: 'q-text' }, questionContent(qn.text)),
         h('div', {}, qn.options.map((o, k) => h('div', { class: 'opt ' + (k === qn.answer ? 'right' : k === ch ? 'wrong' : '') }, h('span', { class: 'k' }, 'ABCDEF'[k]), h('span', {}, questionContent(o))))),
-        !ok ? h('div', { class: 'sol badc' }, h('h4', {}, 'Mistake analysis'), ch !== undefined ? h('p', {}, h('b', {}, 'Your Answer: '), qn.options[ch]) : h('p', {}, 'You skipped this question.'), h('p', {}, h('b', {}, 'Correct Answer: '), qn.options[qn.answer])) : null,
-        workedExplanation(qn),
+        !ok ? h('div', { class: 'sol badc' },
+          h('h4', {}, 'Quick mistake review'),
+          ch !== undefined ? h('p', {}, h('b', {}, 'Your answer: '), qn.options[ch]) : h('p', {}, h('b', {}, 'Your answer: '), 'Skipped'),
+          h('p', {}, h('b', {}, 'Key takeaway: '), explanationText(mistakeTakeaway({ correct_concept: qn.concept }, qn.explanation))),
+          qn.tip && String(qn.tip).trim().length <= 160 ? h('p', {}, h('b', {}, 'Exam tip: '), explanationText(qn.tip)) : null) : workedExplanation(qn),
         reviewActions); }));
 }
 
