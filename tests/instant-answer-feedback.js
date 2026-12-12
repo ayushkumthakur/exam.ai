@@ -2,6 +2,34 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const app = fs.readFileSync('public/app.js', 'utf8');
 
+
+const simpleMathStart = app.indexOf('function simpleMathExplanation(qn) {');
+const simpleMathEnd = app.lastIndexOf('}', app.indexOf('function workedExplanation', simpleMathStart));
+assert.ok(simpleMathStart >= 0 && simpleMathEnd > simpleMathStart, 'simple local maths explanation helper must exist');
+const simpleMathSource = app.slice(simpleMathStart, simpleMathEnd + 1);
+const simpleMathExplanation = new Function('h', simpleMathSource + '; return simpleMathExplanation;')(
+  (tag, props, ...children) => ({ tag, props, children })
+);
+const simpleSolution = simpleMathExplanation({
+  text: 'If the number 42573*5 is completely divisible by 11, find the missing digit.',
+  subject: 'Quantitative Aptitude',
+  topic: 'Number System'
+});
+function flattenNode(node) {
+  if (node == null) return '';
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(flattenNode).join('');
+  return flattenNode(node.children || []);
+}
+const simpleSolutionText = flattenNode(simpleSolution);
+assert.ok(simpleSolutionText.includes('Simple solution'), 'show a simple solution heading');
+assert.ok(simpleSolutionText.includes('Odd-place sum = 17'), 'show the odd-place sum');
+assert.ok(simpleSolutionText.includes('Even-place sum = 17'), 'show the even-place sum');
+assert.ok(simpleSolutionText.includes('x = 8'), 'derive the missing digit clearly');
+assert.ok(simpleSolutionText.includes('Answer: 8'), 'show the final answer once');
+assert.equal(simpleMathExplanation({ text: 'What is 42573*5?', subject: 'Quantitative Aptitude' }), null, 'do not apply the divisibility rule to unrelated questions');
+
+
 const formatterStart = app.indexOf('function questionContent(value) {');
 const formatterEnd = app.lastIndexOf('}', app.indexOf('function workedExplanation', formatterStart));
 assert.ok(formatterStart >= 0 && formatterEnd > formatterStart, 'question text formatter must exist');
