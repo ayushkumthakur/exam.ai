@@ -4,9 +4,9 @@ const app = fs.readFileSync('public/app.js', 'utf8');
 
 
 const simpleMathStart = app.indexOf('function simpleMathExplanation(qn) {');
-const simpleMathEnd = app.indexOf('\\n}\\n\\nfunction workedExplanation', simpleMathStart);
+const simpleMathEnd = app.lastIndexOf('}', app.indexOf('function workedExplanation', simpleMathStart));
 assert.ok(simpleMathStart >= 0 && simpleMathEnd > simpleMathStart, 'simple local maths explanation helper must exist');
-const simpleMathSource = app.slice(simpleMathStart, simpleMathEnd + 2);
+const simpleMathSource = app.slice(simpleMathStart, simpleMathEnd + 1);
 const simpleMathExplanation = new Function('h', simpleMathSource + '; return simpleMathExplanation;')(
   (tag, props, ...children) => ({ tag, props, children })
 );
