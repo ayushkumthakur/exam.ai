@@ -889,6 +889,14 @@ function mistakeTakeaway(mistake, explanation) {
   return '';
 }
 
+function compactExplanationSteps(raw) {
+  return String(raw || '')
+    .split(/\\r?\\n+/)
+    .map(step => step.trim())
+    .filter(step => step && !/\\b(?:wait|recheck|let us choose another question|another question)\\b/i.test(step))
+    .slice(0, 4);
+}
+
 function feedback(r, qn, options) {
   const wrap = h('div', {});
   wrap.append(h('div', { class: 'sol ' + (r.correct ? 'good' : 'badc') }, h('h4', {}, r.correct ? 'Correct ✓' : 'Not quite ✗'), h('div', {}, h('b', {}, 'Correct Answer: '), `${'ABCDEF'[r.correct_index]} — ${options[r.correct_index]}`)));
