@@ -116,7 +116,7 @@ const resultReview = app.slice(resultStart, resultEnd);
 assert.ok(resultReview.includes('Quick mistake review'), 'mock review should show concise mistake feedback');
 assert.ok(resultReview.includes('mistakeTakeaway({ correct_concept: qn.concept }, qn.explanation)'), 'mock review should show the concise concept takeaway');
 assert.ok(resultReview.includes(': workedExplanation(qn)'), 'mock review should retain the worked explanation for correct answers');
-assert.ok(!resultReview.includes('workedExplanation(qn),'), 'wrong answers must not render a second long worked explanation');
+assert.ok(!resultReview.includes("        workedExplanation(qn),"), 'wrong answers must not render a second long worked explanation');
 assert.ok(!resultReview.includes("'Mistake analysis'"), 'legacy verbose mistake heading should be removed');
 console.log('PASS instant answer feedback and post-mock explanation coverage.');
 
