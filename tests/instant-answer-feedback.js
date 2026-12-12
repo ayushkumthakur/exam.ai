@@ -109,6 +109,16 @@ assert.equal(
   'A number divisible by 6 is divisible by 3.',
   'short concepts should be kept as the takeaway'
 );
+assert.equal(
+  mistakeTakeaway({ correct_concept: 'Answer: 9600' }, 'Wait, let us choose another question.'),
+  '',
+  'answer-only concepts and drafting notes must not appear as mistake takeaways'
+);
+const compactExplanationSteps = new Function(app.slice(takeawayStart, takeawayEnd) + '; return compactExplanationSteps;')();
+const compacted = compactExplanationSteps('Step 1: Use the rule.\nStep 2: Apply the values.\nStep 3: Calculate the result.\nStep 4: Answer: 16.\nStep 5: Wait, let us recheck.');
+assert.ok(compacted.length <= 4, 'show no more than four useful explanation steps');
+assert.ok(compacted.every(step => !/wait|recheck/i.test(step)), 'remove drafting notes from displayed explanations');
+
 
 const start = app.indexOf('function feedback(r, qn, options)');
 const end = app.indexOf('\nfunction bookmarkBtn', start);
