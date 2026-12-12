@@ -663,3 +663,14 @@ details>summary{cursor:pointer;font-weight:650}
   -webkit-text-fill-color: #ffffff !important;
   text-shadow: 0 2px 8px rgba(0,0,0,.22) !important;
 }
+
+
+/* Readable inline maths in saved explanations; rendered locally with no external service. */
+.sol .math-inline {
+  font-family: "Cambria Math", Cambria, "Times New Roman", serif;
+  font-size: 1.04em;
+  font-weight: 600;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sol .explanation-text { overflow-wrap: anywhere; }
