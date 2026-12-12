@@ -917,7 +917,7 @@ function feedback(r, qn, options) {
   const solution = workedExplanation(explanationQuestion);
   if (solution) wrap.append(solution);
   else if (!r.correct) wrap.append(h('div', { class: 'sol worked-solution' },
-    h('h4', {}, 'Step-by-step solution'),
+    h('h4', {}, 'Simple solution'),
     h('p', {}, 'A clear worked solution is not available for this question yet. The correct answer is shown above.')));
   return wrap;
 }
