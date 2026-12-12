@@ -719,21 +719,21 @@ function explanationText(value) {
     const trailingSpace = (raw.match(/\s*$/) || [''])[0];
     let text = raw.trim()
       .replace(/\\text\s*\{([^{}]*)\}/g, '$1')
-      .replace(/\\(?:Rightarrow|rightarrow|to)\b/g, ' ⇒ ')
-      .replace(/\\(?:Leftarrow|leftarrow)\b/g, ' ⇐ ')
-      .replace(/\\times\b/g, ' × ')
-      .replace(/\\cdot\b/g, ' · ')
-      .replace(/\\div\b/g, ' ÷ ')
-      .replace(/\\pm\b/g, ' ± ')
-      .replace(/\\leq?\b/g, ' ≤ ')
-      .replace(/\\geq?\b/g, ' ≥ ')
-      .replace(/\\neq\b/g, ' ≠ ')
-      .replace(/\\approx\b/g, ' ≈ ')
-      .replace(/\\infty\b/g, '∞')
-      .replace(/\\pi\b/g, 'π')
+      .replace(/\\(?:Rightarrow|rightarrow|to)(?![A-Za-z])/g, ' ⇒ ')
+      .replace(/\\(?:Leftarrow|leftarrow)(?![A-Za-z])/g, ' ⇐ ')
+      .replace(/\\times(?![A-Za-z])/g, ' × ')
+      .replace(/\\cdot(?![A-Za-z])/g, ' · ')
+      .replace(/\\div(?![A-Za-z])/g, ' ÷ ')
+      .replace(/\\pm(?![A-Za-z])/g, ' ± ')
+      .replace(/\\leq?(?![A-Za-z])/g, ' ≤ ')
+      .replace(/\\geq?(?![A-Za-z])/g, ' ≥ ')
+      .replace(/\\neq(?![A-Za-z])/g, ' ≠ ')
+      .replace(/\\approx(?![A-Za-z])/g, ' ≈ ')
+      .replace(/\\infty(?![A-Za-z])/g, '∞')
+      .replace(/\\pi(?![A-Za-z])/g, 'π')
       .replace(/\\sqrt\s*\{([^{}]*)\}/g, '√($1)')
       .replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '($1)/($2)')
-      .replace(/\\left\b|\\right\b/g, '')
+      .replace(/\\left(?![A-Za-z])|\\right(?![A-Za-z])/g, '')
       .replace(/\\%/g, '%')
       .replace(/\\,/g, ' ')
       .replace(/[{}]/g, '')
@@ -749,7 +749,7 @@ function explanationText(value) {
     const expression = match ? match[1].trim() : '';
     const delimitedMath = !!match && (
       /[+*/^_=<>]/.test(expression) ||
-      /\\(?:Rightarrow|rightarrow|times|text|frac|sqrt|cdot|div|leq|geq|neq)\b|\\%/.test(expression) ||
+      /\\(?:Rightarrow|rightarrow|times|text|frac|sqrt|cdot|div|leq|geq|neq)(?![A-Za-z])|\\%/.test(expression) ||
       /^[A-Za-z]$/.test(expression) ||
       /^\d+(?:\.\d+)?$/.test(expression)
     );
