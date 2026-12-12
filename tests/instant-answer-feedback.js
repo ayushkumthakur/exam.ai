@@ -60,6 +60,8 @@ assert.equal(renderedQuestionContent('Simplify 5^3 + 2^2.'), 'Simplify 5³ + 2²
 assert.equal(renderedQuestionContent('The price is ' + dollar + '5 and ' + dollar + '10'), 'The price is ' + dollar + '5 and ' + dollar + '10');
 assert.equal(renderedQuestionContent('Calculate ' + dollar + '\\frac{1}{2}' + dollar + ' of 20.'), 'Calculate (1)/(2) of 20.', 'LaTeX fractions should render in question stems');
 assert.equal(renderedQuestionContent('Find ' + dollar + '2\\times3' + dollar + '.'), 'Find 2 × 3.', 'LaTeX operators should render in question stems');
+assert.equal(renderedQuestionContent('Find 2' + String.fromCharCode(92) + 'times3.'), 'Find 2 × 3.', 'unwrapped LaTeX operators before digits should render');
+
 
 assert.equal(renderedQuestionContent('Amount: ' + dollar + '500'), 'Amount: ' + dollar + '500');
 assert.equal(renderedQuestionContent('Tax revenue rose from ' + dollar + '831 million to ' + dollar + '6 million.'), 'Tax revenue rose from ' + dollar + '831 million to ' + dollar + '6 million.');
