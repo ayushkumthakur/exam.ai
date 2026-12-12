@@ -889,12 +889,11 @@ function mistakeTakeaway(mistake, explanation) {
 
   // A bare answer is not a learning takeaway, and drafting/self-talk is not
   // useful feedback. Keep genuine concept explanations intact, however long.
-  const answerOnly = /^(?:the\\s+)?(?:correct\\s+)?(?:final\\s+)?answer\\s*(?::|[-–—])\\s*.+$/i;
-  const draftingNote = /^(?:wait\\b|recheck\\b|let\\s+us\\b|let's\\s+|another\\s+question\\b|choose\\s+another\\s+question\\b)/i;
+  const answerOnly = /^(?:the\s+)?(?:correct\s+)?(?:final\s+)?answer\s*(?::|[-–—])\s*.+$/i;
+  const draftingNote = /^(?:wait\b|recheck\b|let\s+us\b|let's\s+|another\s+question\b|choose\s+another\s+question\b)/i;
   if (answerOnly.test(concept) || draftingNote.test(concept)) return '';
   return concept;
 }
-
 function compactExplanationSteps(raw) {
   return String(raw || '')
     .split(/\\r?\\n+/)
