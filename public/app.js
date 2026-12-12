@@ -805,7 +805,7 @@ function simpleMathExplanation(qn) {
     return h('div', { class: 'sol worked-solution simple-solution' },
       h('h4', {}, 'Simple solution'),
       h('p', {}, 'Rule: The difference between alternate-place sums must be 0 or a multiple of 11.'),
-      h('p', {}, 'Odd-place sum = ' + oddExpression + '; even-place sum = ' + evenExpression + '.'),
+      h('p', {}, 'Odd-place sum = ' + oddExpression + '; Even-place sum = ' + evenExpression + '.'),
       h('p', {}, difference + ' = 0, so x = ' + answer.digit + '.'),
       h('p', {}, h('b', {}, 'Answer: '), String(answer.digit)));
   }
