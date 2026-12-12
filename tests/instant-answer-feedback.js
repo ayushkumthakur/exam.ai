@@ -2,9 +2,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const app = fs.readFileSync('public/app.js', 'utf8');
 
-const questionFormatterMatch = app.match(/function questionContent\(value\) \{[\s\S]*?\n\}/);
-assert.ok(questionFormatterMatch, 'question text formatter must exist');
-const questionContent = new Function(questionFormatterMatch[0] + '; return questionContent;')();
+const formatterStart = app.indexOf('function questionContent(value) {');
+const formatterEnd = app.indexOf('\n}', formatterStart);
+assert.ok(formatterStart >= 0 && formatterEnd > formatterStart, 'question text formatter must exist');
+const questionContent = new Function(app.slice(formatterStart, formatterEnd + 2) + '; return questionContent;')();
 assert.equal(questionContent('If the number $42573*5$ is divisible by 11'), 'If the number 42573*5 is divisible by 11');
 assert.equal(questionContent('Simplify $x^2+2x
 const start = app.indexOf('function feedback(r, qn, options)');
@@ -65,13 +66,13 @@ assert.ok(testTake.includes("k === result.correct_index ? ' right'"), 'correct o
 assert.ok(testTake.includes("k === st.answers[qn.id] ? ' wrong'"), 'incorrect selected option must be highlighted');
 console.log('PASS instant feedback in Create My Test Practice Mode; real mode is server-protected.');
 ), 'Simplify x^2+2x');
-assert.equal(questionContent('The price is $5 and $10'), 'The price is $5 and $10', 'ordinary currency must remain unchanged');
-assert.equal(questionContent('Amount: $500'), 'Amount: $500', 'unpaired currency must remain unchanged');
-assert.equal(questionContent('Tax revenue rose from $831 million to $6 million.'), 'Tax revenue rose from $831 million to $6 million.', 'paired currency amounts in passages must remain unchanged');
-assert.equal(questionContent('Solve $x$ for the given equation.'), 'Solve x for the given equation.', 'single-variable inline maths should be formatted');
-assert.equal(questionContent('The $ symbol is used in economics.'), 'The $ symbol is used in economics.', 'unpaired dollar signs must remain unchanged');
-assert.ok(app.includes('questionContent(qn.text)'), 'question cards and review should format inline maths in question text');
-assert.ok(app.includes('questionContent(o)'), 'answer options should format inline maths');
+assert.equal(questionContent('The price is $5 and $10'), 'The price is $5 and $10');
+assert.equal(questionContent('Amount: $500'), 'Amount: $500');
+assert.equal(questionContent('Tax revenue rose from $831 million to $6 million.'), 'Tax revenue rose from $831 million to $6 million.');
+assert.equal(questionContent('Solve $x$ for the given equation.'), 'Solve x for the given equation.');
+assert.equal(questionContent('The $ symbol is used in economics.'), 'The $ symbol is used in economics.');
+assert.ok(app.includes('questionContent(qn.text)'), 'question text should use the inline-math formatter');
+assert.ok(app.includes('questionContent(o)'), 'answer options should use the inline-math formatter');
 
 
 const start = app.indexOf('function feedback(r, qn, options)');
