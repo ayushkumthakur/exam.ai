@@ -51,16 +51,20 @@ assert.equal(flattenNode(explanationText('Price changed from ' + dollar + '5 to 
 const formatterStart = app.indexOf('function questionContent(value) {');
 const formatterEnd = app.lastIndexOf('}', app.indexOf('function workedExplanation', formatterStart));
 assert.ok(formatterStart >= 0 && formatterEnd > formatterStart, 'question text formatter must exist');
-const questionContent = new Function('formatNumericPowers', app.slice(formatterStart, formatterEnd + 1) + '; return questionContent;')(formatNumericPowers);
-assert.equal(questionContent('If the number ' + dollar + '42573*5' + dollar + ' is divisible by 11'), 'If the number 42573*5 is divisible by 11');
-assert.equal(questionContent('Simplify ' + dollar + 'x^2+2x' + dollar), 'Simplify x²+2x', 'format the exponent without consuming the following plus operator');
-assert.equal(questionContent('Find the unit digit of (7^{95}) - (3^{58}).'), 'Find the unit digit of (7⁹⁵) - (3⁵⁸).', 'numeric powers should render as superscripts');
-assert.equal(questionContent('Simplify 5^3 + 2^2.'), 'Simplify 5³ + 2².', 'unbraced numeric powers should also render as superscripts');
-assert.equal(questionContent('The price is ' + dollar + '5 and ' + dollar + '10'), 'The price is ' + dollar + '5 and ' + dollar + '10');
-assert.equal(questionContent('Amount: ' + dollar + '500'), 'Amount: ' + dollar + '500');
-assert.equal(questionContent('Tax revenue rose from ' + dollar + '831 million to ' + dollar + '6 million.'), 'Tax revenue rose from ' + dollar + '831 million to ' + dollar + '6 million.');
-assert.equal(questionContent('Solve ' + dollar + 'x' + dollar + ' for the given equation.'), 'Solve x for the given equation.');
-assert.equal(questionContent('The ' + dollar + ' symbol is used in economics.'), 'The ' + dollar + ' symbol is used in economics.');
+const questionContent = new Function('explanationText', app.slice(formatterStart, formatterEnd + 1) + '; return questionContent;')(explanationText);
+const renderedQuestionContent = value => flattenNode(questionContent(value));
+assert.equal(renderedQuestionContent('If the number ' + dollar + '42573*5' + dollar + ' is divisible by 11'), 'If the number 42573*5 is divisible by 11');
+assert.equal(renderedQuestionContent('Simplify ' + dollar + 'x^2+2x' + dollar), 'Simplify x²+2x', 'format the exponent without consuming the following plus operator');
+assert.equal(renderedQuestionContent('Find the unit digit of (7^{95}) - (3^{58}).'), 'Find the unit digit of (7⁹⁵) - (3⁵⁸).', 'numeric powers should render as superscripts');
+assert.equal(renderedQuestionContent('Simplify 5^3 + 2^2.'), 'Simplify 5³ + 2².', 'unbraced numeric powers should also render as superscripts');
+assert.equal(renderedQuestionContent('The price is ' + dollar + '5 and ' + dollar + '10'), 'The price is ' + dollar + '5 and ' + dollar + '10');
+assert.equal(renderedQuestionContent('Calculate ' + dollar + '\\frac{1}{2}' + dollar + ' of 20.'), 'Calculate (1)/(2) of 20.', 'LaTeX fractions should render in question stems');
+assert.equal(renderedQuestionContent('Find ' + dollar + '2\\times3' + dollar + '.'), 'Find 2 × 3.', 'LaTeX operators should render in question stems');
+
+assert.equal(renderedQuestionContent('Amount: ' + dollar + '500'), 'Amount: ' + dollar + '500');
+assert.equal(renderedQuestionContent('Tax revenue rose from ' + dollar + '831 million to ' + dollar + '6 million.'), 'Tax revenue rose from ' + dollar + '831 million to ' + dollar + '6 million.');
+assert.equal(renderedQuestionContent('Solve ' + dollar + 'x' + dollar + ' for the given equation.'), 'Solve x for the given equation.');
+assert.equal(renderedQuestionContent('The ' + dollar + ' symbol is used in economics.'), 'The ' + dollar + ' symbol is used in economics.');
 assert.ok(app.includes('questionContent(qn.text)'), 'question text should use the inline-math formatter');
 assert.ok(app.includes('questionContent(o)'), 'answer options should use the inline-math formatter');
 
