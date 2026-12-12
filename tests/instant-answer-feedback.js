@@ -94,6 +94,8 @@ for (const label of ['Correct ✓', 'Not quite ✗', 'Correct Answer:']) {
   assert.ok(practiceFeedback.includes(label), `practice feedback should show ${label}`);
 }
 assert.ok(practiceFeedback.includes('workedExplanation(explanationQuestion)'), 'practice feedback must use the shared worked-explanation renderer');
+assert.ok(practiceFeedback.indexOf('if (solution) wrap.append(solution)') > practiceFeedback.indexOf('Quick mistake review'), 'wrong answers must also append the worked solution after the mistake summary');
+assert.ok(practiceFeedback.includes('A worked explanation has not been added to this question yet.'), 'missing explanations must be clearly identified instead of silently omitted');
 assert.ok(practiceFeedback.includes('r.explanation'), 'practice feedback must pass through the stored explanation');
 assert.ok(practiceFeedback.includes('r.concept'), 'practice feedback must pass through the concept');
 assert.ok(practiceFeedback.includes('r.tip'), 'practice feedback must pass through the exam tip');
@@ -122,8 +124,8 @@ assert.ok(resultStart >= 0 && resultEnd > resultStart, 'mock-test result review 
 const resultReview = app.slice(resultStart, resultEnd);
 assert.ok(resultReview.includes('Quick mistake review'), 'mock review should show concise mistake feedback');
 assert.ok(resultReview.includes('mistakeTakeaway({ correct_concept: qn.concept }, qn.explanation)'), 'mock review should show the concise concept takeaway');
-assert.ok(resultReview.includes(': workedExplanation(qn)'), 'mock review should retain the worked explanation for correct answers');
-assert.ok(!resultReview.includes("        workedExplanation(qn),"), 'wrong answers must not render a second long worked explanation');
+assert.ok(resultReview.includes('workedExplanation(qn) || h('), 'mock review must show worked solutions for wrong answers too');
+assert.ok(resultReview.includes('A worked explanation has not been added to this question yet.'), 'mock review must flag questions with no saved explanation');
 assert.ok(!resultReview.includes("'Mistake analysis'"), 'legacy verbose mistake heading should be removed');
 console.log('PASS instant answer feedback and post-mock explanation coverage.');
 
