@@ -10,7 +10,6 @@ const simpleMathSource = app.slice(simpleMathStart, simpleMathEnd + 2);
 const simpleMathExplanation = new Function('h', simpleMathSource + '; return simpleMathExplanation;')(
   (tag, props, ...children) => ({ tag, props, children })
 );
-);
 const simpleSolution = simpleMathExplanation({
   text: 'If the number 42573*5 is completely divisible by 11, find the missing digit.',
   subject: 'Quantitative Aptitude',
