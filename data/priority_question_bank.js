@@ -261,58 +261,58 @@ function quantitativeQuestions(examId, subject, count, seedBase) {
       const base = 200 + 20 * k, p = [5,10,15,20,25,30,35,40,45,50][k % 10];
       correct = base * p / 100; text = "What is " + p + "% of " + base + "?";
       distractors = [correct + p, correct - p, correct + 10];
-      explanation = p + "% of " + base + " = " + base + " × " + p + "/100 = " + fmt(correct) + "."; concept = "Percentage calculation";
+      explanation = "Step 1: Convert the percentage to a fraction: " + p + "/100.\nStep 2: Multiply by the base: " + base + " × " + p + "/100 = " + fmt(correct) + "."; concept = "Percentage calculation";
     } else if (family === 1) {
       const cp = 100 * (k + 2), p = 5 * (1 + (k % 8)); correct = cp * (100 + p) / 100;
       text = "An article costs ₹" + cp + ". If it is sold at a profit of " + p + "%, what is its selling price?";
       distractors = [cp * (100-p)/100, correct + 100, cp + p];
-      explanation = "Selling price = cost price × (1 + profit rate) = ₹" + fmt(correct) + "."; concept = "Profit and loss";
+      explanation = "Step 1: Profit = " + p + "% of ₹" + cp + " = ₹" + fmt(correct-cp) + ".\nStep 2: Selling price = cost price + profit = ₹" + cp + " + ₹" + fmt(correct-cp) + " = ₹" + fmt(correct) + "."; concept = "Profit and loss";
     } else if (family === 2) {
       const a = 2 + (k % 7), b = 3 + ((k * 3) % 8), unit = 10 + (k % 25), total = (a+b)*unit;
       correct = Math.max(a,b) * unit;
       text = "₹" + total + " is divided in the ratio " + a + ":" + b + ". What is the larger share?";
       distractors = [Math.min(a,b)*unit, total/a, total/b];
-      explanation = "Total parts = " + (a+b) + "; one part = ₹" + unit + ". The larger share is ₹" + fmt(correct) + "."; concept = "Ratio and proportion";
+      explanation = "Step 1: Total parts = " + a + " + " + b + " = " + (a+b) + ".\nStep 2: Value of one part = ₹" + total + " ÷ " + (a+b) + " = ₹" + unit + ".\nStep 3: Larger share = " + Math.max(a,b) + " × ₹" + unit + " = ₹" + fmt(correct) + "."; concept = "Ratio and proportion";
     } else if (family === 3) {
       const principal = 1000 + 250*k, rate = 4 + (k % 9), years = 1 + (k % 5);
       correct = principal * rate * years / 100;
       text = "Find the simple interest on ₹" + principal + " at " + rate + "% per annum for " + years + " year" + (years===1?"":"s") + ".";
       distractors = [principal*rate/100, principal*years/100, correct+rate*10];
-      explanation = "Simple interest = PRT/100 = " + principal + " × " + rate + " × " + years + "/100 = ₹" + fmt(correct) + "."; concept = "Simple interest";
+      explanation = "Step 1: Use SI = (P × R × T)/100.\nStep 2: Substitute: (" + principal + " × " + rate + " × " + years + ") ÷ 100 = ₹" + fmt(correct) + "."; concept = "Simple interest";
     } else if (family === 4) {
       const base = 8 + k*2, step = 2 + (k % 7), values = [base,base+step,base+2*step,base+3*step,base+4*step];
       correct = base + 2*step;
       text = "Find the average of " + values.join(", ") + ".";
       distractors = [correct+step, correct-step, values[0]+values[4]];
-      explanation = "The five values form an arithmetic sequence; their mean is the middle value, " + fmt(correct) + "."; concept = "Arithmetic mean";
+      explanation = "Step 1: Add the values: " + values.join(" + ") + " = " + fmt(values.reduce((sum,v)=>sum+v,0)) + ".\nStep 2: Divide by 5: " + fmt(values.reduce((sum,v)=>sum+v,0)) + " ÷ 5 = " + fmt(correct) + "."; concept = "Arithmetic mean";
     } else if (family === 5) {
       const daysA = 6 + k, daysB = daysA * 2;
       correct = daysA * daysB / (daysA + daysB);
       text = "A can complete a job in " + daysA + " days and B in " + daysB + " days. How long will they take working together?";
       distractors = [daysA+daysB, Math.min(daysA,daysB), Math.max(daysA,daysB)/2];
-      explanation = "Combined daily rate = 1/" + daysA + " + 1/" + daysB + " = 1/" + fmt(correct) + " job per day; time = " + fmt(correct) + " days."; concept = "Combined work rate";
+      explanation = "Step 1: A one-day work = 1/" + daysA + "; B one-day work = 1/" + daysB + ".\nStep 2: Combined rate = 1/" + daysA + " + 1/" + daysB + " = " + fmt((1/daysA)+(1/daysB)) + " job per day.\nStep 3: Time = 1 ÷ combined rate = " + fmt(correct) + " days."; concept = "Combined work rate";
     } else if (family === 6) {
       const speed = 30 + 5*(k % 15), time = 2 + (k % 6); correct = speed*time;
       text = "A vehicle travels at " + speed + " km/h for " + time + " hours. How far does it travel?";
       distractors = [speed+time, speed*(time+1), correct-speed];
-      explanation = "Distance = speed × time = " + speed + " × " + time + " = " + fmt(correct) + " km."; concept = "Distance, speed and time";
+      explanation = "Step 1: Use Distance = Speed × Time.\nStep 2: Substitute: " + speed + " × " + time + " = " + fmt(correct) + " km."; concept = "Distance, speed and time";
     } else if (family === 7) {
       const a = 12 + 2*(k % 15), b = 18 + 3*((k*7) % 12);
       const gcd = (x,y) => y ? gcd(y,x%y) : x;
       correct = a*b/gcd(a,b);
       text = "Find the least common multiple (LCM) of " + a + " and " + b + ".";
       distractors = [a+b, gcd(a,b), a*b];
-      explanation = "LCM × HCF = product of the two positive integers; the LCM is " + fmt(correct) + "."; concept = "Least common multiple";
+      explanation = "Step 1: HCF of " + a + " and " + b + " = " + gcd(a,b) + ".\nStep 2: LCM × HCF = " + a + " × " + b + ".\nStep 3: LCM = (" + a + " × " + b + ") ÷ " + gcd(a,b) + " = " + fmt(correct) + "."; concept = "Least common multiple";
     } else if (family === 8) {
       const x = 2 + (k % 25), a = 2 + (k % 8), b = 5 + ((k*7) % 35), c = a*x+b;
       correct = x; text = "Solve for x: " + a + "x + " + b + " = " + c + ".";
       distractors = [x+1, Math.max(0,x-1), x+2];
-      explanation = a + "x = " + c + " − " + b + " = " + (a*x) + "; dividing by " + a + " gives x = " + x + "."; concept = "Linear equation";
+      explanation = "Step 1: " + a + "x + " + b + " = " + c + ".\nStep 2: Subtract " + b + ": " + a + "x = " + c + " − " + b + " = " + (a*x) + ".\nStep 3: Divide by " + a + ": x = " + x + "."; concept = "Linear equation";
     } else {
       const mp = 200 + 50*k, discount = 5 + 5*(k%8); correct = mp*(100-discount)/100;
       text = "The marked price of an item is ₹" + mp + ". What is its price after a discount of " + discount + "%?";
       distractors = [mp*discount/100, mp+mp*discount/100, correct+50];
-      explanation = "Discount = ₹" + fmt(mp*discount/100) + "; price after discount = ₹" + fmt(correct) + "."; concept = "Discount";
+      explanation = "Step 1: Discount = " + discount + "% of ₹" + mp + " = ₹" + fmt(mp*discount/100) + ".\nStep 2: Price after discount = ₹" + mp + " − ₹" + fmt(mp*discount/100) + " = ₹" + fmt(correct) + "."; concept = "Discount";
     }
     rows.push(numericQuestion(examId, subject, topic, text, fmt(correct), distractors.map(fmt), explanation, concept,
       "Write the governing formula first, then substitute the values.", seed, family === 8 ? "easy" : "medium"));
@@ -328,11 +328,11 @@ function reasoningQuestions(examId, subject, count, seedBase) {
     if (family === 0) {
       const start = 2 + k*2, step = 2 + (k%11), vals = [start,start+step,start+2*step,start+3*step];
       correct = start+4*step; topic = "Series"; text = "Find the next number: " + vals.join(", ") + ", ?";
-      distractors = [correct+step, correct-step, correct+2]; explanation = "The sequence increases by a constant difference of " + step + "; the next term is " + correct + "."; concept = "Arithmetic number series";
+      distractors = [correct+step, correct-step, correct+2]; explanation = "Step 1: Consecutive differences are +" + step + ", +" + step + ", +" + step + ".\nStep 2: Add the same difference: " + vals[3] + " + " + step + " = " + correct + "."; concept = "Arithmetic number series";
     } else if (family === 1) {
       const start = 2 + k, vals = [start*start,(start+1)*(start+1),(start+2)*(start+2)];
       correct = (start+3)*(start+3); topic = "Series"; text = "Find the next number: " + vals.join(", ") + ", ?";
-      distractors = [correct+1, (start+3)*2, correct+2*(start+3)]; explanation = "The terms are squares of consecutive integers; the next is " + (start+3) + "² = " + correct + "."; concept = "Square-number series";
+      distractors = [correct+1, (start+3)*2, correct+2*(start+3)]; explanation = "Step 1: The terms are " + start + "², " + (start+1) + "² and " + (start+2) + "².\nStep 2: The next term is (" + (start+3) + ")² = " + correct + "."; concept = "Square-number series";
     } else if (family === 2) {
       const word = words[k % words.length], shift = 1 + (k % 3);
       const code = word.split("").map(ch => String.fromCharCode(65 + (ch.charCodeAt(0)-65+shift)%26)).join("");
@@ -340,7 +340,7 @@ function reasoningQuestions(examId, subject, count, seedBase) {
       const wrong1 = word.split("").map(ch => String.fromCharCode(65+(ch.charCodeAt(0)-65+shift+1)%26)).join("");
       const wrong2 = word.split("").map(ch => String.fromCharCode(65+(ch.charCodeAt(0)-65+shift+2)%26)).join("");
       const wrong3 = word.split("").reverse().join("");
-      distractors = [wrong1,wrong2,wrong3]; explanation = "Move each letter forward by " + shift + " position" + (shift===1?"":"s") + ": " + word + " becomes " + code + "."; concept = "Letter coding";
+      distractors = [wrong1,wrong2,wrong3]; explanation = "Step 1: Shift every letter forward by " + shift + " position" + (shift===1?"":"s") + ".\nStep 2: " + word.split("").map((ch,ix)=>ch+"→"+code[ix]).join(", ") + ".\nStep 3: The coded word is " + code + "."; concept = "Letter coding";
     } else if (family === 3) {
       const a = 3 + (k%10), b = 4 + ((k*3)%9);
       const scale = 1 + (k%8), north = a*scale, east = b*scale;
@@ -349,7 +349,7 @@ function reasoningQuestions(examId, subject, count, seedBase) {
       topic = "Direction Sense"; correct = fmt(dist);
       text = "A person walks " + north + " km north and then " + east + " km east. What is the straight-line distance from the starting point (approximately, if needed)?";
       distractors = [fmt(north+east),fmt(Math.abs(north-east)),fmt(dist+scale)];
-      explanation = "The movements are perpendicular, so distance = √(" + north + "² + " + east + "²) = " + fmt(dist) + " km."; concept = "Direction and distance";
+      explanation = "Step 1: North and east movements form a right-angled triangle.\nStep 2: Distance = √(" + north + "² + " + east + "²) = √(" + (north*north) + " + " + (east*east) + ").\nStep 3: Straight-line distance ≈ " + fmt(dist) + " km."; concept = "Direction and distance";
     } else {
       const nounsA = ["sparrows","roses","squares","whales","mangoes","triangles","planets","oak trees","novels","copper wires","dolphins","rectangles","tulips","comets","poems","eagles","cubes","oranges","bicycles","islands","pines","whales","hexagons","sonnets","satellites","lilies","cylinders","peaches","trains","continents","falcons","orchids","pentagons","haiku poems","rockets","bamboo plants"];
       const nounsB = ["birds","flowers","polygons","mammals","fruits","shapes","celestial bodies","trees","books","conductors","mammals","quadrilaterals","flowers","celestial bodies","literary works","birds of prey","solids","fruits","vehicles","landforms","trees","mammals","polygons","poetry","artificial objects","flowers","solids","fruits","transport","animals","plants","geometric figures","literary works","vehicles","ecosystems"];
