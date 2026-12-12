@@ -46,6 +46,10 @@ assert.equal(validateQuestion({ ...base, options: ['A-B', 'a b', 'C', 'D'] }, al
 assert.equal(validateQuestion({ ...base, options: ['12', '', '16', '18'] }, allowed), null, 'empty option rejected');
 assert.equal(validateQuestion({ ...base, answer: 4 }, allowed), null, 'answer index outside options rejected');
 assert.equal(validateQuestion({ ...base, explanation: 'yes' }, allowed), null, 'short explanation rejected');
+assert.equal(validateQuestion({ ...base, explanation: 'The answer is 16. '.repeat(60) }, allowed), null, 'overlong generated explanations are rejected');
+assert.equal(validateQuestion({ ...base, explanation: 'Wait, let us recheck. Let us choose another question. The answer is 16 because the calculation gives sixteen.' }, allowed), null, 'AI drafting notes and abandoned question attempts are rejected');
+assert.match((require('fs').readFileSync(require.resolve('../ai'), 'utf8')), /2–5 numbered steps and under 100 words/i, 'question generation prompt requires concise student-facing solutions');
+
 assert.equal(validateQuestion({ ...base, difficulty: 'easy' }, allowed), null, 'difficulty mismatch rejected');
 assert.equal(validateQuestion({ ...base, options: ['क', 'ख', 'ग', 'घ'] }, allowed) !== null, true, 'Unicode options accepted');
 assert.deepEqual(extractJson('prefix [ {"index":0,"valid":true} ] suffix'), [{ index: 0, valid: true }], 'JSON array extraction tolerates surrounding text');
