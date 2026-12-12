@@ -36,7 +36,7 @@ assert.ok(formatterStart >= 0 && formatterEnd > formatterStart, 'question text f
 const questionContent = new Function(app.slice(formatterStart, formatterEnd + 1) + '; return questionContent;')();
 const dollar = String.fromCharCode(36);
 assert.equal(questionContent('If the number ' + dollar + '42573*5' + dollar + ' is divisible by 11'), 'If the number 42573*5 is divisible by 11');
-assert.equal(questionContent('Simplify ' + dollar + 'x^2+2x' + dollar), 'Simplify x^2+2x');
+assert.equal(questionContent('Simplify ' + dollar + 'x^2+2x' + dollar), 'Simplify x²+2x', 'format the exponent without consuming the following plus operator');
 assert.equal(questionContent('Find the unit digit of (7^{95}) - (3^{58}).'), 'Find the unit digit of (7⁹⁵) - (3⁵⁸).', 'numeric powers should render as superscripts');
 assert.equal(questionContent('Simplify 5^3 + 2^2.'), 'Simplify 5³ + 2².', 'unbraced numeric powers should also render as superscripts');
 assert.equal(questionContent('The price is ' + dollar + '5 and ' + dollar + '10'), 'The price is ' + dollar + '5 and ' + dollar + '10');
