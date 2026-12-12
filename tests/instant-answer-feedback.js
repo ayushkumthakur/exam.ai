@@ -24,10 +24,34 @@ function flattenNode(node) {
 const simpleSolutionText = flattenNode(simpleSolution);
 assert.ok(simpleSolutionText.includes('Simple solution'), 'show a simple solution heading');
 assert.ok(simpleSolutionText.includes('Odd-place sum = 17'), 'show the odd-place sum');
-assert.ok(simpleSolutionText.includes('Even-place sum = 17'), 'show the even-place sum');
+assert.ok(simpleSolutionText.includes('Even-place sum = x + 9'), 'show the missing digit in the correct place-value sum');
 assert.ok(simpleSolutionText.includes('x = 8'), 'derive the missing digit clearly');
+assert.ok(simpleSolutionText.includes('17 − (x + 9) = 0'), 'show the equation used to find the missing digit');
 assert.ok(simpleSolutionText.includes('Answer: 8'), 'show the final answer once');
 assert.equal(simpleMathExplanation({ text: 'What is 42573*5?', subject: 'Quantitative Aptitude' }), null, 'do not apply the divisibility rule to unrelated questions');
+
+const lcmSolution = simpleMathExplanation({
+  text: 'What is the least number to be added to 2000 so that it is divisible by 12, 16 and 18?',
+  subject: 'Quantitative Aptitude',
+  topic: 'Number System',
+  options: ['16', '88', '144', '216']
+});
+assert.ok(flattenNode(lcmSolution).includes('LCM of 12, 16, 18 = 144'), 'explain why LCM is used');
+assert.ok(flattenNode(lcmSolution).includes('2000 ÷ 144 leaves remainder 128'), 'show the remainder');
+assert.ok(flattenNode(lcmSolution).includes('144 − 128 = 16'), 'show the short final calculation');
+assert.ok(flattenNode(lcmSolution).includes('Answer: 16'), 'show the correct final answer');
+assert.equal(simpleMathExplanation({
+  text: 'What is the least number to be added to 2000 so that it is divisible by 12, 16 and 18?',
+  subject: 'Quantitative Aptitude',
+  options: ['88', '144', '216', '72']
+}), null, 'do not display a calculated answer that conflicts with the supplied options');
+const greatestMultipleSolution = simpleMathExplanation({
+  text: 'Find the greatest 4-digit number divisible by 15, 25, 40 and 75.',
+  subject: 'Quantitative Aptitude',
+  options: ['9600', '9800', '9400', '9900']
+});
+assert.ok(flattenNode(greatestMultipleSolution).includes('Answer: 9600'), 'solve a clear greatest-multiple question from its wording');
+
 
 
 const dollar = String.fromCharCode(36);
@@ -95,7 +119,7 @@ for (const label of ['Correct ✓', 'Not quite ✗', 'Correct Answer:']) {
 }
 assert.ok(practiceFeedback.includes('workedExplanation(explanationQuestion)'), 'practice feedback must use the shared worked-explanation renderer');
 assert.ok(practiceFeedback.indexOf('if (solution) wrap.append(solution)') > practiceFeedback.indexOf('Quick mistake review'), 'wrong answers must also append the worked solution after the mistake summary');
-assert.ok(practiceFeedback.includes('A worked explanation has not been added to this question yet.'), 'missing explanations must be clearly identified instead of silently omitted');
+assert.ok(practiceFeedback.includes('A clear worked solution is not available for this question yet.'), 'missing explanations must be clearly identified instead of silently omitted');
 assert.ok(practiceFeedback.includes('r.explanation'), 'practice feedback must pass through the stored explanation');
 assert.ok(practiceFeedback.includes('r.concept'), 'practice feedback must pass through the concept');
 assert.ok(practiceFeedback.includes('r.tip'), 'practice feedback must pass through the exam tip');
@@ -114,7 +138,7 @@ const workedStart = app.indexOf('function workedExplanation(qn)');
 const workedEnd = app.indexOf('\nfunction feedback', workedStart);
 assert.ok(workedStart >= 0 && workedEnd > workedStart, 'shared worked-explanation renderer must exist');
 const worked = app.slice(workedStart, workedEnd);
-for (const label of ['Why this is correct', 'Step-by-step solution', 'Reasoning breakdown', 'Concept to remember', 'Exam tip']) {
+for (const label of ['Why this is correct', 'Simple solution', 'Simple reasoning', 'Remember:', 'Exam tip']) {
   assert.ok(worked.includes(label), `worked explanation should support ${label}`);
 }
 
