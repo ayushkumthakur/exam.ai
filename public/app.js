@@ -744,11 +744,13 @@ function explanationText(value) {
 
 function questionContent(value) {
   const text = String(value ?? '');
-  // Treat paired dollar signs as inline-math delimiters only when the content
-  // looks mathematical; preserve ordinary currency such as "$5 and $10".
+  // Only strip paired dollar delimiters when the enclosed text is clearly a
+  // mathematical expression. Keep currency and ordinary prose untouched.
   return text.replace(/\$([^$\n]+)\$/g, (whole, expression) => {
-    const mathLike = /[\\*^_=+/<>{}]|[A-Za-z]/.test(expression);
-    return mathLike ? expression.trim() : whole;
+    const value = expression.trim();
+    const hasMathOperator = /[+*/^_=<>]|\\\\(?:times|cdot|div|frac|sqrt|Rightarrow|rightarrow|leq|geq|neq)\b/.test(value);
+    const isSimpleVariable = /^[A-Za-z]$/.test(value);
+    return hasMathOperator || isSimpleVariable ? value : whole;
   });
 }
 
