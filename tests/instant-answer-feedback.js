@@ -14,6 +14,16 @@ assert.ok(practiceFeedback.includes('r.explanation'), 'practice feedback must pa
 assert.ok(practiceFeedback.includes('r.concept'), 'practice feedback must pass through the concept');
 assert.ok(practiceFeedback.includes('r.tip'), 'practice feedback must pass through the exam tip');
 
+const mathStart = app.indexOf('function explanationText(value)');
+const mathEnd = app.indexOf('\nfunction workedExplanation', mathStart);
+assert.ok(mathStart >= 0 && mathEnd > mathStart, 'local maths formatter must exist before worked explanations');
+const mathFormatter = app.slice(mathStart, mathEnd);
+for (const token of ["' ⇒ '", "' × '", "' ÷ '", "' ≤ '", "' ≥ '", "' ≠ '", "'%'"]) {
+  assert.ok(mathFormatter.includes(token), `math formatter should convert ${token}`);
+}
+assert.ok(mathFormatter.includes('math-inline'), 'math expressions should receive the readable inline maths class');
+assert.ok(app.includes('explanationText(qn.explanation)'), 'worked explanations must format stored explanation text');
+
 const workedStart = app.indexOf('function workedExplanation(qn)');
 const workedEnd = app.indexOf('\nfunction feedback', workedStart);
 assert.ok(workedStart >= 0 && workedEnd > workedStart, 'shared worked-explanation renderer must exist');
