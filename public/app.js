@@ -947,16 +947,20 @@ function feedback(r, qn, options) {
   const wrap = h('div', {});
   wrap.append(h('div', { class: 'sol ' + (r.correct ? 'good' : 'badc') }, h('h4', {}, r.correct ? 'Correct ✓' : 'Not quite ✗'), h('div', {}, h('b', {}, 'Correct Answer: '), `${'ABCDEF'[r.correct_index]} — ${options[r.correct_index]}`)));
   const explanationQuestion = { ...qn, explanation: r.explanation || qn.explanation, concept: r.concept || qn.concept, tip: r.tip || qn.tip };
+  const solution = workedExplanation(explanationQuestion);
+  // The worked solution below already repeats the same concept and exam tip
+  // (both come from the same saved question record), so only show them here
+  // in "Quick mistake review" when there is no worked solution to show them
+  // in - otherwise the student sees the same two lines twice on one screen.
   if (!r.correct && r.mistake) {
     const takeaway = mistakeTakeaway(r.mistake, explanationQuestion.explanation);
     const tip = String(r.tip || qn.tip || '').trim();
     wrap.append(h('div', { class: 'sol badc' },
       h('h4', {}, 'Quick mistake review'),
       h('p', {}, h('b', {}, 'Your answer: '), r.mistake.your_answer),
-      takeaway ? h('p', {}, h('b', {}, 'Key takeaway: '), explanationText(takeaway)) : null,
-      tip && tip.length <= 160 ? h('p', {}, h('b', {}, 'Exam tip: '), explanationText(tip)) : null));
+      !solution && takeaway ? h('p', {}, h('b', {}, 'Key takeaway: '), explanationText(takeaway)) : null,
+      !solution && tip && tip.length <= 160 ? h('p', {}, h('b', {}, 'Exam tip: '), explanationText(tip)) : null));
   }
-  const solution = workedExplanation(explanationQuestion);
   if (solution) wrap.append(solution);
   else if (!r.correct) wrap.append(h('div', { class: 'sol worked-solution' },
     h('h4', {}, 'Simple solution'),

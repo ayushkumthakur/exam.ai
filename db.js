@@ -487,4 +487,29 @@ if (qCount === 0) {
   }
 }
 
+/*
+ * One-time cleanup: validateQuestion() in ai.js now rejects a generated question whose
+ * explanation is model self-talk/an abandoned, wrong-turn recompute ("Wait, let's
+ * recompute.", "Let me check options...") or is unreasonably long - but that check only
+ * ever ran at generation time, so AI_GENERATED rows created before this guard existed
+ * can still be sitting in the DB and get served to students exactly as broken as they
+ * were generated. Sweep existing AI_GENERATED rows and delete any whose explanation
+ * fails today's rule; a gap-fill will regenerate a clean replacement next time one is
+ * needed. Mirrors the school-exam cleanup above: only the question-bank row is removed,
+ * any historical answers/mistakes referencing it are left alone. Idempotent: nothing
+ * left to delete on later boots once a row has been removed once.
+ */
+{
+  const selfTalkRe = /\b(?:wait[,!]?\s*(?:let'?s|let me)|let'?s\s+(?:recheck|recompute|choose another|rewrite the question|make it medium)|another question|no, wait|ah,\s*)/i;
+  const isBrokenExplanation = explanation => {
+    const text = String(explanation || '').trim();
+    return text.length < 15 || text.length > 700 || selfTalkRe.test(text);
+  };
+  const rows = db.prepare(`SELECT id,explanation FROM questions WHERE source_type='AI_GENERATED'`).all();
+  const del = db.prepare(`DELETE FROM questions WHERE id=?`);
+  for (const row of rows) {
+    if (isBrokenExplanation(row.explanation)) del.run(row.id);
+  }
+}
+
 module.exports = db;
