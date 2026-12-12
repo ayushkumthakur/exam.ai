@@ -142,7 +142,7 @@ for (const token of ["' ⇒ '", "' × '", "' ÷ '", "' ≤ '", "' ≥ '", "' ≠
   assert.ok(mathFormatter.includes(token), `math formatter should convert ${token}`);
 }
 assert.ok(mathFormatter.includes('math-inline'), 'math expressions should receive the readable inline maths class');
-assert.ok(app.includes('explanationText(qn.explanation)'), 'worked explanations must format stored explanation text');
+assert.ok(app.includes('explanationText(raw)'), 'worked explanations must format the complete stored explanation text');
 
 const workedStart = app.indexOf('function workedExplanation(qn)');
 const workedEnd = app.indexOf('\nfunction feedback', workedStart);
