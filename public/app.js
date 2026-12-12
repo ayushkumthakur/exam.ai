@@ -797,7 +797,7 @@ function workedExplanation(qn) {
   const topic = String(qn.topic || '');
   const isMath = /math|quantitative aptitude|arithmetic/i.test(subject + ' ' + topic);
   const isReasoning = /reasoning|logical reasoning|analytical reasoning/i.test(subject + ' ' + topic);
-  if (!isMath && !isReasoning) return h('div', { class: 'sol' }, h('h4', {}, 'Why this is correct — Why the correct answer is right'), h('p', {}, explanationText(qn.explanation)));
+  if (!isMath && !isReasoning) return h('div', { class: 'sol' }, h('h4', {}, 'Why this is correct'), h('p', {}, explanationText(qn.explanation)));
   if (isMath) { const simple = simpleMathExplanation(qn); if (simple) return simple; }
   const raw = String(qn.explanation).trim();
   // Split only at clear sentence/semicolon boundaries; keep decimals and equations intact.
