@@ -106,11 +106,15 @@ function flatten(node) {
   assert.match(light, /:root\[data-theme="light"\] \.plan-hero p\s*\{\s*color:rgba\(246,251,255,\.86\);?\s*\}/);
 }
 
-// 5. Admin: student details stack on separate lines, and background tabs stop polling.
+// 5. Admin: student details stack, and advanced health panels load on demand once.
 {
   assert.match(app2, /class: 'admin-student-details', style: 'display:flex;flex-direction:column;/);
-  assert.match(app2, /setInterval\(\(\) => \{ if \(!document\.hidden\) loadAiHealth\(\); \}, 30000\)/);
-  assert.match(app2, /setInterval\(\(\) => \{ if \(!document\.hidden\) loadSystemHealth\(\); \}, 60000\)/);
+  assert.match(app2, /const lazySection = \(title, description, panel, loader\) =>/);
+  assert.match(app2, /section\.addEventListener\('toggle', \(\) => \{\s*if \(section\.open && !loaded\) \{ loaded = true; loader\(\); \}\s*\}\)/);
+  assert.match(app2, /lazySection\('AI usage & health',[\s\S]*?health, loadAiHealth\)/);
+  assert.match(app2, /lazySection\('Site health monitor',[\s\S]*?systemHealthPanel, loadSystemHealth\)/);
+  assert.doesNotMatch(app2, /setInterval\([^\n]*loadAiHealth/);
+  assert.doesNotMatch(app2, /setInterval\([^\n]*loadSystemHealth/);
 }
 
 // 6. Changed files must be re-downloaded: the page and the offline cache agree on versions.
