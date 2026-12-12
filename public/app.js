@@ -851,20 +851,6 @@ function simpleMathExplanation(qn) {
   return null;
 }
 
-function compactExplanationSteps(raw) {
-  const source = String(raw || '').trim();
-  if (!source || source.length > 700 ||
-      /\b(?:wait[,!]?\s*(?:let'?s|let me)?|let'?s\s+(?:recheck|recompute|choose another|rewrite|make it medium)|another question|no,\s*wait|ah,\s*wait)\b/i.test(source)) return [];
-  const parts = source
-    .split(/\r?\n+|;\s*|(?<=[.!?])\s+(?=(?:Step\s*)?\d+[.):]?\s|[A-Z])/)
-    .map(part => part.trim().replace(/^(?:Step\s*)?\d+[.):]\s*/i, '').trim())
-    .filter(part => part && !/^(?:wait|let'?s|no,\s*wait|ah,\s*wait)\b/i.test(part));
-  const unique = parts.filter((part, index) => parts.findIndex(other => other.toLowerCase() === part.toLowerCase()) === index);
-  if (unique.length <= 4) return unique;
-  const final = unique.findLast(part => /^(?:answer|therefore|thus|hence|so)\b/i.test(part));
-  return final ? [...unique.slice(0, 3), final] : unique.slice(0, 4);
-}
-
 function workedExplanation(qn) {
   if (!qn) return null;
   const subject = String(qn.subject || '');
@@ -875,32 +861,49 @@ function workedExplanation(qn) {
     const simple = simpleMathExplanation(qn);
     if (simple) return simple;
   }
-  if (!qn.explanation) return null;
-  if (!isMath && !isReasoning) return h('div', { class: 'sol' }, h('h4', {}, 'Why this is correct'), h('p', {}, explanationText(qn.explanation)));
-  const steps = compactExplanationSteps(qn.explanation);
-  if (!steps.length) return null;
-  const title = isMath ? 'Simple solution' : 'Simple reasoning';
+
+  const raw = String(qn.explanation || '').trim();
+  if (!raw) return null;
+  if (!isMath && !isReasoning) {
+    return h('div', { class: 'sol' },
+      h('h4', {}, 'Why this is correct'),
+      h('p', {}, explanationText(raw)));
+  }
+
+  // Keep the complete saved solution. Do not truncate it to an arbitrary
+  // character or step limit: a longer worked calculation is better than no solution.
+  const paragraphs = raw.split(/\\r?\\n+/).map(part => part.trim()).filter(Boolean);
+  const title = isMath ? 'Step-by-step solution' : 'Reasoning explanation';
   const concept = String(qn.concept || '').trim();
   const tip = String(qn.tip || '').trim();
   return h('div', { class: 'sol worked-solution' },
     h('h4', {}, title),
-    steps.length > 1 ? h('ol', { class: 'worked-solution-steps' }, steps.map(step => h('li', {}, explanationText(step)))) : h('p', {}, explanationText(steps[0])),
-    concept && concept.length <= 180 && !/\bStep\s+\d+\s*:/i.test(concept) ? h('p', {}, h('b', {}, 'Remember: '), explanationText(concept)) : null,
-    tip && tip.length <= 140 ? h('p', {}, h('b', {}, 'Exam tip: '), explanationText(tip)) : null);
+    ...paragraphs.map(part => h('p', {}, explanationText(part))),
+    concept ? h('p', {}, h('b', {}, 'Concept to remember: '), explanationText(concept)) : null,
+    tip ? h('p', {}, h('b', {}, 'Exam tip: '), explanationText(tip)) : null);
 }
 
 function mistakeTakeaway(mistake, explanation) {
   const concept = String(mistake?.correct_concept || '').trim();
-  if (concept && concept.length <= 180 && !/\bStep\s+\d+\s*:/i.test(concept) && !/\b(?:wait|let'?s|another question)\b/i.test(concept) && !/^(?:answer|final answer)\s*:/i.test(concept)) return concept;
-  const steps = compactExplanationSteps(explanation);
-  if (!steps.length) return '';
-  const last = steps[steps.length - 1];
-  if (/^(?:answer|final answer)\s*:/i.test(last)) return '';
-  const formula = steps.find(step => /\b(?:sum|total)\s*=/i.test(step));
-  const takeaway = formula && formula !== last ? formula + ' ' + last : last;
-  return takeaway.length <= 220 ? takeaway : '';
-}
+  if (!concept) return '';
 
+  // A bare answer is not a learning takeaway, and drafting/self-talk is not
+  // useful feedback. Keep genuine concept explanations intact, however long.
+  const answerOnly = /^(?:the\s+)?(?:correct\s+)?(?:final\s+)?answer\s*(?::|[-–—])\s*.+$/i;
+  const draftingNote = /^(?:wait\b|recheck\b|let\s+us\b|let's\s+|another\s+question\b|choose\s+another\s+question\b)/i;
+  if (answerOnly.test(concept) || draftingNote.test(concept)) return '';
+  return concept;
+}
+function compactExplanationSteps(raw) {
+  return String(raw || '')
+    .split(/\r?\n+/)
+    .map(step => step.trim())
+    .filter(step => {
+      const lower = step.toLowerCase();
+      return step && !/\b(?:wait|recheck|let us choose another question|another question)\b/i.test(step);
+    })
+    .slice(0, 4);
+}
 function feedback(r, qn, options) {
   const wrap = h('div', {});
   wrap.append(h('div', { class: 'sol ' + (r.correct ? 'good' : 'badc') }, h('h4', {}, r.correct ? 'Correct ✓' : 'Not quite ✗'), h('div', {}, h('b', {}, 'Correct Answer: '), `${'ABCDEF'[r.correct_index]} — ${options[r.correct_index]}`)));

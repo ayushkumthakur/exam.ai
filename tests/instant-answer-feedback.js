@@ -94,15 +94,15 @@ assert.equal(renderedQuestionContent('The ' + dollar + ' symbol is used in econo
 assert.ok(app.includes('questionContent(qn.text)'), 'question text should use the inline-math formatter');
 assert.ok(app.includes('questionContent(o)'), 'answer options should use the inline-math formatter');
 
-const takeawayStart = app.indexOf('function compactExplanationSteps(raw) {');
+const takeawayStart = app.indexOf('function mistakeTakeaway(mistake, explanation) {');
 const takeawayEnd = app.indexOf('\nfunction feedback', takeawayStart);
-assert.ok(takeawayStart >= 0 && takeawayEnd > takeawayStart, 'compact mistake takeaway helpers must exist');
+assert.ok(takeawayStart >= 0 && takeawayEnd > takeawayStart, 'mistake takeaway helper must exist');
 const mistakeTakeaway = new Function(app.slice(takeawayStart, takeawayEnd) + '; return mistakeTakeaway;')();
 const longMistakeExplanation = 'Step 1: Let the numbers be (2x - 1), (2x + 1), and (2x + 3). Step 2: Their sum is 6x + 3. Step 3: Sum = $3(2x + 1)$. Step 4: The sum is divisible by 3, but not always by 9. Thus, it is divisible by 3 only.';
 assert.equal(
   mistakeTakeaway({ correct_concept: longMistakeExplanation }, longMistakeExplanation),
-  'Sum = $3(2x + 1)$. Thus, it is divisible by 3 only.',
-  'long mistake explanation should be reduced to its concise takeaway'
+  longMistakeExplanation,
+  'keep the complete saved concept instead of truncating it'
 );
 assert.equal(
   mistakeTakeaway({ correct_concept: 'A number divisible by 6 is divisible by 3.' }, 'Long explanation.'),
@@ -142,13 +142,13 @@ for (const token of ["' ⇒ '", "' × '", "' ÷ '", "' ≤ '", "' ≥ '", "' ≠
   assert.ok(mathFormatter.includes(token), `math formatter should convert ${token}`);
 }
 assert.ok(mathFormatter.includes('math-inline'), 'math expressions should receive the readable inline maths class');
-assert.ok(app.includes('explanationText(qn.explanation)'), 'worked explanations must format stored explanation text');
+assert.ok(app.includes('explanationText(raw)'), 'worked explanations must format the complete stored explanation text');
 
 const workedStart = app.indexOf('function workedExplanation(qn)');
 const workedEnd = app.indexOf('\nfunction feedback', workedStart);
 assert.ok(workedStart >= 0 && workedEnd > workedStart, 'shared worked-explanation renderer must exist');
 const worked = app.slice(workedStart, workedEnd);
-for (const label of ['Why this is correct', 'Simple solution', 'Simple reasoning', 'Remember:', 'Exam tip']) {
+for (const label of ['Why this is correct', 'Step-by-step solution', 'Reasoning explanation', 'Concept to remember:', 'Exam tip']) {
   assert.ok(worked.includes(label), `worked explanation should support ${label}`);
 }
 
