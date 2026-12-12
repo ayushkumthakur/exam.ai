@@ -1480,9 +1480,9 @@ async function pgResult(parts) {
           h('div', { class: 'sol badc' },
             h('h4', {}, 'Quick mistake review'),
             ch !== undefined ? h('p', {}, h('b', {}, 'Your answer: '), qn.options[ch]) : h('p', {}, h('b', {}, 'Your answer: '), 'Skipped'),
-            h('p', {}, h('b', {}, 'Key takeaway: '), explanationText(mistakeTakeaway({ correct_concept: qn.concept }, qn.explanation))),
-            qn.tip && String(qn.tip).trim().length <= 160 ? h('p', {}, h('b', {}, 'Exam tip: '), explanationText(qn.tip)) : null),
-          workedExplanation(qn) || h('div', { class: 'sol worked-solution' }, h('h4', {}, 'Step-by-step solution'), h('p', {}, 'A worked explanation has not been added to this question yet. The correct answer is shown above.'))) : workedExplanation(qn),
+            mistakeTakeaway({ correct_concept: qn.concept }, qn.explanation) ? h('p', {}, h('b', {}, 'Key takeaway: '), explanationText(mistakeTakeaway({ correct_concept: qn.concept }, qn.explanation))) : null,
+            qn.tip && String(qn.tip).trim().length <= 140 ? h('p', {}, h('b', {}, 'Exam tip: '), explanationText(qn.tip)) : null),
+          workedExplanation(qn) || h('div', { class: 'sol worked-solution' }, h('h4', {}, 'Simple solution'), h('p', {}, 'A clear worked solution is not available for this question yet. The correct answer is shown above.'))) : workedExplanation(qn),
         reviewActions); }));
 }
 
