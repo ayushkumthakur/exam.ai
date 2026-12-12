@@ -756,8 +756,8 @@ function questionContent(value) {
 
 function simpleMathExplanation(qn) {
   const prompt = String(qn?.text || qn?.question || '');
-  if (!/divisible by\\s+11/i.test(prompt)) return null;
-  const match = prompt.match(/\\b(\\d{2,})\\s*[*?]\\s*(\\d+)\\b/);
+  if (!/divisible by\s+11/i.test(prompt)) return null;
+  const match = prompt.match(/\b(\d{2,})\s*[*?]\s*(\d+)\b/);
   if (!match) return null;
   const pattern = match[1] + '*' + match[2];
   const digits = pattern.split('');
