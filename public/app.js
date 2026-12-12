@@ -802,7 +802,7 @@ function workedExplanation(qn) {
   const raw = String(qn.explanation).trim();
   // Old AI-generated rows may contain verbose model self-talk. Never expose that as a worked solution.
   const hasDraftingNoise = raw.length > 900 ||
-    /\\b(?:wait[,!]?\\s*(?:let'?s|let me)|let'?s\\s+(?:recheck|recompute|choose another|rewrite the question|make it medium)|another question|no, wait|ah,\\s*)/i.test(raw);
+    /\b(?:wait[,!]?\s*(?:let'?s|let me)|let'?s\s+(?:recheck|recompute|choose another|rewrite the question|make it medium)|another question|no, wait|ah,\s*)/i.test(raw);
   if (hasDraftingNoise) return h('div', { class: 'sol worked-solution' },
     h('h4', {}, isMath ? 'Simple solution' : 'Explanation needs review'),
     h('p', {}, 'This saved explanation is too long or contains drafting notes, so it has been hidden. The answer above is still available; this explanation needs a clean correction.'));
