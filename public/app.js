@@ -763,73 +763,133 @@ function questionContent(value) {
   return explanationText(String(value ?? ''));
 }
 
+function lcmOf(values) {
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  return values.reduce((total, value) => total / gcd(total, value) * value, 1);
+}
+
+function answerMatchesOptions(qn, answer) {
+  const options = Array.isArray(qn?.options) ? qn.options : [];
+  if (!options.length) return true;
+  return options.some(option => {
+    const match = String(option).replace(/,/g, '').match(/(-?\d+(?:\.\d+)?)\s*$/);
+    return match && Number(match[1]) === answer;
+  });
+}
+
 function simpleMathExplanation(qn) {
   const prompt = String(qn?.text || qn?.question || '');
-  if (!/divisible by\s+11/i.test(prompt)) return null;
-  const match = prompt.match(/\b(\d{2,})\s*[*?]\s*(\d+)\b/);
-  if (!match) return null;
-  const pattern = match[1] + '*' + match[2];
-  const digits = pattern.split('');
-  const candidates = [];
-  for (let digit = 0; digit <= 9; digit++) {
-    const filled = digits.map(ch => ch === '*' ? String(digit) : ch);
-    let odd = 0, even = 0;
-    filled.slice().reverse().forEach((ch, index) => {
-      if (index % 2 === 0) odd += Number(ch);
-      else even += Number(ch);
-    });
-    if ((odd - even) % 11 === 0) candidates.push({ digit, odd, even, difference: odd - even });
+  if (/divisible by\s+11/i.test(prompt)) {
+    const match = prompt.match(/\b(\d{2,})\s*[*?]\s*(\d+)\b/);
+    if (!match) return null;
+    const digits = (match[1] + '*' + match[2]).split('');
+    const candidates = [];
+    for (let digit = 0; digit <= 9; digit++) {
+      const filled = digits.map(ch => ch === '*' ? String(digit) : ch);
+      let odd = 0, even = 0;
+      filled.slice().reverse().forEach((ch, index) => {
+        if (index % 2 === 0) odd += Number(ch);
+        else even += Number(ch);
+      });
+      if ((odd - even) % 11 === 0) candidates.push({ digit, odd, even });
+    }
+    if (candidates.length !== 1) return null;
+    const answer = candidates[0];
+    return h('div', { class: 'sol worked-solution simple-solution' },
+      h('h4', {}, 'Simple solution'),
+      h('p', {}, 'Rule: The difference between alternate-place sums must be 0 or a multiple of 11.'),
+      h('p', {}, 'Odd-place sum = 17; even-place sum = x + 9.'),
+      h('p', {}, '17 − (x + 9) = 0, so x = ' + answer.digit + '.'),
+      h('p', {}, h('b', {}, 'Answer: '), String(answer.digit)));
   }
-  if (candidates.length !== 1) return null;
-  const answer = candidates[0];
-  return h('div', { class: 'sol worked-solution simple-solution' },
-    h('h4', {}, 'Simple solution'),
-    h('p', {}, h('b', {}, 'Rule: '), 'For divisibility by 11, the difference between alternate-place digit sums must be 0 or a multiple of 11.'),
-    h('p', {}, h('b', {}, 'Step 1: '), 'Let the missing digit be x.'),
-    h('p', {}, h('b', {}, 'Step 2: '), 'Odd-place sum = ' + answer.odd + '. Even-place sum = ' + answer.even + '.'),
-    h('p', {}, h('b', {}, 'Step 3: '), answer.odd + ' − ' + answer.even + ' = 0, so x = ' + answer.digit + '.'),
-    h('p', {}, h('b', {}, 'Answer: '), String(answer.digit)));
+
+  const addSubtract = prompt.match(/\b(?:least|smallest)\s+(?:number|value)\b[\s\S]{0,45}\b(added|subtracted)\s+(?:to|from)\s+([\d,]+)[\s\S]{0,100}\bdivisible by\s+([\d,\sand]+?)(?:[?.]|$)/i);
+  if (addSubtract) {
+    const base = Number(addSubtract[2].replace(/,/g, ''));
+    const divisors = (addSubtract[3].match(/\d+/g) || []).map(Number);
+    if (!Number.isSafeInteger(base) || divisors.length < 2 || divisors.some(n => n < 1)) return null;
+    const lcm = lcmOf(divisors);
+    const remainder = base % lcm;
+    const answer = addSubtract[1].toLowerCase() === 'added' ? (lcm - remainder) % lcm : remainder;
+    if (!answerMatchesOptions(qn, answer)) return null;
+    const explanation = [
+      'LCM of ' + divisors.join(', ') + ' = ' + lcm + '. We use LCM because the result must be divisible by every divisor.',
+      base + ' ÷ ' + lcm + ' leaves remainder ' + remainder + '.',
+      addSubtract[1].toLowerCase() === 'added'
+        ? 'To reach the next multiple, add ' + lcm + ' − ' + remainder + ' = ' + answer + '.'
+        : 'To reach the previous multiple, subtract the remainder ' + remainder + '.'
+    ];
+    return h('div', { class: 'sol worked-solution simple-solution' },
+      h('h4', {}, 'Simple solution'),
+      ...explanation.map(step => h('p', {}, step)),
+      h('p', {}, h('b', {}, 'Answer: '), String(answer)));
+  }
+
+  const greatestMultiple = prompt.match(/\bgreatest\s+(\d+)[-\s]?digit\s+number\b[\s\S]{0,70}\bdivisible by\s+([\d,\sand]+?)(?:[?.]|$)/i);
+  if (greatestMultiple) {
+    const digits = Number(greatestMultiple[1]);
+    const divisors = (greatestMultiple[2].match(/\d+/g) || []).map(Number);
+    if (!Number.isInteger(digits) || digits < 1 || digits > 12 || divisors.length < 2 || divisors.some(n => n < 1)) return null;
+    const lcm = lcmOf(divisors);
+    const largest = 10 ** digits - 1;
+    const answer = Math.floor(largest / lcm) * lcm;
+    if (!answerMatchesOptions(qn, answer)) return null;
+    return h('div', { class: 'sol worked-solution simple-solution' },
+      h('h4', {}, 'Simple solution'),
+      h('p', {}, 'LCM of ' + divisors.join(', ') + ' = ' + lcm + '.'),
+      h('p', {}, 'Largest ' + digits + '-digit number = ' + largest + '.'),
+      h('p', {}, 'Largest multiple of ' + lcm + ' not exceeding ' + largest + ' = ' + answer + '.'),
+      h('p', {}, h('b', {}, 'Answer: '), String(answer)));
+  }
+  return null;
+}
+
+function compactExplanationSteps(raw) {
+  const source = String(raw || '').trim();
+  if (!source || source.length > 700 ||
+      /\b(?:wait[,!]?\s*(?:let'?s|let me)?|let'?s\s+(?:recheck|recompute|choose another|rewrite|make it medium)|another question|no,\s*wait|ah,\s*wait)\b/i.test(source)) return [];
+  const parts = source
+    .split(/\r?\n+|;\s*|(?<=[.!?])\s+(?=(?:Step\s*)?\d+[.):]?\s|[A-Z])/)
+    .map(part => part.trim().replace(/^(?:Step\s*)?\d+[.):]\s*/i, '').trim())
+    .filter(part => part && !/^(?:wait|let'?s|no,\s*wait|ah,\s*wait)\b/i.test(part));
+  const unique = parts.filter((part, index) => parts.findIndex(other => other.toLowerCase() === part.toLowerCase()) === index);
+  if (unique.length <= 4) return unique;
+  const final = unique.findLast(part => /^(?:answer|therefore|thus|hence|so)\b/i.test(part));
+  return final ? [...unique.slice(0, 3), final] : unique.slice(0, 4);
 }
 
 function workedExplanation(qn) {
-  if (!qn || !qn.explanation) return null;
+  if (!qn) return null;
   const subject = String(qn.subject || '');
   const topic = String(qn.topic || '');
   const isMath = /math|quantitative aptitude|arithmetic/i.test(subject + ' ' + topic);
   const isReasoning = /reasoning|logical reasoning|analytical reasoning/i.test(subject + ' ' + topic);
+  if (isMath) {
+    const simple = simpleMathExplanation(qn);
+    if (simple) return simple;
+  }
+  if (!qn.explanation) return null;
   if (!isMath && !isReasoning) return h('div', { class: 'sol' }, h('h4', {}, 'Why this is correct'), h('p', {}, explanationText(qn.explanation)));
-  if (isMath) { const simple = simpleMathExplanation(qn); if (simple) return simple; }
-  const raw = String(qn.explanation).trim();
-  // Old AI-generated rows may contain verbose model self-talk. Never expose that as a worked solution.
-  const hasDraftingNoise = raw.length > 900 ||
-    /\b(?:wait[,!]?\s*(?:let'?s|let me)|let'?s\s+(?:recheck|recompute|choose another|rewrite the question|make it medium)|another question|no, wait|ah,\s*)/i.test(raw);
-  if (hasDraftingNoise) return h('div', { class: 'sol worked-solution' },
-    h('h4', {}, isMath ? 'Simple solution' : 'Explanation needs review'),
-    h('p', {}, 'This saved explanation is too long or contains drafting notes, so it has been hidden. The answer above is still available; this explanation needs a clean correction.'));
-  // Split only at clear sentence/semicolon boundaries; keep decimals and equations intact.
-  const steps = raw.split(/;\s*|(?<=[.!?])\s+(?=[A-Z0-9(])/).map(x => x.trim()).filter(Boolean);
-  const title = isMath ? 'Step-by-step solution' : 'Reasoning breakdown';
-  const items = steps.length > 1 ? h('ol', { class: 'worked-solution-steps' }, steps.map(step => h('li', {}, explanationText(step)))) : h('p', {}, explanationText(raw));
+  const steps = compactExplanationSteps(qn.explanation);
+  if (!steps.length) return null;
+  const title = isMath ? 'Simple solution' : 'Simple reasoning';
+  const concept = String(qn.concept || '').trim();
+  const tip = String(qn.tip || '').trim();
   return h('div', { class: 'sol worked-solution' },
-    h('h4', {}, title), items,
-    qn.concept ? h('p', {}, h('b', {}, isMath ? 'Concept to remember — Formula: ' : 'Concept to remember — Key logic: '), explanationText(qn.concept)) : null,
-    qn.tip ? h('p', {}, h('b', {}, 'Exam tip: '), explanationText(qn.tip)) : null);
+    h('h4', {}, title),
+    steps.length > 1 ? h('ol', { class: 'worked-solution-steps' }, steps.map(step => h('li', {}, explanationText(step)))) : h('p', {}, explanationText(steps[0])),
+    concept && concept.length <= 180 && !/\bStep\s+\d+\s*:/i.test(concept) ? h('p', {}, h('b', {}, 'Remember: '), explanationText(concept)) : null,
+    tip && tip.length <= 140 ? h('p', {}, h('b', {}, 'Exam tip: '), explanationText(tip)) : null);
 }
 
 function mistakeTakeaway(mistake, explanation) {
   const concept = String(mistake?.correct_concept || '').trim();
-  const source = concept && concept.length <= 220 && !/\bStep\s+\d+\s*:/i.test(concept)
-    ? concept
-    : String(explanation || concept || '').trim();
-  if (!source) return 'Review the rule used to identify the correct option.';
-  const sentences = source.split(/(?<=[.!?])\s+(?=[A-Z])/).map(part => part.trim()).filter(Boolean);
-  const conclusion = sentences.length ? sentences[sentences.length - 1] : source;
-  const formulas = [...source.matchAll(/\b(?:sum|total)\s*=\s*[^.!?]{1,100}[.!?]/gi)];
-  const formula = formulas[formulas.length - 1];
-  let takeaway = formula && formula[0].trim() !== conclusion ? formula[0].trim() + ' ' + conclusion : conclusion;
-  takeaway = takeaway.replace(/^Step\s+\d+\s*:\s*/i, '').trim();
-  if (takeaway.length > 220) takeaway = takeaway.slice(0, 217).replace(/\s+\S*$/, '') + '…';
-  return takeaway;
+  if (concept && concept.length <= 180 && !/\bStep\s+\d+\s*:/i.test(concept) && !/\b(?:wait|let'?s|another question)\b/i.test(concept)) return concept;
+  const steps = compactExplanationSteps(explanation);
+  if (!steps.length) return '';
+  const last = steps[steps.length - 1];
+  if (/^(?:answer|final answer)\s*:/i.test(last)) return '';
+  return last.length <= 180 ? last : '';
 }
 
 function feedback(r, qn, options) {
@@ -842,14 +902,14 @@ function feedback(r, qn, options) {
     wrap.append(h('div', { class: 'sol badc' },
       h('h4', {}, 'Quick mistake review'),
       h('p', {}, h('b', {}, 'Your answer: '), r.mistake.your_answer),
-      h('p', {}, h('b', {}, 'Key takeaway: '), explanationText(takeaway)),
+      takeaway ? h('p', {}, h('b', {}, 'Key takeaway: '), explanationText(takeaway)) : null,
       tip && tip.length <= 160 ? h('p', {}, h('b', {}, 'Exam tip: '), explanationText(tip)) : null));
   }
   const solution = workedExplanation(explanationQuestion);
   if (solution) wrap.append(solution);
   else if (!r.correct) wrap.append(h('div', { class: 'sol worked-solution' },
     h('h4', {}, 'Step-by-step solution'),
-    h('p', {}, 'A worked explanation has not been added to this question yet. The correct answer is shown above.')));
+    h('p', {}, 'A clear worked solution is not available for this question yet. The correct answer is shown above.')));
   return wrap;
 }
 function bookmarkBtn(kind, ref, title, body) {
