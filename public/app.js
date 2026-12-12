@@ -800,8 +800,8 @@ function simpleMathExplanation(qn) {
     const oddExpression = missingOdd ? 'x + ' + oddBase : String(oddBase);
     const evenExpression = missingOdd ? String(evenBase) : 'x + ' + evenBase;
     const difference = missingOdd
-      ? oddBase + ' − (' + evenExpression + ')'
-      : evenBase + ' − (' + oddExpression + ')';
+      ? '(' + oddExpression + ') − ' + evenBase
+      : oddBase + ' − (' + evenExpression + ')';
     return h('div', { class: 'sol worked-solution simple-solution' },
       h('h4', {}, 'Simple solution'),
       h('p', {}, 'Rule: The difference between alternate-place sums must be 0 or a multiple of 11.'),
