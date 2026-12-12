@@ -803,20 +803,20 @@ function workedExplanation(qn) {
 
 function mistakeTakeaway(mistake, explanation) {
   const concept = String(mistake?.correct_concept || '').trim();
-  const source = concept && concept.length <= 220 && !/\\bStep\\s+\\d+\\s*:/i.test(concept)
+  const source = concept && concept.length <= 220 && !/\bStep\s+\d+\s*:/i.test(concept)
     ? concept
     : String(explanation || concept || '').trim();
   if (!source) return 'Review the rule used to identify the correct option.';
-  const sentences = source.split(/(?<=[.!?])\\s+(?=[A-Z])/).map(part => part.trim()).filter(Boolean);
+  const sentences = source.split(/(?<=[.!?])\s+(?=[A-Z])/).map(part => part.trim()).filter(Boolean);
   let takeaway = sentences.length ? sentences[sentences.length - 1] : source;
-  takeaway = takeaway.replace(/^Step\\s+\\d+\\s*:\s*/i, '').trim();
-  if (takeaway.length > 220) takeaway = takeaway.slice(0, 217).replace(/\\s+\\S*$/, '') + '…';
+  takeaway = takeaway.replace(/^Step\s+\d+\s*:\s*/i, '').trim();
+  if (takeaway.length > 220) takeaway = takeaway.slice(0, 217).replace(/\s+\S*$/, '') + '…';
   return takeaway;
 }
 
 function feedback(r, qn, options) {
   const wrap = h('div', {});
-  wrap.append(h('div', { class: 'sol ' + (r.correct ? 'good' : 'badc' }, h('h4', {}, r.correct ? 'Correct ✓' : 'Not quite ✗'), h('div', {}, h('b', {}, 'Correct Answer: '), `${'ABCDEF'[r.correct_index]} — ${options[r.correct_index]}`)));
+  wrap.append(h('div', { class: 'sol ' + (r.correct ? 'good' : 'badc') }, h('h4', {}, r.correct ? 'Correct ✓' : 'Not quite ✗'), h('div', {}, h('b', {}, 'Correct Answer: '), `${'ABCDEF'[r.correct_index]} — ${options[r.correct_index]}`)));
   if (!r.correct && r.mistake) {
     const takeaway = mistakeTakeaway(r.mistake, r.explanation || qn.explanation);
     const tip = String(r.tip || qn.tip || '').trim();
