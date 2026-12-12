@@ -37,6 +37,14 @@ const formatNumericPowers = new Function(app.slice(powerStart, powerEnd) + '; re
 assert.equal(formatNumericPowers('7^{95} - 3^{58}'), '7⁹⁵ - 3⁵⁸');
 assert.equal(formatNumericPowers('x^2+2x'), 'x²+2x');
 assert.equal(formatNumericPowers('7^{-2}'), '7⁻²');
+const explanationStart = app.indexOf('function explanationText(value) {');
+const explanationEnd = app.indexOf('\nfunction questionContent', explanationStart);
+assert.ok(explanationStart >= 0 && explanationEnd > explanationStart, 'explanation text renderer must exist');
+const explanationText = new Function('h', 'formatNumericPowers', app.slice(explanationStart, explanationEnd) + '; return explanationText;')(
+  (tag, props, ...children) => ({ tag, props, children }), formatNumericPowers
+);
+assert.equal(flattenNode(explanationText('The result is ' + dollar + '7^{95}-3^{58}' + dollar + '.')), 'The result is 7⁹⁵-3⁵⁸.', 'saved explanation powers should render as superscripts');
+
 
 const formatterStart = app.indexOf('function questionContent(value) {');
 const formatterEnd = app.lastIndexOf('}', app.indexOf('function workedExplanation', formatterStart));
