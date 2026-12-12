@@ -664,10 +664,7 @@ async function pgAdmin() {
       );
     } catch (e) { health.replaceChildren(errBox(e, loadAiHealth)); }
   }
-  loadAiHealth();
-  // Do not keep polling the server while the admin tab is in the background.
-  const healthTimer = setInterval(() => { if (!document.hidden) loadAiHealth(); }, 30000);
-  onLeave(() => clearInterval(healthTimer));
+  // AI health is loaded only when its advanced panel is opened; manual refresh avoids background polling.
   const questionQualityPanel = h('div', { class: 'stack' });
   async function loadQuestionQuality() {
     questionQualityPanel.replaceChildren(h('p', { class:'muted' }, 'Auditing question quality and topic coverage…'));
@@ -707,7 +704,7 @@ async function pgAdmin() {
       );
     } catch(e) { questionQualityPanel.replaceChildren(errBox(e,loadQuestionQuality)); }
   }
-  loadQuestionQuality();
+  // Question-bank audit is intentionally lazy-loaded on demand.
   const systemHealthPanel = h('div', { class: 'stack' });
   async function loadSystemHealth() {
     systemHealthPanel.replaceChildren(h('p', { class: 'muted' }, 'Checking server and database…'));
@@ -727,9 +724,7 @@ async function pgAdmin() {
         h('p', { class: 'small muted' }, d.note || 'AI provider and backup status are displayed in their own panels.'));
     } catch (e) { systemHealthPanel.replaceChildren(errBox(e, loadSystemHealth)); }
   }
-  loadSystemHealth();
-  const systemHealthTimer = setInterval(() => { if (!document.hidden) loadSystemHealth(); }, 60000);
-  onLeave(() => clearInterval(systemHealthTimer));
+  // System health is loaded only when its advanced panel is opened.
   const feedbackPanel = h('div', { class: 'stack' });
   async function loadStudentFeedback() {
     feedbackPanel.replaceChildren(h('p', { class: 'muted' }, 'Loading student feedback…'));
@@ -986,7 +981,7 @@ async function pgAdmin() {
       pyqAuditPanel.replaceChildren(errBox(e, loadPyqAudit));
     }
   }
-  loadPyqAudit();
+  // PYQ provenance audit is loaded only when requested.
   const pyqNote = 'PYQ verification checklist: use VERIFIED_PYQ only after checking the exact question wording, every option, exam/year/paper/shift and correct answer against official sources. Each question must include exam_id, pyq_year, pyq_paper, source_ref (official question paper URL), answer_source_ref (official answer key/answer source URL), review_confirmed: true, and verification_notes describing what you compared. Supported exam IDs include UPSC_CSE, UPSC_CSAT, SSC_CGL and RBI_B. The server checks HTTPS and approved authority hosts plus review metadata, but it does not fetch or independently verify document contents. Never mark AI-generated or memory-based questions as verified; use PYQ_PATTERN or ADMIN_PRACTICE. Keep each question as a separate record with its own evidence. A full paper uploaded together becomes a PYQ test automatically.';
   const ea = area(JSON.stringify({ id: 'MY_EXAM', name: 'My Exam', category: 'Other', minutes: 60, verified: false, sections: [{ subject: 'Reasoning', questions: 25, marks: 1, negative: 0.25 }, { subject: 'English', questions: 25, marks: 1, negative: 0.25 }] }, null, 2), 12);
   const run = (path, ta) => async (e) => { e.target.disabled = true; try { const r = await post(path, JSON.parse(ta.value)); out.replaceChildren(h('div', { class: r.errors && r.errors.length ? 'note' : 'info' }, JSON.stringify(r))); } catch (er) { out.replaceChildren(errBox(er)); } e.target.disabled = false; };
@@ -1032,7 +1027,7 @@ async function pgAdmin() {
         sourceRows.length ? h('div', { class: 'grid g2' }, sourceRows) : h('p', { class: 'small muted' }, 'No per-source run has been recorded yet.'));
     } catch (e) { caFeedPanel.replaceChildren(errBox(e, loadCaFeedStatus)); }
   }
-  loadCaFeedStatus();
+  // Feed status is loaded only when its advanced panel is opened.
   const backupsPanel = h('div', { class: 'stack' });
   async function loadBackups() {
     backupsPanel.replaceChildren(h('p', { class: 'muted' }, 'Loading backup status…'));
@@ -1073,18 +1068,30 @@ async function pgAdmin() {
         items.length ? h('div', { class: 'list' }, items) : h('p', { class: 'muted' }, 'No saved snapshots yet.'));
     } catch (e) { backupsPanel.replaceChildren(errBox(e, loadBackups)); }
   }
-  loadBackups();
-  return h('div', { class: 'stack' }, h('h1', {}, 'Admin'),
+  // Backup inventory is loaded only when its advanced panel is opened.
+  const lazySection = (title, description, panel, loader) => {
+    const body = h('div', { class: 'stack', style: 'padding-top:.7rem' },
+      h('p', { class: 'small muted' }, description), panel);
+    const section = h('details', { class: 'card stack admin-lazy-section' },
+      h('summary', { style: 'cursor:pointer;font-weight:700;list-style-position:inside' }, title),
+      body);
+    let loaded = false;
+    section.addEventListener('toggle', () => {
+      if (section.open && !loaded) { loaded = true; loader(); }
+    });
+    return section;
+  };
+  return h('div', { class: 'stack admin-dashboard' }, h('h1', {}, 'Admin'),
     h('h2', {}, 'Main'),
     h('div', { class: 'card stack' }, h('h2', {}, 'Student directory'), h('p', { class: 'small muted' }, 'Admin-only list of registered names, Gmail addresses, selected exam, join date and recent login status. Passwords and authentication tokens are never shown.'), studentSearch, studentsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Student engagement & performance'), engagementPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Student feedback inbox'), feedbackPanel),
-    h('div', { class: 'card stack' }, h('h2', {}, 'Question quality & bank coverage'), h('p', { class: 'small muted' }, 'See exam-wise topic counts, review backlog and question issues. All checks are read-only; nothing is automatically changed.'), questionQualityPanel),
-    h('div', { class: 'card stack' }, h('h2', {}, 'Database backups'), h('p', { class: 'small muted' }, 'Admin-only SQLite snapshots. Create & download makes and verifies a fresh snapshot, then downloads an off-site copy to this device. Store downloaded files securely. Restore drills must use a separate test database—not the live database.'), backupsPanel),
     h('div', { class: 'card stack' }, h('h2', {}, 'Reported AI answers'), reports),
-    h('h2', {}, 'Advanced'),
-    h('div', { class: 'card stack' }, h('h2', {}, 'Site health monitor'), systemHealthPanel),
-    h('div', { class: 'card stack' }, h('h2', {}, 'AI usage & health'), h('p', { class: 'small muted' }, 'Live in-memory usage counters, API/quota errors and key-rotation events. Counters reset when the server restarts.'), health),
-    h('div', { class: 'card stack' }, h('h2', {}, 'Current-affairs feed health'), h('p', { class: 'small muted' }, 'Inspect feed failures and manually sync official sources. This is independent of the quota-dependent AI digest.'), caFeedPanel),
-    h('div', { class: 'card stack' }, h('h2', {}, 'Verified PYQ quality control'), h('p', { class: 'small muted' }, 'Use this audit to find missing provenance and coverage gaps before publishing PYQ material.'), pyqAuditPanel));
+    h('h2', {}, 'Advanced tools'),
+    lazySection('Question quality & bank coverage', 'Read-only question checks and topic coverage. Runs only when opened.', questionQualityPanel, loadQuestionQuality),
+    lazySection('Database backups', 'View backup freshness and create a verified download. Open only when needed; keep downloaded student data secure.', backupsPanel, loadBackups),
+    lazySection('Site health monitor', 'Server, database integrity, storage and memory status.', systemHealthPanel, loadSystemHealth),
+    lazySection('AI usage & health', 'Provider configuration and in-memory usage counters. API-key tests send provider requests only when you press Test API Keys.', health, loadAiHealth),
+    lazySection('Current-affairs feed health', 'Inspect feed status or manually refresh official feeds.', caFeedPanel, loadCaFeedStatus),
+    lazySection('Verified PYQ quality control', 'Check PYQ provenance and coverage gaps before publishing.', pyqAuditPanel, loadPyqAudit));
 }
