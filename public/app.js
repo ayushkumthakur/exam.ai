@@ -683,7 +683,7 @@ function runSession(questions, { mode = 'practice', onFinish, title, examId } = 
           h('a', { href: qn.pyq.source_url, target: '_blank', rel: 'noopener' }, 'Official question paper'),
           h('a', { href: qn.pyq.answer_source_url, target: '_blank', rel: 'noopener' }, 'Official answer source'))
       : null;
-    const drawOpts = (res) => opts.replaceChildren(...qn.options.map((o, k) => h('button', { class: 'opt' + (res ? (k === res.correct_index ? ' right' : (k === chosen ? ' wrong' : '')) : (k === chosen ? ' sel' : '')), disabled: locked, 'aria-pressed': k === chosen, onclick: () => { chosen = k; submit.disabled = false; drawOpts(); } }, h('span', { class: 'k' }, letters[k]), h('span', {}, o))));
+    const drawOpts = (res) => opts.replaceChildren(...qn.options.map((o, k) => h('button', { class: 'opt' + (res ? (k === res.correct_index ? ' right' : (k === chosen ? ' wrong' : '')) : (k === chosen ? ' sel' : '')), disabled: locked, 'aria-pressed': k === chosen, onclick: () => { chosen = k; submit.disabled = false; drawOpts(); } }, h('span', { class: 'k' }, letters[k]), h('span', {}, questionContent(o)))));
     submit.onclick = async () => {
       locked = true; submit.disabled = true; submit.replaceChildren(h('span', { class: 'spin' }));
       try {
@@ -695,7 +695,7 @@ function runSession(questions, { mode = 'practice', onFinish, title, examId } = 
     };
     drawOpts();
     box.replaceChildren(h('div', { class: 'row between' }, h('b', {}, title || 'Practice'), h('span', { class: 'muted small' }, `Question ${i + 1} of ${questions.length}`)), h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(100 * i / questions.length)}%` })),
-      h('div', { class: 'card stack' }, h('div', { class: 'row' }, srcBadge(qn), h('span', { class: 'badge' }, qn.subject + ' · ' + qn.topic), h('span', { class: 'badge' }, qn.difficulty)), h('div', { class: 'q-text' }, qn.text), verifiedSourceLinks, opts, submit, fb));
+      h('div', { class: 'card stack' }, h('div', { class: 'row' }, srcBadge(qn), h('span', { class: 'badge' }, qn.subject + ' · ' + qn.topic), h('span', { class: 'badge' }, qn.difficulty)), h('div', { class: 'q-text' }, questionContent(qn.text)), verifiedSourceLinks, opts, submit, fb));
   }
   function finish() {
     box.replaceChildren(h('div', { class: 'card center stack' }, h('div', { style: 'font-size:2.5rem' }, correct / questions.length >= .7 ? '🎉' : '💪'), h('h2', {}, `${correct} / ${questions.length} correct`), h('div', { class: 'bar ' + (correct / questions.length >= .7 ? 'ok' : 'warn') }, h('i', { style: `width:${Math.round(100 * correct / questions.length)}%` })),
@@ -739,6 +739,18 @@ function explanationText(value) {
     const match = /^\${1,2}([\s\S]*?)\${1,2}$/.exec(part);
     const math = !!match || /\\(?:Rightarrow|rightarrow|times|text|frac|sqrt|cdot|div|leq|geq|neq)\b|\\%/.test(part);
     return render(match ? match[1] : part, math);
+  });
+}
+
+function questionContent(value) {
+  const text = String(value ?? '');
+  // Only strip paired dollar delimiters when the enclosed text is clearly a
+  // mathematical expression. Keep currency and ordinary prose untouched.
+  return text.replace(/\$([^$\n]+)\$/g, (whole, expression) => {
+    const value = expression.trim();
+    const hasMathOperator = /[+*/^_=<>]|\\\\(?:times|cdot|div|frac|sqrt|Rightarrow|rightarrow|leq|geq|neq)\b/.test(value);
+    const isSimpleVariable = /^[A-Za-z]$/.test(value);
+    return hasMathOperator || isSimpleVariable ? value : whole;
   });
 }
 
@@ -1192,7 +1204,7 @@ async function pgTestTake(parts) {
         .catch(() => { toast('Could not load the explanation. Re-select your answer to retry.'); })
         .finally(() => { delete st.feedbackLoading[qn.id]; if (test.questions[st.idx]?.id === qn.id) draw(); });
     }
-    body.replaceChildren(h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('div', { class: 'row' }, srcBadge(qn), h('span', { class: 'badge' }, qn.subject)), h('span', { class: 'muted small' }, `Question ${st.idx + 1} of ${test.questions.length}`)), sec ? h('div', { class: 'section-progress' }, h('b', {}, `Section ${sec.index + 1}: ${sec.name}`), h('span', {}, `${visibleIndexes.filter(i => st.answers[test.questions[i].id] !== undefined).length}/${visibleIndexes.length} answered · section locks when time expires`)) : null, h('div', { class: 'q-text' }, qn.text),
+    body.replaceChildren(h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('div', { class: 'row' }, srcBadge(qn), h('span', { class: 'badge' }, qn.subject)), h('span', { class: 'muted small' }, `Question ${st.idx + 1} of ${test.questions.length}`)), sec ? h('div', { class: 'section-progress' }, h('b', {}, `Section ${sec.index + 1}: ${sec.name}`), h('span', {}, `${visibleIndexes.filter(i => st.answers[test.questions[i].id] !== undefined).length}/${visibleIndexes.length} answered · section locks when time expires`)) : null, h('div', { class: 'q-text' }, questionContent(qn.text)),
       h('div', {}, qn.options.map((o, k) => {
         const result = practiceMode ? st.feedback[qn.id] : null;
         const optionClass = result ? (k === result.correct_index ? ' right' : (k === st.answers[qn.id] ? ' wrong' : '')) : (st.answers[qn.id] === k ? ' sel' : '');
@@ -1205,7 +1217,7 @@ async function pgTestTake(parts) {
               .catch(error => toast(error.message || 'Could not check this answer. Please try again.'))
               .finally(() => { delete st.feedbackLoading[qn.id]; st.checking = false; draw(); });
           } else { st.answers[qn.id] = k; touch(); draw(); }
-        } }, h('span', { class: 'k' }, letters[k]), h('span', {}, o));
+        } }, h('span', { class: 'k' }, letters[k]), h('span', {}, questionContent(o)));
       })),
       practiceMode && st.feedbackLoading[qn.id] ? h('div', { class: 'sol' }, 'Checking your answer…') : null,
       practiceMode && st.feedback[qn.id] ? feedback(st.feedback[qn.id], qn, qn.options) : null,
@@ -1322,8 +1334,8 @@ async function pgResult(parts) {
         bookmarkBtn('question', qn.id, qn.text),
         !ok ? h('button', { class: 'btn sm', onclick: () => go('#/practice' + q({ subject: qn.subject, topic: qn.topic, start: 1 })) }, 'Practise this topic') : null,
         !ok ? h('button', { class: 'btn sm accent', onclick: () => go('#/tutor' + q({ ask: 'Explain this question step by step for ' + test.title + '. Question: ' + qn.text + '\nOptions: ' + qn.options.map((option, index) => 'ABCDEF'[index] + '. ' + option).join(' | ') + ' ' + (ch === undefined ? 'I skipped it. ' : 'My answer: ' + qn.options[ch] + '. ') + 'Correct answer: ' + qn.options[qn.answer] + '. Explain the concept and one common trap.' })) }, 'Ask AI to explain') : null);
-      return h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('span', { class: 'row' }, h('b', {}, 'Q' + (i + 1)), srcBadge(qn), h('span', { class: 'badge' }, qn.topic)), h('span', { class: 'badge ' + (ch === undefined ? '' : ok ? 'ok' : 'bad') }, ch === undefined ? 'Skipped' : ok ? 'Correct' : 'Wrong')), h('div', { class: 'q-text' }, qn.text),
-        h('div', {}, qn.options.map((o, k) => h('div', { class: 'opt ' + (k === qn.answer ? 'right' : k === ch ? 'wrong' : '') }, h('span', { class: 'k' }, 'ABCDEF'[k]), h('span', {}, o)))),
+      return h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('span', { class: 'row' }, h('b', {}, 'Q' + (i + 1)), srcBadge(qn), h('span', { class: 'badge' }, qn.topic)), h('span', { class: 'badge ' + (ch === undefined ? '' : ok ? 'ok' : 'bad') }, ch === undefined ? 'Skipped' : ok ? 'Correct' : 'Wrong')), h('div', { class: 'q-text' }, questionContent(qn.text)),
+        h('div', {}, qn.options.map((o, k) => h('div', { class: 'opt ' + (k === qn.answer ? 'right' : k === ch ? 'wrong' : '') }, h('span', { class: 'k' }, 'ABCDEF'[k]), h('span', {}, questionContent(o))))),
         !ok ? h('div', { class: 'sol badc' }, h('h4', {}, 'Mistake analysis'), ch !== undefined ? h('p', {}, h('b', {}, 'Your Answer: '), qn.options[ch]) : h('p', {}, 'You skipped this question.'), h('p', {}, h('b', {}, 'Correct Answer: '), qn.options[qn.answer])) : null,
         workedExplanation(qn),
         reviewActions); }));

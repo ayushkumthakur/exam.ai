@@ -2,6 +2,21 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const app = fs.readFileSync('public/app.js', 'utf8');
 
+const formatterStart = app.indexOf('function questionContent(value) {');
+const formatterEnd = app.lastIndexOf('}', app.indexOf('function workedExplanation', formatterStart));
+assert.ok(formatterStart >= 0 && formatterEnd > formatterStart, 'question text formatter must exist');
+const questionContent = new Function(app.slice(formatterStart, formatterEnd + 1) + '; return questionContent;')();
+const dollar = String.fromCharCode(36);
+assert.equal(questionContent('If the number ' + dollar + '42573*5' + dollar + ' is divisible by 11'), 'If the number 42573*5 is divisible by 11');
+assert.equal(questionContent('Simplify ' + dollar + 'x^2+2x' + dollar), 'Simplify x^2+2x');
+assert.equal(questionContent('The price is ' + dollar + '5 and ' + dollar + '10'), 'The price is ' + dollar + '5 and ' + dollar + '10');
+assert.equal(questionContent('Amount: ' + dollar + '500'), 'Amount: ' + dollar + '500');
+assert.equal(questionContent('Tax revenue rose from ' + dollar + '831 million to ' + dollar + '6 million.'), 'Tax revenue rose from ' + dollar + '831 million to ' + dollar + '6 million.');
+assert.equal(questionContent('Solve ' + dollar + 'x' + dollar + ' for the given equation.'), 'Solve x for the given equation.');
+assert.equal(questionContent('The ' + dollar + ' symbol is used in economics.'), 'The ' + dollar + ' symbol is used in economics.');
+assert.ok(app.includes('questionContent(qn.text)'), 'question text should use the inline-math formatter');
+assert.ok(app.includes('questionContent(o)'), 'answer options should use the inline-math formatter');
+
 const start = app.indexOf('function feedback(r, qn, options)');
 const end = app.indexOf('\nfunction bookmarkBtn', start);
 assert.ok(start >= 0 && end > start, 'practice feedback renderer must exist');
