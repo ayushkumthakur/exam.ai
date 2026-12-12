@@ -706,58 +706,61 @@ function runSession(questions, { mode = 'practice', onFinish, title, examId } = 
 }
 
 // Render common inline LaTeX safely as readable text; no external math/API dependency.
+function formatNumericPowers(value) {
+  const superscript = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻' };
+  return String(value ?? '').replace(/\^\{([0-9+-]+)\}|\^([0-9]+)/g,
+    (_, braced, plain) => Array.from(braced || plain, char => superscript[char] || char).join(''));
+}
+
 function explanationText(value) {
   const source = String(value == null ? '' : value);
   const render = (raw, math) => {
-    let text = raw
+    const leadingSpace = (raw.match(/^\s*/) || [''])[0];
+    const trailingSpace = (raw.match(/\s*$/) || [''])[0];
+    let text = raw.trim()
       .replace(/\\text\s*\{([^{}]*)\}/g, '$1')
-      .replace(/\\(?:Rightarrow|rightarrow|to)\b/g, ' ⇒ ')
-      .replace(/\\(?:Leftarrow|leftarrow)\b/g, ' ⇐ ')
-      .replace(/\\times\b/g, ' × ')
-      .replace(/\\cdot\b/g, ' · ')
-      .replace(/\\div\b/g, ' ÷ ')
-      .replace(/\\pm\b/g, ' ± ')
-      .replace(/\\leq?\b/g, ' ≤ ')
-      .replace(/\\geq?\b/g, ' ≥ ')
-      .replace(/\\neq\b/g, ' ≠ ')
-      .replace(/\\approx\b/g, ' ≈ ')
-      .replace(/\\infty\b/g, '∞')
-      .replace(/\\pi\b/g, 'π')
+      .replace(/\\(?:Rightarrow|rightarrow|to)(?![A-Za-z])/g, ' ⇒ ')
+      .replace(/\\(?:Leftarrow|leftarrow)(?![A-Za-z])/g, ' ⇐ ')
+      .replace(/\\times(?![A-Za-z])/g, ' × ')
+      .replace(/\\cdot(?![A-Za-z])/g, ' · ')
+      .replace(/\\div(?![A-Za-z])/g, ' ÷ ')
+      .replace(/\\pm(?![A-Za-z])/g, ' ± ')
+      .replace(/\\leq?(?![A-Za-z])/g, ' ≤ ')
+      .replace(/\\geq?(?![A-Za-z])/g, ' ≥ ')
+      .replace(/\\neq(?![A-Za-z])/g, ' ≠ ')
+      .replace(/\\approx(?![A-Za-z])/g, ' ≈ ')
+      .replace(/\\infty(?![A-Za-z])/g, '∞')
+      .replace(/\\pi(?![A-Za-z])/g, 'π')
       .replace(/\\sqrt\s*\{([^{}]*)\}/g, '√($1)')
       .replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '($1)/($2)')
-      .replace(/\\left\b|\\right\b/g, '')
+      .replace(/\\left(?![A-Za-z])|\\right(?![A-Za-z])/g, '')
       .replace(/\\%/g, '%')
       .replace(/\\,/g, ' ')
       .replace(/[{}]/g, '')
       .replace(/\s{2,}/g, ' ')
       .trim();
-    return h('span', { class: math ? 'math-inline' : 'explanation-text' }, text);
+    text = formatNumericPowers(text);
+    return h('span', { class: math ? 'math-inline' : 'explanation-text' }, leadingSpace + text + trailingSpace);
   };
   const parts = source.split(/(\${1,2}[^$]*?\${1,2})/g).filter(Boolean);
   if (!parts.length) return [h('span', {}, '')];
   return parts.map(part => {
     const match = /^\${1,2}([\s\S]*?)\${1,2}$/.exec(part);
-    const math = !!match || /\\(?:Rightarrow|rightarrow|times|text|frac|sqrt|cdot|div|leq|geq|neq)\b|\\%/.test(part);
-    return render(match ? match[1] : part, math);
+    const expression = match ? match[1].trim() : '';
+    const delimitedMath = !!match && (
+      /[+*/^_=<>]/.test(expression) ||
+      /\\[A-Za-z]+|\\%/.test(expression) ||
+      /^[A-Za-z]$/.test(expression) ||
+      /^\d+(?:\.\d+)?$/.test(expression)
+    );
+    const rawMath = !match && /\\[A-Za-z]+|\\%/.test(part);
+    return render(delimitedMath ? match[1] : part, delimitedMath || rawMath);
   });
 }
 
 function questionContent(value) {
-  const text = String(value ?? '');
-  // Convert common numeric powers to Unicode superscripts so question stems
-  // remain readable without a MathJax/KaTeX dependency.
-  const superscript = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻' };
-  const formatPowers = input => input.replace(/\^\{([0-9+-]+)\}|\^([0-9]+)/g,
-    (_, braced, plain) => Array.from(braced || plain, char => superscript[char] || char).join(''));
-  // Only strip paired dollar delimiters when the enclosed text is clearly a
-  // mathematical expression. Keep currency and ordinary prose untouched.
-  const withoutMathDelimiters = text.replace(/\$([^$\n]+)\$/g, (whole, expression) => {
-    const value = expression.trim();
-    const hasMathOperator = /[+*/^_=<>]|\\\\(?:times|cdot|div|frac|sqrt|Rightarrow|rightarrow|leq|geq|neq)\b/.test(value);
-    const isSimpleVariable = /^[A-Za-z]$/.test(value);
-    return hasMathOperator || isSimpleVariable ? value : whole;
-  });
-  return formatPowers(withoutMathDelimiters);
+  // Use the same safe inline-math renderer for stems and options as for explanations.
+  return explanationText(String(value ?? ''));
 }
 
 function simpleMathExplanation(qn) {
@@ -794,7 +797,7 @@ function workedExplanation(qn) {
   const topic = String(qn.topic || '');
   const isMath = /math|quantitative aptitude|arithmetic/i.test(subject + ' ' + topic);
   const isReasoning = /reasoning|logical reasoning|analytical reasoning/i.test(subject + ' ' + topic);
-  if (!isMath && !isReasoning) return h('div', { class: 'sol' }, h('h4', {}, 'Why this is correct — Why the correct answer is right'), h('p', {}, explanationText(qn.explanation)));
+  if (!isMath && !isReasoning) return h('div', { class: 'sol' }, h('h4', {}, 'Why this is correct'), h('p', {}, explanationText(qn.explanation)));
   if (isMath) { const simple = simpleMathExplanation(qn); if (simple) return simple; }
   const raw = String(qn.explanation).trim();
   // Split only at clear sentence/semicolon boundaries; keep decimals and equations intact.
@@ -1396,8 +1399,11 @@ async function pgResult(parts) {
         !ok ? h('button', { class: 'btn sm accent', onclick: () => go('#/tutor' + q({ ask: 'Explain this question step by step for ' + test.title + '. Question: ' + qn.text + '\nOptions: ' + qn.options.map((option, index) => 'ABCDEF'[index] + '. ' + option).join(' | ') + ' ' + (ch === undefined ? 'I skipped it. ' : 'My answer: ' + qn.options[ch] + '. ') + 'Correct answer: ' + qn.options[qn.answer] + '. Explain the concept and one common trap.' })) }, 'Ask AI to explain') : null);
       return h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('span', { class: 'row' }, h('b', {}, 'Q' + (i + 1)), srcBadge(qn), h('span', { class: 'badge' }, qn.topic)), h('span', { class: 'badge ' + (ch === undefined ? '' : ok ? 'ok' : 'bad') }, ch === undefined ? 'Skipped' : ok ? 'Correct' : 'Wrong')), h('div', { class: 'q-text' }, questionContent(qn.text)),
         h('div', {}, qn.options.map((o, k) => h('div', { class: 'opt ' + (k === qn.answer ? 'right' : k === ch ? 'wrong' : '') }, h('span', { class: 'k' }, 'ABCDEF'[k]), h('span', {}, questionContent(o))))),
-        !ok ? h('div', { class: 'sol badc' }, h('h4', {}, 'Mistake analysis'), ch !== undefined ? h('p', {}, h('b', {}, 'Your Answer: '), qn.options[ch]) : h('p', {}, 'You skipped this question.'), h('p', {}, h('b', {}, 'Correct Answer: '), qn.options[qn.answer])) : null,
-        workedExplanation(qn),
+        !ok ? h('div', { class: 'sol badc' },
+          h('h4', {}, 'Quick mistake review'),
+          ch !== undefined ? h('p', {}, h('b', {}, 'Your answer: '), qn.options[ch]) : h('p', {}, h('b', {}, 'Your answer: '), 'Skipped'),
+          h('p', {}, h('b', {}, 'Key takeaway: '), explanationText(mistakeTakeaway({ correct_concept: qn.concept }, qn.explanation))),
+          qn.tip && String(qn.tip).trim().length <= 160 ? h('p', {}, h('b', {}, 'Exam tip: '), explanationText(qn.tip)) : null) : workedExplanation(qn),
         reviewActions); }));
 }
 

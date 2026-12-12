@@ -30,20 +30,43 @@ assert.ok(simpleSolutionText.includes('Answer: 8'), 'show the final answer once'
 assert.equal(simpleMathExplanation({ text: 'What is 42573*5?', subject: 'Quantitative Aptitude' }), null, 'do not apply the divisibility rule to unrelated questions');
 
 
+const dollar = String.fromCharCode(36);
+const powerStart = app.indexOf('function formatNumericPowers(value) {');
+const powerEnd = app.indexOf('\nfunction explanationText', powerStart);
+assert.ok(powerStart >= 0 && powerEnd > powerStart, 'shared numeric power formatter must exist');
+const formatNumericPowers = new Function(app.slice(powerStart, powerEnd) + '; return formatNumericPowers;')();
+assert.equal(formatNumericPowers('7^{95} - 3^{58}'), '7⁹⁵ - 3⁵⁸');
+assert.equal(formatNumericPowers('x^2+2x'), 'x²+2x');
+assert.equal(formatNumericPowers('7^{-2}'), '7⁻²');
+const explanationStart = app.indexOf('function explanationText(value) {');
+const explanationEnd = app.indexOf('\nfunction questionContent', explanationStart);
+assert.ok(explanationStart >= 0 && explanationEnd > explanationStart, 'explanation text renderer must exist');
+const explanationText = new Function('h', 'formatNumericPowers', app.slice(explanationStart, explanationEnd) + '; return explanationText;')(
+  (tag, props, ...children) => ({ tag, props, children }), formatNumericPowers
+);
+assert.equal(flattenNode(explanationText('The result is ' + dollar + '7^{95}-3^{58}' + dollar + '.')), 'The result is 7⁹⁵-3⁵⁸.', 'saved explanation powers should render as superscripts');
+assert.equal(flattenNode(explanationText('Price changed from ' + dollar + '5 to ' + dollar + '10.')), 'Price changed from $5 to $10.', 'currency symbols must not be mistaken for math delimiters');
+
+
 const formatterStart = app.indexOf('function questionContent(value) {');
 const formatterEnd = app.lastIndexOf('}', app.indexOf('function workedExplanation', formatterStart));
 assert.ok(formatterStart >= 0 && formatterEnd > formatterStart, 'question text formatter must exist');
-const questionContent = new Function(app.slice(formatterStart, formatterEnd + 1) + '; return questionContent;')();
-const dollar = String.fromCharCode(36);
-assert.equal(questionContent('If the number ' + dollar + '42573*5' + dollar + ' is divisible by 11'), 'If the number 42573*5 is divisible by 11');
-assert.equal(questionContent('Simplify ' + dollar + 'x^2+2x' + dollar), 'Simplify x²+2x', 'format the exponent without consuming the following plus operator');
-assert.equal(questionContent('Find the unit digit of (7^{95}) - (3^{58}).'), 'Find the unit digit of (7⁹⁵) - (3⁵⁸).', 'numeric powers should render as superscripts');
-assert.equal(questionContent('Simplify 5^3 + 2^2.'), 'Simplify 5³ + 2².', 'unbraced numeric powers should also render as superscripts');
-assert.equal(questionContent('The price is ' + dollar + '5 and ' + dollar + '10'), 'The price is ' + dollar + '5 and ' + dollar + '10');
-assert.equal(questionContent('Amount: ' + dollar + '500'), 'Amount: ' + dollar + '500');
-assert.equal(questionContent('Tax revenue rose from ' + dollar + '831 million to ' + dollar + '6 million.'), 'Tax revenue rose from ' + dollar + '831 million to ' + dollar + '6 million.');
-assert.equal(questionContent('Solve ' + dollar + 'x' + dollar + ' for the given equation.'), 'Solve x for the given equation.');
-assert.equal(questionContent('The ' + dollar + ' symbol is used in economics.'), 'The ' + dollar + ' symbol is used in economics.');
+const questionContent = new Function('explanationText', app.slice(formatterStart, formatterEnd + 1) + '; return questionContent;')(explanationText);
+const renderedQuestionContent = value => flattenNode(questionContent(value));
+assert.equal(renderedQuestionContent('If the number ' + dollar + '42573*5' + dollar + ' is divisible by 11'), 'If the number 42573*5 is divisible by 11');
+assert.equal(renderedQuestionContent('Simplify ' + dollar + 'x^2+2x' + dollar), 'Simplify x²+2x', 'format the exponent without consuming the following plus operator');
+assert.equal(renderedQuestionContent('Find the unit digit of (7^{95}) - (3^{58}).'), 'Find the unit digit of (7⁹⁵) - (3⁵⁸).', 'numeric powers should render as superscripts');
+assert.equal(renderedQuestionContent('Simplify 5^3 + 2^2.'), 'Simplify 5³ + 2².', 'unbraced numeric powers should also render as superscripts');
+assert.equal(renderedQuestionContent('The price is ' + dollar + '5 and ' + dollar + '10'), 'The price is ' + dollar + '5 and ' + dollar + '10');
+assert.equal(renderedQuestionContent('Calculate ' + dollar + '\\frac{1}{2}' + dollar + ' of 20.'), 'Calculate (1)/(2) of 20.', 'LaTeX fractions should render in question stems');
+assert.equal(renderedQuestionContent('Find ' + dollar + '2\\times3' + dollar + '.'), 'Find 2 × 3.', 'LaTeX operators should render in question stems');
+assert.equal(renderedQuestionContent('Find 2' + String.fromCharCode(92) + 'times3.'), 'Find 2 × 3.', 'unwrapped LaTeX operators before digits should render');
+
+
+assert.equal(renderedQuestionContent('Amount: ' + dollar + '500'), 'Amount: ' + dollar + '500');
+assert.equal(renderedQuestionContent('Tax revenue rose from ' + dollar + '831 million to ' + dollar + '6 million.'), 'Tax revenue rose from ' + dollar + '831 million to ' + dollar + '6 million.');
+assert.equal(renderedQuestionContent('Solve ' + dollar + 'x' + dollar + ' for the given equation.'), 'Solve x for the given equation.');
+assert.equal(renderedQuestionContent('The ' + dollar + ' symbol is used in economics.'), 'The ' + dollar + ' symbol is used in economics.');
 assert.ok(app.includes('questionContent(qn.text)'), 'question text should use the inline-math formatter');
 assert.ok(app.includes('questionContent(o)'), 'answer options should use the inline-math formatter');
 
@@ -89,7 +112,7 @@ const workedStart = app.indexOf('function workedExplanation(qn)');
 const workedEnd = app.indexOf('\nfunction feedback', workedStart);
 assert.ok(workedStart >= 0 && workedEnd > workedStart, 'shared worked-explanation renderer must exist');
 const worked = app.slice(workedStart, workedEnd);
-for (const label of ['Why this is correct', 'Why the correct answer is right', 'Step-by-step solution', 'Reasoning breakdown', 'Concept to remember', 'Exam tip']) {
+for (const label of ['Why this is correct', 'Step-by-step solution', 'Reasoning breakdown', 'Concept to remember', 'Exam tip']) {
   assert.ok(worked.includes(label), `worked explanation should support ${label}`);
 }
 
@@ -97,8 +120,11 @@ const resultStart = app.indexOf('async function pgResult(parts)');
 const resultEnd = app.indexOf('\nboot();', resultStart);
 assert.ok(resultStart >= 0 && resultEnd > resultStart, 'mock-test result review must exist');
 const resultReview = app.slice(resultStart, resultEnd);
-assert.ok(resultReview.includes('Mistake analysis'), 'mock review should show mistake analysis');
-assert.ok(resultReview.includes('workedExplanation(qn)'), 'mock review must use the shared worked-explanation renderer');
+assert.ok(resultReview.includes('Quick mistake review'), 'mock review should show concise mistake feedback');
+assert.ok(resultReview.includes('mistakeTakeaway({ correct_concept: qn.concept }, qn.explanation)'), 'mock review should show the concise concept takeaway');
+assert.ok(resultReview.includes(': workedExplanation(qn)'), 'mock review should retain the worked explanation for correct answers');
+assert.ok(!resultReview.includes("        workedExplanation(qn),"), 'wrong answers must not render a second long worked explanation');
+assert.ok(!resultReview.includes("'Mistake analysis'"), 'legacy verbose mistake heading should be removed');
 console.log('PASS instant answer feedback and post-mock explanation coverage.');
 
 const server = fs.readFileSync('server.js', 'utf8');
