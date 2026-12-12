@@ -747,7 +747,7 @@ function questionContent(value) {
   // Convert common numeric powers to Unicode superscripts so question stems
   // remain readable without a MathJax/KaTeX dependency.
   const superscript = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻' };
-  const formatPowers = input => input.replace(/\^\{([0-9+-]+)\}|\^([0-9+-]+)/g,
+  const formatPowers = input => input.replace(/\^\{([0-9+-]+)\}|\^([0-9]+)/g,
     (_, braced, plain) => Array.from(braced || plain, char => superscript[char] || char).join(''));
   // Only strip paired dollar delimiters when the enclosed text is clearly a
   // mathematical expression. Keep currency and ordinary prose untouched.
