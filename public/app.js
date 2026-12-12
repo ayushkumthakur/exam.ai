@@ -715,7 +715,9 @@ function formatNumericPowers(value) {
 function explanationText(value) {
   const source = String(value == null ? '' : value);
   const render = (raw, math) => {
-    let text = raw
+    const leadingSpace = (raw.match(/^\\s*/) || [''])[0];
+    const trailingSpace = (raw.match(/\\s*$/) || [''])[0];
+    let text = raw.trim()
       .replace(/\\text\s*\{([^{}]*)\}/g, '$1')
       .replace(/\\(?:Rightarrow|rightarrow|to)\b/g, ' ⇒ ')
       .replace(/\\(?:Leftarrow|leftarrow)\b/g, ' ⇐ ')
@@ -738,7 +740,7 @@ function explanationText(value) {
       .replace(/\s{2,}/g, ' ')
       .trim();
     text = formatNumericPowers(text);
-    return h('span', { class: math ? 'math-inline' : 'explanation-text' }, text);
+    return h('span', { class: math ? 'math-inline' : 'explanation-text' }, leadingSpace + text + trailingSpace);
   };
   const parts = source.split(/(\${1,2}[^$]*?\${1,2})/g).filter(Boolean);
   if (!parts.length) return [h('span', {}, '')];
