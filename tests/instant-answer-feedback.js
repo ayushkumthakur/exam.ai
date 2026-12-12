@@ -45,6 +45,22 @@ assert.equal(questionContent('The ' + dollar + ' symbol is used in economics.'),
 assert.ok(app.includes('questionContent(qn.text)'), 'question text should use the inline-math formatter');
 assert.ok(app.includes('questionContent(o)'), 'answer options should use the inline-math formatter');
 
+const takeawayStart = app.indexOf('function mistakeTakeaway(mistake, explanation) {');
+const takeawayEnd = app.indexOf('\\nfunction feedback', takeawayStart);
+assert.ok(takeawayStart >= 0 && takeawayEnd > takeawayStart, 'compact mistake takeaway helper must exist');
+const mistakeTakeaway = new Function(app.slice(takeawayStart, takeawayEnd) + '; return mistakeTakeaway;')();
+const longMistakeExplanation = 'Step 1: Let the numbers be (2x - 1), (2x + 1), and (2x + 3). Step 2: Their sum is 6x + 3. Step 3: Factor to get 3(2x + 1). Step 4: The sum is divisible by 3, but not always by 9. Thus, it is divisible by 3 only.';
+assert.equal(
+  mistakeTakeaway({ correct_concept: longMistakeExplanation }, longMistakeExplanation),
+  'Thus, it is divisible by 3 only.',
+  'long mistake explanation should be reduced to its concise takeaway'
+);
+assert.equal(
+  mistakeTakeaway({ correct_concept: 'A number divisible by 6 is divisible by 3.' }, 'Long explanation.'),
+  'A number divisible by 6 is divisible by 3.',
+  'short concepts should be kept as the takeaway'
+);
+
 const start = app.indexOf('function feedback(r, qn, options)');
 const end = app.indexOf('\nfunction bookmarkBtn', start);
 assert.ok(start >= 0 && end > start, 'practice feedback renderer must exist');
