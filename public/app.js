@@ -706,6 +706,12 @@ function runSession(questions, { mode = 'practice', onFinish, title, examId } = 
 }
 
 // Render common inline LaTeX safely as readable text; no external math/API dependency.
+function formatNumericPowers(value) {
+  const superscript = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻' };
+  return String(value ?? '').replace(/\^\{([0-9+-]+)\}|\^([0-9]+)/g,
+    (_, braced, plain) => Array.from(braced || plain, char => superscript[char] || char).join(''));
+}
+
 function explanationText(value) {
   const source = String(value == null ? '' : value);
   const render = (raw, math) => {
@@ -731,6 +737,7 @@ function explanationText(value) {
       .replace(/[{}]/g, '')
       .replace(/\s{2,}/g, ' ')
       .trim();
+    text = formatNumericPowers(text);
     return h('span', { class: math ? 'math-inline' : 'explanation-text' }, text);
   };
   const parts = source.split(/(\${1,2}[^$]*?\${1,2})/g).filter(Boolean);
@@ -744,11 +751,8 @@ function explanationText(value) {
 
 function questionContent(value) {
   const text = String(value ?? '');
-  // Convert common numeric powers to Unicode superscripts so question stems
-  // remain readable without a MathJax/KaTeX dependency.
-  const superscript = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '+': '⁺', '-': '⁻' };
-  const formatPowers = input => input.replace(/\^\{([0-9+-]+)\}|\^([0-9]+)/g,
-    (_, braced, plain) => Array.from(braced || plain, char => superscript[char] || char).join(''));
+  // Keep numeric powers readable in question stems and options.
+  const formatPowers = formatNumericPowers;
   // Only strip paired dollar delimiters when the enclosed text is clearly a
   // mathematical expression. Keep currency and ordinary prose untouched.
   const withoutMathDelimiters = text.replace(/\$([^$\n]+)\$/g, (whole, expression) => {
