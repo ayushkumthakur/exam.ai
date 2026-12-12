@@ -753,7 +753,7 @@ function explanationText(value) {
       /^[A-Za-z]$/.test(expression) ||
       /^\d+(?:\.\d+)?$/.test(expression)
     );
-    const rawMath = !match && /\\(?:Rightarrow|rightarrow|times|text|frac|sqrt|cdot|div|leq|geq|neq)\b|\\%/.test(part);
+    const rawMath = !match && /\\(?:Rightarrow|rightarrow|times|text|frac|sqrt|cdot|div|leq|geq|neq)(?![A-Za-z])|\\%/.test(part);
     return render(delimitedMath ? match[1] : part, delimitedMath || rawMath);
   });
 }
