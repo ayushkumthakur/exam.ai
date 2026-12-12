@@ -872,7 +872,13 @@ function workedExplanation(qn) {
 
   // Keep the complete saved solution. Do not truncate it to an arbitrary
   // character or step limit: a longer worked calculation is better than no solution.
-  const paragraphs = raw.split(/\\r?\\n+/).map(part => part.trim()).filter(Boolean);
+  // Prefer splitting on real newlines when the saved explanation has them (numbered
+  // steps on their own lines); otherwise fall back to semicolon/sentence boundaries
+  // so a single-line explanation still renders as readable steps instead of one
+  // dense block of text.
+  const newlineParts = raw.split(/\r?\n+/).map(part => part.trim()).filter(Boolean);
+  const paragraphs = newlineParts.length > 1 ? newlineParts
+    : raw.split(/;\s*|(?<=[.!?])\s+(?=[A-Z0-9(])/).map(part => part.trim()).filter(Boolean);
   const title = isMath ? 'Step-by-step solution' : 'Reasoning explanation';
   const concept = String(qn.concept || '').trim();
   const tip = String(qn.tip || '').trim();
