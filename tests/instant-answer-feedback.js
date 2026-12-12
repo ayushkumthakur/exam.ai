@@ -30,6 +30,7 @@ assert.ok(simpleSolutionText.includes('Answer: 8'), 'show the final answer once'
 assert.equal(simpleMathExplanation({ text: 'What is 42573*5?', subject: 'Quantitative Aptitude' }), null, 'do not apply the divisibility rule to unrelated questions');
 
 
+const dollar = String.fromCharCode(36);
 const powerStart = app.indexOf('function formatNumericPowers(value) {');
 const powerEnd = app.indexOf('\nfunction explanationText', powerStart);
 assert.ok(powerStart >= 0 && powerEnd > powerStart, 'shared numeric power formatter must exist');
@@ -50,7 +51,6 @@ const formatterStart = app.indexOf('function questionContent(value) {');
 const formatterEnd = app.lastIndexOf('}', app.indexOf('function workedExplanation', formatterStart));
 assert.ok(formatterStart >= 0 && formatterEnd > formatterStart, 'question text formatter must exist');
 const questionContent = new Function('formatNumericPowers', app.slice(formatterStart, formatterEnd + 1) + '; return questionContent;')(formatNumericPowers);
-const dollar = String.fromCharCode(36);
 assert.equal(questionContent('If the number ' + dollar + '42573*5' + dollar + ' is divisible by 11'), 'If the number 42573*5 is divisible by 11');
 assert.equal(questionContent('Simplify ' + dollar + 'x^2+2x' + dollar), 'Simplify x²+2x', 'format the exponent without consuming the following plus operator');
 assert.equal(questionContent('Find the unit digit of (7^{95}) - (3^{58}).'), 'Find the unit digit of (7⁹⁵) - (3⁵⁸).', 'numeric powers should render as superscripts');
