@@ -749,11 +749,11 @@ function explanationText(value) {
     const expression = match ? match[1].trim() : '';
     const delimitedMath = !!match && (
       /[+*/^_=<>]/.test(expression) ||
-      /\\(?:Rightarrow|rightarrow|times|text|frac|sqrt|cdot|div|leq|geq|neq)(?![A-Za-z])|\\%/.test(expression) ||
+      /\\[A-Za-z]+|\\%/.test(expression) ||
       /^[A-Za-z]$/.test(expression) ||
       /^\d+(?:\.\d+)?$/.test(expression)
     );
-    const rawMath = !match && /\\(?:Rightarrow|rightarrow|times|text|frac|sqrt|cdot|div|leq|geq|neq)(?![A-Za-z])|\\%/.test(part);
+    const rawMath = !match && /\\[A-Za-z]+|\\%/.test(part);
     return render(delimitedMath ? match[1] : part, delimitedMath || rawMath);
   });
 }
