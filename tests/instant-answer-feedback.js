@@ -3,10 +3,10 @@ const fs = require('node:fs');
 const app = fs.readFileSync('public/app.js', 'utf8');
 
 
-const simpleMathStart = app.indexOf('function simpleMathExplanation(qn) {');
-const simpleMathEnd = app.lastIndexOf('}', app.indexOf('function workedExplanation', simpleMathStart));
-assert.ok(simpleMathStart >= 0 && simpleMathEnd > simpleMathStart, 'simple local maths explanation helper must exist');
-const simpleMathSource = app.slice(simpleMathStart, simpleMathEnd + 1);
+const simpleMathStart = app.indexOf('function lcmOf(values) {');
+const simpleMathEnd = app.indexOf('\nfunction compactExplanationSteps', simpleMathStart);
+assert.ok(simpleMathStart >= 0 && simpleMathEnd > simpleMathStart, 'simple local maths explanation helpers must exist');
+const simpleMathSource = app.slice(simpleMathStart, simpleMathEnd);
 const simpleMathExplanation = new Function('h', simpleMathSource + '; return simpleMathExplanation;')(
   (tag, props, ...children) => ({ tag, props, children })
 );
@@ -24,10 +24,34 @@ function flattenNode(node) {
 const simpleSolutionText = flattenNode(simpleSolution);
 assert.ok(simpleSolutionText.includes('Simple solution'), 'show a simple solution heading');
 assert.ok(simpleSolutionText.includes('Odd-place sum = 17'), 'show the odd-place sum');
-assert.ok(simpleSolutionText.includes('Even-place sum = 17'), 'show the even-place sum');
+assert.ok(simpleSolutionText.includes('Even-place sum = x + 9'), 'show the missing digit in the correct place-value sum');
 assert.ok(simpleSolutionText.includes('x = 8'), 'derive the missing digit clearly');
+assert.ok(simpleSolutionText.includes('17 − (x + 9) = 0'), 'show the equation used to find the missing digit');
 assert.ok(simpleSolutionText.includes('Answer: 8'), 'show the final answer once');
 assert.equal(simpleMathExplanation({ text: 'What is 42573*5?', subject: 'Quantitative Aptitude' }), null, 'do not apply the divisibility rule to unrelated questions');
+
+const lcmSolution = simpleMathExplanation({
+  text: 'What is the least number to be added to 2000 so that it is divisible by 12, 16 and 18?',
+  subject: 'Quantitative Aptitude',
+  topic: 'Number System',
+  options: ['16', '88', '144', '216']
+});
+assert.ok(flattenNode(lcmSolution).includes('LCM of 12, 16, 18 = 144'), 'explain why LCM is used');
+assert.ok(flattenNode(lcmSolution).includes('2000 ÷ 144 leaves remainder 128'), 'show the remainder');
+assert.ok(flattenNode(lcmSolution).includes('144 − 128 = 16'), 'show the short final calculation');
+assert.ok(flattenNode(lcmSolution).includes('Answer: 16'), 'show the correct final answer');
+assert.equal(simpleMathExplanation({
+  text: 'What is the least number to be added to 2000 so that it is divisible by 12, 16 and 18?',
+  subject: 'Quantitative Aptitude',
+  options: ['88', '144', '216', '72']
+}), null, 'do not display a calculated answer that conflicts with the supplied options');
+const greatestMultipleSolution = simpleMathExplanation({
+  text: 'Find the greatest 4-digit number divisible by 15, 25, 40 and 75.',
+  subject: 'Quantitative Aptitude',
+  options: ['9600', '9800', '9400', '9900']
+});
+assert.ok(flattenNode(greatestMultipleSolution).includes('Answer: 9600'), 'solve a clear greatest-multiple question from its wording');
+
 
 
 const dollar = String.fromCharCode(36);
@@ -70,9 +94,9 @@ assert.equal(renderedQuestionContent('The ' + dollar + ' symbol is used in econo
 assert.ok(app.includes('questionContent(qn.text)'), 'question text should use the inline-math formatter');
 assert.ok(app.includes('questionContent(o)'), 'answer options should use the inline-math formatter');
 
-const takeawayStart = app.indexOf('function mistakeTakeaway(mistake, explanation) {');
+const takeawayStart = app.indexOf('function compactExplanationSteps(raw) {');
 const takeawayEnd = app.indexOf('\nfunction feedback', takeawayStart);
-assert.ok(takeawayStart >= 0 && takeawayEnd > takeawayStart, 'compact mistake takeaway helper must exist');
+assert.ok(takeawayStart >= 0 && takeawayEnd > takeawayStart, 'compact mistake takeaway helpers must exist');
 const mistakeTakeaway = new Function(app.slice(takeawayStart, takeawayEnd) + '; return mistakeTakeaway;')();
 const longMistakeExplanation = 'Step 1: Let the numbers be (2x - 1), (2x + 1), and (2x + 3). Step 2: Their sum is 6x + 3. Step 3: Sum = $3(2x + 1)$. Step 4: The sum is divisible by 3, but not always by 9. Thus, it is divisible by 3 only.';
 assert.equal(
@@ -85,6 +109,16 @@ assert.equal(
   'A number divisible by 6 is divisible by 3.',
   'short concepts should be kept as the takeaway'
 );
+assert.equal(
+  mistakeTakeaway({ correct_concept: 'Answer: 9600' }, 'Wait, let us choose another question.'),
+  '',
+  'answer-only concepts and drafting notes must not appear as mistake takeaways'
+);
+const compactExplanationSteps = new Function(app.slice(takeawayStart, takeawayEnd) + '; return compactExplanationSteps;')();
+const compacted = compactExplanationSteps('Step 1: Use the rule.\nStep 2: Apply the values.\nStep 3: Calculate the result.\nStep 4: Answer: 16.\nStep 5: Wait, let us recheck.');
+assert.ok(compacted.length <= 4, 'show no more than four useful explanation steps');
+assert.ok(compacted.every(step => !/wait|recheck/i.test(step)), 'remove drafting notes from displayed explanations');
+
 
 const start = app.indexOf('function feedback(r, qn, options)');
 const end = app.indexOf('\nfunction bookmarkBtn', start);
@@ -95,7 +129,7 @@ for (const label of ['Correct ✓', 'Not quite ✗', 'Correct Answer:']) {
 }
 assert.ok(practiceFeedback.includes('workedExplanation(explanationQuestion)'), 'practice feedback must use the shared worked-explanation renderer');
 assert.ok(practiceFeedback.indexOf('if (solution) wrap.append(solution)') > practiceFeedback.indexOf('Quick mistake review'), 'wrong answers must also append the worked solution after the mistake summary');
-assert.ok(practiceFeedback.includes('A worked explanation has not been added to this question yet.'), 'missing explanations must be clearly identified instead of silently omitted');
+assert.ok(practiceFeedback.includes('A clear worked solution is not available for this question yet.'), 'missing explanations must be clearly identified instead of silently omitted');
 assert.ok(practiceFeedback.includes('r.explanation'), 'practice feedback must pass through the stored explanation');
 assert.ok(practiceFeedback.includes('r.concept'), 'practice feedback must pass through the concept');
 assert.ok(practiceFeedback.includes('r.tip'), 'practice feedback must pass through the exam tip');
@@ -114,7 +148,7 @@ const workedStart = app.indexOf('function workedExplanation(qn)');
 const workedEnd = app.indexOf('\nfunction feedback', workedStart);
 assert.ok(workedStart >= 0 && workedEnd > workedStart, 'shared worked-explanation renderer must exist');
 const worked = app.slice(workedStart, workedEnd);
-for (const label of ['Why this is correct', 'Step-by-step solution', 'Reasoning breakdown', 'Concept to remember', 'Exam tip']) {
+for (const label of ['Why this is correct', 'Simple solution', 'Simple reasoning', 'Remember:', 'Exam tip']) {
   assert.ok(worked.includes(label), `worked explanation should support ${label}`);
 }
 
@@ -125,7 +159,7 @@ const resultReview = app.slice(resultStart, resultEnd);
 assert.ok(resultReview.includes('Quick mistake review'), 'mock review should show concise mistake feedback');
 assert.ok(resultReview.includes('mistakeTakeaway({ correct_concept: qn.concept }, qn.explanation)'), 'mock review should show the concise concept takeaway');
 assert.ok(resultReview.includes('workedExplanation(qn) || h('), 'mock review must show worked solutions for wrong answers too');
-assert.ok(resultReview.includes('A worked explanation has not been added to this question yet.'), 'mock review must flag questions with no saved explanation');
+assert.ok(resultReview.includes('A clear worked solution is not available for this question yet.'), 'mock review must flag questions with no saved explanation');
 assert.ok(!resultReview.includes("'Mistake analysis'"), 'legacy verbose mistake heading should be removed');
 console.log('PASS instant answer feedback and post-mock explanation coverage.');
 

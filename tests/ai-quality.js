@@ -50,7 +50,7 @@ assert.equal(validateQuestion({ ...base, explanation: 'The answer is 16. '.repea
 assert.equal(validateQuestion({ ...base, explanation: 'Wait, let us recheck. Let us choose another question. The answer is 16 because the calculation gives sixteen.' }, allowed), null, 'AI drafting notes and abandoned question attempts are rejected');
 assert.match((require('fs').readFileSync(require.resolve('../ai'), 'utf8')), /2–5 numbered steps and under 100 words/i, 'question generation prompt requires concise student-facing solutions');
 const appSource = require('fs').readFileSync(require.resolve('../public/app.js'), 'utf8');
-assert.match(appSource, /raw\.length > 900/, 'legacy overlong explanations are hidden');
+assert.match(appSource, /source\.length > 700/, 'legacy overlong explanations are not shown as worked solutions');
 assert.ok(appSource.includes('/\\b(?:wait'), 'legacy explanations containing AI self-talk are hidden');
 
 
