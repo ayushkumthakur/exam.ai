@@ -754,6 +754,34 @@ function questionContent(value) {
   });
 }
 
+function simpleMathExplanation(qn) {
+  const prompt = String(qn?.text || qn?.question || '');
+  if (!/divisible by\\s+11/i.test(prompt)) return null;
+  const match = prompt.match(/\\b(\\d{2,})\\s*[*?]\\s*(\\d+)\\b/);
+  if (!match) return null;
+  const pattern = match[1] + '*' + match[2];
+  const digits = pattern.split('');
+  const candidates = [];
+  for (let digit = 0; digit <= 9; digit++) {
+    const filled = digits.map(ch => ch === '*' ? String(digit) : ch);
+    let odd = 0, even = 0;
+    filled.slice().reverse().forEach((ch, index) => {
+      if (index % 2 === 0) odd += Number(ch);
+      else even += Number(ch);
+    });
+    if ((odd - even) % 11 === 0) candidates.push({ digit, odd, even, difference: odd - even });
+  }
+  if (candidates.length !== 1) return null;
+  const answer = candidates[0];
+  return h('div', { class: 'sol worked-solution simple-solution' },
+    h('h4', {}, 'Simple solution'),
+    h('p', {}, h('b', {}, 'Rule: '), 'For divisibility by 11, the difference between alternate-place digit sums must be 0 or a multiple of 11.'),
+    h('p', {}, h('b', {}, 'Step 1: '), 'Let the missing digit be x.'),
+    h('p', {}, h('b', {}, 'Step 2: '), 'Odd-place sum = ' + answer.odd + '. Even-place sum = ' + answer.even + '.'),
+    h('p', {}, h('b', {}, 'Step 3: '), answer.odd + ' − ' + answer.even + ' = 0, so x = ' + answer.digit + '.'),
+    h('p', {}, h('b', {}, 'Answer: '), String(answer.digit)));
+}
+
 function workedExplanation(qn) {
   if (!qn || !qn.explanation) return null;
   const subject = String(qn.subject || '');
@@ -761,6 +789,7 @@ function workedExplanation(qn) {
   const isMath = /math|quantitative aptitude|arithmetic/i.test(subject + ' ' + topic);
   const isReasoning = /reasoning|logical reasoning|analytical reasoning/i.test(subject + ' ' + topic);
   if (!isMath && !isReasoning) return h('div', { class: 'sol' }, h('h4', {}, 'Why this is correct — Why the correct answer is right'), h('p', {}, explanationText(qn.explanation)));
+  if (isMath) { const simple = simpleMathExplanation(qn); if (simple) return simple; }
   const raw = String(qn.explanation).trim();
   // Split only at clear sentence/semicolon boundaries; keep decimals and equations intact.
   const steps = raw.split(/;\s*|(?<=[.!?])\s+(?=[A-Z0-9(])/).map(x => x.trim()).filter(Boolean);
