@@ -30,6 +30,14 @@ assert.ok(simpleSolutionText.includes('Answer: 8'), 'show the final answer once'
 assert.equal(simpleMathExplanation({ text: 'What is 42573*5?', subject: 'Quantitative Aptitude' }), null, 'do not apply the divisibility rule to unrelated questions');
 
 
+const powerStart = app.indexOf('function formatNumericPowers(value) {');
+const powerEnd = app.indexOf('\nfunction explanationText', powerStart);
+assert.ok(powerStart >= 0 && powerEnd > powerStart, 'shared numeric power formatter must exist');
+const formatNumericPowers = new Function(app.slice(powerStart, powerEnd) + '; return formatNumericPowers;')();
+assert.equal(formatNumericPowers('7^{95} - 3^{58}'), '7⁹⁵ - 3⁵⁸');
+assert.equal(formatNumericPowers('x^2+2x'), 'x²+2x');
+assert.equal(formatNumericPowers('7^{-2}'), '7⁻²');
+
 const formatterStart = app.indexOf('function questionContent(value) {');
 const formatterEnd = app.lastIndexOf('}', app.indexOf('function workedExplanation', formatterStart));
 assert.ok(formatterStart >= 0 && formatterEnd > formatterStart, 'question text formatter must exist');
