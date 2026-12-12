@@ -801,13 +801,35 @@ function workedExplanation(qn) {
     qn.tip ? h('p', {}, h('b', {}, 'Exam tip: '), explanationText(qn.tip)) : null);
 }
 
+function mistakeTakeaway(mistake, explanation) {
+  const concept = String(mistake?.correct_concept || '').trim();
+  const source = concept && concept.length <= 220 && !/\\bStep\\s+\\d+\\s*:/i.test(concept)
+    ? concept
+    : String(explanation || concept || '').trim();
+  if (!source) return 'Review the rule used to identify the correct option.';
+  const sentences = source.split(/(?<=[.!?])\\s+(?=[A-Z])/).map(part => part.trim()).filter(Boolean);
+  let takeaway = sentences.length ? sentences[sentences.length - 1] : source;
+  takeaway = takeaway.replace(/^Step\\s+\\d+\\s*:\s*/i, '').trim();
+  if (takeaway.length > 220) takeaway = takeaway.slice(0, 217).replace(/\\s+\\S*$/, '') + '…';
+  return takeaway;
+}
+
 function feedback(r, qn, options) {
   const wrap = h('div', {});
-  wrap.append(h('div', { class: 'sol ' + (r.correct ? 'good' : 'badc') }, h('h4', {}, r.correct ? 'Correct ✓' : 'Not quite ✗'), h('div', {}, h('b', {}, 'Correct Answer: '), `${'ABCDEF'[r.correct_index]} — ${options[r.correct_index]}`)));
-  if (!r.correct && r.mistake) wrap.append(h('div', { class: 'sol badc' }, h('h4', {}, 'Mistake analysis'), h('p', {}, h('b', {}, 'Your Answer: '), r.mistake.your_answer), h('p', {}, h('b', {}, 'Correct Answer: '), r.mistake.correct_answer), h('p', {}, h('b', {}, 'Where You Went Wrong: '), r.mistake.where_wrong)));
-  const explanationQuestion = { ...qn, explanation: r.explanation || qn.explanation, concept: r.concept || qn.concept || (!r.correct ? r.mistake?.correct_concept : null), tip: r.tip || qn.tip || (!r.correct ? r.mistake?.how_to_avoid : null) };
-  const solution = workedExplanation(explanationQuestion);
-  if (solution) wrap.append(solution);
+  wrap.append(h('div', { class: 'sol ' + (r.correct ? 'good' : 'badc' }, h('h4', {}, r.correct ? 'Correct ✓' : 'Not quite ✗'), h('div', {}, h('b', {}, 'Correct Answer: '), `${'ABCDEF'[r.correct_index]} — ${options[r.correct_index]}`)));
+  if (!r.correct && r.mistake) {
+    const takeaway = mistakeTakeaway(r.mistake, r.explanation || qn.explanation);
+    const tip = String(r.tip || qn.tip || '').trim();
+    wrap.append(h('div', { class: 'sol badc' },
+      h('h4', {}, 'Quick mistake review'),
+      h('p', {}, h('b', {}, 'Your answer: '), r.mistake.your_answer),
+      h('p', {}, h('b', {}, 'Key takeaway: '), explanationText(takeaway)),
+      tip && tip.length <= 160 ? h('p', {}, h('b', {}, 'Exam tip: '), explanationText(tip)) : null));
+  } else {
+    const explanationQuestion = { ...qn, explanation: r.explanation || qn.explanation, concept: r.concept || qn.concept, tip: r.tip || qn.tip };
+    const solution = workedExplanation(explanationQuestion);
+    if (solution) wrap.append(solution);
+  }
   return wrap;
 }
 function bookmarkBtn(kind, ref, title, body) {
