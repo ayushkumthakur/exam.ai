@@ -808,7 +808,9 @@ function mistakeTakeaway(mistake, explanation) {
     : String(explanation || concept || '').trim();
   if (!source) return 'Review the rule used to identify the correct option.';
   const sentences = source.split(/(?<=[.!?])\s+(?=[A-Z])/).map(part => part.trim()).filter(Boolean);
-  let takeaway = sentences.length ? sentences[sentences.length - 1] : source;
+  const conclusion = sentences.length ? sentences[sentences.length - 1] : source;
+  const formula = source.match(/\\b(?:sum|total)\\s*=\\s*[^.!?]{1,100}[.!?]/i);
+  let takeaway = formula && formula[0].trim() !== conclusion ? formula[0].trim() + ' ' + conclusion : conclusion;
   takeaway = takeaway.replace(/^Step\s+\d+\s*:\s*/i, '').trim();
   if (takeaway.length > 220) takeaway = takeaway.slice(0, 217).replace(/\s+\S*$/, '') + '…';
   return takeaway;
