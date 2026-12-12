@@ -51,7 +51,7 @@ assert.equal(validateQuestion({ ...base, explanation: 'Wait, let us recheck. Let
 assert.match((require('fs').readFileSync(require.resolve('../ai'), 'utf8')), /2–5 numbered steps and under 100 words/i, 'question generation prompt requires concise student-facing solutions');
 const appSource = require('fs').readFileSync(require.resolve('../public/app.js'), 'utf8');
 assert.match(appSource, /raw\.length > 900/, 'legacy overlong explanations are hidden');
-assert.ok(appSource.includes(String.raw`/\b(?:wait`), 'legacy explanations containing AI self-talk are hidden');
+assert.ok(appSource.includes('/\\b(?:wait'), 'legacy explanations containing AI self-talk are hidden');
 
 
 assert.equal(validateQuestion({ ...base, difficulty: 'easy' }, allowed), null, 'difficulty mismatch rejected');
