@@ -715,8 +715,8 @@ function formatNumericPowers(value) {
 function explanationText(value) {
   const source = String(value == null ? '' : value);
   const render = (raw, math) => {
-    const leadingSpace = (raw.match(/^\\s*/) || [''])[0];
-    const trailingSpace = (raw.match(/\\s*$/) || [''])[0];
+    const leadingSpace = (raw.match(/^\s*/) || [''])[0];
+    const trailingSpace = (raw.match(/\s*$/) || [''])[0];
     let text = raw.trim()
       .replace(/\\text\s*\{([^{}]*)\}/g, '$1')
       .replace(/\\(?:Rightarrow|rightarrow|to)\b/g, ' ⇒ ')
