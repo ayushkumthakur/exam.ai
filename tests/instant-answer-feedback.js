@@ -45,6 +45,7 @@ const explanationText = new Function('h', 'formatNumericPowers', app.slice(expla
   (tag, props, ...children) => ({ tag, props, children }), formatNumericPowers
 );
 assert.equal(flattenNode(explanationText('The result is ' + dollar + '7^{95}-3^{58}' + dollar + '.')), 'The result is 7⁹⁵-3⁵⁸.', 'saved explanation powers should render as superscripts');
+assert.equal(flattenNode(explanationText('Price changed from ' + dollar + '5 to ' + dollar + '10.')), 'Price changed from $5 to $10.', 'currency symbols must not be mistaken for math delimiters');
 
 
 const formatterStart = app.indexOf('function questionContent(value) {');
