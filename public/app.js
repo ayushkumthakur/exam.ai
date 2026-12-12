@@ -705,22 +705,59 @@ function runSession(questions, { mode = 'practice', onFinish, title, examId } = 
   show(); return box;
 }
 
+// Render common inline LaTeX safely as readable text; no external math/API dependency.
+function explanationText(value) {
+  const source = String(value == null ? '' : value);
+  const render = (raw, math) => {
+    let text = raw
+      .replace(/\\text\s*\{([^{}]*)\}/g, '$1')
+      .replace(/\\(?:Rightarrow|rightarrow|to)\b/g, ' ⇒ ')
+      .replace(/\\(?:Leftarrow|leftarrow)\b/g, ' ⇐ ')
+      .replace(/\\times\b/g, ' × ')
+      .replace(/\\cdot\b/g, ' · ')
+      .replace(/\\div\b/g, ' ÷ ')
+      .replace(/\\pm\b/g, ' ± ')
+      .replace(/\\leq?\b/g, ' ≤ ')
+      .replace(/\\geq?\b/g, ' ≥ ')
+      .replace(/\\neq\b/g, ' ≠ ')
+      .replace(/\\approx\b/g, ' ≈ ')
+      .replace(/\\infty\b/g, '∞')
+      .replace(/\\pi\b/g, 'π')
+      .replace(/\\sqrt\s*\{([^{}]*)\}/g, '√($1)')
+      .replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '($1)/($2)')
+      .replace(/\\left\b|\\right\b/g, '')
+      .replace(/\\%/g, '%')
+      .replace(/\\,/g, ' ')
+      .replace(/[{}]/g, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+    return h('span', { class: math ? 'math-inline' : 'explanation-text' }, text);
+  };
+  const parts = source.split(/(\${1,2}[^$]*?\${1,2})/g).filter(Boolean);
+  if (!parts.length) return [h('span', {}, '')];
+  return parts.map(part => {
+    const match = /^\${1,2}([\s\S]*?)\${1,2}$/.exec(part);
+    const math = !!match || /\\(?:Rightarrow|rightarrow|times|text|frac|sqrt|cdot|div|leq|geq|neq)\b|\\%/.test(part);
+    return render(match ? match[1] : part, math);
+  });
+}
+
 function workedExplanation(qn) {
   if (!qn || !qn.explanation) return null;
   const subject = String(qn.subject || '');
   const topic = String(qn.topic || '');
   const isMath = /math|quantitative aptitude|arithmetic/i.test(subject + ' ' + topic);
   const isReasoning = /reasoning|logical reasoning|analytical reasoning/i.test(subject + ' ' + topic);
-  if (!isMath && !isReasoning) return h('div', { class: 'sol' }, h('h4', {}, 'Why this is correct — Why the correct answer is right'), h('p', {}, qn.explanation));
+  if (!isMath && !isReasoning) return h('div', { class: 'sol' }, h('h4', {}, 'Why this is correct — Why the correct answer is right'), h('p', {}, explanationText(qn.explanation)));
   const raw = String(qn.explanation).trim();
   // Split only at clear sentence/semicolon boundaries; keep decimals and equations intact.
   const steps = raw.split(/;\s*|(?<=[.!?])\s+(?=[A-Z0-9(])/).map(x => x.trim()).filter(Boolean);
   const title = isMath ? 'Step-by-step solution' : 'Reasoning breakdown';
-  const items = steps.length > 1 ? h('ol', { class: 'worked-solution-steps' }, steps.map(step => h('li', {}, step))) : h('p', {}, raw);
+  const items = steps.length > 1 ? h('ol', { class: 'worked-solution-steps' }, steps.map(step => h('li', {}, explanationText(step)))) : h('p', {}, explanationText(raw));
   return h('div', { class: 'sol worked-solution' },
     h('h4', {}, title), items,
-    qn.concept ? h('p', {}, h('b', {}, isMath ? 'Concept to remember — Formula: ' : 'Concept to remember — Key logic: '), qn.concept) : null,
-    qn.tip ? h('p', {}, h('b', {}, 'Exam tip: '), qn.tip) : null);
+    qn.concept ? h('p', {}, h('b', {}, isMath ? 'Concept to remember — Formula: ' : 'Concept to remember — Key logic: '), explanationText(qn.concept)) : null,
+    qn.tip ? h('p', {}, h('b', {}, 'Exam tip: '), explanationText(qn.tip)) : null);
 }
 
 function feedback(r, qn, options) {
