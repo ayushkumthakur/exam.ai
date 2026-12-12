@@ -49,10 +49,10 @@ const takeawayStart = app.indexOf('function mistakeTakeaway(mistake, explanation
 const takeawayEnd = app.indexOf('\\nfunction feedback', takeawayStart);
 assert.ok(takeawayStart >= 0 && takeawayEnd > takeawayStart, 'compact mistake takeaway helper must exist');
 const mistakeTakeaway = new Function(app.slice(takeawayStart, takeawayEnd) + '; return mistakeTakeaway;')();
-const longMistakeExplanation = 'Step 1: Let the numbers be (2x - 1), (2x + 1), and (2x + 3). Step 2: Their sum is 6x + 3. Step 3: Factor to get 3(2x + 1). Step 4: The sum is divisible by 3, but not always by 9. Thus, it is divisible by 3 only.';
+const longMistakeExplanation = 'Step 1: Let the numbers be (2x - 1), (2x + 1), and (2x + 3). Step 2: Their sum is 6x + 3. Step 3: Sum = $3(2x + 1)$. Step 4: The sum is divisible by 3, but not always by 9. Thus, it is divisible by 3 only.';
 assert.equal(
   mistakeTakeaway({ correct_concept: longMistakeExplanation }, longMistakeExplanation),
-  'Step 4: Since the expression contains a factor of 3. Sum = $3(2x + 1)$. Thus, it is divisible by 3 only.',
+  'Sum = $3(2x + 1)$. Thus, it is divisible by 3 only.',
   'long mistake explanation should be reduced to its concise takeaway'
 );
 assert.equal(
