@@ -674,3 +674,31 @@ details>summary{cursor:pointer;font-weight:650}
   overflow-wrap: anywhere;
 }
 .sol .explanation-text { overflow-wrap: anywhere; }
+
+/* Desktop sidebar stability: keep primary navigation anchored while page content scrolls.
+   The sidebar is a fixed viewport rail; the main area remains in the second grid column. */
+@media (min-width:821px) {
+  .shell {
+    display: grid !important;
+    grid-template-columns: 273px minmax(0, 1fr) !important;
+    align-items: start;
+  }
+  .shell > .side {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    z-index: 40;
+    width: 273px !important;
+    min-width: 273px !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100vh;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    align-self: start;
+  }
+  .shell > .main {
+    grid-column: 2 !important;
+    min-width: 0;
+  }
+}
