@@ -85,3 +85,68 @@
   background: linear-gradient(145deg, #172f55, #292653) !important;
   color: #9ab8ff !important;
 }
+
+
+/* Stronger visual identity: deliberately distinct from the previous blue-on-blue theme. */
+:root,
+:root[data-theme="light"] {
+  --brand: #2457d6;
+  --brand-2: #4938b8;
+  --accent: #0f9f91;
+  --accent-soft: #e1f7f3;
+  --info-soft: #eaf0ff;
+}
+:root[data-theme="dark"] {
+  --brand: #8eabff;
+  --brand-2: #b0a4ff;
+  --accent: #48d8c5;
+  --accent-soft: #103b3a;
+  --info-soft: #192b50;
+}
+
+/* A deeper indigo-to-violet hero creates a visible shift at first glance. */
+.dashboard-hero {
+  background:
+    radial-gradient(ellipse at 88% 10%, rgba(116, 192, 255, .30), transparent 32%),
+    radial-gradient(ellipse at 78% 100%, rgba(181, 130, 255, .36), transparent 40%),
+    linear-gradient(118deg, #10265f 0%, #234fc1 48%, #633bb5 100%) !important;
+  box-shadow: 0 22px 54px rgba(29, 49, 112, .24) !important;
+}
+.dashboard-hero .dash-hero-prompt {
+  color: #75f0dc !important;
+}
+.dash-hero-actions .dash-primary-action {
+  color: #243f9b !important;
+}
+.dash-exam-chip.selected,
+.btn.primary,
+.chip.on {
+  background: linear-gradient(110deg, #2457d6 0%, #633bb5 100%) !important;
+  border-color: #2457d6 !important;
+  color: #fff !important;
+}
+.dash-goal-track span,
+.bar > i,
+.steps i.on {
+  background: linear-gradient(90deg, #35d6c2, #a0f2df) !important;
+}
+.dash-stat:after {
+  background: linear-gradient(90deg, #2457d6, #20b9ad, #8054d8) !important;
+}
+.dash-stat-icon {
+  background: linear-gradient(145deg, #e5efff, #eee8ff) !important;
+  color: #3158c9 !important;
+}
+:root[data-theme="dark"] .dashboard-hero {
+  background:
+    radial-gradient(ellipse at 88% 10%, rgba(116, 160, 255, .20), transparent 32%),
+    radial-gradient(ellipse at 78% 100%, rgba(181, 130, 255, .22), transparent 40%),
+    linear-gradient(118deg, #091632 0%, #172f70 48%, #39265f 100%) !important;
+}
+:root[data-theme="dark"] .dashboard-hero .dash-hero-prompt {
+  color: #75e8d4 !important;
+}
+:root[data-theme="dark"] .dash-stat-icon {
+  background: linear-gradient(145deg, #172d50, #30254f) !important;
+  color: #a8c0ff !important;
+}
