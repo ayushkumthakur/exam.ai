@@ -1,0 +1,87 @@
+/* Brand color refresh: blue + purple + teal. CSS-only overrides; preserves existing layout and behavior. */
+:root,
+:root[data-theme="light"] {
+  --brand: #155eef;
+  --brand-2: #155eef;
+  --accent: #22c7b8;
+  --accent-soft: #e6fbf8;
+  --info-soft: #edf3ff;
+}
+:root[data-theme="dark"] {
+  --brand: #82aaff;
+  --brand-2: #9ab8ff;
+  --accent: #42d9ca;
+  --accent-soft: #123b3a;
+  --info-soft: #172b4d;
+}
+
+/* Main dashboard hero */
+.dashboard-hero {
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(130, 190, 255, .34), transparent 34%),
+    radial-gradient(ellipse at 78% 100%, rgba(125, 105, 245, .42), transparent 38%),
+    linear-gradient(118deg, #155eef 0%, #286df3 53%, #5145cd 100%) !important;
+  box-shadow: 0 20px 50px rgba(21, 94, 239, .18);
+}
+:root[data-theme="dark"] .dashboard-hero {
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(130, 170, 255, .18), transparent 34%),
+    radial-gradient(ellipse at 78% 100%, rgba(125, 105, 245, .22), transparent 38%),
+    linear-gradient(118deg, #142d61 0%, #1d438f 53%, #342d83 100%) !important;
+}
+
+/* Primary actions, selected exam and navigation states */
+.btn.primary,
+.chip.on,
+.nav.on,
+.side-nav.on {
+  border-color: var(--brand);
+}
+.btn.primary,
+.chip.on {
+  background: linear-gradient(110deg, #155eef, #5145cd);
+  color: #fff;
+}
+.nav.on,
+.side-nav.on {
+  background: var(--info-soft);
+  color: var(--brand-2);
+}
+.dash-exam-chip.selected {
+  background: linear-gradient(110deg, #155eef, #5145cd) !important;
+  border-color: #155eef !important;
+  color: #fff !important;
+  box-shadow: 0 5px 14px rgba(21, 94, 239, .18);
+}
+
+/* Teal is reserved for progress and positive states */
+.dash-goal-track span {
+  background: linear-gradient(90deg, #ffd36b 0%, #22c7b8 100%) !important;
+}
+.bar > i,
+.steps i.on {
+  background: #22c7b8;
+}
+.dash-stat:after {
+  background: linear-gradient(90deg, #155eef, #22c7b8, #5145cd);
+}
+
+/* Keep cards calm and readable */
+:root[data-theme="light"] {
+  --bg: #f4f7fc;
+  --surface: #fff;
+  --line: #e1e9f5;
+}
+:root[data-theme="dark"] {
+  --bg: #0c1424;
+  --surface: #121f35;
+  --line: #263a59;
+}
+:root[data-theme="dark"] .dash-exam-chip.selected {
+  background: linear-gradient(110deg, #155eef, #5145cd) !important;
+  color: #fff !important;
+}
+:root[data-theme="dark"] .dash-stat-icon {
+  background: linear-gradient(145deg, #172f55, #292653) !important;
+  color: #9ab8ff !important;
+}
