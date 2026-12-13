@@ -362,7 +362,7 @@ function reasoningQuestions(examId, subject, count, seedBase) {
       topic = "Syllogism";
       text = "Statements: All " + a + " are " + b + ". All " + b + " are " + d + ". Which conclusion must follow?";
       distractors = ["All " + d + " are " + a, "No " + a + " are " + d, "Some " + a + " are not " + d];
-      explanation = "If every " + a + " belongs to the group " + b + ", and every " + b + " belongs to " + d + ", then every " + a + " must belong to " + d + ".";
+      explanation = "Step 1: The rule is transitive class inclusion - if every member of one group is also a member of a second group, and every member of that second group is also a member of a third group, every member of the first group must be a member of the third group.\nStep 2: Applying it: statement 1 says every " + a + " is a " + b + "; statement 2 says every " + b + " is a " + d + ".\nStep 3: Chaining the two: every " + a + " is a " + b + " which is in turn always a " + d + ", so every " + a + " must be a " + d + ". No statement supports the reverse ('" + d + " are " + a + "'), a negative relation, or an exception, so the other options do not follow.";
       concept = "Transitive class inclusion";
     }
     rows.push(numericQuestion(examId, subject, topic, text, String(correct),
