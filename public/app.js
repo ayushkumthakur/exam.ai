@@ -383,6 +383,7 @@ function renderShell(page, parts, params) {
     { label: 'Study Plan', icon: 'plan', href: '#/plan', active: page === 'plan' },
     { label: 'Bookmarks', icon: 'bookmarks', href: '#/library', active: page === 'library' },
     { label: 'AI Assistant', icon: 'tutor', href: '#/tutor', active: page === 'tutor' && params.get('mode') !== 'doubt' },
+    { label: 'Plans', icon: 'more', href: '#/pricing', active: page === 'pricing' },
     { label: 'Profile', icon: 'profile', href: '#/profile', active: page === 'profile' },
     ...(isAdmin ? [{ label: 'Admin', icon: 'admin', href: '#/admin', active: page === 'admin' }] : [])
   ];
@@ -437,12 +438,12 @@ function renderShell(page, parts, params) {
         profile),
       main)),
     h('nav', { class: 'bottom', 'aria-label': 'Primary' }, MOBILE.map(i => navItem(i))));
-  const pages = { home: pgHome, practice: pgPractice, revision: pgRevision, pyqs: pgPyqs, tests: pgTests, test: pgTestTake, result: pgResult, tutor: pgTutor, plan: pgPlan, progress: pgProgress, profile: pgProfile, library: pgLibrary, search: pgSearch, ca: pgCA, vocabulary: pgVocabulary, more: pgMore, admin: pgAdmin };
+  const pages = { home: pgHome, practice: pgPractice, revision: pgRevision, pyqs: pgPyqs, tests: pgTests, test: pgTestTake, result: pgResult, tutor: pgTutor, plan: pgPlan, progress: pgProgress, profile: pgProfile, library: pgLibrary, search: pgSearch, ca: pgCA, vocabulary: pgVocabulary, pricing: pgPricing, more: pgMore, admin: pgAdmin };
   const fn = pages[page] || pgHome; window.scrollTo(0, 0);
   load(main, () => fn(parts, params));
 }
 function pgMore() {
-  return h('div', { class: 'stack' }, h('h1', {}, 'More'), h('div', { class: 'grid g2' }, [['revision', 'Revision'], ['pyqs', 'PYQs'], ['ca', 'Current Affairs'], ['vocabulary', 'Vocabulary Lab'], ['plan', 'Study Plan'], ['progress', 'Progress'], ['library', 'My Library'], ['profile', 'Profile'], ...(S.user.role === 'admin' ? [['admin', 'Admin']] : [])].map(([k, l]) => h('a', { class: 'card nav', href: '#/' + k }, svg(ICONS[k] || ICONS.more), l))));
+  return h('div', { class: 'stack' }, h('h1', {}, 'More'), h('div', { class: 'grid g2' }, [['revision', 'Revision'], ['pyqs', 'PYQs'], ['ca', 'Current Affairs'], ['vocabulary', 'Vocabulary Lab'], ['plan', 'Study Plan'], ['progress', 'Progress'], ['library', 'My Library'], ['pricing', 'Plans & Pricing'], ['profile', 'Profile'], ...(S.user.role === 'admin' ? [['admin', 'Admin']] : [])].map(([k, l]) => h('a', { class: 'card nav', href: '#/' + k }, svg(ICONS[k] || ICONS.more), l))));
 }
 
 // ---------- Vocabulary Lab: original exam-focused word learning ----------
