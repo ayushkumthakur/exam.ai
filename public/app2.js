@@ -1095,3 +1095,53 @@ async function pgAdmin() {
     lazySection('Current-affairs feed health', 'Inspect feed status or manually refresh official feeds.', caFeedPanel, loadCaFeedStatus),
     lazySection('Verified PYQ quality control', 'Check PYQ provenance and coverage gaps before publishing.', pyqAuditPanel, loadPyqAudit));
 }
+
+// ---------- plans & pricing ----------
+function pgPricing() {
+  const feature = (label) => h('div', { class: 'row', style: 'gap:.55rem;align-items:flex-start' },
+    h('span', { style: 'color:var(--success,#16845b);font-weight:800' }, '✓'),
+    h('span', {}, label));
+  const planCard = (name, price, period, description, items, featured, status) =>
+    h('section', { class: 'card stack', style: 'gap:1rem;border:1px solid ' + (featured ? 'var(--accent,#4263eb)' : 'var(--line)') + ';position:relative;min-width:0' },
+      featured ? h('span', { class: 'badge ai', style: 'align-self:flex-start' }, 'Planned popular plan') : null,
+      h('div', { class: 'stack', style: 'gap:.25rem' },
+        h('h2', {}, name),
+        h('p', { class: 'small muted' }, description)),
+      h('div', { class: 'row', style: 'align-items:baseline;gap:.3rem;flex-wrap:wrap' },
+        h('strong', { style: 'font-size:2rem;letter-spacing:-.04em' }, price),
+        h('span', { class: 'small muted' }, period)),
+      h('div', { class: 'stack', style: 'gap:.65rem' }, items.map(feature)),
+      h('div', { class: 'note' }, status));
+  const root = h('div', { class: 'stack', style: 'max-width:980px;margin:0 auto;gap:1.25rem' },
+    h('section', { class: 'card stack', style: 'padding:clamp(1.2rem,4vw,2rem);text-align:center;gap:.6rem' },
+      h('span', { class: 'badge ai', style: 'align-self:center' }, 'EARLY ACCESS'),
+      h('h1', { style: 'font-size:clamp(1.8rem,4vw,2.6rem);margin:0' }, 'Simple plans. Smarter preparation.'),
+      h('p', { class: 'muted', style: 'max-width:650px;margin:0 auto' }, 'Start preparing for free during our beta. We are shaping Pro around useful tools for serious exam preparation—without charging students before the experience is ready.')),
+    h('div', { class: 'grid g2' },
+      planCard('Free Beta', '₹0', 'for now', 'Get started and explore the core preparation experience.', [
+        'Exam-wise topic practice',
+        'Mock tests and answer review',
+        'Explanations for practice questions',
+        'Basic progress and mistake tracking'
+      ], false, 'Available now. No payment required. Beta features may evolve as we improve the platform.'),
+      planCard('Pro', '₹99', '/ month · planned', 'For students who want a deeper preparation toolkit.', [
+        'Everything in Free',
+        'More practice and mock-test access',
+        'Deeper mistake and performance insights',
+        'Enhanced study and revision tools'
+      ], true, 'Coming soon. This is a proposed price, not an active subscription. No checkout or payment is enabled yet.')
+    ),
+    h('section', { class: 'card stack' },
+      h('div', { class: 'row between', style: 'align-items:center;flex-wrap:wrap' },
+        h('div', { class: 'stack', style: 'gap:.2rem' }, h('h2', {}, 'Annual Pro'), h('p', { class: 'small muted' }, 'Best value for a full year of preparation.')),
+        h('strong', { style: 'font-size:1.8rem' }, '₹799 / year')),
+      h('p', { class: 'small muted' }, 'Proposed launch price. Annual billing will be introduced only after the features and payment flow are ready.'),
+      h('span', { class: 'badge' }, 'Coming soon')),
+    h('section', { class: 'card stack', style: 'gap:.5rem' },
+      h('h3', {}, 'Our promise'),
+      h('p', { class: 'muted' }, 'The core experience stays accessible. We will clearly announce any paid features before enabling subscriptions, and there are no surprise charges during this beta.'),
+      h('div', { class: 'row', style: 'flex-wrap:wrap;gap:.6rem' },
+        h('a', { class: 'btn primary', href: '#/practice' }, 'Start practising'),
+        h('a', { class: 'btn ghost', href: '#/home' }, 'Back to dashboard'))));
+  return root;
+}
