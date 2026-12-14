@@ -149,7 +149,7 @@ const testTakingCss = read('public/mobile-test-taking-focus.css');
 assert.match(testTakingApp, /class: 'stack test-taking-screen'/);
 assert.match(testTakingApp, /class: 'split test-layout'/);
 assert.match(testTakingApp, /class: 'card test-palette-card'/);
-assert.ok(html.includes('mobile-test-taking-focus.css?v=1'));
+assert.match(html, /mobile-test-taking-focus\.css\?v=\d+/);\nassert.ok(testTakingApp.includes('test-progress-card'));\nassert.ok(testTakingApp.includes('onTestKeydown'));\nassert.ok(testTakingApp.includes('Shortcuts: 1–4 choose'));\nassert.ok(testTakingCss.includes('.test-question-actions{position:sticky;bottom:8px'));\nassert.ok(testTakingCss.includes('.test-progress-track'));
 assert.ok(testTakingCss.includes('body:has(.test-taking-screen) { padding-bottom: 0 !important; }'));
 assert.ok(testTakingCss.includes('.shell:has(.test-taking-screen) .bottom { display: none !important; }'));
 assert.ok(testTakingCss.includes('grid-template-columns: repeat(6, minmax(0, 1fr)) !important;'));
