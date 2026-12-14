@@ -606,61 +606,6 @@ function scoreTest(t, exam, user, answers, times) {
     } };
 }
 
-// ---------- plan ----------
-// forDay lets callers (missed-task and weekly-completion lookups) ask what the plan would have
-// looked like for an earlier day. The candidate tasks are still built from the student's current
-// topic_stats/mistakes, since the app does not keep a historical snapshot of those per day - this
-// is an approximation of "what was due", not a stored record of what was actually shown that day.
-function buildPlan(user, exam, forDay) {
-  const budget = user.daily_minutes || 60, today = forDay || dayStr();
-  const q = revisionQueue(user, exam), openM = db.prepare('SELECT COUNT(*) c FROM mistakes WHERE user_id=? AND exam_id=? AND resolved=0').get(user.id, exam.id).c;
-  const near = daysLeft(user) !== null && daysLeft(user) <= 30, stage = user.stage || 'Preparing';
-  const cand = [];
-  if (q[0]) cand.push({ key: 'rev:' + q[0].topic, type: 'revision', title: `Revise ${q[0].topic}`, minutes: 20, subject: q[0].subject, topic: q[0].topic });
-  if (openM) cand.push({ key: 'mistakes', type: 'mistakes', title: `Review ${Math.min(openM, 10)} past mistakes`, minutes: 10 });
-  const pt = q[0] || null;
-  cand.push({ key: 'practice', type: 'practice', title: pt ? `Practice ${pt.topic}` : `Practice ${exam.subjects[(new Date().getDate()) % exam.subjects.length]}`, minutes: stage === 'Just Started' ? 25 : 20, subject: pt ? pt.subject : undefined, topic: pt ? pt.topic : undefined });
-  if (stage !== 'Just Started' || budget >= 180) cand.push({ key: 'test', type: 'test', title: near || stage === 'Revision' ? 'Take a sectional mock' : 'Take a 10-question topic test', minutes: near || stage === 'Revision' ? 30 : 15 });
-  const tasks = []; let used = 0;
-  for (const t of cand) { if (used + t.minutes <= budget || tasks.length < 2) { tasks.push(t); used += t.minutes; } }
-  const done = new Set(db.prepare('SELECT task_key FROM plan_done WHERE user_id=? AND day=?').all(user.id, today).map(r => r.task_key));
-  const dailyQuestionTarget = Math.max(1, Math.round(budget / 2));
-  const weekly = {
-    question_target: dailyQuestionTarget * 7,
-    revision_target: Math.max(1, q.length),
-    mock_target: near || stage === 'Revision' ? 2 : 1,
-  };
-  return { day: today, budget_minutes: budget, planned_minutes: used, weekly, tasks: tasks.map(t => ({ ...t, done: done.has(t.key) })) };
-}
-// Tasks from yesterday's plan that are still not marked done. Approximate (see buildPlan's note
-// above): built from today's topic_stats/mistakes, not a stored snapshot of what was shown then.
-// Skips accounts created on/after yesterday's start so a brand-new student is never shown "missed"
-// tasks for a day before they signed up or selected an exam.
-function missedTasks(user, exam) {
-  const yesterday = dayStr(now() - DAY);
-  const yesterdayStart = Date.parse(yesterday + 'T00:00:00Z') - TZ_MIN * 60000;
-  if (!user.created_at || user.created_at >= yesterdayStart) return [];
-  const plan = buildPlan(user, exam, yesterday);
-  return plan.tasks.filter(t => !t.done).map(t => ({ key: t.key, type: t.type, title: t.title, minutes: t.minutes, subject: t.subject, topic: t.topic, day: yesterday }));
-}
-// Daily plan-completion percentage for the last `days` days, for the Progress dashboard.
-// A day before the account existed (or before today, for a same-day signup) is reported as
-// completion:null rather than 0%, so it is excluded from the average instead of dragging it down.
-function planCompletionSeries(user, exam, days = 7) {
-  const series = [];
-  for (let i = days - 1; i >= 0; i--) {
-    const day = dayStr(now() - i * DAY);
-    const dayStart = Date.parse(day + 'T00:00:00Z') - TZ_MIN * 60000;
-    if (!user.created_at || user.created_at > dayStart + DAY) { series.push({ day, completion: null }); continue; }
-    const plan = buildPlan(user, exam, day);
-    const total = plan.tasks.length, doneCount = plan.tasks.filter(t => t.done).length;
-    series.push({ day, completion: total ? Math.round(100 * doneCount / total) : null });
-  }
-  const known = series.map(d => d.completion).filter(c => c !== null);
-  const average = known.length ? Math.round(known.reduce((a, b) => a + b, 0) / known.length) : null;
-  return { days: series, average };
-}
-
 // ---------- AI helpers ----------
 function tutorCtx(user, exam) {
   return { examName: exam.name, level: user.level, weak: weakTopics(user, exam, 3).map(w => w.topic), daysLeft: daysLeft(user) };
@@ -1160,21 +1105,8 @@ route('GET', '/api/progress', ONB, (c) => {
   if (!lines.length) lines.push('No activity yet this week. Solve a few questions to get your first analysis.');
   return { week: { questions: thisW.n, accuracy: a1, minutes: Math.round(thisW.ms / 60000) }, prev_week: { questions: prevW.n, accuracy: a0 }, analyst: lines,
     weakness_finder: buildWeaknessReport(db.prepare('SELECT subject,topic,attempted,correct,wrong_streak FROM topic_stats WHERE user_id=? AND exam_id=? AND attempted>=3').all(u.id, exam.id)),
-    plan_completion: planCompletionSeries(u, exam, 7),
     strongest: topics.slice(0, 3), weakest: topics.slice(-3).reverse(), by_subject: subj, last7: days, streak: streak(u.id),
     tests: db.prepare("SELECT id,title,result,submitted_at FROM tests WHERE user_id=? AND exam_id=? AND status='submitted' ORDER BY id DESC LIMIT 10").all(u.id, exam.id).map(r => { const x = J(r.result); return { id: r.id, title: r.title, score: x.score, max: x.max, accuracy: x.accuracy, at: r.submitted_at }; }).reverse() };
-});
-
-// Plan
-route('GET', '/api/plan', ONB, (c) => {
-  const exam = loadExam(c.user.exam_id);
-  return { plan: buildPlan(c.user, exam), missed: missedTasks(c.user, exam), days_left: daysLeft(c.user) };
-});
-route('POST', '/api/plan/done', ONB, (c) => {
-  const key = String(c.body.key || '').slice(0, 100); if (!key) throw bad('Missing task.');
-  if (c.body.done === false) db.prepare('DELETE FROM plan_done WHERE user_id=? AND day=? AND task_key=?').run(c.user.id, dayStr(), key);
-  else db.prepare('INSERT OR IGNORE INTO plan_done VALUES (?,?,?)').run(c.user.id, dayStr(), key);
-  return { ok: true };
 });
 
 // Search + library
