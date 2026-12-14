@@ -4647,7 +4647,8 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "easy",
-   "text": "Identity the correct spelling of the underlined word.\nThose friends meet occassionaly.",
+   "text": "Identify the correct spelling of the underlined word.\nThose friends meet occassionaly.",
+   "underlined_word": "occassionaly",
    "options": [
     "accationally",
     "occasionally",
