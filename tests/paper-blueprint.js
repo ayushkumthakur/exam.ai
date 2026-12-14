@@ -96,13 +96,18 @@ run('sectional timer locks answers from previous section but accepts active-sect
   assert.deepEqual(merged, { 1: 'A', 3: 'C', 4: 'A' });
 });
 
-run('duplicate stem detection normalizes case, punctuation and Unicode compatibility', () => {
+run('duplicate question detection compares options as well as normalized stems', () => {
   const duplicates = findDuplicateQuestionStems([
-    { text: 'What is GDP?' },
-    { text: 'what IS GDP' },
-    { text: '  Ｗhat is GDP!!! ' }
+    { text: 'What is GDP?', options: ['Gross Domestic Product', 'Net Domestic Product', 'Gross National Product', 'Net National Product'] },
+    { text: 'what IS GDP', options: ['Gross Domestic Product', 'Net Domestic Product', 'Gross National Product', 'Net National Product'] },
+    { text: '  Ｗhat is GDP!!! ', options: ['Net National Product', 'Gross National Product', 'Net Domestic Product', 'Gross Domestic Product'] }
   ]);
   assert.equal(duplicates.length, 2);
+  const genericTemplates = findDuplicateQuestionStems([
+    { text: 'Choose the correctly spelt word:', options: ['accommodate', 'acommodate', 'accomodate', 'accommodatte'] },
+    { text: 'Choose the correctly spelt word:', options: ['necessary', 'neccessary', 'necesary', 'necessery'] }
+  ]);
+  assert.equal(genericTemplates.length, 0, 'different option sets under a repeated instruction are not duplicates');
 });
 run('CBSE full mock respects selected school subjects', () => {
   const exam = {
