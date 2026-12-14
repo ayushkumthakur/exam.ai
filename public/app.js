@@ -772,36 +772,43 @@ function explanationText(value) {
 }
 
 function questionContent(value) {
-  // Preserve explicitly marked underline tags as safe DOM nodes; never inject question HTML.
+  // Preserve explicit underline tags as safe DOM nodes; never inject question HTML.
   const source = String(value ?? '');
-  const parts = source.split(/(<u>[^<]*<\\/u>)/gi).filter(Boolean);
-  if (parts.some(part => /^<u>/i.test(part))) {
-    return parts.map(part => {
-      const match = /^<u>([\\s\\S]*)<\\/u>$/i.exec(part);
-      return match ? h('u', {}, explanationText(match[1])) : explanationText(part);
-    });
+  const open = '<u>', close = '</u>';
+  const nodes = [];
+  let cursor = 0, found = false;
+  while (cursor < source.length) {
+    const start = source.toLowerCase().indexOf(open, cursor);
+    if (start < 0) break;
+    const finish = source.toLowerCase().indexOf(close, start + open.length);
+    if (finish < 0) break;
+    found = true;
+    if (start > cursor) nodes.push(...explanationText(source.slice(cursor, start)));
+    nodes.push(h('u', {}, explanationText(source.slice(start + open.length, finish))));
+    cursor = finish + close.length;
   }
-  return explanationText(source);
+  if (!found) return explanationText(source);
+  if (cursor < source.length) nodes.push(...explanationText(source.slice(cursor)));
+  return nodes;
 }
 function questionStemContent(question) {
   const source = String(question?.text ?? '');
   const target = String(question?.underlined_word || question?.underline_word ||
     question?.target_word || question?.highlight_word || question?.formatting?.underlined_word || '').trim();
-  if (target && !/<u>/i.test(source)) {
-    const escaped = target.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\function questionContent(value) {
-  // Use the same safe inline-math renderer for stems and options as for explanations.
-  return explanationText(String(value ?? ''));
-}');
-    const pattern = new RegExp('(^|[^\\\\p{L}\\\\p{N}])(' + escaped + ')(?=$|[^\\\\p{L}\\\\p{N}])', 'iu');
-    const match = pattern.exec(source);
-    if (match) {
-      const before = source.slice(0, match.index) + match[1];
-      const word = match[2];
-      const after = source.slice(match.index + match[0].length);
-      return [questionContent(before), h('u', {}, questionContent(word)), questionContent(after)];
+  if (target && !source.toLowerCase().includes('<u>')) {
+    const lower = source.toLocaleLowerCase();
+    const needle = target.toLocaleLowerCase();
+    const index = lower.indexOf(needle);
+    const isWord = char => !!char && /[\p{L}\p{N}]/u.test(char);
+    if (index >= 0 && !isWord(source[index - 1]) && !isWord(source[index + target.length])) {
+      return [
+        ...questionContent(source.slice(0, index)),
+        h('u', {}, questionContent(source.slice(index, index + target.length))),
+        ...questionContent(source.slice(index + target.length))
+      ];
     }
   }
-  if (/<u>/i.test(source)) return questionContent(source);
+  if (source.toLowerCase().includes('<u>')) return questionContent(source);
   if (/underlined word/i.test(source)) {
     return h('span', { class: 'question-stem-with-warning' },
       questionContent(source),
