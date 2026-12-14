@@ -1,14 +1,20 @@
 // Real-paper blueprint utilities. Pure functions are intentionally testable without a database.
 function findDuplicateQuestionStems(questions) {
-  const firstByStem = new Map();
+  const firstByIdentity = new Map();
   const duplicates = [];
+  const normalize = value => String(value || '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
   for (let index = 0; index < (questions || []).length; index++) {
-    const text = String(questions[index]?.text || '')
-      .normalize('NFKC').toLowerCase()
-      .replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ');
+    const question = questions[index] || {};
+    const text = normalize(question.text);
     if (!text) continue;
-    if (firstByStem.has(text)) duplicates.push({ firstIndex: firstByStem.get(text), duplicateIndex: index, text });
-    else firstByStem.set(text, index);
+    const options = Array.isArray(question.options)
+      ? question.options.map(normalize).sort().join('\u001f')
+      : '';
+    const identity = text + '\u0000' + options;
+    if (firstByIdentity.has(identity)) duplicates.push({
+      firstIndex: firstByIdentity.get(identity), duplicateIndex: index, text
+    });
+    else firstByIdentity.set(identity, index);
   }
   return duplicates;
 }
