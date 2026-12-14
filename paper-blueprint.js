@@ -2,7 +2,10 @@
 function findDuplicateQuestionStems(questions) {
   const firstByIdentity = new Map();
   const duplicates = [];
-  const normalize = value => String(value || '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+  const normalize = value => String(value || '').normalize('NFKC').toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ');
+  const normalizeOption = value => String(value || '').normalize('NFKC').toLowerCase()
+    .replace(/\s+/g, ' ').trim();
   for (let index = 0; index < (questions || []).length; index++) {
     const question = questions[index] || {};
     const text = normalize(question.text);
