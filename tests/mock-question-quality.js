@@ -6,7 +6,7 @@ const responsive = fs.readFileSync(require('node:path').join(__dirname, '../publ
 const server = fs.readFileSync(require('node:path').join(__dirname, '../server.js'), 'utf8');
 assert.match(app, /questionStemContent\(qn\)/, 'mock-test stems must render through the formatting-aware renderer');
 assert.match(app, /question\?\.underlined_word|question\?\.underline_word/, 'underlined-word metadata must be supported');
-assert.match(app, /h\('u', \{\}, explanationText\(match\[1\]\)\)/, 'explicit underline tags must render as underline elements');
+assert.match(app, /h\('u', \{\}, explanationText\(source\.slice\(start \+ open\.length, finish\)\)\)/, 'explicit underline tags must render as underline elements');
 assert.match(app, /question-format-warning/, 'missing underline metadata must be surfaced rather than silently hidden');
 assert.match(responsive, /\.test-layout\s*\{\s*grid-template-columns:\s*minmax\(0, 1fr\) minmax\(230px, 280px\)/);
 assert.match(responsive, /\.test-palette-card \.pal\s*\{\s*grid-template-columns:\s*repeat\(5, minmax\(0, 1fr\)\)/);
