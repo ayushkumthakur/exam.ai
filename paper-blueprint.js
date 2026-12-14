@@ -11,7 +11,7 @@ function findDuplicateQuestionStems(questions) {
     const text = normalize(question.text);
     if (!text) continue;
     const options = Array.isArray(question.options)
-      ? question.options.map(normalize).sort().join('\u001f')
+      ? question.options.map(normalizeOption).sort().join('\u001f')
       : '';
     const identity = text + '\u0000' + options;
     if (firstByIdentity.has(identity)) duplicates.push({
