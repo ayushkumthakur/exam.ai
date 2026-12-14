@@ -1016,6 +1016,15 @@ async function pgPractice(parts, params) {
       await start(undefined, 'Smart Practice');
     } catch (e) { setup(errBox(e, startSmart)); }
   }
+  async function startWeakAreas() {
+    box.replaceChildren(h('div', { class: 'empty' }, h('span', { class: 'spin' }), ' Preparing your weak-area practice set…'));
+    try {
+      const r = await get('/api/practice/weak-areas' + q({ exam_id: examId, limit: sel.count }));
+      if (!r.questions.length) { setup(h('div', { class: 'note' }, 'No questions are available for your weak topics right now. Try Smart Practice or Practice Now instead.')); return; }
+      const title = r.topics.length ? 'Weak Areas: ' + r.topics.map(t => t.topic).join(', ') : 'Practice My Weak Areas';
+      box.replaceChildren(runSession(r.questions, { mode: 'practice', title, examId, onFinish: () => setup() }));
+    } catch (e) { setup(errBox(e, startWeakAreas)); }
+  }
   function setup(extra) {
     const subj = h('select', { 'aria-label': 'Subject', onchange: (e) => { sel.subject = e.target.value; sel.topic = ''; setup(); } }, h('option', { value: '' }, 'All subjects'), ex.syllabus.map(s => h('option', { value: s.subject, selected: s.subject === sel.subject }, s.subject)));
     const topics = ex.syllabus.find(s => s.subject === sel.subject)?.topics || [];
@@ -1033,14 +1042,14 @@ async function pgPractice(parts, params) {
     box.replaceChildren(h('div', { class: 'row between' }, h('h1', {}, 'Practice'), S.user.exam_id === 'UPSC_CSE' ? h('a', { class: 'btn ghost sm', href: '#/practice' }, '← Choose paper') : null), h('p', { class: 'muted' }, 'Questions for ' + ex.name + ' only. Every question shows where it came from.'), examId === 'UPSC_CSAT' ? h('div', { class: 'info' }, 'CSAT is a qualifying paper. You need at least 33% to qualify.') : null,
       sel.source === 'VERIFIED_PYQ' && !pyqPapers.length ? h('div', { class: 'info' }, 'No verified PYQ papers have been imported yet. PYQ-pattern practice is separate.') : null, extra || null,
       h('div', { class: 'card stack' }, h('div', { class: 'grid g3' }, h('div', {}, h('label', {}, 'Subject'), subj), h('div', {}, h('label', {}, 'Topic'), top), h('div', {}, h('label', {}, 'Difficulty'), dif), h('div', {}, h('label', {}, 'Question source'), source), sel.source === 'VERIFIED_PYQ' ? h('div', {}, h('label', {}, 'PYQ year'), year) : null, sel.source === 'VERIFIED_PYQ' ? h('div', {}, h('label', {}, 'Paper'), paper) : null, h('div', {}, h('label', {}, 'Number of questions'), count)),
-        h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => start() }, 'Practice Now'), h('button', { class: 'btn', onclick: () => startSmart() }, '✨ Smart Practice'), h('a', { class: 'btn', href: '#/revision?mistakes=1' }, 'Revise My Mistakes'), S.config.ai_enabled ? h('button', { class: 'btn', onclick: () => genPanel() }, '✨ Generate AI questions') : null)));
+        h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => start() }, 'Practice Now'), h('button', { class: 'btn', onclick: () => startSmart() }, '✨ Smart Practice'), h('button', { class: 'btn', onclick: () => startWeakAreas() }, '🎯 Practice My Weak Areas'), h('a', { class: 'btn', href: '#/revision?mistakes=1' }, 'Revise My Mistakes'), S.config.ai_enabled ? h('button', { class: 'btn', onclick: () => genPanel() }, '✨ Generate AI questions') : null)));
   }
   function genPanel() {
     if (!sel.subject || !sel.topic) { toast('Pick a subject and topic first.'); return; }
     box.replaceChildren(h('div', { class: 'empty' }, h('span', { class: 'spin' }), ' Generating and validating questions…'));
     post('/api/ai/generate', { subject: sel.subject, topic: sel.topic, difficulty: sel.difficulty || 'medium', count: 5, exam_id: examId }).then(r => box.replaceChildren(runSession(r.questions, { mode: 'practice', title: 'AI Generated Practice', examId, onFinish: () => setup() }))).catch(e => setup(errBox(e, genPanel)));
   }
-  if (params.get('start')) start(); else setup();
+  if (params.get('weak')) startWeakAreas(); else if (params.get('start')) start(); else setup();
   return box;
 }
 

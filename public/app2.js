@@ -324,6 +324,8 @@ async function pgPlan() {
   const r = await get('/api/plan');
   const p = r.plan || {};
   const tasks = Array.isArray(p.tasks) ? p.tasks : [];
+  const missed = Array.isArray(r.missed) ? r.missed : [];
+  const weekly = p.weekly || {};
   const done = tasks.filter(t => t.done).length;
   const completion = tasks.length ? Math.round(100 * done / tasks.length) : 0;
   const nextTask = tasks.find(t => !t.done) || null;
@@ -405,6 +407,17 @@ async function pgPlan() {
       stat('DAILY BUDGET', budget + ' min', 'Your available study time'),
       stat('PLANNED', planned + ' min', remaining + ' min buffer'),
       stat('COMPLETED', done + ' / ' + tasks.length, 'Tasks finished today')),
+    h('section', { class: 'plan-stat-grid', 'aria-label': 'Weekly targets' },
+      stat('WEEKLY QUESTIONS', String(weekly.question_target || 0), 'Target for this week'),
+      stat('WEEKLY REVISION', String(weekly.revision_target || 0) + ' topic(s)', 'Topics to revise this week'),
+      stat('WEEKLY MOCKS', String(weekly.mock_target || 0), 'Mock/sectional tests this week')),
+    missed.length ? h('section', { class: 'card stack plan-missed' },
+      h('div', { class: 'row between' }, h('h3', {}, '⏳ Missed yesterday'), h('span', { class: 'badge warn' }, missed.length + ' task(s)')),
+      h('p', { class: 'small muted' }, 'These were due yesterday and were not marked complete. Catch up today, or let today’s plan carry you forward.'),
+      h('div', { class: 'plan-task-list' }, missed.map(t => h('div', { class: 'card row between', style: 'align-items:center;gap:1rem;flex-wrap:wrap' },
+        h('div', { class: 'stack', style: 'gap:.2rem' }, h('b', {}, t.title), h('span', { class: 'small muted' }, (Number(t.minutes) || 0) + ' minutes · ' + t.day)),
+        h('button', { class: 'btn sm', onclick: () => act(t) }, 'Do it now →')))))
+    : null,
     h('section', { class: 'card plan-progress-card' },
       h('div', { class: 'row between' }, h('div', {}, h('b', {}, completion + '% complete'), h('p', { class: 'small muted' }, done === tasks.length && tasks.length ? 'All planned tasks complete' : 'Work through the next task to keep momentum')),
         h('span', { class: 'plan-progress-fraction' }, done + '/' + tasks.length)),
@@ -475,6 +488,7 @@ async function pgProgress() {
     h('div', { class: 'row between', style: 'flex-wrap:wrap' },
       h('div', {}, h('h3', {}, '🎯 Weakness Finder'), h('p', { class: 'small muted' }, 'Based on your recorded answers in this exam · minimum 3 attempts per topic')),
       h('span', { class: 'badge' }, weakness.topics.length ? weakness.topics.length + ' focus topic(s)' : 'Building your profile')),
+    weakness.topics.length ? h('button', { class: 'btn primary sm', onclick: () => go('#/practice?weak=1') }, '🎯 Practice My Weak Areas') : null,
     weakness.topics.length
       ? h('div', { class: 'stack' }, weakness.topics.slice(0, 5).map(t =>
           h('div', { class: 'card stack', style: 'padding:.8rem;gap:.45rem' },
@@ -495,6 +509,11 @@ async function pgProgress() {
     h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('h3', {}, 'Achievements'), h('span', { class: 'badge' }, achievements.filter(a => a.earned).length + '/' + achievements.length + ' unlocked')),
       h('div', { class: 'grid g2' }, achievements.map(a => h('div', { class: 'card', style: 'padding:.85rem;opacity:' + (a.earned ? '1' : '.62') }, h('div', { class: 'row', style: 'align-items:center;gap:.6rem' }, h('span', { style: 'font-size:1.5rem' }, a.icon), h('div', {}, h('b', {}, a.title), h('div', { class: 'small muted' }, a.detail))), h('span', { class: 'badge ' + (a.earned ? 'ok' : '') }, a.earned ? 'Unlocked' : 'In progress'))))),
     h('div', { class: 'grid g3' }, [['This week', p.week.questions + ' questions'], ['Weekly accuracy', pct(p.week.accuracy)], ['Streak', p.streak + ' days']].map(([l, v]) => h('div', { class: 'card stat' }, h('span', { class: 'muted small' }, l), h('b', {}, v)))),
+    h('div', { class: 'grid g3' }, [
+      ['Questions attempted', String(solved)],
+      ['Correct / Incorrect', Number(home.questions_correct || 0) + ' / ' + Math.max(0, solved - Number(home.questions_correct || 0))],
+      ['Study plan completion (7d)', p.plan_completion && p.plan_completion.average != null ? p.plan_completion.average + '%' : 'Not enough data yet']
+    ].map(([l, v]) => h('div', { class: 'card stat' }, h('span', { class: 'muted small' }, l), h('b', {}, v)))),
     h('div', { class: 'grid g2' },
       h('div', { class: 'card stack' }, h('h3', {}, 'Week-over-week trend'),
         h('div', { class: 'row between' }, h('span', { class: 'muted' }, 'Questions solved'), h('b', { class: weekDelta > 0 ? 'good' : weekDelta < 0 ? 'bad' : '' }, (weekDelta > 0 ? '+' : '') + weekDelta)),

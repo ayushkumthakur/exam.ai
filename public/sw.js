@@ -1,4 +1,4 @@
-const CACHE = 'cea-shell-v18';
+const CACHE = 'cea-shell-v19';
 const SHELL = [
   '/',
   '/style.css?v=12',
@@ -14,8 +14,8 @@ const SHELL = [
   '/mock-test-responsive.css?v=1',
   '/study-command-center.css?v=1',
   '/site-upgrade-v3.css?v=1',
-  '/app2.js?v=15',
-  '/app.js?v=26',
+  '/app2.js?v=16',
+  '/app.js?v=27',
   '/icon.svg'
 ];
 

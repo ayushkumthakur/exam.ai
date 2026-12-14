@@ -607,8 +607,12 @@ function scoreTest(t, exam, user, answers, times) {
 }
 
 // ---------- plan ----------
-function buildPlan(user, exam) {
-  const budget = user.daily_minutes || 60, today = dayStr();
+// forDay lets callers (missed-task and weekly-completion lookups) ask what the plan would have
+// looked like for an earlier day. The candidate tasks are still built from the student's current
+// topic_stats/mistakes, since the app does not keep a historical snapshot of those per day - this
+// is an approximation of "what was due", not a stored record of what was actually shown that day.
+function buildPlan(user, exam, forDay) {
+  const budget = user.daily_minutes || 60, today = forDay || dayStr();
   const q = revisionQueue(user, exam), openM = db.prepare('SELECT COUNT(*) c FROM mistakes WHERE user_id=? AND exam_id=? AND resolved=0').get(user.id, exam.id).c;
   const near = daysLeft(user) !== null && daysLeft(user) <= 30, stage = user.stage || 'Preparing';
   const cand = [];
@@ -620,7 +624,41 @@ function buildPlan(user, exam) {
   const tasks = []; let used = 0;
   for (const t of cand) { if (used + t.minutes <= budget || tasks.length < 2) { tasks.push(t); used += t.minutes; } }
   const done = new Set(db.prepare('SELECT task_key FROM plan_done WHERE user_id=? AND day=?').all(user.id, today).map(r => r.task_key));
-  return { day: today, budget_minutes: budget, planned_minutes: used, tasks: tasks.map(t => ({ ...t, done: done.has(t.key) })) };
+  const dailyQuestionTarget = Math.max(1, Math.round(budget / 2));
+  const weekly = {
+    question_target: dailyQuestionTarget * 7,
+    revision_target: Math.max(1, q.length),
+    mock_target: near || stage === 'Revision' ? 2 : 1,
+  };
+  return { day: today, budget_minutes: budget, planned_minutes: used, weekly, tasks: tasks.map(t => ({ ...t, done: done.has(t.key) })) };
+}
+// Tasks from yesterday's plan that are still not marked done. Approximate (see buildPlan's note
+// above): built from today's topic_stats/mistakes, not a stored snapshot of what was shown then.
+// Skips accounts created on/after yesterday's start so a brand-new student is never shown "missed"
+// tasks for a day before they signed up or selected an exam.
+function missedTasks(user, exam) {
+  const yesterday = dayStr(now() - DAY);
+  const yesterdayStart = Date.parse(yesterday + 'T00:00:00Z') - TZ_MIN * 60000;
+  if (!user.created_at || user.created_at >= yesterdayStart) return [];
+  const plan = buildPlan(user, exam, yesterday);
+  return plan.tasks.filter(t => !t.done).map(t => ({ key: t.key, type: t.type, title: t.title, minutes: t.minutes, subject: t.subject, topic: t.topic, day: yesterday }));
+}
+// Daily plan-completion percentage for the last `days` days, for the Progress dashboard.
+// A day before the account existed (or before today, for a same-day signup) is reported as
+// completion:null rather than 0%, so it is excluded from the average instead of dragging it down.
+function planCompletionSeries(user, exam, days = 7) {
+  const series = [];
+  for (let i = days - 1; i >= 0; i--) {
+    const day = dayStr(now() - i * DAY);
+    const dayStart = Date.parse(day + 'T00:00:00Z') - TZ_MIN * 60000;
+    if (!user.created_at || user.created_at > dayStart + DAY) { series.push({ day, completion: null }); continue; }
+    const plan = buildPlan(user, exam, day);
+    const total = plan.tasks.length, doneCount = plan.tasks.filter(t => t.done).length;
+    series.push({ day, completion: total ? Math.round(100 * doneCount / total) : null });
+  }
+  const known = series.map(d => d.completion).filter(c => c !== null);
+  const average = known.length ? Math.round(known.reduce((a, b) => a + b, 0) / known.length) : null;
+  return { days: series, average };
 }
 
 // ---------- AI helpers ----------
@@ -806,7 +844,7 @@ route('GET', '/api/home', ONB, (c) => {
     today: { questions: today.n, correct: today.c, minutes: Math.round(today.ms / 60000) },
     recommendation: recommend(u, exam), weak_topics: weakTopics(u, exam, 4), continue: last ? { ...last } : null, subject_progress: subjProgress,
     upcoming_test: active ? { resume: true, id: active.id, title: active.title } : { resume: false, title: 'Take a topic test to measure your progress' },
-    current_affairs: ca, recent_tests: tests, streak: streak(u.id), questions_solved: tot.n, accuracy: acc(tot.c, tot.n) };
+    current_affairs: ca, recent_tests: tests, streak: streak(u.id), questions_solved: tot.n, questions_correct: tot.c, accuracy: acc(tot.c, tot.n) };
 });
 
 // Practice
@@ -825,7 +863,15 @@ route('GET', '/api/practice/smart', ONB, (c) => {
   return { exam_id: exam.id, subject, topic, difficulty, reason, strategy: target ? 'adaptive' : 'baseline' };
 });
 route('GET', '/api/practice/questions', ONB, (c) => {
-  const q = c.query, exam = requestExam(c.user, q.exam_id); const v = visiblePractice(c.user, exam); const fit = practiceExamFitSql('q', exam.id);
+  const exam = requestExam(c.user, c.query.exam_id);
+  return selectPracticeQuestions(c.user, exam, c.query);
+});
+// Extracted (defined after the route above, but hoisted, so the route can call it) so other
+// routes - e.g. Practice My Weak Areas below - can request a topic-scoped slice of the exact same
+// unseen-first / retry-wrong-first / exam-fit / stem-deduped practice pool, without duplicating
+// that selection logic.
+function selectPracticeQuestions(user, exam, q) {
+  const v = visiblePractice(user, exam); const fit = practiceExamFitSql('q', exam.id);
   let sql = `SELECT q.* FROM questions q WHERE ${v.sql} AND ${fit.sql}`; const p = [...v.params, ...fit.params];
   if (q.subject) { if (!exam.subjects.includes(q.subject)) throw bad('Subject is not part of your exam.'); sql += ' AND q.subject=?'; p.push(q.subject); }
   if (q.topic) { sql += ' AND q.topic=?'; p.push(q.topic); }
@@ -853,10 +899,10 @@ route('GET', '/api/practice/questions', ONB, (c) => {
   // a wrong latest Practice answer remains eligible for retry after unseen questions.
   const practiceModes = "'practice','pyq','mistake'";
   const unseenWhere = ` AND NOT EXISTS (SELECT 1 FROM answers a WHERE a.user_id=? AND a.exam_id=? AND a.question_id=q.id AND a.mode IN (${practiceModes}) AND a.correct IN (0,1))`;
-  const unseenCount = db.prepare('SELECT COUNT(*) c FROM questions q WHERE ' + sql.slice(sql.indexOf('WHERE ') + 6) + unseenWhere).get(...p, c.user.id, exam.id).c;
+  const unseenCount = db.prepare('SELECT COUNT(*) c FROM questions q WHERE ' + sql.slice(sql.indexOf('WHERE ') + 6) + unseenWhere).get(...p, user.id, exam.id).c;
   const unseenSql = sql + unseenWhere + ' ORDER BY q.id LIMIT ? OFFSET ?';
   const unseen = offset < unseenCount
-    ? db.prepare(unseenSql).all(...p, c.user.id, exam.id, Math.min(limit * 5, 500), offset)
+    ? db.prepare(unseenSql).all(...p, user.id, exam.id, Math.min(limit * 5, 500), offset)
     : [];
   let candidates = unseen;
   if (candidates.length < limit && offset + candidates.length >= unseenCount) {
@@ -866,7 +912,7 @@ route('GET', '/api/practice/questions', ONB, (c) => {
       AND a.id=(SELECT MAX(a2.id) FROM answers a2 WHERE a2.user_id=a.user_id AND a2.exam_id=a.exam_id AND a2.question_id=a.question_id AND a2.mode IN ('practice','pyq','mistake'))
       AND a.correct=0
     ) ORDER BY q.id LIMIT ? OFFSET ?`;
-    const wrong = db.prepare(wrongSql).all(...p, c.user.id, exam.id, Math.min(limit * 5, 500), Math.max(0, offset - unseenCount));
+    const wrong = db.prepare(wrongSql).all(...p, user.id, exam.id, Math.min(limit * 5, 500), Math.max(0, offset - unseenCount));
     candidates = candidates.concat(wrong);
   }
   const uniqueStems = new Set();
@@ -880,6 +926,32 @@ route('GET', '/api/practice/questions', ONB, (c) => {
   // Practice uses the complete eligible exam bank; mocks retain the stricter reviewed/verified gate.
   const heldBackUnreviewed = 0;
   return { questions: questions.map(pubQ), unseen_remaining: Math.max(0, unseenCount - offset - unseen.length), retrying_wrong_answers: offset + unseen.length >= unseenCount, held_back_unreviewed: heldBackUnreviewed };
+}
+// "Practice My Weak Areas": a mixed set drawn from the student's current weak topics (same
+// minimum-3-attempts threshold as weakTopics/the Weakness Finder, so a topic is never labelled
+// weak from too few attempts). Falls back to the same balanced/baseline pool Smart Practice uses
+// when there isn't enough history yet to identify a weak topic.
+route('GET', '/api/practice/weak-areas', ONB, (c) => {
+  const exam = requestExam(c.user, c.query.exam_id);
+  const requestedLimit = Number.parseInt(c.query.limit, 10);
+  const limit = [10, 20, 30, 50].includes(requestedLimit) ? requestedLimit : 20;
+  const weak = weakTopics(c.user, exam, 5);
+  if (!weak.length) {
+    const baseline = selectPracticeQuestions(c.user, exam, { limit: String(limit) });
+    return { topics: [], strategy: 'baseline',
+      message: 'Not enough practice history yet to identify weak topics (at least 3 attempts in a topic are needed). Here is a balanced practice set instead.',
+      questions: baseline.questions };
+  }
+  const perTopic = weak.map(t => selectPracticeQuestions(c.user, exam, { subject: t.subject, topic: t.topic, limit: '10' }).questions);
+  const seenIds = new Set(), combined = [];
+  for (let i = 0; combined.length < limit && perTopic.some(list => list.length > i); i++) {
+    for (const list of perTopic) {
+      if (combined.length >= limit) break;
+      const question = list[i]; if (!question || seenIds.has(question.id)) continue;
+      seenIds.add(question.id); combined.push(question);
+    }
+  }
+  return { topics: weak.map(t => ({ subject: t.subject, topic: t.topic, accuracy: t.accuracy })), strategy: 'weak_areas', questions: combined };
 });
 route('POST', '/api/practice/answer', ONB, (c) => {
   const exam = requestExam(c.user, c.body.exam_id), { question_id, choice, time_ms } = c.body;
@@ -1088,12 +1160,16 @@ route('GET', '/api/progress', ONB, (c) => {
   if (!lines.length) lines.push('No activity yet this week. Solve a few questions to get your first analysis.');
   return { week: { questions: thisW.n, accuracy: a1, minutes: Math.round(thisW.ms / 60000) }, prev_week: { questions: prevW.n, accuracy: a0 }, analyst: lines,
     weakness_finder: buildWeaknessReport(db.prepare('SELECT subject,topic,attempted,correct,wrong_streak FROM topic_stats WHERE user_id=? AND exam_id=? AND attempted>=3').all(u.id, exam.id)),
+    plan_completion: planCompletionSeries(u, exam, 7),
     strongest: topics.slice(0, 3), weakest: topics.slice(-3).reverse(), by_subject: subj, last7: days, streak: streak(u.id),
     tests: db.prepare("SELECT id,title,result,submitted_at FROM tests WHERE user_id=? AND exam_id=? AND status='submitted' ORDER BY id DESC LIMIT 10").all(u.id, exam.id).map(r => { const x = J(r.result); return { id: r.id, title: r.title, score: x.score, max: x.max, accuracy: x.accuracy, at: r.submitted_at }; }).reverse() };
 });
 
 // Plan
-route('GET', '/api/plan', ONB, (c) => ({ plan: buildPlan(c.user, loadExam(c.user.exam_id)), days_left: daysLeft(c.user) }));
+route('GET', '/api/plan', ONB, (c) => {
+  const exam = loadExam(c.user.exam_id);
+  return { plan: buildPlan(c.user, exam), missed: missedTasks(c.user, exam), days_left: daysLeft(c.user) };
+});
 route('POST', '/api/plan/done', ONB, (c) => {
   const key = String(c.body.key || '').slice(0, 100); if (!key) throw bad('Missing task.');
   if (c.body.done === false) db.prepare('DELETE FROM plan_done WHERE user_id=? AND day=? AND task_key=?').run(c.user.id, dayStr(), key);
