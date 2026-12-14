@@ -482,6 +482,11 @@ async function buildTest(user, exam, b) {
     const sample = repeatedStems.slice(0, 3).map(item => `Q${item.firstIndex + 1} and Q${item.duplicateIndex + 1}`).join(', ');
     throw bad(`This test contains ${repeatedStems.length} repeated question stem(s) (${sample}). The test was not started. Review or expand the question bank and try again.`);
   }
+  const repeatedConcepts = findDuplicateQuestionGroups(qs).filter(group => group.questions.length > 1);
+  if (repeatedConcepts.length) {
+    const examples = repeatedConcepts.slice(0, 3).map(group => group.text).join('; ');
+    throw bad(`This test contains repeated question concepts, including: ${examples}. The test was not started. Remove or replace duplicate questions in the question bank.`);
+  }
   if (kind !== 'full_mock' && kind !== 'custom' && qs.length < 20) throw bad('Every standard test needs at least 20 questions. Add more questions or choose a larger set.');
   minutes = realMode ? Math.max(1, Number(exam.pattern.minutes) || 60)
     : Math.max(1, Math.min(300, Number(b.minutes) || minutes || 60));
