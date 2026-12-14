@@ -12,13 +12,16 @@ function normalizeQuestionStem(value) {
 
 function vocabularyTarget(question) {
   const text = String(question?.text || '');
-  const marked = text.match(/<u>([^<]+)<\\/u>/i);
+  const open = '<u>', close = '</u>';
+  const openAt = text.toLowerCase().indexOf(open);
+  const closeAt = openAt < 0 ? -1 : text.toLowerCase().indexOf(close, openAt + open.length);
+  const marked = openAt >= 0 && closeAt > openAt ? text.slice(openAt + open.length, closeAt) : '';
   const metadata = question?.underlined_word || question?.underline_word ||
     question?.target_word || question?.highlight_word || question?.formatting?.underlined_word;
-  const explicit = String(metadata || (marked && marked[1]) || '').trim();
+  const explicit = String(metadata || marked || '').trim();
   if (explicit) return normalizeQuestionStem(explicit);
   if (!/english|vocab/i.test(String(question?.subject || '') + ' ' + String(question?.topic || ''))) return '';
-  const match = text.match(/(?:synonym|closest in meaning|nearest in meaning|same meaning)\\s+(?:of|to)\\s+(?:the word\\s+)?[“"'']?([\\p{L}][\\p{L}'-]*)/iu);
+  const match = text.match(/(?:synonym|closest in meaning|nearest in meaning|same meaning)\s+(?:of|to)\s+(?:the word\s+)?[“"']?([\p{L}][\p{L}'-]*)/iu);
   return match ? normalizeQuestionStem(match[1]) : '';
 }
 
