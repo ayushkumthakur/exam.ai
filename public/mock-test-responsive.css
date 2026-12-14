@@ -45,3 +45,22 @@
 @media (prefers-reduced-motion:reduce) {
   .test-sticky-header,.test-palette-summary,.pal button { scroll-behavior:auto; transition:none!important; }
 }
+
+
+/* Keep the CBT question palette inside its grid track at every desktop width. */
+.test-layout { grid-template-columns: minmax(0, 1fr) minmax(230px, 280px); align-items: start; }
+.test-layout > * { min-width: 0; }
+.test-palette-card { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; overflow: hidden; }
+.test-palette-card .test-palette-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.test-palette-card .test-palette-filters { display: flex; flex-wrap: wrap; min-width: 0; }
+.test-palette-card .pal { grid-template-columns: repeat(5, minmax(0, 1fr)); min-width: 0; }
+.test-palette-card .pal button { min-width: 0; width: 100%; }
+.question-format-warning { display: inline-block; margin-left: .5rem; color: var(--bad); font-size: .75rem; font-weight: 700; }
+@media (min-width: 821px) and (max-width: 1100px) {
+  .test-layout { grid-template-columns: minmax(0, 1fr) minmax(210px, 250px); }
+  .test-palette-card .pal { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 820px) {
+  .test-layout { grid-template-columns: minmax(0, 1fr); }
+  .test-palette-card .pal { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}

@@ -18,4 +18,11 @@ assert.deepEqual(duplicates[0].questions.map(q => q.id), [1, 2]);
 assert.equal(duplicates[0].examId, 'SSC_CHSL');
 assert.equal(duplicates[0].subject, 'Reasoning');
 assert.equal(findDuplicateQuestionGroups([]).length, 0);
-console.log('PASS duplicate question detector normalization and grouping');
+const vocabDuplicates = findDuplicateQuestionGroups([
+  { id: 10, exam_id: 'SSC_CHSL', subject: 'English', topic: 'Vocabulary', text: 'Choose the synonym of ABUNDANT:' },
+  { id: 11, exam_id: 'SSC_CHSL', subject: 'English', topic: 'Vocabulary', text: 'Choose the word closest in meaning to “abundant”.' },
+  { id: 12, exam_id: 'SSC_CHSL', subject: 'English', topic: 'Vocabulary', text: 'Choose the synonym of baffled:' }
+]);
+assert.equal(vocabDuplicates.length, 1, 'reworded synonym questions for the same target word are duplicates');
+assert.deepEqual(vocabDuplicates[0].questions.map(q => q.id), [10, 11]);
+console.log('PASS duplicate question detector normalization, grouping and vocabulary concept matching');
