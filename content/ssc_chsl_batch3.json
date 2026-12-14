@@ -1783,6 +1783,7 @@
    "topic": "Vocabulary",
    "difficulty": "easy",
    "text": "Select the most appropriate synonym of the underlined word.\nShe was completely baffled by his strange behaviour.",
+   "underlined_word": "baffled",
    "options": [
     "confused",
     "unfazed",
