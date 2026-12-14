@@ -318,7 +318,7 @@ function renderOnboarding() {
       try {
         const r = await post('/api/me/onboarding', d);
         S.user = r.user;
-        planReady();
+        onboardingComplete();
       } catch (e) {
         err.replaceChildren(errBox(e));
         finish.disabled = false;
@@ -342,12 +342,12 @@ function renderOnboarding() {
     );
   }
 
-  function planReady() {
+  function onboardingComplete() {
     const ex = selectedExam();
     card.replaceChildren(h('div', { class: 'center stack', style: 'padding:1.5rem 0' },
       h('div', { style: 'font-size:3rem' }, '🎯'),
-      h('h1', {}, 'Your preparation plan is ready!'),
-      h('p', { class: 'muted' }, 'Personalised for ' + (ex ? ex.name : 'your selection')),
+      h('h1', {}, 'You’re all set!'),
+      h('p', { class: 'muted' }, 'Your preferences are saved for ' + (ex ? ex.name : 'your selected exam')),
       h('button', { class: 'btn primary', onclick: () => { location.hash = '#/home'; route(); } }, 'Go to my dashboard')
     ));
   }
