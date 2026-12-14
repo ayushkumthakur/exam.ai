@@ -708,7 +708,7 @@ function runSession(questions, { mode = 'practice', onFinish, title, examId } = 
     };
     drawOpts();
     box.replaceChildren(h('div', { class: 'row between' }, h('b', {}, title || 'Practice'), h('span', { class: 'muted small' }, `Question ${i + 1} of ${questions.length}`)), h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(100 * i / questions.length)}%` })),
-      h('div', { class: 'card stack' }, h('div', { class: 'row' }, srcBadge(qn), h('span', { class: 'badge' }, qn.subject + ' · ' + qn.topic), h('span', { class: 'badge' }, qn.difficulty)), h('div', { class: 'q-text' }, questionContent(qn.text)), verifiedSourceLinks, opts, submit, fb));
+      h('div', { class: 'card stack' }, h('div', { class: 'row' }, srcBadge(qn), h('span', { class: 'badge' }, qn.subject + ' · ' + qn.topic), h('span', { class: 'badge' }, qn.difficulty)), h('div', { class: 'q-text' }, questionStemContent(qn)), verifiedSourceLinks, opts, submit, fb));
   }
   function finish() {
     box.replaceChildren(h('div', { class: 'card center stack' }, h('div', { style: 'font-size:2.5rem' }, correct / questions.length >= .7 ? '🎉' : '💪'), h('h2', {}, `${correct} / ${questions.length} correct`), h('div', { class: 'bar ' + (correct / questions.length >= .7 ? 'ok' : 'warn') }, h('i', { style: `width:${Math.round(100 * correct / questions.length)}%` })),
@@ -772,8 +772,42 @@ function explanationText(value) {
 }
 
 function questionContent(value) {
+  // Preserve explicitly marked underline tags as safe DOM nodes; never inject question HTML.
+  const source = String(value ?? '');
+  const parts = source.split(/(<u>[^<]*<\\/u>)/gi).filter(Boolean);
+  if (parts.some(part => /^<u>/i.test(part))) {
+    return parts.map(part => {
+      const match = /^<u>([\\s\\S]*)<\\/u>$/i.exec(part);
+      return match ? h('u', {}, explanationText(match[1])) : explanationText(part);
+    });
+  }
+  return explanationText(source);
+}
+function questionStemContent(question) {
+  const source = String(question?.text ?? '');
+  const target = String(question?.underlined_word || question?.underline_word ||
+    question?.target_word || question?.highlight_word || question?.formatting?.underlined_word || '').trim();
+  if (target && !/<u>/i.test(source)) {
+    const escaped = target.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\function questionContent(value) {
   // Use the same safe inline-math renderer for stems and options as for explanations.
   return explanationText(String(value ?? ''));
+}');
+    const pattern = new RegExp('(^|[^\\\\p{L}\\\\p{N}])(' + escaped + ')(?=$|[^\\\\p{L}\\\\p{N}])', 'iu');
+    const match = pattern.exec(source);
+    if (match) {
+      const before = source.slice(0, match.index) + match[1];
+      const word = match[2];
+      const after = source.slice(match.index + match[0].length);
+      return [questionContent(before), h('u', {}, questionContent(word)), questionContent(after)];
+    }
+  }
+  if (/<u>/i.test(source)) return questionContent(source);
+  if (/underlined word/i.test(source)) {
+    return h('span', { class: 'question-stem-with-warning' },
+      questionContent(source),
+      h('span', { class: 'question-format-warning', role: 'note' }, 'Underline formatting is missing from this question source.'));
+  }
+  return questionContent(source);
 }
 
 function lcmOf(values) {
