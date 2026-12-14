@@ -391,6 +391,24 @@ function renderShell(page, parts, params) {
   const search = h('form', { role: 'search', onsubmit: (e) => { e.preventDefault(); const v = e.target.q.value.trim(); if (v.length >= 2) go('#/search' + q({ q: v })); } },
     h('input', { name: 'q', type: 'search', placeholder: 'Search topics, questions, PYQs, notes…', 'aria-label': 'Search', value: page === 'search' ? params.get('q') || '' : '' }));
   const currentTheme = getTheme();
+  const installButton = h('button', {
+    class: 'btn sm install-app-btn', type: 'button',
+    hidden: !installPromptEvent && !isIosInstallHelp(),
+    onclick: async () => {
+      if (!installPromptEvent) {
+        toast('To install: tap Share in Safari, then choose “Add to Home Screen”.');
+        return;
+      }
+      const promptEvent = installPromptEvent;
+      installPromptEvent = null;
+      try {
+        await promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice && choice.outcome === 'accepted') toast('App installation started.');
+      } catch { toast('Installation is not available right now.'); }
+      installButton.setAttribute('hidden', '');
+    }
+  }, 'Install App');
   const nextThemeLabel = currentTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
   const theme = h('button', { class: 'iconbtn theme-toggle', type: 'button', title: nextThemeLabel, 'aria-label': nextThemeLabel, 'aria-pressed': currentTheme === 'dark' ? 'true' : 'false', onclick: toggleTheme }, currentTheme === 'dark' ? '☀' : '☾');
   const profile = h('a', { class: 'profile-mini', href: '#/profile', title: 'Open profile' },
@@ -433,6 +451,7 @@ function renderShell(page, parts, params) {
         h('div', { class: 'top-brand' }, h('div', { class: 'brand' }, logo(), h('span', {}, 'Competitive Exam AI'))),
         search,
         h('span', { class: 'badge top-exam' }, S.exam ? S.exam.name : ''),
+        installButton,
         theme,
         profile),
       main)),
@@ -1555,9 +1574,26 @@ async function pgResult(parts) {
         reviewActions); }));
 }
 
-boot();
+// PWA install and connection feedback. The app shell is cached; authenticated API data is never cached.
+let installPromptEvent = null;
+function isIosInstallHelp() {
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
+}
+window.addEventListener('beforeinstallprompt', event => {
+  event.preventDefault();
+  installPromptEvent = event;
+  document.querySelectorAll('.install-app-btn').forEach(button => button.removeAttribute('hidden'));
+});
+window.addEventListener('appinstalled', () => {
+  installPromptEvent = null;
+  document.querySelectorAll('.install-app-btn').forEach(button => button.setAttribute('hidden', ''));
+  toast('Competitive Exam AI is installed.');
+});
+window.addEventListener('offline', () => toast('You are offline. Previously loaded app pages may still be available; sign-in and live test data need internet.'));
+window.addEventListener('online', () => toast('You are back online.'));
 
 // Installable app support. Cache only the public static shell; never cache API or student data.
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}), { once: true });
 }
+boot();
