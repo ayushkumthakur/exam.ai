@@ -10,12 +10,26 @@ function normalizeQuestionStem(value) {
     .replace(/\s+/g, ' ');
 }
 
+function vocabularyTarget(question) {
+  const text = String(question?.text || '');
+  const marked = text.match(/<u>([^<]+)<\\/u>/i);
+  const metadata = question?.underlined_word || question?.underline_word ||
+    question?.target_word || question?.highlight_word || question?.formatting?.underlined_word;
+  const explicit = String(metadata || (marked && marked[1]) || '').trim();
+  if (explicit) return normalizeQuestionStem(explicit);
+  if (!/english|vocab/i.test(String(question?.subject || '') + ' ' + String(question?.topic || ''))) return '';
+  const match = text.match(/(?:synonym|closest in meaning|nearest in meaning|same meaning)\\s+(?:of|to)\\s+(?:the word\\s+)?[“"'']?([\\p{L}][\\p{L}'-]*)/iu);
+  return match ? normalizeQuestionStem(match[1]) : '';
+}
+
 function findDuplicateQuestionGroups(questions) {
   const grouped = new Map();
   for (const question of questions || []) {
     const stem = normalizeQuestionStem(question?.text);
-    if (!stem) continue;
-    const key = [String(question?.exam_id || ''), String(question?.subject || ''), stem].join('\\u0000');
+    const target = vocabularyTarget(question);
+    const identity = target ? 'vocabulary:' + target : stem;
+    if (!identity) continue;
+    const key = [String(question?.exam_id || ''), String(question?.subject || ''), identity].join('\\u0000');
     if (!grouped.has(key)) grouped.set(key, []);
     grouped.get(key).push(question);
   }
@@ -30,4 +44,4 @@ function findDuplicateQuestionGroups(questions) {
     .sort((a, b) => b.questions.length - a.questions.length || a.examId.localeCompare(b.examId) || a.subject.localeCompare(b.subject));
 }
 
-module.exports = { normalizeQuestionStem, findDuplicateQuestionGroups };
+module.exports = { normalizeQuestionStem, findDuplicateQuestionGroups, vocabularyTarget };
