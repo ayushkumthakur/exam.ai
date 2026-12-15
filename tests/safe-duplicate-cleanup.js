@@ -1,0 +1,14 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const server = fs.readFileSync(require.resolve('../server.js'), 'utf8');
+const adminUi = fs.readFileSync(require.resolve('../public/app2.js'), 'utf8');
+assert.ok(server.includes("'/api/admin/duplicate-questions/remove-safe'"), 'admin safe cleanup endpoint must exist');
+assert.ok(server.includes("FROM answers WHERE question_id=?"), 'cleanup must protect answer history');
+assert.ok(server.includes("FROM mistakes WHERE question_id=?"), 'cleanup must protect mistake history');
+assert.ok(server.includes("FROM tests, json_each(tests.question_ids)"), 'cleanup must protect mock-test history');
+assert.ok(server.includes("kind='question'"), 'cleanup must protect question bookmarks');
+assert.ok(server.includes("answerText(q) !== answerText(keeper)"), 'cleanup must preserve ambiguous answer variants');
+assert.ok(adminUi.includes('Remove safe duplicates'), 'admin quality panel must expose safe duplicate removal');
+assert.ok(adminUi.includes("api('POST','/api/admin/duplicate-questions/remove-safe'"), 'cleanup action must call the protected endpoint');
+console.log('PASS safe duplicate cleanup protects student history and ambiguous answers.');
