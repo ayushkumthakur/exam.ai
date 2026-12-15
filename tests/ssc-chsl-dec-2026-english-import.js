@@ -1,0 +1,22 @@
+'use strict';
+const assert = require('node:assert/strict');
+const data = require('../content/ssc_chsl_memory_03dec2026_english.json');
+const { TOPICS } = require('../data/catalog');
+
+assert.equal(data.exam_id, 'SSC_CHSL');
+assert.equal(data.source_type, 'ADMIN_PRACTICE');
+assert.equal(data.paper.exam_date, '2026-12-03');
+assert.equal(data.questions.length, 25);
+assert.equal(data.paper.imported_questions, data.questions.length);
+assert.match(data.provenance_note, /Not an official SSC question paper/);
+for (const [i, q] of data.questions.entries()) {
+  assert.equal(q.question_no, i + 1);
+  assert.equal(q.subject, 'English');
+  assert.ok((TOPICS.English || []).includes(q.topic), 'unsupported English topic: ' + q.topic);
+  assert.ok(q.text && q.options.length === 4 && q.options.every(Boolean));
+  assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length);
+  assert.ok(q.explanation && q.concept && q.tip);
+  assert.equal(q.source_type, 'ADMIN_PRACTICE');
+  assert.match(q.source_ref, /Q\\d+$/);
+}
+console.log('CHSL 03 Dec 2026 English review set passed: 25 questions; practice-only provenance.');
