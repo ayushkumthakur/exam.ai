@@ -465,6 +465,28 @@ if (qCount === 0) {
 }
 
 /*
+ * SSC CHSL 04 Dec 2026 memory-based Quantitative Aptitude subset.
+ * The source PDF interleaves a separate IBPS/RRB PO reasoning paper; only
+ * individually identified and independently recalculated CHSL items are seeded.
+ */
+{
+  const paper = require('./content/ssc_chsl_memory_04dec2026_quant.json');
+  const insertMemory = db.prepare(`INSERT INTO questions
+    (exam_id,subject,topic,difficulty,text,options,answer,explanation,concept,tip,source_type,
+     source_ref,verification_notes,created_at)
+    SELECT ?,?,?,?,?,?,?,?,?,?,'REVIEWED_ANSWERS',?,?,?
+    WHERE NOT EXISTS (
+      SELECT 1 FROM questions
+      WHERE exam_id=? AND subject=? AND text=? AND source_type IN ('ADMIN_PRACTICE','REVIEWED_ANSWERS')
+    )`);
+  for (const q of paper.questions) {
+    insertMemory.run(paper.exam_id, q.subject, q.topic, q.difficulty, q.text, JSON.stringify(q.options),
+      q.answer, q.explanation, q.concept, q.tip, q.source_ref, q.verification_notes, now(),
+      paper.exam_id, q.subject, q.text);
+  }
+}
+
+/*
  * Broad catalog expansion: populate remaining exams with syllabus-topic mapped
  * ADMIN_PRACTICE material. This is idempotent and intentionally skips the four
  * priority banks which are seeded by the dedicated priority bank builder.

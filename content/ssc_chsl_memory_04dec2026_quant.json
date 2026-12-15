@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "exam_id": "SSC_CHSL",
+  "source_type": "REVIEWED_ANSWERS",
+  "provenance_note": "SSC CHSL Tier-I memory-based paper dated 04 Dec 2026. The source PDF interleaves SSC CHSL content with a separate IBPS/RRB PO reasoning section; only the clearly identified CHSL Quantitative Aptitude questions listed here are included. Answers independently checked; not an official SSC paper or answer key.",
+  "paper": {
+    "id": "CHSL_MEMORY_04DEC2026_QUANT",
+    "label": "SSC CHSL Memory-Based Practice Paper — 04 Dec 2026 — Quantitative Aptitude",
+    "exam_date": "2026-12-04",
+    "total_questions_in_source": 100,
+    "imported_questions": 13,
+    "subject": "Quantitative Aptitude",
+    "held_questions": [
+      54,
+      55
+    ]
+  },
+  "questions": [
+    {
+      "question_no": 51,
+      "subject": "Quantitative Aptitude",
+      "topic": "Mensuration",
+      "difficulty": "easy",
+      "text": "A sphere and a cone have the same volume and the same base radius. Find the ratio of the height of the cone to its radius.",
+      "options": [
+        "2:1",
+        "3:1",
+        "4:1",
+        "8:1"
+      ],
+      "answer": 2,
+      "explanation": "Equate volumes: (4/3)πr³ = (1/3)πr²h, so h = 4r. The required ratio is 4:1.",
+      "concept": "Sphere and cone volumes",
+      "tip": "Use the relevant formula, substitute the given values, and check the result against the options.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q51",
+      "verification_notes": "Independently recalculated from the transcribed question and checked against the supplied answer key. Not cross-checked against an official SSC answer key; memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 52,
+      "subject": "Quantitative Aptitude",
+      "topic": "Simple & Compound Interest",
+      "difficulty": "easy",
+      "text": "Yuvraj deposited a sum at 20% per annum, compounded annually. After 2 years, the amount was ₹34,668. What was the principal?",
+      "options": [
+        "₹23,790",
+        "₹24,075",
+        "₹23,641",
+        "₹23,925"
+      ],
+      "answer": 1,
+      "explanation": "A = P(1.2)² = 1.44P. Therefore P = 34,668 ÷ 1.44 = ₹24,075.",
+      "concept": "Compound interest",
+      "tip": "Use the relevant formula, substitute the given values, and check the result against the options.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q52",
+      "verification_notes": "Independently recalculated from the transcribed question and checked against the supplied answer key. Not cross-checked against an official SSC answer key; memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 53,
+      "subject": "Quantitative Aptitude",
+      "topic": "Time & Work",
+      "difficulty": "easy",
+      "text": "A and B can complete a work in 15 days and 10 days, respectively. They work together for 2 days; then B leaves and A completes the remaining work alone. How many days does the entire work take?",
+      "options": [
+        "10",
+        "13",
+        "12",
+        "11"
+      ],
+      "answer": 2,
+      "explanation": "Their combined rate is 1/15 + 1/10 = 1/6. In 2 days they complete 1/3. A completes the remaining 2/3 in 10 days. Total = 12 days.",
+      "concept": "Combined work rates",
+      "tip": "Use the relevant formula, substitute the given values, and check the result against the options.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q53",
+      "verification_notes": "Independently recalculated from the transcribed question and checked against the supplied answer key. Not cross-checked against an official SSC answer key; memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 56,
+      "subject": "Quantitative Aptitude",
+      "topic": "Percentage",
+      "difficulty": "easy",
+      "text": "A country's population is 10 crore and is expected to grow to 17.28 crore in 3 years. If the annual growth rate is uniform, what is the annual percentage growth rate?",
+      "options": [
+        "11%",
+        "20%",
+        "10%",
+        "12%"
+      ],
+      "answer": 1,
+      "explanation": "(1 + r)³ = 17.28/10 = 1.728 = 1.2³, so r = 20%.",
+      "concept": "Compound population growth",
+      "tip": "Use the relevant formula, substitute the given values, and check the result against the options.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q56",
+      "verification_notes": "Independently recalculated from the transcribed question and checked against the supplied answer key. Not cross-checked against an official SSC answer key; memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 57,
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "text": "ABC is an equilateral triangle of side 24 cm. AD is a median and G is the centroid. Find GD.",
+      "options": [
+        "4√3 cm",
+        "6√2 cm",
+        "3√2 cm",
+        "9√3 cm"
+      ],
+      "answer": 0,
+      "explanation": "The median is the altitude: (√3/2)×24 = 12√3 cm. The centroid divides a median in a 2:1 ratio, so GD = one-third of AD = 4√3 cm.",
+      "concept": "Centroid of a triangle",
+      "tip": "Use the relevant formula, substitute the given values, and check the result against the options.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q57",
+      "verification_notes": "Independently recalculated from the transcribed question and checked against the supplied answer key. Not cross-checked against an official SSC answer key; memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 58,
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "text": "An equilateral triangle is inscribed in a circle of radius 10 cm. Find the radius of the circle inscribed in the triangle.",
+      "options": [
+        "8 cm",
+        "4 cm",
+        "6 cm",
+        "5 cm"
+      ],
+      "answer": 3,
+      "explanation": "For an equilateral triangle, circumradius R is twice the inradius r. Thus r = 10/2 = 5 cm.",
+      "concept": "Inradius and circumradius",
+      "tip": "Use the relevant formula, substitute the given values, and check the result against the options.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q58",
+      "verification_notes": "Independently recalculated from the transcribed question and checked against the supplied answer key. Not cross-checked against an official SSC answer key; memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 59,
+      "subject": "Quantitative Aptitude",
+      "topic": "Data Interpretation",
+      "difficulty": "easy",
+      "text": "The daily production of machine M3 over four days was 180, 190, 185 and 195 units. What was its average daily production?",
+      "options": [
+        "187.5",
+        "185",
+        "190",
+        "182.5"
+      ],
+      "answer": 0,
+      "explanation": "Average = (180 + 190 + 185 + 195) ÷ 4 = 750 ÷ 4 = 187.5 units.",
+      "concept": "Average from a table",
+      "tip": "Use the relevant formula, substitute the given values, and check the result against the options.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q59",
+      "verification_notes": "Independently recalculated from the transcribed question and checked against the supplied answer key. Not cross-checked against an official SSC answer key; memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 60,
+      "subject": "Quantitative Aptitude",
+      "topic": "Time Speed Distance",
+      "difficulty": "easy",
+      "text": "Sarah walks to a park at 4 km/h, spends 30 minutes there, and walks home along the same route at the same speed. Her total time away is 1.5 hours. How far is the park from her home?",
+      "options": [
+        "1 km",
+        "1.5 km",
+        "2 km",
+        "2.5 km"
+      ],
+      "answer": 2,
+      "explanation": "Walking time = 1.5 − 0.5 = 1 hour. This is the round-trip time, so one-way time = 0.5 hour. Distance = 4 × 0.5 = 2 km.",
+      "concept": "Distance, speed and time",
+      "tip": "Use the relevant formula, substitute the given values, and check the result against the options.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q60",
+      "verification_notes": "Independently recalculated from the transcribed question and checked against the supplied answer key. Not cross-checked against an official SSC answer key; memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 61,
+      "subject": "Quantitative Aptitude",
+      "topic": "Ratio & Proportion",
+      "difficulty": "medium",
+      "text": "A bag contains ₹2, ₹1, 50-paise and 25-paise coins in the ratio 3:5:7:9. If the total value is ₹268, how many ₹1 coins are there?",
+      "options": [
+        "80",
+        "112",
+        "48",
+        "144"
+      ],
+      "answer": 0,
+      "explanation": "Let the counts be 3x, 5x, 7x and 9x. Total value = 6x + 5x + 3.5x + 2.25x = 16.75x = 268, so x = 16. Number of ₹1 coins = 5x = 80.",
+      "concept": "Coin ratio and value",
+      "tip": "Use the relevant formula, substitute the given values, and check the result against the options.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q61",
+      "verification_notes": "Independently recalculated from the transcribed question and checked against the supplied answer key. Not cross-checked against an official SSC answer key; memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 62,
+      "subject": "Quantitative Aptitude",
+      "topic": "Algebra",
+      "difficulty": "medium",
+      "text": "Evaluate √{(√1152 × √512 − √507 × √3)}.",
+      "options": [
+        "8",
+        "16",
+        "49",
+        "27"
+      ],
+      "answer": 3,
+      "explanation": "√1152 × √512 = √589824 = 768. Also √507 × √3 = √1521 = 39. The expression is √(768 − 39) = √729 = 27.",
+      "concept": "Simplification of surds",
+      "tip": "Use the relevant formula, substitute the given values, and check the result against the options.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q62",
+      "verification_notes": "Independently recalculated from the transcribed question and checked against the supplied answer key. Not cross-checked against an official SSC answer key; memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 63,
+      "subject": "Quantitative Aptitude",
+      "topic": "Mensuration",
+      "difficulty": "medium",
+      "text": "The base of a right rectangular pyramid is 16 cm by 12 cm. Each lateral edge from the vertex to a base corner is 26 cm. Find its volume.",
+      "options": [
+        "1536 cm³",
+        "1024 cm³",
+        "718 cm³",
+        "2072 cm³"
+      ],
+      "answer": 0,
+      "explanation": "The distance from the centre of the rectangular base to a corner is √(8²+6²)=10 cm. The vertical height is √(26²−10²)=24 cm. Volume = (1/3)×16×12×24 = 1536 cm³.",
+      "concept": "Volume of a right rectangular pyramid",
+      "tip": "Use the relevant formula, substitute the given values, and check the result against the options.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q63",
+      "verification_notes": "Independently recalculated from the transcribed question and checked against the supplied answer key. Not cross-checked against an official SSC answer key; memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 64,
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "medium",
+      "text": "A regular polygon has 9 diagonals and each side is 8 cm. Find its area.",
+      "options": [
+        "96√3 cm²",
+        "64√3 cm²",
+        "84√3 cm²",
+        "72√3 cm²"
+      ],
+      "answer": 0,
+      "explanation": "n(n−3)/2 = 9 gives n = 6. The polygon is a regular hexagon. Its area is (3√3/2)×8² = 96√3 cm².",
+      "concept": "Regular polygon area",
+      "tip": "Use the relevant formula, substitute the given values, and check the result against the options.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q64",
+      "verification_notes": "Independently recalculated from the transcribed question and checked against the supplied answer key. Not cross-checked against an official SSC answer key; memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 65,
+      "subject": "Quantitative Aptitude",
+      "topic": "Geometry",
+      "difficulty": "easy",
+      "text": "The interior angle of a regular polygon exceeds its exterior angle by 120°. How many sides does the polygon have?",
+      "options": [
+        "12",
+        "10",
+        "15",
+        "18"
+      ],
+      "answer": 0,
+      "explanation": "Let the interior and exterior angles be I and E. I+E=180° and I−E=120°, giving E=30°. Number of sides = 360°/30° = 12.",
+      "concept": "Interior and exterior angles",
+      "tip": "Use the relevant formula, substitute the given values, and check the result against the options.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q65",
+      "verification_notes": "Independently recalculated from the transcribed question and checked against the supplied answer key. Not cross-checked against an official SSC answer key; memory-based practice material, not an official SSC PYQ."
+    }
+  ]
+}
