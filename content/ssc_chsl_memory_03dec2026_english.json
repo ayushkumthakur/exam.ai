@@ -2,14 +2,19 @@
   "schema_version": 1,
   "exam_id": "SSC_CHSL",
   "source_type": "ADMIN_PRACTICE",
-  "provenance_note": "SSC CHSL Tier-I memory-based practice paper dated 03 Dec 2026, transcribed from the user-provided PDF. Not an official SSC question paper. These 25 English questions have been independently reviewed for wording and answer accuracy. 04 and 05 Dec PDFs excluded because their extracted pages interleave SSC CHSL and IBPS/RRB PO content.",
+  "provenance_note": "SSC CHSL Tier-I memory-based practice paper dated 03 Dec 2026, transcribed from the user-provided PDF. Not an official SSC question paper. Included answers were checked independently; questions 6, 9 and 18 are held out because the available options do not support a sufficiently unambiguous answer.",
   "paper": {
     "id": "CHSL_MEMORY_03DEC2026_ENGLISH",
     "label": "SSC CHSL Memory-Based Practice Paper — 03 Dec 2026 — English",
     "exam_date": "2026-12-03",
     "total_questions_in_source": 100,
-    "imported_questions": 25,
-    "subject": "English"
+    "imported_questions": 22,
+    "subject": "English",
+    "held_questions": [
+      6,
+      9,
+      18
+    ]
   },
   "questions": [
     {
@@ -30,7 +35,7 @@
       "tip": "Match the overall meaning, not a similar-sounding word.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q1",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 2,
@@ -50,7 +55,7 @@
       "tip": "Look for the option that directly reverses the word's meaning.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q2",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 3,
@@ -70,7 +75,7 @@
       "tip": "Idioms usually have a figurative rather than literal meaning.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q3",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 4,
@@ -90,7 +95,7 @@
       "tip": "Find the introductory sentence first, then follow the logical links.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q4",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 5,
@@ -110,27 +115,7 @@
       "tip": "Preserve tense and all essential details during voice conversion.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q5",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
-    },
-    {
-      "question_no": 6,
-      "subject": "English",
-      "topic": "Grammar",
-      "difficulty": "medium",
-      "text": "Convert to active voice: “The manager is assumed to have had prior knowledge of the breach.”",
-      "options": [
-        "It is assumed that the manager knew about the breach.",
-        "The breach assumed the manager knew it.",
-        "Prior knowledge of the breach is assumed for the manager.",
-        "The manager assumes knowledge about the breach."
-      ],
-      "answer": 0,
-      "explanation": "The impersonal active construction “It is assumed that…” retains the meaning that the manager had prior knowledge.",
-      "concept": "Active and passive voice",
-      "tip": "Use an impersonal subject when the agent is not specified.",
-      "source_type": "ADMIN_PRACTICE",
-      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q6",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 7,
@@ -150,7 +135,7 @@
       "tip": "Keep the tense and the doer of the action consistent.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q7",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 8,
@@ -170,27 +155,7 @@
       "tip": "Use the perfect infinitive for an action preceding the reporting belief.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q8",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
-    },
-    {
-      "question_no": 9,
-      "subject": "English",
-      "topic": "Grammar",
-      "difficulty": "medium",
-      "text": "The teacher warned the class that unless they submitted their projects on time, they would not be allowed to appear for the practicals. Choose the most accurate direct-speech form.",
-      "options": [
-        "“Submit your projects on time or you can’t sit for the practicals,” the teacher warned.",
-        "“If you don’t submit the projects, you’ll be barred from the practicals,” the teacher warned.",
-        "“You won’t be allowed for the practicals unless the projects are submitted,” the teacher said.",
-        "“Turn in your work or don’t expect to attend the practicals,” the teacher told them."
-      ],
-      "answer": 0,
-      "explanation": "Option A preserves the warning and the condition that timely submission is required; the other choices omit the time condition or alter the wording more substantially.",
-      "concept": "Direct and indirect speech",
-      "tip": "Retain the original condition and consequence when converting reported warnings.",
-      "source_type": "ADMIN_PRACTICE",
-      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q9",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 10,
@@ -210,7 +175,7 @@
       "tip": "Keep fixed paired expressions such as “no sooner…than” intact where possible.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q10",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 11,
@@ -230,7 +195,7 @@
       "tip": "Backshift the tense in reported speech when the reporting verb is in the past.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q11",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 12,
@@ -250,7 +215,7 @@
       "tip": "Use the context or a known root to identify the word's sense.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q12",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 13,
@@ -270,7 +235,7 @@
       "tip": "Order an explanatory paragraph from introduction to evidence to conclusion.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q13",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 14,
@@ -290,7 +255,7 @@
       "tip": "Check the word's historical or time-related sense.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q14",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 15,
@@ -310,7 +275,7 @@
       "tip": "Interpret the whole phrase figuratively.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q15",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 16,
@@ -330,7 +295,7 @@
       "tip": "Check whether the word fits the intended meaning and collocation.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q16",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 17,
@@ -350,27 +315,7 @@
       "tip": "Match the verb to the subject's number.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q17",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
-    },
-    {
-      "question_no": 18,
-      "subject": "English",
-      "topic": "Vocabulary",
-      "difficulty": "medium",
-      "text": "Select the sentence containing the homonym of the highlighted word “lecture” in: “The professor gave a long lecture on postmodernism.”",
-      "options": [
-        "The lecture began at 2 PM.",
-        "The lecture hall was packed.",
-        "He will lecture the students on discipline.",
-        "Students attended the lecture daily."
-      ],
-      "answer": 2,
-      "explanation": "In the question, “lecture” is a noun; in option C it is a verb. The spelling and pronunciation remain the same while the grammatical use differs.",
-      "concept": "Homonyms and word classes",
-      "tip": "Compare meaning and grammatical use, not just spelling.",
-      "source_type": "ADMIN_PRACTICE",
-      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q18",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 19,
@@ -390,7 +335,7 @@
       "tip": "Learn fixed prepositional phrases as complete expressions.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q19",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 20,
@@ -410,7 +355,7 @@
       "tip": "Use “fall off” when someone loses balance and comes off a vehicle or object.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q20",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 21,
@@ -430,7 +375,7 @@
       "tip": "Choose the option that covers the passage as a whole.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q21",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 22,
@@ -450,7 +395,7 @@
       "tip": "Locate the sentence that directly addresses the question.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q22",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 23,
@@ -470,7 +415,7 @@
       "tip": "An inference must follow from the passage without adding an unsupported absolute claim.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q23",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 24,
@@ -490,7 +435,7 @@
       "tip": "Use the surrounding contrast to infer meaning.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q24",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 25,
@@ -510,7 +455,7 @@
       "tip": "Identify the author's overall stance rather than one isolated detail.",
       "source_type": "ADMIN_PRACTICE",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q25",
-      "verification_notes": "Independently reviewed; memory-based practice material, not an official SSC PYQ."
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     }
   ]
 }
