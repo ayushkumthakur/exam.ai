@@ -577,6 +577,7 @@ async function pgAdmin() {
     questionQualityPanel.replaceChildren(h('p', { class:'muted' }, 'Auditing question quality and topic coverage…'));
     try {
       const d = await get('/api/admin/question-bank-quality');
+      const duplicateScan = await get('/api/admin/duplicate-questions');
       const metric = (label,value,note) => h('div',{class:'card stack',style:'gap:.2rem;min-width:0'},h('span',{class:'small muted'},label),h('h2',{},String(value ?? 0)),note?h('span',{class:'small muted'},note):null);
       const select = h('select',{'aria-label':'Filter question coverage by exam',onchange:drawCoverage});
       select.append(h('option',{value:''},'All exams'));
@@ -605,7 +606,21 @@ async function pgAdmin() {
           metric('Answer-index issues',d.qualityCounts?.invalidAnswer,'Outside available options'),
           metric('Explanation issues',d.qualityCounts?.missingExplanation,'Missing or very short'),
           metric('Syllabus mismatches',d.qualityCounts?.syllabusMismatch,'Against configured exam syllabus'),
-          metric('Reviewed questions',d.reviewedQuestions,'Review marker or verified PYQ attestation')),
+          metric('Reviewed questions',d.reviewedQuestions,'Review marker or verified PYQ attestation'),
+          metric('Duplicate groups',duplicateScan.duplicateGroups,'Exact repeats in the live question bank')),
+        h('div',{class:'card stack',style:'gap:.4rem'},
+          h('b',{},'Duplicate question cleanup'),
+          h('p',{class:'small muted'},'Remove only exact duplicates with the same correct option. Questions already used in answers, mistakes, bookmarks or tests are protected.'),
+          h('button',{class:'btn danger',disabled:!(duplicateScan.duplicateRecords>0),onclick:async()=>{
+            if(!confirm('Remove safe duplicate questions from the live question bank? Questions used in student history or tests will be preserved.')) return;
+            try {
+              const result=await api('POST','/api/admin/duplicate-questions/remove-safe',{});
+              toast('Removed '+result.removedCount+' duplicate(s); protected '+result.protectedCount+' and skipped '+result.ambiguousCount+' ambiguous record(s).');
+              await loadQuestionQuality();
+            } catch(error) { toast(error.message||'Could not remove duplicates.'); }
+          }},'Remove safe duplicates'),
+          h('p',{class:'small muted'},duplicateScan.duplicateRecords+' extra record(s) detected across '+duplicateScan.duplicateGroups+' group(s).')),
+
         h('p',{class:'small muted'},d.note||''),
         d.flaggedItemsTruncated?h('p',{class:'small muted'},'Showing first 150 flagged records; summary counts include all records.'):null
       );
