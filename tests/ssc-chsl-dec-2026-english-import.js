@@ -10,8 +10,10 @@ assert.equal(data.questions.length, 22);
 assert.deepEqual(data.paper.held_questions, [6, 9, 18]);
 assert.equal(data.paper.imported_questions, data.questions.length);
 assert.match(data.provenance_note, /Not an official SSC question paper/);
+const expectedQuestionNumbers = Array.from({ length: data.paper.total_questions_in_source }, (_, i) => i + 1)
+  .filter(n => !data.paper.held_questions.includes(n));
 for (const [i, q] of data.questions.entries()) {
-  assert.equal(q.question_no, i + 1);
+  assert.equal(q.question_no, expectedQuestionNumbers[i]);
   assert.equal(q.subject, 'English');
   assert.ok((TOPICS.English || []).includes(q.topic), 'unsupported English topic: ' + q.topic);
   assert.ok(q.text && q.options.length === 4 && q.options.every(Boolean));
