@@ -443,7 +443,8 @@ if (qCount === 0) {
 
 /*
  * SSC CHSL 03 Dec 2026 memory-based English subset.
- * Practice-only provenance; ambiguous questions are deliberately held out.
+ * Independently reviewed answers are surfaced as Verified Answers (Memory-Based),
+ * never as official SSC PYQs; ambiguous questions are deliberately held out.
  * Idempotent on persistent Railway volumes.
  */
 {
@@ -451,10 +452,10 @@ if (qCount === 0) {
   const insertMemory = db.prepare(`INSERT INTO questions
     (exam_id,subject,topic,difficulty,text,options,answer,explanation,concept,tip,source_type,
      source_ref,verification_notes,created_at)
-    SELECT ?,?,?,?,?,?,?,?,?,?,'ADMIN_PRACTICE',?,?,?
+    SELECT ?,?,?,?,?,?,?,?,?,?,'REVIEWED_ANSWERS',?,?,?
     WHERE NOT EXISTS (
       SELECT 1 FROM questions
-      WHERE exam_id=? AND subject=? AND text=? AND source_type='ADMIN_PRACTICE'
+      WHERE exam_id=? AND subject=? AND text=? AND source_type IN ('ADMIN_PRACTICE','REVIEWED_ANSWERS')
     )`);
   for (const q of paper.questions) {
     insertMemory.run(paper.exam_id, q.subject, q.topic, q.difficulty, q.text, JSON.stringify(q.options),
