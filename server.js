@@ -1414,6 +1414,46 @@ route('GET', '/api/admin/backups/:file', ADM, (c) => {
   if (!dbBackup.listBackups().some(item => item.file === name)) throw new HttpError(404, 'Backup not found.');
   return { __backupDownload: name };
 });
+route('POST', '/api/admin/duplicate-questions/remove-safe', ADM, () => {
+  const rows = db.prepare('SELECT id,exam_id,subject,topic,text,options,answer,source_type FROM questions ORDER BY exam_id,subject,id').all()
+    .map(row => ({ ...row, options: J(row.options) || [] }));
+  const groups = findDuplicateQuestionGroups(rows);
+  const rank = { VERIFIED_PYQ: 5, REVIEWED_ANSWERS: 4, ADMIN_PRACTICE: 3, PYQ_PATTERN: 2, AI_GENERATED: 1 };
+  const removed = [], protectedIds = [], ambiguous = [];
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    for (const group of groups) {
+      const items = [...group.questions].sort((a,b) =>
+        (rank[b.source_type] || 0) - (rank[a.source_type] || 0) || Number(a.id) - Number(b.id));
+      const keeper = items[0];
+      const answerText = q => normalizeQuestionStem(q.options?.[Number(q.answer)] ?? '');
+      if (!Array.isArray(keeper.options) || !answerText(keeper) ||
+          items.some(q => !Array.isArray(q.options) || !answerText(q) || answerText(q) !== answerText(keeper))) {
+        ambiguous.push(...items.slice(1).map(q => Number(q.id)));
+        continue;
+      }
+      for (const duplicate of items.slice(1)) {
+        const id = Number(duplicate.id);
+        const refs = db.prepare(`SELECT
+          (SELECT COUNT(*) FROM answers WHERE question_id=?) +
+          (SELECT COUNT(*) FROM mistakes WHERE question_id=?) +
+          (SELECT COUNT(*) FROM bookmarks WHERE ref_id=? AND kind='question') +
+          (SELECT COUNT(*) FROM tests, json_each(tests.question_ids) WHERE CAST(json_each.value AS INTEGER)=?) AS total`)
+          .get(id, id, String(id), id).total;
+        if (refs > 0) { protectedIds.push(id); continue; }
+        const result = db.prepare('DELETE FROM questions WHERE id=?').run(id);
+        if (Number(result.changes) > 0) removed.push(id);
+      }
+    }
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+  return { groupsFound: groups.length, removedCount: removed.length, removedIds: removed,
+    protectedCount: protectedIds.length, protectedIds, ambiguousCount: ambiguous.length, ambiguousIds: ambiguous,
+    note: 'Only exact normalized duplicates with the same correct option were removed. Records referenced by answers, mistakes, bookmarks or tests were preserved.' };
+});
 route('GET', '/api/admin/duplicate-questions', ADM, () => {
   const rows = db.prepare('SELECT id,exam_id,subject,topic,text,source_type FROM questions ORDER BY exam_id,subject,id').all();
   const groups = findDuplicateQuestionGroups(rows);
