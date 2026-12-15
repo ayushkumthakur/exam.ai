@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "exam_id": "SSC_CHSL",
-  "source_type": "ADMIN_PRACTICE",
-  "provenance_note": "SSC CHSL Tier-I memory-based practice paper dated 03 Dec 2026, transcribed from the user-provided PDF. Not an official SSC question paper. Included answers were checked independently; questions 6, 9 and 18 are held out because the available options do not support a sufficiently unambiguous answer.",
+  "source_type": "REVIEWED_ANSWERS",
+  "provenance_note": "SSC CHSL Tier-I memory-based practice paper dated 03 Dec 2026, transcribed from the user-provided PDF. Not an official SSC question paper. Included answers are independently reviewed and shown as Verified Answers (Memory-Based); questions 6, 9 and 18 are held out because the available options do not support a sufficiently unambiguous answer.",
   "paper": {
     "id": "CHSL_MEMORY_03DEC2026_ENGLISH",
     "label": "SSC CHSL Memory-Based Practice Paper — 03 Dec 2026 — English",
@@ -33,7 +33,7 @@
       "explanation": "Propitious means favourable or indicating a good outcome; auspicious is the closest synonym.",
       "concept": "Synonym",
       "tip": "Match the overall meaning, not a similar-sounding word.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q1",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -53,7 +53,7 @@
       "explanation": "Immutable means unchangeable; alterable means capable of being changed.",
       "concept": "Antonym",
       "tip": "Look for the option that directly reverses the word's meaning.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q2",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -73,7 +73,7 @@
       "explanation": "To pull someone's leg means to tease or trick them playfully; the second option describes a prank.",
       "concept": "Idiom meaning",
       "tip": "Idioms usually have a figurative rather than literal meaning.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q3",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -93,7 +93,7 @@
       "explanation": "Sentence 1 introduces mass media, 3 expands its influence, 4 adds its positive and negative effects, and 2 concludes with the need for media literacy.",
       "concept": "Sentence sequencing",
       "tip": "Find the introductory sentence first, then follow the logical links.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q4",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -113,7 +113,7 @@
       "explanation": "The passive past-perfect form “had been caught” becomes the active past-perfect form “had caught”; option C preserves the tense and meaning.",
       "concept": "Active and passive voice",
       "tip": "Preserve tense and all essential details during voice conversion.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q5",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -133,7 +133,7 @@
       "explanation": "“Are expected” is present tense, so the active form is “Lord Redgrave expects”; option C also restores the crew as the subject performing the test.",
       "concept": "Active and passive voice",
       "tip": "Keep the tense and the doer of the action consistent.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q7",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -153,7 +153,7 @@
       "explanation": "The past action “influenced” is expressed in the passive reporting structure as “is believed to have influenced”.",
       "concept": "Active and passive voice",
       "tip": "Use the perfect infinitive for an action preceding the reporting belief.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q8",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -173,7 +173,7 @@
       "explanation": "Option B preserves the correlative construction “no sooner…than” and the sequence of past events without introducing a tense error.",
       "concept": "Direct and indirect speech",
       "tip": "Keep fixed paired expressions such as “no sooner…than” intact where possible.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q10",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -193,7 +193,7 @@
       "explanation": "The conditional inversion “Should any student violate…” becomes “if any student violated…” in reported speech, with “will” backshifted to “would”.",
       "concept": "Direct and indirect speech",
       "tip": "Backshift the tense in reported speech when the reporting verb is in the past.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q11",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -213,7 +213,7 @@
       "explanation": "Hapless means unlucky or unfortunate; ill-fated has the closest meaning.",
       "concept": "Synonym",
       "tip": "Use the context or a known root to identify the word's sense.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q12",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -233,7 +233,7 @@
       "explanation": "Sentence 3 introduces the networks, 1 gives the research context, 4 explains their function, 5 adds an example, and 2 concludes with their significance.",
       "concept": "Sentence sequencing",
       "tip": "Order an explanatory paragraph from introduction to evidence to conclusion.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q13",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -253,7 +253,7 @@
       "explanation": "An epoch is a notable period in history, so “important period” is the closest meaning.",
       "concept": "Word meaning",
       "tip": "Check the word's historical or time-related sense.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q14",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -273,7 +273,7 @@
       "explanation": "To tie oneself up in knots is to become very anxious, confused, or worried.",
       "concept": "Idiom meaning",
       "tip": "Interpret the whole phrase figuratively.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q15",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -293,7 +293,7 @@
       "explanation": "“Affix body” is the wrong expression in this context; “apex body” is the intended phrase for the highest or leading authority.",
       "concept": "Word usage",
       "tip": "Check whether the word fits the intended meaning and collocation.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q16",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -313,7 +313,7 @@
       "explanation": "The singular subject “employee” requires “was”, not “were”.",
       "concept": "Subject-verb agreement",
       "tip": "Match the verb to the subject's number.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q17",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -333,7 +333,7 @@
       "explanation": "The standard expressions are “beyond the realm”, “in opposition to”, and “in spite of”.",
       "concept": "Prepositions",
       "tip": "Learn fixed prepositional phrases as complete expressions.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q19",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -353,7 +353,7 @@
       "explanation": "“Fell off the bicycle” is the natural standard expression for falling from a bicycle.",
       "concept": "Prepositions and phrasal verbs",
       "tip": "Use “fall off” when someone loses balance and comes off a vehicle or object.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q20",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -373,7 +373,7 @@
       "explanation": "The passage explains that mourning ceremonies acknowledge loss, support the bereaved, and preserve the deceased's memory; it does not rank ceremonies by size or prescribe one ritual.",
       "concept": "Reading comprehension",
       "tip": "Choose the option that covers the passage as a whole.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q21",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -393,7 +393,7 @@
       "explanation": "The passage says participants recount the deceased's achievements, values, and contributions so their influence continues beyond their lifetime.",
       "concept": "Reading comprehension",
       "tip": "Locate the sentence that directly addresses the question.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q22",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -413,7 +413,7 @@
       "explanation": "The passage states that grief is personal but need not be endured alone; the presence of others reduces isolation.",
       "concept": "Reading comprehension",
       "tip": "An inference must follow from the passage without adding an unsupported absolute claim.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q23",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -433,7 +433,7 @@
       "explanation": "Extravagance means excessive or lavish spending or display; the passage contrasts it with quiet, private commemorations.",
       "concept": "Word meaning in context",
       "tip": "Use the surrounding contrast to infer meaning.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q24",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
@@ -453,7 +453,7 @@
       "explanation": "The author explicitly says neither elaborate nor private observances are inherently more meaningful; sincerity and sensitivity matter most.",
       "concept": "Reading comprehension",
       "tip": "Identify the author's overall stance rather than one isolated detail.",
-      "source_type": "ADMIN_PRACTICE",
+      "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q25",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     }
