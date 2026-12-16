@@ -91,7 +91,7 @@ assert.equal(renderedQuestionContent('Amount: ' + dollar + '500'), 'Amount: ' + 
 assert.equal(renderedQuestionContent('Tax revenue rose from ' + dollar + '831 million to ' + dollar + '6 million.'), 'Tax revenue rose from ' + dollar + '831 million to ' + dollar + '6 million.');
 assert.equal(renderedQuestionContent('Solve ' + dollar + 'x' + dollar + ' for the given equation.'), 'Solve x for the given equation.');
 assert.equal(renderedQuestionContent('The ' + dollar + ' symbol is used in economics.'), 'The ' + dollar + ' symbol is used in economics.');
-assert.ok(app.includes('questionContent(qn.text)'), 'question text should use the inline-math formatter');
+assert.ok(app.includes('questionStemContent(qn)'), 'question stems should use the formatting-aware inline-math renderer');
 assert.ok(app.includes('questionContent(o)'), 'answer options should use the inline-math formatter');
 
 const takeawayStart = app.indexOf('function mistakeTakeaway(mistake, explanation) {');

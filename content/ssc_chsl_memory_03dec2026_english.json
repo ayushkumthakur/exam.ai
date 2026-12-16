@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "exam_id": "SSC_CHSL",
+  "source_type": "REVIEWED_ANSWERS",
+  "provenance_note": "SSC CHSL Tier-I memory-based practice paper dated 03 Dec 2026, transcribed from the user-provided PDF. Not an official SSC question paper. Included answers are independently reviewed and shown as Verified Answers (Memory-Based); questions 6, 9 and 18 are held out because the available options do not support a sufficiently unambiguous answer.",
+  "paper": {
+    "id": "CHSL_MEMORY_03DEC2026_ENGLISH",
+    "label": "SSC CHSL Memory-Based Practice Paper — 03 Dec 2026 — English",
+    "exam_date": "2026-12-03",
+    "total_questions_in_source": 100,
+    "imported_questions": 22,
+    "subject": "English",
+    "held_questions": [
+      6,
+      9,
+      18
+    ]
+  },
+  "questions": [
+    {
+      "question_no": 1,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Select the most appropriate synonym of the given word.\nPropitious",
+      "options": [
+        "Conciliatory",
+        "Cogent",
+        "Inimical",
+        "Auspicious"
+      ],
+      "answer": 3,
+      "explanation": "Propitious means favourable or indicating a good outcome; auspicious is the closest synonym.",
+      "concept": "Synonym",
+      "tip": "Match the overall meaning, not a similar-sounding word.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q1",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 2,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "Select the most appropriate antonym of the word: Immutable",
+      "options": [
+        "Unchanging",
+        "Fixed",
+        "Alterable",
+        "Permanent"
+      ],
+      "answer": 2,
+      "explanation": "Immutable means unchangeable; alterable means capable of being changed.",
+      "concept": "Antonym",
+      "tip": "Look for the option that directly reverses the word's meaning.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q2",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 3,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Identify the sentence that best explains the idiom “Pull someone's leg”.",
+      "options": [
+        "He grabbed his friend's leg during the game to make him trip.",
+        "Don’t worry, I was just pranking you about the test being cancelled.",
+        "They had to pull hard to move the heavy table across the room.",
+        "She helped her friend by pulling him up after he fell."
+      ],
+      "answer": 1,
+      "explanation": "To pull someone's leg means to tease or trick them playfully; the second option describes a prank.",
+      "concept": "Idiom meaning",
+      "tip": "Idioms usually have a figurative rather than literal meaning.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q3",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 4,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Which option arranges the sentences in the most logical sequence?\n1. Mass media plays a crucial role in shaping public opinion and cultural norms.\n2. Understanding media literacy is essential to critically analyse and interpret information.\n3. The influence of media extends to politics, social behaviour, and consumer choices.\n4. While it can educate and inform, media can also spread misinformation and biases.",
+      "options": [
+        "4-3-2-1",
+        "1-3-4-2",
+        "3-2-1-4",
+        "2-4-1-3"
+      ],
+      "answer": 1,
+      "explanation": "Sentence 1 introduces mass media, 3 expands its influence, 4 adds its positive and negative effects, and 2 concludes with the need for media literacy.",
+      "concept": "Sentence sequencing",
+      "tip": "Find the introductory sentence first, then follow the logical links.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q4",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 5,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Select the correct active form of the sentence: “The notorious thief had been caught red-handed by the police in Hyderabad.”",
+      "options": [
+        "The police has caught the notorious thief red-handed in Hyderabad.",
+        "The police have caught the notorious thief red-handed in Hyderabad.",
+        "The police had caught the notorious thief red-handed in Hyderabad.",
+        "The police had caught the thief red-handed in Hyderabad."
+      ],
+      "answer": 2,
+      "explanation": "The passive past-perfect form “had been caught” becomes the active past-perfect form “had caught”; option C preserves the tense and meaning.",
+      "concept": "Active and passive voice",
+      "tip": "Preserve tense and all essential details during voice conversion.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q5",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 7,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Choose the active-voice form: “The crew members of the Astronef are expected by Lord Redgrave to test the anti-gravitational engines thoroughly before their voyage to Venus.”",
+      "options": [
+        "Lord Redgrave expected the anti-gravitational engines to be thoroughly tested by the crew members before their voyage to Venus.",
+        "Lord Redgrave expected the crew members of the Astronef to thoroughly test the anti-gravitational engines before their voyage to Venus.",
+        "Lord Redgrave expects the crew members of the Astronef to thoroughly test the anti-gravitational engines before their voyage to Venus.",
+        "Lord Redgrave is expecting the anti-gravitational engines to be thoroughly tested by the crew members before their voyage to Venus."
+      ],
+      "answer": 2,
+      "explanation": "“Are expected” is present tense, so the active form is “Lord Redgrave expects”; option C also restores the crew as the subject performing the test.",
+      "concept": "Active and passive voice",
+      "tip": "Keep the tense and the doer of the action consistent.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q7",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 8,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Select the correct passive form: “People believe that the minister influenced the tender process, although no document has ever been produced to support the allegation.”",
+      "options": [
+        "The minister is believed to influence the tender process, although no document has ever been produced to support the allegation.",
+        "The minister is believed to have influenced the tender process, although no document has ever been produced to support the allegation.",
+        "It has been believed that the minister influences the tender process, although no document has ever been produced to support the allegation.",
+        "The minister was believed to be influencing the tender process, although no document has ever been produced to support the allegation."
+      ],
+      "answer": 1,
+      "explanation": "The past action “influenced” is expressed in the passive reporting structure as “is believed to have influenced”.",
+      "concept": "Active and passive voice",
+      "tip": "Use the perfect infinitive for an action preceding the reporting belief.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q8",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 10,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Choose the most accurate indirect-speech form: “No sooner had he stepped outside than the alarm went off,” said the guard.",
+      "options": [
+        "The guard said that as soon as he had stepped outside, the alarm had gone off.",
+        "The guard said that no sooner had he stepped outside than the alarm went off.",
+        "The guard said no sooner he stepped outside than the alarm had gone off.",
+        "The guard said the moment he stepped outside, the alarm had gone off."
+      ],
+      "answer": 1,
+      "explanation": "Option B preserves the correlative construction “no sooner…than” and the sequence of past events without introducing a tense error.",
+      "concept": "Direct and indirect speech",
+      "tip": "Keep fixed paired expressions such as “no sooner…than” intact where possible.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q10",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 11,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Choose the correct indirect-speech form: The principal said, “Should any student violate the rule again, they will face strict disciplinary action.”",
+      "options": [
+        "The principal said that if any student violated the rule again, they would face strict disciplinary action.",
+        "The principal warned that if a student should violate the rule again, he will face strict action.",
+        "The principal said any student who violates the rule will face action.",
+        "The principal announced that should any student violated the rule, they would face action."
+      ],
+      "answer": 0,
+      "explanation": "The conditional inversion “Should any student violate…” becomes “if any student violated…” in reported speech, with “will” backshifted to “would”.",
+      "concept": "Direct and indirect speech",
+      "tip": "Backshift the tense in reported speech when the reporting verb is in the past.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q11",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 12,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Choose the word closest in meaning to “Hapless”.",
+      "options": [
+        "Prosperous",
+        "Thriving",
+        "Ill-fated",
+        "Favoured"
+      ],
+      "answer": 2,
+      "explanation": "Hapless means unlucky or unfortunate; ill-fated has the closest meaning.",
+      "concept": "Synonym",
+      "tip": "Use the context or a known root to identify the word's sense.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q12",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 13,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Which option arranges the sentences in the most logical sequence?\n1. Their research revealed that fungi play a crucial role in nutrient cycling, breaking down organic matter and forming symbiotic relationships with plant roots.\n2. Understanding these fungal connections has transformed ecological studies and highlights the interdependence of forest ecosystems.\n3. In recent years, scientists have discovered vast underground fungal networks known as mycorrhizal networks.\n4. These networks allow trees and plants to share nutrients and even send chemical signals, sometimes described as the “Wood Wide Web.”\n5. Some species of fungi can even warn trees about insect attacks by transmitting distress signals through the underground network.",
+      "options": [
+        "2-4-5-1-3",
+        "3-1-4-5-2",
+        "1-4-3-5-2",
+        "5-3-2-1-4"
+      ],
+      "answer": 1,
+      "explanation": "Sentence 3 introduces the networks, 1 gives the research context, 4 explains their function, 5 adds an example, and 2 concludes with their significance.",
+      "concept": "Sentence sequencing",
+      "tip": "Order an explanatory paragraph from introduction to evidence to conclusion.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q13",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 14,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Choose the meaning of “epoch” in the sentence: “The revolt of the labourers will be considered as an epoch in world history.”",
+      "options": [
+        "Unpopular measure",
+        "Hostile event",
+        "Important period",
+        "Commendable act"
+      ],
+      "answer": 2,
+      "explanation": "An epoch is a notable period in history, so “important period” is the closest meaning.",
+      "concept": "Word meaning",
+      "tip": "Check the word's historical or time-related sense.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q14",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 15,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "Choose the correct meaning of the idiom “Tied herself up in knots”.",
+      "options": [
+        "To get confused or anxious",
+        "To exercise for better flexibility",
+        "To complete a difficult craft project",
+        "To decorate a room with ribbons"
+      ],
+      "answer": 0,
+      "explanation": "To tie oneself up in knots is to become very anxious, confused, or worried.",
+      "concept": "Idiom meaning",
+      "tip": "Interpret the whole phrase figuratively.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q15",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 16,
+      "subject": "English",
+      "topic": "Error Spotting",
+      "difficulty": "medium",
+      "text": "Identify the segment containing the lexical error: “As the affix body governing international aviation safety, the organisation possesses the unilateral authority to ground entire commercial fleets…”",
+      "options": [
+        "As the affix body governing international aviation safety, the organisation possesses",
+        "the unilateral authority to ground entire commercial fleets if a systemic manufacturing defect",
+        "is uncovered within critical propulsion or avionics architectures, forcing",
+        "global aerospace manufacturers into immediate, mandatory retrofitting cycles."
+      ],
+      "answer": 0,
+      "explanation": "“Affix body” is the wrong expression in this context; “apex body” is the intended phrase for the highest or leading authority.",
+      "concept": "Word usage",
+      "tip": "Check whether the word fits the intended meaning and collocation.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q16",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 17,
+      "subject": "English",
+      "topic": "Error Spotting",
+      "difficulty": "easy",
+      "text": "Find the part containing an error: “The employee were (1) / pulled out (2) / of the task (3) / for failing to keep it up (4).”",
+      "options": [
+        "(1)",
+        "(2)",
+        "(3)",
+        "(4)"
+      ],
+      "answer": 0,
+      "explanation": "The singular subject “employee” requires “was”, not “were”.",
+      "concept": "Subject-verb agreement",
+      "tip": "Match the verb to the subject's number.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q17",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 19,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Choose the correct sequence of prepositions: “The philosopher contended that morality exists ______ the realm of legality, operates ______ opposition to utilitarianism, and persists ______ spite of cultural relativism.”",
+      "options": [
+        "within, against, despite",
+        "beyond, in, in",
+        "beneath, concerning, owing to",
+        "alongside, with, prior to"
+      ],
+      "answer": 1,
+      "explanation": "The standard expressions are “beyond the realm”, “in opposition to”, and “in spite of”.",
+      "concept": "Prepositions",
+      "tip": "Learn fixed prepositional phrases as complete expressions.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q19",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 20,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "easy",
+      "text": "Choose the most suitable replacement: “The boy fell down from the bicycle.”",
+      "options": [
+        "fell down of",
+        "fell off",
+        "fell from",
+        "dropped off"
+      ],
+      "answer": 1,
+      "explanation": "“Fell off the bicycle” is the natural standard expression for falling from a bicycle.",
+      "concept": "Prepositions and phrasal verbs",
+      "tip": "Use “fall off” when someone loses balance and comes off a vehicle or object.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q20",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 21,
+      "subject": "English",
+      "topic": "Comprehension",
+      "difficulty": "medium",
+      "text": "What is the central idea of the passage about mourning ceremonies?",
+      "options": [
+        "Mourning ceremonies primarily serve as religious obligations that must be performed according to established customs.",
+        "Mourning ceremonies help individuals and communities acknowledge loss, preserve memories, and provide emotional support.",
+        "The significance of mourning ceremonies depends largely on the number of participants and the scale of arrangements.",
+        "Traditional mourning practices are gradually losing their relevance in contemporary societies."
+      ],
+      "answer": 1,
+      "explanation": "The passage explains that mourning ceremonies acknowledge loss, support the bereaved, and preserve the deceased's memory; it does not rank ceremonies by size or prescribe one ritual.",
+      "concept": "Reading comprehension",
+      "tip": "Choose the option that covers the passage as a whole.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q21",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 22,
+      "subject": "English",
+      "topic": "Comprehension",
+      "difficulty": "easy",
+      "text": "According to the passage, how do mourning ceremonies contribute to the preservation of collective memory?",
+      "options": [
+        "By encouraging participants to follow identical rituals irrespective of their cultural backgrounds.",
+        "By ensuring that the deceased's possessions are distributed among relatives.",
+        "By discouraging discussions about the deceased's personal experiences and achievements.",
+        "By recalling the deceased's contributions, values, and achievements, thereby keeping their influence alive."
+      ],
+      "answer": 3,
+      "explanation": "The passage says participants recount the deceased's achievements, values, and contributions so their influence continues beyond their lifetime.",
+      "concept": "Reading comprehension",
+      "tip": "Locate the sentence that directly addresses the question.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q22",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 23,
+      "subject": "English",
+      "topic": "Comprehension",
+      "difficulty": "medium",
+      "text": "What can be inferred about the relationship between grief and social support from the passage?",
+      "options": [
+        "Although grief is an individual experience, social support can make the process of dealing with it less isolating.",
+        "Emotional adjustment becomes possible only when individuals participate in large public mourning ceremonies.",
+        "People can overcome grief more effectively by avoiding discussions about their loss.",
+        "Social gatherings during mourning are primarily intended to divert attention from the deceased."
+      ],
+      "answer": 0,
+      "explanation": "The passage states that grief is personal but need not be endured alone; the presence of others reduces isolation.",
+      "concept": "Reading comprehension",
+      "tip": "An inference must follow from the passage without adding an unsupported absolute claim.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q23",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 24,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "What does “extravagance” most nearly mean in the passage?",
+      "options": [
+        "Simplicity",
+        "Restraint",
+        "Excessive display or lavishness",
+        "Emotional sensitivity"
+      ],
+      "answer": 2,
+      "explanation": "Extravagance means excessive or lavish spending or display; the passage contrasts it with quiet, private commemorations.",
+      "concept": "Word meaning in context",
+      "tip": "Use the surrounding contrast to infer meaning.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q24",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 25,
+      "subject": "English",
+      "topic": "Comprehension",
+      "difficulty": "medium",
+      "text": "Which option best describes the author's attitude towards different mourning practices?",
+      "options": [
+        "Critical, as the author considers traditional mourning rituals unnecessarily elaborate.",
+        "Objective and inclusive, as the author recognises different practices without ranking one above another.",
+        "Nostalgic, as the author favours older customs over contemporary forms of remembrance.",
+        "Indifferent, as the author considers mourning ceremonies socially insignificant."
+      ],
+      "answer": 1,
+      "explanation": "The author explicitly says neither elaborate nor private observances are inherently more meaningful; sincerity and sensitivity matter most.",
+      "concept": "Reading comprehension",
+      "tip": "Identify the author's overall stance rather than one isolated detail.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q25",
+      "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    }
+  ]
+}

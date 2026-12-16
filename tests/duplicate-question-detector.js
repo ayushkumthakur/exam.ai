@@ -18,4 +18,22 @@ assert.deepEqual(duplicates[0].questions.map(q => q.id), [1, 2]);
 assert.equal(duplicates[0].examId, 'SSC_CHSL');
 assert.equal(duplicates[0].subject, 'Reasoning');
 assert.equal(findDuplicateQuestionGroups([]).length, 0);
-console.log('PASS duplicate question detector normalization and grouping');
+const vocabDuplicates = findDuplicateQuestionGroups([
+  { id: 10, exam_id: 'SSC_CHSL', subject: 'English', topic: 'Vocabulary', text: 'Choose the synonym of ABUNDANT:' },
+  { id: 11, exam_id: 'SSC_CHSL', subject: 'English', topic: 'Vocabulary', text: 'Choose the word closest in meaning to “abundant”.' },
+  { id: 12, exam_id: 'SSC_CHSL', subject: 'English', topic: 'Vocabulary', text: 'Choose the synonym of baffled:' }
+]);
+assert.equal(vocabDuplicates.length, 1, 'reworded synonym questions for the same target word are duplicates');
+assert.deepEqual(vocabDuplicates[0].questions.map(q => q.id), [10, 11]);
+const genericTemplateRows = [
+  { id: 20, exam_id: 'SSC_CHSL', subject: 'English', text: 'Choose the correctly spelt word:', options: ['accommodate', 'acommodate', 'accomodate', 'accommodatte'] },
+  { id: 21, exam_id: 'SSC_CHSL', subject: 'English', text: 'Choose the correctly spelt word:', options: ['necessary', 'neccessary', 'necesary', 'necessery'] }
+];
+assert.equal(findDuplicateQuestionGroups(genericTemplateRows).length, 0,
+  'same generic instruction with different options must not be treated as a duplicate');
+const sameContentDifferentOrder = findDuplicateQuestionGroups([
+  { id: 30, exam_id: 'SSC_CHSL', subject: 'English', text: 'Choose the correctly spelt word:', options: ['right', 'wrong', 'wroong', 'wronng'] },
+  { id: 31, exam_id: 'SSC_CHSL', subject: 'English', text: 'Choose the correctly spelt word:', options: ['wronng', 'right', 'wrong', 'wroong'] }
+]);
+assert.equal(sameContentDifferentOrder.length, 1, 'same question and options in a different order are duplicates');
+console.log('PASS duplicate question detector normalization, exact-content matching and vocabulary concept matching');

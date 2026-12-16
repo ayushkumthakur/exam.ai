@@ -135,7 +135,6 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   ok(s1.status === 200 && s2.status === 200 && s1.data.test.result.score === s2.data.test.result.score, 'duplicate submit is idempotent');
   const cnt = (await api('GET', '/api/progress')).data; ok(cnt.analyst.length > 0, 'progress analyst');
   ok(s1.data.test.result.coaching.went_well.length > 0 && s1.data.test.questions[0].explanation, 'result has coaching + review');
-  r = await api('GET', '/api/plan'); ok(r.data.plan.tasks.length >= 2, 'daily plan');
   r = await api('GET', '/api/search?q=percent'); ok(r.data.topics.length > 0, 'search finds topics');
   r = await api('POST', '/api/ai/ask', { message: 'hi' }); ok(r.status === 502 && /not configured/.test(r.data.error), 'AI unconfigured fails gracefully');
   r = await api('GET', '/api/pyq/analysis'); ok(r.data.sufficient === false, 'no trend claims from insufficient PYQ data');

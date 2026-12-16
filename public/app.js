@@ -58,7 +58,7 @@ function md(text) {
   }
   return root;
 }
-const SRC = { VERIFIED_PYQ: ['Verified PYQ', 'pyq'], AI_GENERATED: ['AI Generated Practice', 'ai'], PYQ_PATTERN: ['PYQ Pattern Question', 'pat'], ADMIN_PRACTICE: ['Admin Practice Question', 'adm'] };
+const SRC = { REVIEWED_ANSWERS: ['Verified Answers · Memory-Based', 'pyq'], VERIFIED_PYQ: ['Verified PYQ', 'pyq'], AI_GENERATED: ['AI Generated Practice', 'ai'], PYQ_PATTERN: ['PYQ Pattern Question', 'pat'], ADMIN_PRACTICE: ['Admin Practice Question', 'adm'] };
 const srcBadge = (q) => { const [l, c] = SRC[q.source_type] || ['', 'adm']; return h('span', { class: 'badge ' + c }, q.pyq ? `${l} · ${q.pyq.year || ''} ${q.pyq.paper || ''}`.trim() : l); };
 
 function errBox(e, retryFn) {
@@ -75,7 +75,7 @@ function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } cat
 
 // ---------- state ----------
 const S = { user: null, config: {}, exams: [], exam: null };
-const NAV = [['home', 'Home'], ['practice', 'Practice'], ['revision', 'Revision'], ['pyqs', 'PYQs'], ['tests', 'Tests'], ['ca', 'Current Affairs'], ['tutor', 'AI Tutor'], ['plan', 'Study Plan'], ['progress', 'Progress'], ['profile', 'Profile']];
+const NAV = [['home', 'Home'], ['practice', 'Practice'], ['revision', 'Revision'], ['pyqs', 'PYQs'], ['tests', 'Tests'], ['ca', 'Current Affairs'], ['tutor', 'AI Tutor'], ['progress', 'Progress'], ['profile', 'Profile']];
 const MOBILE = [['home', 'Home'], ['practice', 'Practice'], ['tests', 'Tests'], ['tutor', 'AI Tutor'], ['more', 'More']];
 
 function getTheme() {
@@ -242,7 +242,7 @@ function renderOnboarding() {
       h('div', { class: 'brand' }, logo(), 'Competitive Exam AI'),
       steps(0),
       h('h1', {}, 'Choose your exam first'),
-      h('p', { class: 'muted' }, 'This is your main preference. It controls the syllabus, subjects, questions, tests, PYQ hub and study plan.'),
+      h('p', { class: 'muted' }, 'This is your main preference. It controls the syllabus, subjects, questions, tests and PYQ hub.'),
       h('input', { type: 'search', placeholder: 'Search UPSC, SSC, RRB, NDA, Banking…', 'aria-label': 'Search exam', oninput: e => { filter = e.target.value.toLowerCase(); draw(); } }),
       chips, grid,
       h('div', { class: 'row', style: 'justify-content:flex-end' }, next)
@@ -318,12 +318,12 @@ function renderOnboarding() {
       try {
         const r = await post('/api/me/onboarding', d);
         S.user = r.user;
-        planReady();
+        onboardingComplete();
       } catch (e) {
         err.replaceChildren(errBox(e));
         finish.disabled = false;
       }
-    }}, 'Create my plan');
+    }}, 'Save preferences');
 
     card.replaceChildren(
       h('div', { class: 'brand' }, logo(), 'Competitive Exam AI'),
@@ -342,12 +342,12 @@ function renderOnboarding() {
     );
   }
 
-  function planReady() {
+  function onboardingComplete() {
     const ex = selectedExam();
     card.replaceChildren(h('div', { class: 'center stack', style: 'padding:1.5rem 0' },
       h('div', { style: 'font-size:3rem' }, '🎯'),
-      h('h1', {}, 'Your preparation plan is ready!'),
-      h('p', { class: 'muted' }, 'Personalised for ' + (ex ? ex.name : 'your selection')),
+      h('h1', {}, 'You’re all set!'),
+      h('p', { class: 'muted' }, 'Your preferences are saved for ' + (ex ? ex.name : 'your selected exam')),
       h('button', { class: 'btn primary', onclick: () => { location.hash = '#/home'; route(); } }, 'Go to my dashboard')
     ));
   }
@@ -380,7 +380,7 @@ function renderShell(page, parts, params) {
     { label: 'PYQs', icon: 'pyqs', href: '#/pyqs', active: page === 'pyqs' },
     { label: 'Leaderboard', icon: 'leaderboard', href: '#/progress', active: page === 'progress' },
     { label: 'Current Affairs', icon: 'ca', href: '#/ca', active: page === 'ca' },
-    { label: 'Study Plan', icon: 'plan', href: '#/plan', active: page === 'plan' },
+    
     { label: 'Bookmarks', icon: 'bookmarks', href: '#/library', active: page === 'library' },
     { label: 'AI Assistant', icon: 'tutor', href: '#/tutor', active: page === 'tutor' && params.get('mode') !== 'doubt' },
     { label: 'Profile', icon: 'profile', href: '#/profile', active: page === 'profile' },
@@ -437,12 +437,12 @@ function renderShell(page, parts, params) {
         profile),
       main)),
     h('nav', { class: 'bottom', 'aria-label': 'Primary' }, MOBILE.map(i => navItem(i))));
-  const pages = { home: pgHome, practice: pgPractice, revision: pgRevision, pyqs: pgPyqs, tests: pgTests, test: pgTestTake, result: pgResult, tutor: pgTutor, plan: pgPlan, progress: pgProgress, profile: pgProfile, library: pgLibrary, search: pgSearch, ca: pgCA, vocabulary: pgVocabulary, more: pgMore, admin: pgAdmin };
+  const pages = { home: pgHome, practice: pgPractice, revision: pgRevision, pyqs: pgPyqs, tests: pgTests, test: pgTestTake, result: pgResult, tutor: pgTutor, progress: pgProgress, profile: pgProfile, library: pgLibrary, search: pgSearch, ca: pgCA, vocabulary: pgVocabulary, more: pgMore, admin: pgAdmin };
   const fn = pages[page] || pgHome; window.scrollTo(0, 0);
   load(main, () => fn(parts, params));
 }
 function pgMore() {
-  return h('div', { class: 'stack' }, h('h1', {}, 'More'), h('div', { class: 'grid g2' }, [['revision', 'Revision'], ['pyqs', 'PYQs'], ['ca', 'Current Affairs'], ['vocabulary', 'Vocabulary Lab'], ['plan', 'Study Plan'], ['progress', 'Progress'], ['library', 'My Library'], ['profile', 'Profile'], ...(S.user.role === 'admin' ? [['admin', 'Admin']] : [])].map(([k, l]) => h('a', { class: 'card nav', href: '#/' + k }, svg(ICONS[k] || ICONS.more), l))));
+  return h('div', { class: 'stack' }, h('h1', {}, 'More'), h('div', { class: 'grid g2' }, [['revision', 'Revision'], ['pyqs', 'PYQs'], ['ca', 'Current Affairs'], ['vocabulary', 'Vocabulary Lab'], ['progress', 'Progress'], ['library', 'My Library'], ['profile', 'Profile'], ...(S.user.role === 'admin' ? [['admin', 'Admin']] : [])].map(([k, l]) => h('a', { class: 'card nav', href: '#/' + k }, svg(ICONS[k] || ICONS.more), l))));
 }
 
 // ---------- Vocabulary Lab: original exam-focused word learning ----------
@@ -708,7 +708,7 @@ function runSession(questions, { mode = 'practice', onFinish, title, examId } = 
     };
     drawOpts();
     box.replaceChildren(h('div', { class: 'row between' }, h('b', {}, title || 'Practice'), h('span', { class: 'muted small' }, `Question ${i + 1} of ${questions.length}`)), h('div', { class: 'bar' }, h('i', { style: `width:${Math.round(100 * i / questions.length)}%` })),
-      h('div', { class: 'card stack' }, h('div', { class: 'row' }, srcBadge(qn), h('span', { class: 'badge' }, qn.subject + ' · ' + qn.topic), h('span', { class: 'badge' }, qn.difficulty)), h('div', { class: 'q-text' }, questionContent(qn.text)), verifiedSourceLinks, opts, submit, fb));
+      h('div', { class: 'card stack' }, h('div', { class: 'row' }, srcBadge(qn), h('span', { class: 'badge' }, qn.subject + ' · ' + qn.topic), h('span', { class: 'badge' }, qn.difficulty)), h('div', { class: 'q-text' }, questionStemContent(qn)), verifiedSourceLinks, opts, submit, fb));
   }
   function finish() {
     box.replaceChildren(h('div', { class: 'card center stack' }, h('div', { style: 'font-size:2.5rem' }, correct / questions.length >= .7 ? '🎉' : '💪'), h('h2', {}, `${correct} / ${questions.length} correct`), h('div', { class: 'bar ' + (correct / questions.length >= .7 ? 'ok' : 'warn') }, h('i', { style: `width:${Math.round(100 * correct / questions.length)}%` })),
@@ -772,8 +772,49 @@ function explanationText(value) {
 }
 
 function questionContent(value) {
-  // Use the same safe inline-math renderer for stems and options as for explanations.
-  return explanationText(String(value ?? ''));
+  // Preserve explicit underline tags as safe DOM nodes; never inject question HTML.
+  const source = String(value ?? '');
+  const open = '<u>', close = '</u>';
+  const nodes = [];
+  let cursor = 0, found = false;
+  while (cursor < source.length) {
+    const start = source.toLowerCase().indexOf(open, cursor);
+    if (start < 0) break;
+    const finish = source.toLowerCase().indexOf(close, start + open.length);
+    if (finish < 0) break;
+    found = true;
+    if (start > cursor) nodes.push(...explanationText(source.slice(cursor, start)));
+    nodes.push(h('u', {}, explanationText(source.slice(start + open.length, finish))));
+    cursor = finish + close.length;
+  }
+  if (!found) return explanationText(source);
+  if (cursor < source.length) nodes.push(...explanationText(source.slice(cursor)));
+  return nodes;
+}
+function questionStemContent(question) {
+  const source = String(question?.text ?? '');
+  const target = String(question?.underlined_word || question?.underline_word ||
+    question?.target_word || question?.highlight_word || question?.formatting?.underlined_word || '').trim();
+  if (target && !source.toLowerCase().includes('<u>')) {
+    const lower = source.toLocaleLowerCase();
+    const needle = target.toLocaleLowerCase();
+    const index = lower.indexOf(needle);
+    const isWord = char => !!char && /[\p{L}\p{N}]/u.test(char);
+    if (index >= 0 && !isWord(source[index - 1]) && !isWord(source[index + target.length])) {
+      return [
+        ...questionContent(source.slice(0, index)),
+        h('u', {}, questionContent(source.slice(index, index + target.length))),
+        ...questionContent(source.slice(index + target.length))
+      ];
+    }
+  }
+  if (source.toLowerCase().includes('<u>')) return questionContent(source);
+  if (/underlined word/i.test(source)) {
+    return h('span', { class: 'question-stem-with-warning' },
+      questionContent(source),
+      h('span', { class: 'question-format-warning', role: 'note' }, 'Underline formatting is missing from this question source.'));
+  }
+  return questionContent(source);
 }
 
 function lcmOf(values) {
@@ -1016,6 +1057,15 @@ async function pgPractice(parts, params) {
       await start(undefined, 'Smart Practice');
     } catch (e) { setup(errBox(e, startSmart)); }
   }
+  async function startWeakAreas() {
+    box.replaceChildren(h('div', { class: 'empty' }, h('span', { class: 'spin' }), ' Preparing your weak-area practice set…'));
+    try {
+      const r = await get('/api/practice/weak-areas' + q({ exam_id: examId, limit: sel.count }));
+      if (!r.questions.length) { setup(h('div', { class: 'note' }, 'No questions are available for your weak topics right now. Try Smart Practice or Practice Now instead.')); return; }
+      const title = r.topics.length ? 'Weak Areas: ' + r.topics.map(t => t.topic).join(', ') : 'Practice My Weak Areas';
+      box.replaceChildren(runSession(r.questions, { mode: 'practice', title, examId, onFinish: () => setup() }));
+    } catch (e) { setup(errBox(e, startWeakAreas)); }
+  }
   function setup(extra) {
     const subj = h('select', { 'aria-label': 'Subject', onchange: (e) => { sel.subject = e.target.value; sel.topic = ''; setup(); } }, h('option', { value: '' }, 'All subjects'), ex.syllabus.map(s => h('option', { value: s.subject, selected: s.subject === sel.subject }, s.subject)));
     const topics = ex.syllabus.find(s => s.subject === sel.subject)?.topics || [];
@@ -1033,14 +1083,14 @@ async function pgPractice(parts, params) {
     box.replaceChildren(h('div', { class: 'row between' }, h('h1', {}, 'Practice'), S.user.exam_id === 'UPSC_CSE' ? h('a', { class: 'btn ghost sm', href: '#/practice' }, '← Choose paper') : null), h('p', { class: 'muted' }, 'Questions for ' + ex.name + ' only. Every question shows where it came from.'), examId === 'UPSC_CSAT' ? h('div', { class: 'info' }, 'CSAT is a qualifying paper. You need at least 33% to qualify.') : null,
       sel.source === 'VERIFIED_PYQ' && !pyqPapers.length ? h('div', { class: 'info' }, 'No verified PYQ papers have been imported yet. PYQ-pattern practice is separate.') : null, extra || null,
       h('div', { class: 'card stack' }, h('div', { class: 'grid g3' }, h('div', {}, h('label', {}, 'Subject'), subj), h('div', {}, h('label', {}, 'Topic'), top), h('div', {}, h('label', {}, 'Difficulty'), dif), h('div', {}, h('label', {}, 'Question source'), source), sel.source === 'VERIFIED_PYQ' ? h('div', {}, h('label', {}, 'PYQ year'), year) : null, sel.source === 'VERIFIED_PYQ' ? h('div', {}, h('label', {}, 'Paper'), paper) : null, h('div', {}, h('label', {}, 'Number of questions'), count)),
-        h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => start() }, 'Practice Now'), h('button', { class: 'btn', onclick: () => startSmart() }, '✨ Smart Practice'), h('a', { class: 'btn', href: '#/revision?mistakes=1' }, 'Revise My Mistakes'), S.config.ai_enabled ? h('button', { class: 'btn', onclick: () => genPanel() }, '✨ Generate AI questions') : null)));
+        h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => start() }, 'Practice Now'), h('button', { class: 'btn', onclick: () => startSmart() }, '✨ Smart Practice'), h('button', { class: 'btn', onclick: () => startWeakAreas() }, '🎯 Practice My Weak Areas'), h('a', { class: 'btn', href: '#/revision?mistakes=1' }, 'Revise My Mistakes'), S.config.ai_enabled ? h('button', { class: 'btn', onclick: () => genPanel() }, '✨ Generate AI questions') : null)));
   }
   function genPanel() {
     if (!sel.subject || !sel.topic) { toast('Pick a subject and topic first.'); return; }
     box.replaceChildren(h('div', { class: 'empty' }, h('span', { class: 'spin' }), ' Generating and validating questions…'));
     post('/api/ai/generate', { subject: sel.subject, topic: sel.topic, difficulty: sel.difficulty || 'medium', count: 5, exam_id: examId }).then(r => box.replaceChildren(runSession(r.questions, { mode: 'practice', title: 'AI Generated Practice', examId, onFinish: () => setup() }))).catch(e => setup(errBox(e, genPanel)));
   }
-  if (params.get('start')) start(); else setup();
+  if (params.get('weak')) startWeakAreas(); else if (params.get('start')) start(); else setup();
   return box;
 }
 
@@ -1357,7 +1407,7 @@ async function pgTestTake(parts) {
   const currentSection = () => timedSections.find(s => elapsed() < s.endsAtOffsetSeconds) || timedSections[timedSections.length - 1] || null;
   const indexesFor = sec => test.questions.map((q, i) => ({ q, i })).filter(({ q }) => !sec || sec.questionIds.some(id => String(id) === String(q.id))).map(({ i }) => i);
   if (timedSections.length) { const sec = currentSection(); const ix = indexesFor(sec); if (!ix.includes(st.idx)) st.idx = ix[0] ?? 0; st.sectionId = sec?.id || null; }
-  let enteredAt = Date.now(); const root = h('div', { class: 'stack test-taking-screen' }), body = h('div'), pal = h('div'), timerEl = h('span', { class: 'timer' }), saveEl = h('span', { class: 'small muted' });
+  let enteredAt = Date.now(); const root = h('div', { class: 'stack test-taking-screen' }), body = h('div'), pal = h('div'), timerEl = h('span', { class: 'timer' }), saveEl = h('span', { class: 'small muted', 'aria-live': 'polite' }), progressCard = h('div', { class: 'test-progress-card', 'aria-live': 'polite' });
   const payload = () => ({ answers: st.answers, marked: [...st.marked].map(Number), times: st.times, current_idx: st.idx });
   const bank = () => { const id = test.questions[st.idx].id; st.times[id] = (st.times[id] || 0) + (Date.now() - enteredAt); enteredAt = Date.now(); };
   async function save() { if (!st.dirty || st.submitting) return; bank(); try { await put('/api/tests/' + test.id + '/save', payload()); st.dirty = false; saveEl.textContent = 'Saved ✓'; } catch { saveEl.textContent = 'Offline, will retry…'; } }
@@ -1375,7 +1425,17 @@ async function pgTestTake(parts) {
   };
   const tk = setInterval(updateClock, 250);
   const onHide = () => { if (document.hidden) save(); }; document.addEventListener('visibilitychange', onHide);
-  onLeave(() => { clearInterval(autosave); clearInterval(tk); document.removeEventListener('visibilitychange', onHide); save(); });
+  const onTestKeydown = (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+    const target = event.target;
+    if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); }
+    else if (event.key === 'ArrowRight') { event.preventDefault(); move(1); }
+    else if (/^[1-4]$/.test(event.key)) { const option = body.querySelectorAll('.opt')[Number(event.key) - 1]; if (option && !option.disabled) { event.preventDefault(); option.click(); } }
+    else if (event.key.toLowerCase() === 'm') { event.preventDefault(); const key = String(test.questions[st.idx].id); st.marked.has(key) ? st.marked.delete(key) : st.marked.add(key); touch(); draw(); }
+  };
+  document.addEventListener('keydown', onTestKeydown);
+  onLeave(() => { clearInterval(autosave); clearInterval(tk); document.removeEventListener('visibilitychange', onHide); document.removeEventListener('keydown', onTestKeydown); save(); });
   const touch = () => { st.dirty = true; saveEl.textContent = ''; };
   function draw() {
     const sec = timedSections.length ? currentSection() : null;
@@ -1390,7 +1450,12 @@ async function pgTestTake(parts) {
         .catch(() => { toast('Could not load the explanation. Re-select your answer to retry.'); })
         .finally(() => { delete st.feedbackLoading[qn.id]; if (test.questions[st.idx]?.id === qn.id) draw(); });
     }
-    body.replaceChildren(h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('div', { class: 'row' }, srcBadge(qn), h('span', { class: 'badge' }, qn.subject)), h('span', { class: 'muted small' }, `Question ${st.idx + 1} of ${test.questions.length}`)), sec ? h('div', { class: 'section-progress' }, h('b', {}, `Section ${sec.index + 1}: ${sec.name}`), h('span', {}, `${visibleIndexes.filter(i => st.answers[test.questions[i].id] !== undefined).length}/${visibleIndexes.length} answered · section locks when time expires`)) : null, h('div', { class: 'q-text' }, questionContent(qn.text)),
+    const questionAnswered = st.answers[qn.id] !== undefined;
+    const answeredCount = test.questions.filter(question => st.answers[question.id] !== undefined).length;
+    const unansweredCount = test.questions.length - answeredCount;
+    const progressPct = Math.round(100 * answeredCount / Math.max(test.questions.length, 1));
+    progressCard.replaceChildren(h('div', { class: 'test-progress-top' }, h('span', { class: 'test-progress-count' }, `Question ${st.idx + 1} of ${test.questions.length}`), h('span', { class: 'test-progress-status' }, questionAnswered ? 'Answered' : 'Not answered')), h('div', { class: 'test-progress-track', role: 'progressbar', 'aria-label': 'Test completion', 'aria-valuemin': '0', 'aria-valuemax': String(test.questions.length), 'aria-valuenow': String(answeredCount) }, h('span', { style: `width:${progressPct}%` })), h('div', { class: 'test-progress-foot' }, h('span', {}, `${progressPct}% completed`), h('span', {}, `${unansweredCount} remaining`)));
+    body.replaceChildren(h('div', { class: 'card stack' }, h('div', { class: 'row between test-question-meta' }, h('div', { class: 'row' }, srcBadge(qn), h('span', { class: 'badge' }, qn.subject), qn.topic ? h('span', { class: 'badge' }, qn.topic) : null), h('span', { class: 'badge ' + (questionAnswered ? 'ok' : 'muted') }, questionAnswered ? 'Answered' : 'Not answered')), sec ? h('div', { class: 'section-progress' }, h('b', {}, `Section ${sec.index + 1}: ${sec.name}`), h('span', {}, `${visibleIndexes.filter(i => st.answers[test.questions[i].id] !== undefined).length}/${visibleIndexes.length} answered · section locks when time expires`)) : null, h('div', { class: 'q-text' }, questionStemContent(qn)),
       h('div', {}, qn.options.map((o, k) => {
         const result = practiceMode ? st.feedback[qn.id] : null;
         const optionClass = result ? (k === result.correct_index ? ' right' : (k === st.answers[qn.id] ? ' wrong' : '')) : (st.answers[qn.id] === k ? ' sel' : '');
@@ -1407,10 +1472,9 @@ async function pgTestTake(parts) {
       })),
       practiceMode && st.feedbackLoading[qn.id] ? h('div', { class: 'sol' }, 'Checking your answer…') : null,
       practiceMode && st.feedback[qn.id] ? feedback(st.feedback[qn.id], qn, qn.options) : null,
-      h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { delete st.answers[qn.id]; touch(); draw(); } }, 'Clear'), h('button', { class: 'btn', onclick: () => { const k = String(qn.id); st.marked.has(k) ? st.marked.delete(k) : st.marked.add(k); touch(); draw(); } }, st.marked.has(String(qn.id)) ? '★ Unmark' : '☆ Mark for review'),
-        h('span', { class: 'grow' }), h('button', { class: 'btn', disabled: st.idx === (visibleIndexes[0] ?? 0), onclick: () => move(-1) }, '← Prev'), h('button', { class: 'btn primary', disabled: st.idx === (visibleIndexes[visibleIndexes.length - 1] ?? test.questions.length - 1), onclick: () => move(1) }, 'Next →'))));
-    const answered = Object.keys(st.answers).length;
-    const unanswered = test.questions.length - answered;
+      h('div', { class: 'row test-question-actions' }, h('button', { class: 'btn', disabled: !!st.feedbackLoading[qn.id], onclick: () => { delete st.answers[qn.id]; delete st.feedback[qn.id]; touch(); draw(); } }, 'Clear answer'), h('button', { class: 'btn', onclick: () => { const k = String(qn.id); st.marked.has(k) ? st.marked.delete(k) : st.marked.add(k); touch(); draw(); } }, st.marked.has(String(qn.id)) ? '★ Marked' : '☆ Mark for review'), h('span', { class: 'grow' }), h('button', { class: 'btn', disabled: st.idx === (visibleIndexes[0] ?? 0), onclick: () => move(-1) }, '← Previous'), h('button', { class: 'btn primary', disabled: st.idx === (visibleIndexes[visibleIndexes.length - 1] ?? test.questions.length - 1), onclick: () => move(1) }, 'Next →')), h('p', { class: 'test-shortcuts muted small' }, 'Shortcuts: 1–4 choose · ← / → navigate · M mark for review')));
+    const answered = answeredCount;
+    const unanswered = unansweredCount;
     const filteredQuestions = test.questions.map((x, i) => ({ x, i })).filter(({ x, i }) =>
       (!sec || visibleIndexes.includes(i)) && (st.paletteFilter === 'all' ||
       (st.paletteFilter === 'unanswered' && st.answers[x.id] === undefined) ||
@@ -1449,7 +1513,7 @@ async function pgTestTake(parts) {
   const provenanceNotice = h('div', { class: 'card stack test-provenance-notice', role: 'note' },
     h('b', {}, 'Question source transparency'),
     h('p', { class: 'muted', style: 'margin:0' }, `${verifiedPyqCount} verified PYQs · ${practiceCount} practice/pattern questions. Each question has its own source label. Practice questions are not verified previous-year questions.`));
-  root.append(provenanceNotice, h('div', { class: 'card row between test-sticky-header', style: 'position:sticky;top:60px;z-index:4' }, h('div', {}, h('b', {}, test.title), h('div', {}, saveEl)), timedSections.length ? h('div', { class: 'test-timers' }, h('span', { class: 'timer-caption' }, 'Section'), timerEl, h('span', { class: 'timer-caption' }, 'Overall'), overallTimerEl) : timerEl, h('button', { class: 'btn accent', id: 'submitBtn', onclick: () => submit(false) }, 'Submit Test')),
+  root.append(provenanceNotice, h('div', { class: 'card row between test-sticky-header', style: 'position:sticky;top:60px;z-index:4' }, h('div', {}, h('b', {}, test.title), h('div', {}, saveEl)), timedSections.length ? h('div', { class: 'test-timers' }, h('span', { class: 'timer-caption' }, 'Section'), timerEl, h('span', { class: 'timer-caption' }, 'Overall'), overallTimerEl) : timerEl, h('button', { class: 'btn accent', id: 'submitBtn', onclick: () => submit(false) }, 'Submit Test')), progressCard,
     h('div', { class: 'split test-layout' }, body, h('div', { class: 'card test-palette-card' }, h('h3', {}, 'Question palette'), pal)));
   return root;
 }
@@ -1520,7 +1584,7 @@ async function pgResult(parts) {
         bookmarkBtn('question', qn.id, qn.text),
         !ok ? h('button', { class: 'btn sm', onclick: () => go('#/practice' + q({ subject: qn.subject, topic: qn.topic, start: 1 })) }, 'Practise this topic') : null,
         !ok ? h('button', { class: 'btn sm accent', onclick: () => go('#/tutor' + q({ ask: 'Explain this question step by step for ' + test.title + '. Question: ' + qn.text + '\nOptions: ' + qn.options.map((option, index) => 'ABCDEF'[index] + '. ' + option).join(' | ') + ' ' + (ch === undefined ? 'I skipped it. ' : 'My answer: ' + qn.options[ch] + '. ') + 'Correct answer: ' + qn.options[qn.answer] + '. Explain the concept and one common trap.' })) }, 'Ask AI to explain') : null);
-      return h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('span', { class: 'row' }, h('b', {}, 'Q' + (i + 1)), srcBadge(qn), h('span', { class: 'badge' }, qn.topic)), h('span', { class: 'badge ' + (ch === undefined ? '' : ok ? 'ok' : 'bad') }, ch === undefined ? 'Skipped' : ok ? 'Correct' : 'Wrong')), h('div', { class: 'q-text' }, questionContent(qn.text)),
+      return h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('span', { class: 'row' }, h('b', {}, 'Q' + (i + 1)), srcBadge(qn), h('span', { class: 'badge' }, qn.topic)), h('span', { class: 'badge ' + (ch === undefined ? '' : ok ? 'ok' : 'bad') }, ch === undefined ? 'Skipped' : ok ? 'Correct' : 'Wrong')), h('div', { class: 'q-text' }, questionStemContent(qn)),
         h('div', {}, qn.options.map((o, k) => h('div', { class: 'opt ' + (k === qn.answer ? 'right' : k === ch ? 'wrong' : '') }, h('span', { class: 'k' }, 'ABCDEF'[k]), h('span', {}, questionContent(o))))),
         !ok ? h('div', { class: 'stack' },
           h('div', { class: 'sol badc' },
