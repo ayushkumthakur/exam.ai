@@ -532,6 +532,33 @@ async function startTest(body) {
   try { const r = await post('/api/tests/create', body); (r.notices || []).forEach(n => toast(n)); go('#/test/' + r.id); } catch (e) { toast(e.message); }
 }
 
+
+async function pgExamIntel() {
+  const d = await get('/api/exam-intelligence');
+  const ex = d.exam, pub = d.public_statistics, prep = d.preparation;
+  const stat = (label, item) => h('article', { class: 'card dash-stat' },
+    h('span', { class: 'dash-stat-label' }, label),
+    h('strong', { class: 'dash-stat-value' }, item.value == null ? 'Not available' : String(item.value)),
+    h('span', { class: 'dash-stat-caption' }, item.updated_at ? 'Updated ' + item.updated_at : 'Awaiting verified official data'));
+  const cutoff = pub.cutoffs.value.length
+    ? h('div', { class: 'card stack' }, pub.cutoffs.value.map(x => h('p', {}, String(x))))
+    : h('div', { class: 'card' }, h('b', {}, 'Cutoff history is not loaded yet'), h('p', { class: 'muted' }, 'We will show category-wise and tier-wise cutoffs only after adding a verifiable official source.'));
+  const sections = (ex.pattern.sections || []).map(s => h('div', { class: 'card stack' },
+    h('b', {}, s.subject), h('span', { class: 'muted small' }, (s.questions ?? '—') + ' questions · ' + (s.marks ?? '—') + ' marks' + (s.negative == null ? '' : ' · negative marking ' + s.negative))));
+  const syllabus = ex.syllabus.map(s => h('section', { class: 'card stack' },
+    h('div', { class: 'row between' }, h('b', {}, s.subject), h('span', { class: 'small muted' }, (prep.topics.filter(t => t.subject === s.subject && t.attempted).length) + '/' + s.topics.length + ' topics started')),
+    h('div', { class: 'chips' }, s.topics.map(t => h('span', { class: 'chip' }, t)))));
+  return h('div', { class: 'stack' },
+    h('div', { class: 'row between' }, h('div', {}, h('span', { class: 'dash-section-kicker' }, 'PERSONALISED EXAM OVERVIEW'), h('h1', {}, ex.name), h('p', { class: 'muted' }, ex.category)), h('a', { class: 'btn ghost', href: '#/home' }, '← Dashboard')),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Exam information'), h('p', { class: 'muted' }, 'Official figures are shown only after their source is verified. Missing data is never replaced with guesses.'),
+      h('div', { class: 'dash-stat-grid' }, stat('Applicants', pub.applicants), stat('Appeared', pub.appeared), stat('Vacancies', pub.vacancies), stat('Exam date', pub.exam_date))),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Application timeline'), h('p', { class: 'muted' }, 'Notification and application dates will appear here when sourced from the exam authority.'), stat('Application dates', pub.application_dates)),
+    h('div', { class: 'stack' }, h('h2', {}, 'Previous year cutoff'), cutoff),
+    h('div', { class: 'stack' }, h('h2', {}, 'Exam pattern'), h('p', { class: 'muted' }, (ex.pattern.minutes || '—') + ' minutes · ' + (ex.verified_pattern ? 'Verified pattern in catalog' : 'Pattern requires source review')), h('div', { class: 'grid g2' }, sections)),
+    h('div', { class: 'stack' }, h('div', { class: 'row between' }, h('h2', {}, 'Your syllabus tracker'), h('span', { class: 'badge' }, prep.topics_started + '/' + prep.topics_total + ' started')), ...syllabus),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Your preparation snapshot'), h('div', { class: 'dash-stat-grid' }, stat('Questions attempted', { value: prep.attempted }), stat('Accuracy', { value: prep.accuracy == null ? '—' : prep.accuracy + '%' }), stat('Topics started', { value: prep.topics_started }), stat('Total syllabus topics', { value: prep.topics_total })), h('a', { class: 'btn primary', href: '#/practice?start=1' }, 'Continue preparation →')));
+}
+
 // ---------- home ----------
 async function pgHome() {
   const results = await Promise.all([
