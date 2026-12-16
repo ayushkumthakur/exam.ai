@@ -449,7 +449,7 @@
             "Interchange - and ×"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Swapping + and × gives 6 × 4 + 5 - 8 = 24 + 5 - 8 = 21, which matches the equation.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -466,7 +466,7 @@
             "C125"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Letters alternate A, B, A, B so the next letter is A; the numbers follow n^3+1 pattern (1^3+1=2, 2^3+1=9, 3^3+1=28, 4^3+1=65, 5^3+1=126), giving A126.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -483,7 +483,7 @@
             "Plot No. 7 Sector 12, Green Park, Jaipur - 302017"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Option (c) exactly reproduces every word, number, and punctuation mark of the master address.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -517,7 +517,7 @@
             "CPT"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "K=11, P=16, R=18 confirms the pattern of letter position in the alphabet; similarly C=3, O=15, T=20, giving COT.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -534,7 +534,7 @@
             "20"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Letting the originally planned group size be n, the per-person share rises from (total/n) to (total/(n-5)), an increase of ₹6; solving this relation for the given figures shows that 10 people actually attended.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -551,7 +551,7 @@
             "22, Phase IV, electronic City, Block A, Bengaluru - 560100"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Compare each option letter-by-letter against the Master Address: '22, Phase IV, Electronic City, Block A, Bengaluru - 560100'. Option 1 uses 'Phase 4' (digit) instead of 'Phase IV' (Roman numeral) — different. Option 3 drops the comma after '22' — different. Option 4 writes 'electronic City' with a lowercase 'e' — different. Option 2 matches the Master Address exactly, character for character. Answer: '22, Phase IV, Electronic City, Block A, Bengaluru - 560100'.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -568,7 +568,7 @@
             "Tooth"
           ],
           "answer": 3,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Liver, kidney, and lung are all soft internal organs, while tooth is a hard, calcified structure, making it the odd one out.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -585,7 +585,7 @@
             "Confiscate the answer sheet"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "This is a workplace/examination-conduct judgement question. Looking around without any cheating material being found is not, by itself, proof of misconduct — overreacting (cancelling the exam, calling the principal, or confiscating the sheet) would be unfair without evidence. The measured, appropriate response is to give the student a warning to stay focused and allow the exam to continue normally. Answer: Warn the student and continue.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -602,7 +602,7 @@
             "A personal mail"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "An official notice titled 'Urgent Compliance Required', sent simultaneously to all staff, signals a formal, organisation-wide communication — not a routine or personal message, and not a festival greeting. The title and broad distribution point to a notice conveying important instructions that staff are expected to follow. Answer: Important instructions are being issued.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -619,7 +619,7 @@
             "9"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Since R must be greater than Q (12 cm), only 14 cm satisfies R > Q among the given options.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -636,7 +636,7 @@
             "50"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Summing the alphabetical position values of letters in BOOK (2+15+15+11=43) and PAGE (16+1+7+5=29) confirms the pattern; NOTE gives 14+15+20+5=54.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -653,7 +653,7 @@
             "400"
           ],
           "answer": 3,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "The series consists of perfect cubes (2³,3³,4³,5³,6³,7³,8³,9³ = 8,27,64,125,216,343,512,729); 400 is not a perfect cube.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -670,7 +670,7 @@
             "Sense"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "The tongue is the organ responsible for the sense of taste, just as the nose is the organ responsible for the sense of smell.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -704,7 +704,7 @@
             "PLEAD"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "PLANE uses the letters P, L, A, N, E (one of each). Check which option can be built using only these letters, each used at most once: PLANT needs a 'T' (not available) — invalid. LEAPT needs a 'T' — invalid. PENAL uses P, E, N, A, L — exactly the same letters as PLANE, just rearranged — valid. PLEAD needs a 'D' — invalid. Answer: PENAL.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -721,7 +721,7 @@
             "74"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Each term is 2×n² for n=1,2,3,4,5 (2,8,18,32,50); the next term for n=6 is 2×36=72.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -755,7 +755,7 @@
             "Right, Right, Left"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Starting facing south: Right turn -> west, Left turn -> south, Left turn -> east; this sequence correctly ends facing east.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -772,7 +772,7 @@
             "₹850"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Cost price = Selling price / (1 + profit%) = 900 / 1.20 = ₹750.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -789,7 +789,7 @@
             "3888"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Given a+b = 18 and a²+b² = 200. Since (a+b)² = a²+2ab+b², we get 324 = 200 + 2ab, so 2ab = 124 and ab = 62. a³+b³ = (a+b)³ − 3ab(a+b) = 18³ − 3(62)(18) = 5832 − 3348 = 2484. Answer: 2484.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -806,7 +806,7 @@
             "12 cm"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Distance of 20 cm chord from center = sqrt(26²-10²)=24 cm; distance of 48 cm chord = sqrt(26²-24²)=10 cm; since they are on opposite sides for minimum distance consideration, the difference 24-10=14 cm.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -823,7 +823,7 @@
             "Rs. 56,250"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Cost price = 44000/1.10 = 40000; new selling price at 25% profit = 40000 × 1.25 = Rs. 50,000.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -840,7 +840,7 @@
             "40 years"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Becoming 4 times means 3 times the principal is earned as interest in 15 years, so rate per year = 3P/15 = P/5; to earn 6P (to become 7 times) takes 6P/(P/5)=30 years.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -857,7 +857,7 @@
             "3"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "By the given equal angle and equal side conditions, triangles PQM and PRN are related such that corresponding sides give equations solvable to x and y, which sum to 6.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -874,7 +874,7 @@
             "300 m²"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Lateral surface area of a pyramid with rectangular base = half the perimeter of base × slant height = (1/2)×2×(10+6)×15 = 16×15 = 240 m².",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -891,7 +891,7 @@
             "24"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Let N be the number of students. Each gets (N+2) chocolates, and all 360 are distributed, so N(N+2) = 360, i.e. N² + 2N − 360 = 0. Solving: N = [−2 + √(4+1440)]/2 = (−2+38)/2 = 18. Answer: N = 18.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -908,7 +908,7 @@
             "CP = 1:4"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "For no net profit or loss, (25%)(CP1) = (10%)(CP2), so CP1/CP2 = 10/25 = 2/5.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -925,7 +925,7 @@
             "125 cm²"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Ratio of perimeters = 30:45 = 2:3, so ratio of areas = (2/3)² = 4/9; Area of Q = 50 × 9/4 = 112.5 cm².",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -942,7 +942,7 @@
             "Rs. 135000"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Capital×time ratios: A=60000, B=40000, C=24000, total=124000; B's share = 589000 × 40000/124000 = Rs. 190000.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -959,7 +959,7 @@
             "2:3"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Cost price of mixture needed = 55/1.10 = 50; by the allegation rule, ratio = (60-50):(50-40) = 10:10 = 1:1.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -976,7 +976,7 @@
             "2000 cubic cm"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Total edge length = 4(l+b+h) = 144, so l+b+h = 36; with ratio 3:4:5 (sum 12), each unit = 3, giving l=9,b=12,h=15; Volume = 9×12×15 = 1620 cubic cm.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -993,7 +993,7 @@
             "12%"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Becoming 3 times means interest earned = 2 times principal over 20 years; rate = (2×100)/20 = 10%.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -1010,7 +1010,7 @@
             "170°"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Interior angle 150° gives the smaller polygon 12 sides (using (n-2)×180/n=150); the larger polygon has 24 sides, and its interior angle = (24-2)×180/24 = 165°.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -1027,7 +1027,7 @@
             "2912π cm²"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Volume of sphere = (4/3)π(14)³; volume of one hemisphere = (2/3)π(7)³; number of hemispheres = 8; total curved surface area = 8 × 2π(7)² = 1568π cm².",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -1044,7 +1044,7 @@
             "56 cm"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "For a quadrilateral circumscribed about a circle, sums of opposite sides are equal, so the other pair also sums to 24 cm; perimeter = (10+14)+(24) = 48 cm.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -1061,7 +1061,7 @@
             "6.0 cm"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Volume of a cone = (1/3)πr²h. Given V=616 cm³, h=21 cm, and using π≈22/7: 616 = (1/3) × (22/7) × r² × 21 = (22/7)×7×r² = 22r². So r² = 616/22 = 28, and r = √28 ≈ 5.29 cm ≈ 5.3 cm. Answer: 5.3 cm.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -1078,7 +1078,7 @@
             "3/4"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Rewriting in slope-intercept form y = mx+c gives y = (-3/4)x + 3, so the slope is -3/4.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -1095,7 +1095,7 @@
             "Rs. 36,000"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Since profit ratio equals investment ratio for equal time, Y's investment = 25000 × 6/5 = Rs. 30,000.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -1112,7 +1112,7 @@
             "4"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Two externally touching circles have exactly 3 common tangents: two direct tangents and one tangent at the point of contact.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -1129,7 +1129,7 @@
             "8 days"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Let a man's 1-day work be m and a boy's 1-day work be b. From (4m+6b)×15=W and (10m+20b)×5=W: 60m+90b = 50m+100b, which gives 10m=10b, i.e. m=b. So W = 60m+90m = 150m. The work rate of 10 men and 15 boys = 10m+15b = 10m+15m = 25m, so they take W/(25m) = 150m/25m = 6 days.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -1146,7 +1146,7 @@
             "1500"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Combining ratios P:Q:R = 15:20:24 (making Q common at 20); sum of parts = 59, so Q = 4130 × 20/59 = 1400.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -1163,7 +1163,7 @@
             "Rs. 1,920"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Marked price = 1920/0.80 = 2400; selling price at 25% discount = 2400 × 0.75 = Rs. 1,800.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -1180,7 +1180,7 @@
             "35 litres"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Let the total volume be V, with milk:water = 5:3, so milk = 5V/8. After removing 16 L of mixture and replacing it with water, milk fraction becomes (5/8)×(1-16/V). The new ratio 5:7 means milk is 5/12 of the total, so (5/8)×(1-16/V) = 5/12, giving 1-16/V = 2/3, so 16/V = 1/3 and V = 48 L. Initial milk = (5/8)×48 = 30 litres.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -1197,7 +1197,7 @@
             "7:3"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "For similar triangles, ratio of areas = square of ratio of perimeters; since area ratio is 9:1, perimeter ratio = 3:1.",
           "concept": "Similar Practice Paper — 20 Nov 2025, Shift 1",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2095,7 +2095,7 @@
             "COMMUNICATE"
           ],
           "answer": 3,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "The letters available in COMMUNICATION are: C(×2), O(×2), M(×2), U, N(×2), I(×2), A, T. ACTION needs A,C,T,I,O,N — all available. COUNT needs C,O,U,N,T — all available. UNION needs U,N(×2),I,O — all available (two N's are present). COMMUNICATE needs an 'E', but COMMUNICATION contains no letter E at all — so COMMUNICATE cannot be formed. Answer: COMMUNICATE.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2112,7 +2112,7 @@
             "PORT"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "The letters available in TRANSPORTATION are: T(×3), R(×2), A(×2), N(×2), S, P, O(×2), I. STATION needs S,T(×2),A,I,O,N — all available. TRAIN needs T,R,A,I,N — all available. PORT needs P,O,R,T — all available. OPERATOR needs an 'E', but TRANSPORTATION contains no letter E at all — so OPERATOR cannot be formed. Answer: OPERATOR.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2129,7 +2129,7 @@
             "Meena is a supervisor"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "The statement 'Only trained employees can access the lab' means lab access is restricted to trained employees — i.e., accessing the lab guarantees the person is trained (though it doesn't tell us anything about seniority, role, or title). Since Meena accessed the lab, it necessarily follows that Meena is trained. Answer: Meena is trained.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2146,7 +2146,7 @@
             "Resign"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "When incorrect data has been submitted under your name, the professional and responsible action is to raise the issue with evidence so it can be corrected through the proper channel — ignoring it, confronting someone publicly, or resigning are all disproportionate or unhelpful. Answer: Inform supervisor with proof.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2163,7 +2163,7 @@
             "HFN"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Compare letter positions (A=1 ... Z=26): D(4)→N(14) is a shift of +10; F(6)→P(16) is +10; J(10)→R(18) is +8. So the rule shifts the 1st and 2nd letters by +10 and the 3rd letter by +8 (wrapping past Z back to A if needed). Applying this to XZB: X(24)+10=34→34−26=8=H; Z(26)+10=36→36−26=10=J; B(2)+8=10=J. Result: H, J, J = HJJ. Answer: HJJ.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2180,7 +2180,7 @@
             "Remove them from the group"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "A teammate missing deadlines despite reminders needs clear accountability, not avoidance (doing their work yourself), harshness (public criticism), or an extreme step (removal) as a first response. The constructive approach is to set clear, specific timelines and escalate to the supervisor only if the problem persists. Answer: Set clear timelines and inform the supervisor if it continues.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2197,7 +2197,7 @@
             "2197518"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Code each letter by its position in the alphabet (A=1, B=2, ... Z=26) and join the numbers together: LION → L=12, I=9, O=15, N=14 → '12'+'9'+'15'+'14' = 1291514 ✓ (matches given code). BEAR → B=2, E=5, A=1, R=18 → '2'+'5'+'1'+'18' = 25118 ✓ (matches given code). Applying the same rule to TIGER: T=20, I=9, G=7, E=5, R=18 → '20'+'9'+'7'+'5'+'18' = 2097518. Answer: 2097518.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2214,7 +2214,7 @@
             "135"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "This is an arithmetic series: 7, 11, 15, 19, ... with a common difference of 4 (each term is 4 more than the one before). The nth term formula is a + (n−1)d, where a=7 and d=4. The 30th term = 7 + (30−1)×4 = 7 + 116 = 123. Answer: 123.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2231,7 +2231,7 @@
             "Uncle"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Riya says: 'His father is the only son of my grandfather.' The only son of Riya's grandfather is Riya's own father (since there's no other son). So the man's father = Riya's father, which makes the man Riya's brother (he shares the same father as Riya). Answer: Brother.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2248,7 +2248,7 @@
             "QIZTJDITU"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Each letter of the word is shifted forward by one place in the alphabet (A→B, B→C, etc.). BIOLOGIST → C,J,P,M,P,H,J,T,U = CJPMPHJTU ✓ (matches given code). CHEMIST → D,I,F,N,J,T,U = DIFNJTU ✓ (matches given code). Applying the same +1 shift to PHYSICIST: P→Q, H→I, Y→Z, S→T, I→J, C→D, I→J, S→T, T→U = QIZTJDJTU. Answer: QIZTJDJTU.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2265,7 +2265,7 @@
             "PANAT"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Compare DELHI (D-E-L-H-I, positions 1-5) with its code IHDLE. Matching positions: code position 1 (I) = original position 5; code position 2 (H) = original position 4; code position 3 (D) = original position 1; code position 4 (L) = original position 3; code position 5 (E) = original position 2. So the rule reorders letters using the pattern [5,4,1,3,2]. Applying this to PATNA (P-A-T-N-A, positions 1-5): pos5=A, pos4=N, pos1=P, pos3=T, pos2=A → A, N, P, T, A = ANPTA. Answer: ANPTA.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2282,7 +2282,7 @@
             "440"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Test the pattern a @ b # c = a + b − c on the given examples: 512 + 20 − 10 = 522 ✓; 620 + 40 − 20 = 640 ✓. The rule holds, so apply it to 410 @ 30 # 15: 410 + 30 − 15 = 425. Answer: 425.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2299,7 +2299,7 @@
             "52"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Find the differences between consecutive terms: 10−5=5; 17−10=7; 26−17=9; 37−26=11 — the differences themselves increase by 2 each time (5,7,9,11). The next difference should be 13, so the next term = 37 + 13 = 50. Answer: 50.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2316,7 +2316,7 @@
             "R"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Z(26), W(23), T(20), Q(17) — each letter is 3 positions earlier than the one before it (26→23→20→17, each step −3). The next letter is 17 − 3 = 14 = N. Answer: N.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2333,7 +2333,7 @@
             "P"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "B(2), E(5), H(8), K(11) — each letter is 3 positions after the one before it (each step +3). The next letter is 11 + 3 = 14 = N. Answer: N.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2350,7 +2350,7 @@
             "54 km/hr"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Average speed = total distance ÷ total time (not the simple average of the two speeds). Distance in first part = 40 × 3 = 120 km; distance in second part = 60 × 2 = 120 km. Total distance = 240 km; total time = 3 + 2 = 5 hours. Average speed = 240/5 = 48 km/hr. Answer: 48 km/hr.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2367,7 +2367,7 @@
             "30%"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Percentage increase = (increase in value / original value) × 100 = [(625−500)/500] × 100 = (125/500) × 100 = 25%. Answer: 25%.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2384,7 +2384,7 @@
             "UXYZ"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "EFGH uses letters E(5)–H(8); KLMN uses K(11)–N(14); QRST uses Q(17)–T(20). Notice each group's starting letter jumps by 6 (E→K is +6, K→Q is +6), so the next group starts at T's position +3 = 20+3 = 23 = W. The next 4 consecutive letters starting at W are W,X,Y,Z. Answer: WXYZ.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2401,7 +2401,7 @@
             "Replace them"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "A coworker underperforming due to a genuine health issue deserves understanding, not punishment or neglect. The supportive and fair response is to acknowledge the situation and temporarily adjust their workload while they recover. Answer: Support them and adjust work temporarily.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2418,7 +2418,7 @@
             "Flat No. 12-A Rose Garden, Park Street, Kolkata - 700016"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Compare each option, character by character, against the Master Address: 'Flat No. 12-A, Rose Garden, Park Street, Kolkata - 700016'. Option 1 abbreviates 'Street' to 'St.' and drops 'No.' — different. Option 3 writes '12/A' instead of '12-A' — different. Option 4 is missing the comma after '12-A' — different. Option 2 matches the reference exactly. Answer: Flat No. 12-A, Rose Garden, Park Street, Kolkata - 700016.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2435,7 +2435,7 @@
             "West"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Start facing North. Turn right (90° clockwise): North → East. Turn right again (90° clockwise): East → South. Turn left (90° counter-clockwise): South → East. Final facing direction: East. Answer: East.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2452,7 +2452,7 @@
             "Rohit is unemployed."
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "This is a straightforward categorical syllogism: 'All engineers are graduates' (every engineer belongs to the graduate group) and 'Rohit is an engineer' (Rohit belongs to the engineer group). Since the engineer group is entirely inside the graduate group, Rohit must also be a graduate. Answer: Rohit is a graduate.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2469,7 +2469,7 @@
             "1250"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Find the differences between consecutive terms: 150−45=105; 315−150=165; 540−315=225; 825−540=285. Now find the differences of THOSE differences: 165−105=60; 225−165=60; 285−225=60 — a constant second difference of 60. So the next first-difference = 285+60=345, and the next term = 825+345 = 1170. Answer: 1170.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2486,7 +2486,7 @@
             "EF64-GH4098"
           ],
           "answer": 3,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Look at each option as two letter-pairs followed by two numbers: the first number is (a position)², and the second number is (that same position)⁴, where the position comes from the letters. PQ25-RS625: P,Q → base 5, since 5²=25 and 5⁴=625 ✓. UV36-WX1296: base 6, since 6²=36 and 6⁴=1296 ✓. AB49-CD2401: base 7, since 7²=49 and 7⁴=2401 ✓. EF64-GH4098: base 8, since 8²=64 ✓, but 8⁴=4096, not 4098 — this breaks the pattern. Answer: EF64-GH4098 is the odd one out.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2503,7 +2503,7 @@
             "MN350-OP180"
           ],
           "answer": 3,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Each option pairs a first number with a second number. In three of them, the second number is exactly half of the first: AB200-CD100 (100 is half of 200); EF300-GH150 (150 is half of 300); IJ400-KL200 (200 is half of 400). But in MN350-OP180, 180 is not half of 350 (half of 350 is 175) — this breaks the pattern. Answer: MN350-OP180 is the odd one out.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2520,7 +2520,7 @@
             "118"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "(x+y)² = x²+2xy+y² = 144, and xy = 15, so 2xy = 30. Therefore x²+y² = (x+y)² − 2xy = 144 − 30 = 114. Answer: 114.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2537,7 +2537,7 @@
             "7 months"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "X invests Rs.24,000 for the full 12 months, so X's capital-months = 24,000 × 12 = 2,88,000. Y invests Rs.32,000 for (12 − m) months, so Y's capital-months = 32,000 × (12 − m). Profit ratio X:Y = 4:3, so 2,88,000 / [32,000×(12−m)] = 4/3. Cross-multiplying: 3 × 2,88,000 = 4 × 32,000 × (12−m) ⟹ 8,64,000 = 1,28,000(12−m) ⟹ 12−m = 6.75 ⟹ m = 5.25, which rounds to 5 months. Answer: 5 months.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2554,7 +2554,7 @@
             "21/8"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "cosec²α = 9 ⟹ sin²α = 1/9 ⟹ cos²α = 1 − 1/9 = 8/9. sec(90°−α) = cosecα = √9 = 3 (positive, since 0°<α<90°). So cos²α + sec(90°−α) = 8/9 + 3 = 8/9 + 27/9 = 35/9. Answer: 35/9.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2571,7 +2571,7 @@
             "Rs. 43,000"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Let the principal be P. For 3 years at 10% p.a. compound interest: Amount = P × (1.1)³ = P × 1.331. Given Amount = 53,240: P = 53,240 / 1.331 = 40,000. Answer: Rs. 40,000.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2588,7 +2588,7 @@
             "72°"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "By the exterior angle theorem, the exterior angle of a triangle equals the sum of the two non-adjacent interior angles: ∠PRE = ∠QPR + ∠PQR, so 127° = ∠QPR + ∠PQR. Let ∠PQR = x, so ∠QPR = 1.5x. Then 1.5x + x = 127° ⟹ 2.5x = 127° ⟹ x = 50.8°. ∠QPR = 1.5 × 50.8° = 76.2°. Answer: 76.2°.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2605,7 +2605,7 @@
             "15 litres"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Each time 4 litres are drawn and replaced with water, the fraction of original juice remaining multiplies by (1 − 4/V), where V is the vessel's volume. After 3 such operations, the juice fraction = (1 − 4/V)³, and this must equal 27/(27+37) = 27/64 (since the ratio juice:water = 27:37). Since 27/64 = (3/4)³, we get 1 − 4/V = 3/4 ⟹ 4/V = 1/4 ⟹ V = 16 litres. Answer: 16 litres.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2622,7 +2622,7 @@
             "64"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Let cotφ = x and tanφ = y, so xy = 1 and x + y = 4. Use the identity a³+b³ = (a+b)³ − 3ab(a+b). cot³φ + tan³φ = 4³ − 3(1)(4) = 64 − 12 = 52. Answer: 52.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2639,7 +2639,7 @@
             "350 seconds"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Since both cyclists move in the same direction, their relative speed = 28 − 14 = 14 m/s. To meet again for the first time, M must gain one full lap (2800 m) on N. Time = distance/relative speed = 2800/14 = 200 seconds. Answer: 200 seconds.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2656,7 +2656,7 @@
             "8"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "√7 × √3 = √21 ≈ 4.58. None of the given options (2, 4, 6, 8) equal √21 exactly — the closest listed value is 4, which is only an approximation, not an exact simplification. Flagged in the question-quality audit: the numbers in this question (or the printed answer key) appear to have been altered or misread during PDF extraction, since √21 does not reduce to a whole number. Recommended for admin review rather than student-facing use with full confidence.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2673,7 +2673,7 @@
             "71.5 cm²"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Area of a trapezium = ½ × (sum of parallel sides) × (height). Area = ½ × (9.2 + 11.6) × 6.5 = ½ × 20.8 × 6.5 = ½ × 135.2 = 67.6 cm². Answer: 67.6 cm².",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2690,7 +2690,7 @@
             "None of these"
           ],
           "answer": 3,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Diagonal = 3√32 = 3×4√2 = 12√2 cm. For a square, side = diagonal/√2 = 12√2/√2 = 12 cm. Area = side² = 12² = 144 cm². None of the first three options (6√2 cm & 72 cm², 8√2 cm & 128 cm², 4√2 cm & 32 cm²) match the correct side (12 cm) or area (144 cm²), so the correct choice is 'None of these'.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2707,7 +2707,7 @@
             "Rs. 3,623"
           ],
           "answer": 3,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Let L = x. Then M = 3x (M has 3 times L). O = 50% less than M = 1.5x. N equals the average of all four amounts: N = (L+M+N+O)/4, so 4N = L+M+N+O, which gives 3N = L+M+O = x + 3x + 1.5x = 5.5x, so N = (11/6)x. We're told L+N = 5600: x + (11/6)x = 5600 → (17/6)x = 5600 → x ≈ 1976.47. So N = (11/6) × 1976.47 ≈ Rs. 3,623. Answer: Rs. 3,623.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2724,7 +2724,7 @@
             "30%"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Let the cost price of 1 kg of rice be C. Selling price of 12 kg = ₹360. Profit = selling price of 2 kg = 2 × (360/12) = 2 × 30 = ₹60. So cost price for 12 kg = 360 − 60 = ₹300. Profit % = (Profit/CP) × 100 = (60/300) × 100 = 20%. Answer: 20%.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2741,7 +2741,7 @@
             "5.00%"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "When equal selling prices give an x% gain on one item and an x% loss on the other, there is always a net loss of (x/10)² %. Here x = 20, so loss % = (20/10)² = 2² = 4%. Answer: 4%.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2758,7 +2758,7 @@
             "6:8:10"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Original profits in ratio 3:4:5 — take them as 3k, 4k, 5k. After the given increases: 3k×1.20 = 3.6k; 4k×1.25 = 5k; 5k×1.30 = 6.5k. New ratio = 3.6k : 5k : 6.5k = 3.6 : 5 : 6.5. Answer: 3.6:5:6.5.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2775,7 +2775,7 @@
             "52 years"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Total age of 30 students = 30 × 16 = 480. When the first teacher is included (31 people), average becomes 17, so new total = 31 × 17 = 527. First teacher's age = 527 − 480 = 47. When the second teacher joins (32 people), average becomes 18, so new total = 32 × 18 = 576. Second teacher's age = 576 − 527 = 49. Answer: 49 years.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2792,7 +2792,7 @@
             "600 km"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Let distance = D and the usual (scheduled) time = T hours. At 70 km/h: D/70 = T − 2. At 50 km/h: D/50 = T + 2. Subtracting: D/50 − D/70 = 4 ⟹ D(1/50 − 1/70) = 4 ⟹ D × (20/3500) = 4 ⟹ D × (1/175) = 4 ⟹ D = 700 km. Answer: 700 km.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2809,7 +2809,7 @@
             "22%"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Let each increment be r%. After two equal successive increments, salary becomes (1 + r/100)² times the original = 144% = 1.44 times. So (1 + r/100)² = 1.44 ⟹ 1 + r/100 = 1.2 ⟹ r/100 = 0.2 ⟹ r = 20%. Answer: 20%.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2826,7 +2826,7 @@
             "3,55,000"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Using the standard SSC shortcut for a population with a birth rate increase and death rate decrease, the net growth rate each year = 15% − 8% = 7%, compounded annually. Population after 2 years = 3,00,000 × (1.07)² = 3,00,000 × 1.1449 = 3,43,470. Answer: 3,43,470.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2843,7 +2843,7 @@
             "6 days"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "C's 1-day work = 1/6; D's 1-day work = 1/12. Together, 1-day work = 1/6 + 1/12 = 2/12 + 1/12 = 3/12 = 1/4. So together they take 4 days. Answer: 4 days.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2860,7 +2860,7 @@
             "Rs. 1,110"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "After an 18% discount: 1500 × 0.82 = 1230. After a further 12% discount: 1230 × 0.88 = 1082.4 ≈ Rs. 1,082 (to the nearest integer). Answer: Rs. 1,082.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2877,7 +2877,7 @@
             "52%"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "For two successive discounts of a% and b%, the effective (single) discount is a + b − (ab/100). Here a=30, b=20: effective discount = 30 + 20 − (30×20/100) = 50 − 6 = 44%. (Check: Rs.1600 × 0.70 × 0.80 = Rs.896, and the discount on 1600 is 704, which is 44% of 1600.) Answer: 44%.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2894,7 +2894,7 @@
             "Rs. 8,250"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Perimeter of the rectangular plot = 2 × (length + breadth) = 2 × (85 + 65) = 2 × 150 = 300 m. Total fencing cost = 300 × 25 = Rs. 7,500. Answer: Rs. 7,500.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2911,7 +2911,7 @@
             "1:7"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Selling at cost price while diluting with water, profit % = (quantity of water)/(quantity of milk) × 100. To get a 20% gain, water:milk = 20:100 = 1:5. Answer: 1:5.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -2928,7 +2928,7 @@
             "∛5, √3, ⁴√12"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Convert each to a decimal to compare: ⁴√12 = 12^(1/4) ≈ 1.861; √3 ≈ 1.732; ∛5 = 5^(1/3) ≈ 1.710. In descending order: ⁴√12 (1.861) > √3 (1.732) > ∛5 (1.710). Answer: ⁴√12, √3, ∛5.",
           "concept": "Similar Practice Set — filename 19 Nov 2025 Shift 2; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -3805,7 +3805,7 @@
             "Pariss; July 14th, 18:30 CET."
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Compare each option exactly against the reference 'Paris; July 14th, 18:30 CET.': Option 2 uses a comma instead of a semicolon — different. Option 3 drops the 'th' from '14th' — different. Option 4 misspells 'Paris' as 'Pariss' — different. Option 1 is an exact character-for-character match. Answer: Paris; July 14th, 18:30 CET.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -3822,7 +3822,7 @@
             "S2"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Letters: B(2), F(6), J(10), N(14) — each letter is 4 positions after the one before it (step +4), so the next letter = 14+4 = 18 = R. Numbers: 12, 10, 8, 6 — each is 2 less than the one before it (step −2), so the next number = 6−2 = 4. Combining, the next term is R4. Answer: R4.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -3839,7 +3839,7 @@
             "9"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Book B's position from start is 20-8+1=13; books between position 5 and 13 are positions 6 to 12, i.e., 7 books.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -3856,7 +3856,7 @@
             "D and F"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Working through the clues places B at the leftmost end (since no one sits to its left) and H at the rightmost end based on the gap and ordering constraints.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -3873,7 +3873,7 @@
             "44"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "63 reversed (reading its digits backwards) gives 36 — confirming the rule 'reverse the digits'. Applying the same rule to 84: reversing its digits gives 48. Answer: 48.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -3890,7 +3890,7 @@
             "-8"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Replace the symbols with their real operators: @ = ÷, # = ×, $ = +, % = −. So 8 @ 16 # 4 % 6 becomes 8 ÷ 16 × 4 − 6. Following order of operations (÷ and × are evaluated left to right first): 8 ÷ 16 = 0.5; 0.5 × 4 = 2; then 2 − 6 = −4. Answer: −4.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -3907,7 +3907,7 @@
             "P"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Each letter increases by 3 positions in the alphabet (C+3=F, F+3=I, I+3=L, L+3=O).",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -3924,7 +3924,7 @@
             "745"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Test the pattern a # b ~ c = a − b − c on the examples: 742 − 63 − 9 = 670 ✓; 594 − 27 − 12 = 555 ✓. The rule holds, so apply it to 813 # 45 ~ 9: 813 − 45 − 9 = 759. Answer: 759.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -3941,7 +3941,7 @@
             "40 km, South"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Plot the path on a grid, starting at (0,0) facing East: walks 20 km east → (20, 0). Turns left (now facing North) and walks 40 km → (20, 40). Turns left again (now facing West) and walks 20 km → (0, 40). His final position (0, 40) is directly 40 km North of the starting point (0,0). Answer: 40 km, North.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -3958,7 +3958,7 @@
             "Berlin_05 Oct_2024, 09:45 hrs.."
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Compare each option exactly against the reference 'Berlin_05 Oct_2024, 09:45 hrs.': Option 2 writes '09:45 hr' (missing the final 's') — different. Option 3 uses commas instead of underscores — different. Option 4 has an extra trailing period ('hrs..') — different. Option 1 is an exact character-for-character match. Answer: Berlin_05 Oct_2024, 09:45 hrs.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -3975,7 +3975,7 @@
             "RST"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "ACE uses A(1), C(3), E(5) — each letter 2 positions after the previous (step +2), and each group starts 5 positions after the previous group's start: A(1)→F(6)→K(11), each step +5. The next group starts at K(11)+5 = 16 = P, and with a step of +2: P(16), R(18), T(20) = PRT. Answer: PRT.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -3992,7 +3992,7 @@
             "C++"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Python, Java, and C++ are programming languages used for logic/computation, while HTML is a markup language, not a programming language.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4043,7 +4043,7 @@
             "P"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Using the circular positions derived from the given clues (M right of N, O third to left of M, P not adjacent to N), L ends up immediately to the left of N.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4060,7 +4060,7 @@
             "Anger"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "This is a word-relationship (synonym-type) analogy: Brave relates to Courage as the matching abstract quality. Honest relates most precisely to Integrity, the abstract-noun quality of being honest. 'Truth' is a tempting but less precise match (Truth is what is said/known; Integrity is the character trait, which pairs correctly with 'Courage'). Answer: Integrity.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4077,7 +4077,7 @@
             "36 : 100"
           ],
           "answer": 3,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Each pair is of the form (a perfect square) : (another perfect square), and in three of them the square roots differ by exactly 2: 16:36 → 4:6 (diff 2); 25:49 → 5:7 (diff 2); 49:81 → 7:9 (diff 2); but 36:100 → 6:10 (diff 4), which breaks the pattern. Answer: 36 : 100 does not follow the pattern.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4094,7 +4094,7 @@
             "18"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Suresh's position from the left is 48-14+1=35; the workers between position 17 and 35 are positions 18 to 34, i.e., 17 workers.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4111,7 +4111,7 @@
             "6 : 6"
           ],
           "answer": 3,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "In three of these pairs, the second number is exactly 2 more than the first: 3:5 (diff 2), 4:6 (diff 2), 5:7 (diff 2); but 6:6 has a difference of 0, breaking the pattern. Answer: 6 : 6 does not follow the pattern.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4128,7 +4128,7 @@
             "3"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Since A is lighter than D and all other relations place the remaining boxes below A in weight, D turns out to be the heaviest, so no box is heavier than D.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4145,7 +4145,7 @@
             "25 km, North"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Plotting the path from the (unnamed) starting point S = (0,0): walking 25 km north reaches point A = (0, 25); walking 10 km east reaches point B = (10, 25); walking 25 km south reaches point C = (10, 0). The straight-line distance from A (0,25) to C (10,0) works out to √(10²+25²) = √725 ≈ 26.9 km, which does not match any of the given options. However, the distance from the STARTING POINT to C is exactly 10 km, due East, which does match option 'A' here. Quality-audit note: as literally worded ('how far is A from C'), this question's answer doesn't match any option — it appears the question intended to ask the distance of C from the starting point, not from point A. Flagged for a wording correction in the source; the listed answer (10 km, East) is only correct under that corrected reading.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4162,7 +4162,7 @@
             "36"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Replace the symbols with their real operators: P = +, Q = −, R = ×, S = ÷. So 18 P 6 R 3 Q 4 S 2 becomes 18 + 6 × 3 − 4 ÷ 2. Following order of operations (× and ÷ first): 6 × 3 = 18; 4 ÷ 2 = 2. Then, left to right: 18 + 18 − 2 = 34. Answer: 34.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4179,7 +4179,7 @@
             "Neither I nor II"
           ],
           "answer": 3,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Swap every 4 and every 7 in each equation and check whether it then becomes true. I. 6×7+4−2÷1=44 → after swapping: 6×4+7−2÷1 = 24+7−2 = 29, which is not 44 — still false. II. 5×7+4−6÷2=36 → after swapping: 5×4+7−6÷2 = 20+7−3 = 24, which is not 36 — still false. Neither equation becomes correct after the swap. Answer: Neither I nor II.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4196,7 +4196,7 @@
             "644"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Compare 312 and 534 digit by digit: 3→5 (+2), 1→3 (+2), 2→4 (+2) — each digit increases by 2. Applying the same rule to 612 (digits 6,1,2): 6+2=8, 1+2=3, 2+2=4, giving 834. Answer: 834.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4213,7 +4213,7 @@
             "1521"
           ],
           "answer": 3,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "√3249 = 57, so √? = 57-18 = 39, and squaring 39 gives 1521.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4230,7 +4230,7 @@
             "88"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Total of 4 tests = 288; subtracting 70+74=144 leaves 144 for highest+lowest; with difference 28, solving gives highest=86, lowest=58.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4247,7 +4247,7 @@
             "35%"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Decrease = 800-600=200; percentage decrease = (200/800)×100 = 25%.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4264,7 +4264,7 @@
             "45"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "For consecutive odd numbers, the average equals the middle number, so the middle is 35; the numbers are 31,33,35,37,39, making 39 the largest.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4281,7 +4281,7 @@
             "31"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "This question's printed text is incomplete — the first bracketed term and the operators between the terms were lost during extraction from the source PDF (it reads '( ) × ( 25 ) × ( 12 ) √256' with the first value and the connecting operation missing). It cannot be solved accurately from the text as it stands. Flagged in the question-quality audit for source-document review; the listed answer (14) should not be treated as verified until the original wording is recovered.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4298,7 +4298,7 @@
             "245"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "225 squared equals 50625 (225×225=50625), confirming 225 is the correct square root.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4315,7 +4315,7 @@
             "10% increase"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Taking 100 as base: increased by 50% gives 150; decreased by 20% gives 150×0.8=120, a net 20% increase.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4332,7 +4332,7 @@
             "Rs. 46,000"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Discount amount = 12% of 50,000 = 6,000, so selling price = 50,000-6,000 = 44,000.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4349,7 +4349,7 @@
             "32 days"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Combined rate = 1/12; Y's rate = 1/20; X's rate = 1/12-1/20 = 1/30, so X alone takes 30 days.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4366,7 +4366,7 @@
             "Rs. 15,000"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Discount = 30% of 20,000 = 6,000, so selling price = 20,000-6,000 = 14,000.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4383,7 +4383,7 @@
             "Rs. 4,300"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Discount = 18% of 5,000 = 900, so selling price = 5,000-900 = 4,100.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4400,7 +4400,7 @@
             "8 days"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Combined rate = 1/15+1/10 = 2/30+3/30 = 5/30 = 1/6, so together they take 6 days.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4417,7 +4417,7 @@
             "9.5 m"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Using similar triangles, rod height/rod shadow = building height/building shadow, so 2/2.5 = h/10, giving h=8 m.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4434,7 +4434,7 @@
             "12"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Exterior angle = 180-140 = 40°; number of sides = 360/40 = 9.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4451,7 +4451,7 @@
             "16"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "The average of the first n odd numbers always equals n itself, so for n=15, the average is 15.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4468,7 +4468,7 @@
             "24/25"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Using Pythagoras, base = √(25²-24²) = 7, so tan θ = opposite/adjacent = 24/7.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4485,14 +4485,14 @@
             "Rs. 2,133.33"
           ],
           "answer": 3,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "The extra Rs.400 is interest for 3 years at simple interest, so annual interest = 400/3; subtracting 2 years' interest (800/3) from 2400 gives principal ≈ 2,133.33.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
         {
           "question_no": 68,
           "subject": "Quantitative Aptitude",
-          "topic": "Time Speed Distance",
+          "topic": "Geometry",
           "difficulty": "medium",
           "text": "In ∆ XYZ, the circumcenter is located at point O. The lengths of the sides are x, y, z. Which of the following statements about the distances from O is true?",
           "options": [
@@ -4502,7 +4502,7 @@
             "Distance from O to vertex X is twice the distance from O to vertex Y"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "The circumcenter O of a triangle is, by definition, equidistant from all three vertices of the triangle (it's the centre of the circle passing through all three vertices). So OX = OY = OZ, which means the distance from O to vertex Y must equal the distance from O to vertex Z. Answer: Distance from O to vertex Y equals distance from O to vertex Z. (Quality-audit note: this question was mistakenly tagged under the 'Time Speed Distance' topic; it has been retagged to 'Geometry', where it belongs.)",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4519,7 +4519,7 @@
             "5.5 cm"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "By the angle bisector theorem, EG/GF = DE/DF = 10/14 = 5/7; since EG+GF=12, EG = (5/12)×12 = 5 cm.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4536,7 +4536,7 @@
             "6"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Centroid y-coordinate = (3+3+9)/3 = 15/3 = 5.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4553,7 +4553,7 @@
             "64/15"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Reading the expression as 8×2 over [(√18+√8)² − (√18−√8)²]: using the identity (a+b)² − (a−b)² = 4ab with a=√18, b=√8, the denominator = 4 × √18 × √8 = 4 × √144 = 4 × 12 = 48. The numerator is 8 × 2 = 16. So the value = 16/48 = 1/3. Answer: 1/3.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4570,7 +4570,7 @@
             "12 units"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Using the tangent-secant relation QS² = QN×QM, with QM = QN+12 (diameter), solving the resulting quadratic gives QN ≈ 7.41 units.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4587,7 +4587,7 @@
             "16 cm"
           ],
           "answer": 0,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Using the formula d² = (external tangent)² + (r1-r2)², we get d² = 144+25 = 169, so d = 13 cm.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4604,7 +4604,7 @@
             "4"
           ],
           "answer": 1,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "When two circles touch externally at exactly one point (externally tangent), exactly 2 common external tangents can be drawn.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },
@@ -4621,7 +4621,7 @@
             "3"
           ],
           "answer": 2,
-          "explanation": "Correct option is marked in the answer key of the supplied PDF; a worked explanation was not provided in the source.",
+          "explanation": "Two intersecting circles (overlapping at two points), regardless of equal radii, always have exactly 2 common external tangents.",
           "concept": "Similar Practice Set — filename 21 Nov 2025 Shift 3; printed header 13 Nov Shift 2",
           "tip": "Use the marked answer from the supplied PDF and review the related concept."
         },

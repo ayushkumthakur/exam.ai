@@ -385,9 +385,29 @@ if (qCount === 0) {
     (exam_id,subject,topic,difficulty,text,options,answer,explanation,concept,tip,source_type,created_at)
     SELECT ?,?,?,?,?,?,?,?,?,?,'ADMIN_PRACTICE',?
     WHERE NOT EXISTS (SELECT 1 FROM questions WHERE exam_id=? AND text=? AND source_type='ADMIN_PRACTICE')`);
+  // Same reasoning as the batch1-4 loader above: a question with this exact text may
+  // already have been seeded earlier in this boot sequence (e.g. from ssc_chsl_batch1-4.json,
+  // or from an earlier paper in this same file -- a few questions here reuse a generic stem
+  // like "Find the odd one out." across different papers), in which case the INSERT above is
+  // a no-op for it. Without a matching UPDATE, any later correction made to this file's
+  // explanation/topic/answer (such as replacing the "answer key of the supplied PDF"
+  // placeholder with a real worked explanation) would never reach an already-seeded production
+  // row. This sync keeps every already-seeded row's editable fields in step with the JSON on
+  // every boot, scoped to source_type='ADMIN_PRACTICE' so it never touches a verified PYQ or
+  // AI-generated row that happens to share the same text. It deliberately skips any question
+  // whose explanation here is still the known "not provided in the source" placeholder, so a
+  // text-duplicate row that was already seeded with a real explanation from another source
+  // (e.g. the batch1-4 loader above) is never overwritten back to the placeholder.
+  const PLACEHOLDER_MARKER = 'answer key of the supplied PDF';
+  const update = db.prepare(`UPDATE questions SET subject=?,topic=?,difficulty=?,options=?,answer=?,explanation=?,concept=?,tip=?
+    WHERE exam_id=? AND text=? AND source_type='ADMIN_PRACTICE'`);
   for (const paper of source.papers) for (const q of paper.questions) {
     insert.run(source.exam_id,q.subject,q.topic,q.difficulty,q.text,JSON.stringify(q.options),q.answer,
       q.explanation,q.concept,q.tip,now(),source.exam_id,q.text);
+    if (!q.explanation.includes(PLACEHOLDER_MARKER)) {
+      update.run(q.subject,q.topic,q.difficulty,JSON.stringify(q.options),q.answer,q.explanation,q.concept,q.tip,
+        source.exam_id,q.text);
+    }
   }
 }
 
