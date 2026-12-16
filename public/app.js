@@ -437,7 +437,7 @@ function renderShell(page, parts, params) {
         profile),
       main)),
     h('nav', { class: 'bottom', 'aria-label': 'Primary' }, MOBILE.map(i => navItem(i))));
-  const pages = { home: pgHome, practice: pgPractice, revision: pgRevision, pyqs: pgPyqs, tests: pgTests, test: pgTestTake, result: pgResult, tutor: pgTutor, progress: pgProgress, profile: pgProfile, library: pgLibrary, search: pgSearch, ca: pgCA, vocabulary: pgVocabulary, more: pgMore, admin: pgAdmin };
+  const pages = { examintel: pgExamIntel, home: pgHome, practice: pgPractice, revision: pgRevision, pyqs: pgPyqs, tests: pgTests, test: pgTestTake, result: pgResult, tutor: pgTutor, progress: pgProgress, profile: pgProfile, library: pgLibrary, search: pgSearch, ca: pgCA, vocabulary: pgVocabulary, more: pgMore, admin: pgAdmin };
   const fn = pages[page] || pgHome; window.scrollTo(0, 0);
   load(main, () => fn(parts, params));
 }
@@ -680,7 +680,7 @@ async function pgHome() {
       h('div', { class: 'dash-recent-list' }, rows));
   }
 
-  return h('div', { class: 'dashboard stack' }, hero, examPicker, stats, recommendPanel, columns, recentBlock);
+  return h('div', { class: 'dashboard stack' }, hero, examPicker, h('section', { class: 'card dash-panel' }, h('div', { class: 'dash-panel-head' }, h('div', {}, h('h2', {}, 'Exam Intelligence'), h('p', {}, 'Official exam overview, cutoff history and your syllabus progress.')), h('a', { class: 'btn primary', href: '#/examintel' }, 'Explore exam →'))), stats, recommendPanel, columns, recentBlock);
 }
 
 // ---------- question session runner (practice / mistakes / PYQ) ----------
