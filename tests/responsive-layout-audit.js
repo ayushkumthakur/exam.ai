@@ -59,7 +59,7 @@ const homeSource = app.slice(app.indexOf('async function pgHome()'), app.indexOf
 assert.doesNotMatch(homeSource, /get\('\/api\/progress'\)/, 'home avoids loading a duplicate detailed progress panel');
 assert.doesNotMatch(homeSource, /dash-ai-action/, 'AI Tutor remains in navigation without a duplicate home hero button');
 assert.doesNotMatch(homeSource, /dash-panel-foot/, 'recommendation panel has no duplicate practice/PYQ shortcuts');
-assert.match(homeSource, /return h\('div', \{ class: 'dashboard stack' \}, hero, examPicker, stats, recommendPanel, columns, recentBlock\)/);
+assert.match(homeSource, /return h\('div', \{ class: 'dashboard stack' \}, hero, examPicker, h\('section', \{ class: 'card dash-panel' \}.*?Exam Intelligence[\s\S]*?stats, recommendPanel, columns, recentBlock\)/);
 console.log('PASS home dashboard cleanup removes duplicated shortcuts and repeated progress panel while preserving core dashboard sections.');
 const vocabData = read('public/vocab_words.json');
 const styles = read('public/style.css');
