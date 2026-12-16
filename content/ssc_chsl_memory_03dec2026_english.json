@@ -2,18 +2,18 @@
   "schema_version": 1,
   "exam_id": "SSC_CHSL",
   "source_type": "REVIEWED_ANSWERS",
-  "provenance_note": "SSC CHSL Tier-I memory-based practice paper dated 03 Dec 2026, transcribed from the user-provided PDF. Not an official SSC question paper. Included answers are independently reviewed and shown as Verified Answers (Memory-Based); questions 6, 9 and 18 are held out because the available options do not support a sufficiently unambiguous answer.",
+  "provenance_note": "SSC CHSL Tier-I memory-based practice paper dated 03 Dec 2026, transcribed from the user-provided PDF. Not an official SSC question paper. Included answers are independently reviewed and shown as Verified Answers (Memory-Based); questions 6 and 9 are held out because the available options do not support a sufficiently unambiguous answer.",
   "paper": {
     "id": "CHSL_MEMORY_03DEC2026_ENGLISH",
     "label": "SSC CHSL Memory-Based Practice Paper — 03 Dec 2026 — English",
     "exam_date": "2026-12-03",
     "total_questions_in_source": 100,
-    "imported_questions": 22,
+    "imported_questions": 23,
+    "minutes": 15,
     "subject": "English",
     "held_questions": [
       6,
-      9,
-      18
+      9
     ]
   },
   "questions": [
@@ -316,6 +316,26 @@
       "source_type": "REVIEWED_ANSWERS",
       "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q17",
       "verification_notes": "Answer independently checked against the question and options; not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 18,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Select the sentence containing a homonym of the highlighted word: “The professor gave a long lecture on postmodernism.”",
+      "options": [
+        "The lecture began at 2 PM.",
+        "The lecture hall was packed.",
+        "He will lecture the students on discipline.",
+        "Students attended the lecture daily."
+      ],
+      "answer": 2,
+      "explanation": "In the question, “lecture” is a noun; in option C, “lecture” is a verb, demonstrating the word's distinct uses.",
+      "concept": "Homonyms and word classes",
+      "tip": "Compare how the same word functions in each sentence.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-1-Memory-Based-Paper-03-Dec-2026-English-exam.pdf, Q18",
+      "verification_notes": "Answer independently checked against the question and printed answer key (C); not cross-checked against an official SSC answer key. Memory-based practice material, not an official SSC PYQ."
     },
     {
       "question_no": 19,
