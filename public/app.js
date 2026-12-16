@@ -709,7 +709,7 @@ async function pgHome() {
       h('div', { class: 'dash-recent-list' }, rows));
   }
 
-  return h('div', { class: 'dashboard stack' }, hero, examPicker, h('section', { class: 'card dash-panel' }, h('div', { class: 'dash-panel-head' }, h('div', {}, h('h2', {}, 'Exam Intelligence'), h('p', {}, 'Official exam overview, cutoff history and your syllabus progress.')), h('a', { class: 'btn primary', href: '#/examintel' }, 'Explore exam →'))), stats, recommendPanel, columns, recentBlock);
+  return h('div', { class: 'dashboard stack' }, hero, examPicker, h('section', { class: 'card dash-panel' }, h('div', { class: 'dash-panel-head' }, h('div', {}, h('h2', {}, 'Exam Intelligence'), h('p', {}, 'See how much to study, your weekly target and syllabus progress.')), h('a', { class: 'btn primary', href: '#/examintel' }, 'Explore exam →'))), stats, recommendPanel, columns, recentBlock);
 }
 
 // ---------- question session runner (practice / mistakes / PYQ) ----------
