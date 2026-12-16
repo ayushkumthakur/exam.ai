@@ -812,6 +812,36 @@ route('GET', '/api/home', ONB, (c) => {
     current_affairs: ca, recent_tests: tests, streak: streak(u.id), questions_solved: tot.n, questions_correct: tot.c, accuracy: acc(tot.c, tot.n) };
 });
 
+// Exam Intelligence: factual exam structure plus transparent availability for external official statistics.
+route('GET', '/api/exam-intelligence', ONB, (c) => {
+  const exam = loadExam(c.user.exam_id);
+  const pattern = exam.pattern || {};
+  const progress = db.prepare('SELECT COUNT(*) attempted, COALESCE(SUM(correct),0) correct FROM answers WHERE user_id=? AND exam_id=?')
+    .get(c.user.id, exam.id);
+  const topics = exam.syllabus.flatMap(section => (section.topics || []).map(topic => ({
+    subject: section.subject, topic,
+    attempted: db.prepare('SELECT COUNT(*) n FROM topic_stats WHERE user_id=? AND exam_id=? AND subject=? AND topic=?')
+      .get(c.user.id, exam.id, section.subject, topic).n > 0
+  })));
+  return {
+    exam: { id: exam.id, name: exam.name, category: exam.category, verified_pattern: exam.verified,
+      pattern: { minutes: pattern.minutes ?? null, sections: (pattern.sections || []).map(s => ({
+        subject: s.subject, questions: s.questions, marks: s.marks, negative: s.negative
+      })) }, syllabus: exam.syllabus },
+    preparation: { attempted: progress.attempted, correct: progress.correct,
+      accuracy: progress.attempted ? Math.round(progress.correct / progress.attempted * 100) : null,
+      topics_total: topics.length, topics_started: topics.filter(t => t.attempted).length, topics },
+    public_statistics: {
+      applicants: { value: null, status: 'not_available', source: null, updated_at: null },
+      appeared: { value: null, status: 'not_available', source: null, updated_at: null },
+      vacancies: { value: null, status: 'not_available', source: null, updated_at: null },
+      exam_date: { value: null, status: 'not_available', source: null, updated_at: null },
+      application_dates: { value: null, status: 'not_available', source: null, updated_at: null },
+      cutoffs: { value: [], status: 'not_available', source: null, updated_at: null }
+    }
+  };
+});
+
 // Practice
 route('GET', '/api/practice/smart', ONB, (c) => {
   const exam = requestExam(c.user, c.query.exam_id);
