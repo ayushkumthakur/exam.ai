@@ -1,6 +1,8 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { normalizeQuestionStem, findDuplicateQuestionGroups } = require('../question-normalizer');
+const {
+  normalizeQuestionStem, findDuplicateQuestionGroups, findExactDuplicateQuestionGroups
+} = require('../question-normalizer');
 
 assert.equal(normalizeQuestionStem('  What is 2 + 2? '), 'what is 2 2');
 assert.equal(normalizeQuestionStem('भारत\u093f का संविधान'), normalizeQuestionStem('भारत\u093f का संविधान'));
@@ -36,4 +38,31 @@ const sameContentDifferentOrder = findDuplicateQuestionGroups([
   { id: 31, exam_id: 'SSC_CHSL', subject: 'English', text: 'Choose the correctly spelt word:', options: ['wronng', 'right', 'wrong', 'wroong'] }
 ]);
 assert.equal(sameContentDifferentOrder.length, 1, 'same question and options in a different order are duplicates');
+const exactBase = {
+  exam_id: 'SSC_CHSL', subject: 'English', topic: 'Vocabulary', difficulty: 'easy',
+  text: 'Choose the synonym of abundant:', options: ['plentiful', 'scarce', 'empty', 'small'],
+  answer: 0, explanation: 'Abundant means plentiful.', concept: 'Vocabulary', tip: 'Recall the meaning.',
+  source_type: 'VERIFIED_PYQ', pyq_year: 2024, pyq_paper: 'Tier-I', pyq_shift: 'Shift 1',
+  source_ref: 'https://exam.example/paper.pdf', answer_source_ref: 'https://exam.example/key.pdf',
+  verification_notes: 'Compared with the official key.'
+};
+const exactRows = [
+  { ...exactBase, id: 40, options: JSON.stringify(exactBase.options) },
+  { ...exactBase, id: 41, text: 'CHOOSE THE SYNONYM OF ABUNDANT!', options: ['small', 'empty', 'scarce', 'plentiful'], answer: 3 }
+];
+assert.equal(findExactDuplicateQuestionGroups(exactRows).length, 1,
+  'strict duplicates accept normalized wording and reordered options when the answer meaning matches');
+for (const [field, changed] of [
+  ['options', ['plentiful', 'rare', 'empty', 'small']], ['answer', 1],
+  ['explanation', 'Abundant means very large in quantity.'],
+  ['topic', 'Word Usage'], ['source_type', 'REVIEWED_ANSWERS'], ['source_ref', 'different-paper.pdf'],
+  ['exam_id', 'UPSC_CSE']
+]) {
+  assert.equal(findExactDuplicateQuestionGroups([exactBase, { ...exactBase, id: 42, [field]: changed }]).length, 0,
+    `strict duplicate comparison preserves differing ${field}`);
+}
+assert.equal(findExactDuplicateQuestionGroups([
+  exactBase, { ...exactBase, id: 43, exam_id: 'UPSC_CSE' }
+], { includeExam: false }).length, 1,
+'cross-exam reuse can be audited separately without treating it as same-exam duplicate');
 console.log('PASS duplicate question detector normalization, exact-content matching and vocabulary concept matching');

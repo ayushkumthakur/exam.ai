@@ -143,6 +143,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   }
   // The custom-test lifecycle fixture uses only the 20 reviewed CHSL questions created above.
   const flowIds = reviewedSmokeIds.slice(0, 20);
+  let testReferencedQuestionId = null;
   r = flowIds.length > 0
     ? await api('POST', '/api/tests/create', { kind: 'custom', question_ids: flowIds, title: 'Smoke test flow' })
     : { status: 400, data: { error: 'No unique practice questions available for test-flow smoke coverage.' } };
@@ -153,6 +154,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   const tid = r.data.id;
   r = await api('GET', '/api/tests/' + tid); ok(r.status === 200 && r.data.test?.questions?.length > 0 && !('answer' in r.data.test.questions[0]), 'test hides answers while active');
   const q0 = r.data.test.questions[0];
+  testReferencedQuestionId = q0.id;
   r = await api('PUT', `/api/tests/${tid}/save`, { answers: { [q0.id]: 1 }, marked: [q0.id], current_idx: 0, times: { [q0.id]: 4000 } }); ok(r.data.ok, 'autosave');
   r = await api('GET', '/api/tests/' + tid); ok(r.data.test.answers[q0.id] === 1 && r.data.test.marked.map(String).includes(String(q0.id)), 'resume preserves answers + marks');
   const [s1, s2] = await Promise.all([api('POST', `/api/tests/${tid}/submit`, { answers: { [q0.id]: 1 } }), api('POST', `/api/tests/${tid}/submit`, { answers: { [q0.id]: 1 } })]);
@@ -163,6 +165,12 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   r = await api('POST', '/api/ai/ask', { message: 'hi' }); ok(r.status === 502 && /not configured/.test(r.data.error), 'AI unconfigured fails gracefully');
   r = await api('GET', '/api/pyq/analysis'); ok(r.data.sufficient === false, 'no trend claims from insufficient PYQ data');
   }
+  const protectedQuestionId = testReferencedQuestionId || reviewedSmokeIds[0];
+  const questionBookmark = await api('POST', '/api/bookmarks', {
+    kind: 'question', ref_id: String(protectedQuestionId), title: 'Deletion guard fixture', body: 'Question reference'
+  });
+  ok(questionBookmark.status === 200 && questionBookmark.data.saved,
+    'student can bookmark a question used by the deletion guard regression');
   r = await api('POST', '/api/auth/logout', {}); r = await api('GET', '/api/me'); ok(r.data.user === null, 'logout');
   // An authenticated password change keeps the current device signed in and revokes other devices.
   const recoveryEmail = `recovery-${Date.now()}@test.com`;
@@ -188,6 +196,28 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   // admin
   cookie = ''; const ae = 'admin@x.com'; r = await api('POST', '/api/auth/login', { email: ae, password: process.env.SMOKE_ADMIN_PASSWORD || pw });
   ok(r.data.user && r.data.user.role === 'admin', 'admin role via ADMIN_EMAILS');
+  r = await api('DELETE', `/api/admin/questions/${protectedQuestionId}`);
+  ok(r.status === 409, 'admin cannot delete a question referenced by a student bookmark');
+  const removableQuestion = await api('POST', '/api/admin/questions', {
+    exam_id: 'SSC_CHSL', subject: 'English', topic: 'Grammar', difficulty: 'easy',
+    text: 'Can an unreferenced smoke question be removed?', options: ['Yes', 'No', 'Maybe', 'Not stated'],
+    answer: 0, explanation: 'This unreferenced fixture can be safely removed.', source_type: 'ADMIN_PRACTICE'
+  });
+  const removableQuestionId = removableQuestion.data.ids?.[0];
+  const removalResult = await api('DELETE', `/api/admin/questions/${removableQuestionId}`);
+  const removedUnreferencedQuestion = removableQuestion.status === 200 && Number.isInteger(removableQuestionId) &&
+    removalResult.status === 200 && removalResult.data.ok;
+  if (!removedUnreferencedQuestion) console.log('Unreferenced deletion fixture:', JSON.stringify({ removableQuestion, removalResult }));
+  ok(removedUnreferencedQuestion, 'admin can still delete an unreferenced practice question');
+  const qualityAudit = await api('GET', '/api/admin/question-bank-quality');
+  ok(qualityAudit.status === 200 && Number.isInteger(qualityAudit.data.exactDuplicateGroups) &&
+    Number.isInteger(qualityAudit.data.nearDuplicateGroups) && Number.isInteger(qualityAudit.data.crossExamReuseGroups),
+    'question-bank quality API separates exact, near-duplicate and cross-exam groups');
+  const duplicateAudit = await api('GET', '/api/admin/duplicate-questions');
+  ok(duplicateAudit.status === 200 && Number.isInteger(duplicateAudit.data.duplicateGroups) &&
+    Number.isInteger(duplicateAudit.data.nearDuplicateGroups) && Number.isInteger(duplicateAudit.data.crossExamReuseGroups) &&
+    /review candidates only/.test(duplicateAudit.data.note || ''),
+    'duplicate report labels non-exact and cross-exam results as review candidates');
   r = await api('GET', '/api/admin/mock-bank-audit');
   ok(r.status === 200 && Array.isArray(r.data.exams) &&
     ['UPSC_CSE', 'UPSC_CSAT', 'SSC_CGL', 'RBI_B'].every(id => r.data.exams.some(exam => exam.id === id)),

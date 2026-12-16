@@ -5,7 +5,9 @@ const path = require('path');
 const crypto = require('crypto');
 const zlib = require('zlib');
 const db = require('./db');
-const { normalizeQuestionStem, findDuplicateQuestionGroups } = require('./question-normalizer');
+const {
+  normalizeQuestionStem, findDuplicateQuestionGroups, findExactDuplicateQuestionGroups
+} = require('./question-normalizer');
 const { buildWeaknessReport } = require('./weakness-finder');
 const { TOPICS, syllabusFor, NOTES } = require('./data/catalog');
 const ai = require('./ai');
@@ -1434,24 +1436,43 @@ route('GET', '/api/admin/backups/:file', ADM, (c) => {
   return { __backupDownload: name };
 });
 route('GET', '/api/admin/duplicate-questions', ADM, () => {
-  const rows = db.prepare('SELECT id,exam_id,subject,topic,text,source_type FROM questions ORDER BY exam_id,subject,id').all();
-  const groups = findDuplicateQuestionGroups(rows);
-  const items = groups.slice(0, 100).map(group => ({
+  const rows = db.prepare(`SELECT id,exam_id,subject,topic,difficulty,text,options,answer,explanation,concept,tip,
+    source_type,pyq_year,pyq_paper,pyq_shift,source_ref,answer_source_ref,verification_notes
+    FROM questions ORDER BY exam_id,subject,id`).all();
+  const exactGroups = findExactDuplicateQuestionGroups(rows);
+  const exactSignatures = new Set(exactGroups.map(group =>
+    group.questions.map(q => Number(q.id)).sort((a, b) => a - b).join(',')));
+  const nearGroups = findDuplicateQuestionGroups(rows).filter(group =>
+    !exactSignatures.has(group.questions.map(q => Number(q.id)).sort((a, b) => a - b).join(',')));
+  const crossExamGroups = findDuplicateQuestionGroups(rows, { includeExam: false })
+    .filter(group => group.examIds.length > 1);
+  const exactCrossExamGroups = findExactDuplicateQuestionGroups(rows, { includeExam: false })
+    .filter(group => group.examIds.length > 1);
+  const formatGroup = group => ({
     examId: group.examId || 'Unassigned exam',
+    examIds: group.examIds,
     subject: group.subject || 'Unassigned subject',
     text: String(group.text || '').slice(0, 500),
     count: group.questions.length,
     questions: group.questions.map(q => ({
       id: q.id, topic: q.topic, sourceType: q.source_type
     }))
-  }));
+  });
+  const items = exactGroups.slice(0, 100).map(formatGroup);
   return {
     totalQuestions: rows.length,
-    duplicateGroups: groups.length,
-    duplicateRecords: groups.reduce((sum, group) => sum + group.questions.length - 1, 0),
+    duplicateGroups: exactGroups.length,
+    duplicateRecords: exactGroups.reduce((sum, group) => sum + group.questions.length - 1, 0),
     items,
-    truncated: groups.length > items.length,
-    note: 'Exact normalized text matches only; questions are grouped within the same exam and subject. No questions are changed or deleted.'
+    truncated: exactGroups.length > items.length,
+    nearDuplicateGroups: nearGroups.length,
+    nearDuplicateItems: nearGroups.slice(0, 100).map(formatGroup),
+    nearDuplicatesTruncated: nearGroups.length > 100,
+    crossExamReuseGroups: crossExamGroups.length,
+    crossExamReuseItems: crossExamGroups.slice(0, 100).map(formatGroup),
+    crossExamReuseTruncated: crossExamGroups.length > 100,
+    exactCrossExamReuseGroups: exactCrossExamGroups.length,
+    note: 'Exact normalized duplicates require matching exam, topic, choices, correct answer, explanation and provenance. Near-duplicate and cross-exam reuse groups are review candidates only. No questions are changed or deleted.'
   };
 });
 route('GET', '/api/admin/question-bank-quality', ADM, () => {
@@ -1461,10 +1482,19 @@ route('GET', '/api/admin/question-bank-quality', ADM, () => {
   const examMap = new Map(exams.map(exam => [exam.id, exam]));
   const rows = db.prepare(`SELECT id,exam_id,subject,topic,difficulty,text,options,answer,explanation,source_type,verified_at,concept
     FROM questions ORDER BY exam_id,subject,topic,id`).all();
-  const duplicateGroups = findDuplicateQuestionGroups(rows);
+  const exactDuplicateGroups = findExactDuplicateQuestionGroups(rows);
+  const nearGroups = findDuplicateQuestionGroups(rows);
+  const exactSignatures = new Set(exactDuplicateGroups.map(group =>
+    group.questions.map(q => Number(q.id)).sort((a, b) => a - b).join(',')));
+  const nearDuplicateGroups = nearGroups.filter(group =>
+    !exactSignatures.has(group.questions.map(q => Number(q.id)).sort((a, b) => a - b).join(',')));
+  const crossExamReuseGroups = findDuplicateQuestionGroups(rows, { includeExam: false })
+    .filter(group => group.examIds.length > 1);
+  const exactCrossExamReuseGroups = findExactDuplicateQuestionGroups(rows, { includeExam: false })
+    .filter(group => group.examIds.length > 1);
   const duplicateIds = new Set();
-  for (const group of duplicateGroups) for (const question of group.questions) duplicateIds.add(Number(question.id));
-  const counts = { duplicate: duplicateIds.size, invalidOptions: 0, invalidAnswer: 0, missingExplanation: 0, syllabusMismatch: 0, missingQuestionText: 0, invalidDifficulty: 0 };
+  for (const group of exactDuplicateGroups) for (const question of group.questions) duplicateIds.add(Number(question.id));
+  const counts = { duplicate: duplicateIds.size, exactDuplicate: duplicateIds.size, invalidOptions: 0, invalidAnswer: 0, missingExplanation: 0, syllabusMismatch: 0, missingQuestionText: 0, invalidDifficulty: 0 };
   const flagged = [];
   const topicCounts = new Map();
   const examCounts = new Map();
@@ -1493,7 +1523,7 @@ route('GET', '/api/admin/question-bank-quality', ADM, () => {
     if (q.exam_id && (!exam || !section || !(section.topics || []).includes(q.topic))) {
       flags.push('Exam / subject / topic does not match configured syllabus'); counts.syllabusMismatch++;
     }
-    if (duplicateIds.has(Number(q.id))) flags.push('Possible exact duplicate');
+    if (duplicateIds.has(Number(q.id))) flags.push('Exact normalized duplicate candidate');
     if (flags.length) flagged.push({ id:q.id, examId:q.exam_id || 'Unassigned', subject:q.subject, topic:q.topic, text:String(q.text || '').slice(0,220), flags });
     const key = [q.exam_id || 'UNASSIGNED',q.subject || 'Unassigned',q.topic || 'Unassigned'].join('::');
     topicCounts.set(key,(topicCounts.get(key)||0)+1);
@@ -1517,7 +1547,10 @@ route('GET', '/api/admin/question-bank-quality', ADM, () => {
   return {
     totalQuestions:rows.length, reviewedQuestions:rows.filter(reviewed).length,
     pendingReview:rows.filter(q=>!reviewed(q)).length,
-    flaggedQuestions:flagged.length, duplicateGroups:duplicateGroups.length,
+    flaggedQuestions:flagged.length, duplicateGroups:exactDuplicateGroups.length,
+    exactDuplicateGroups:exactDuplicateGroups.length, nearDuplicateGroups:nearDuplicateGroups.length,
+    crossExamReuseGroups:crossExamReuseGroups.length,
+    exactCrossExamReuseGroups:exactCrossExamReuseGroups.length,
     qualityCounts:counts, coverage,
     flaggedItems:flagged.slice(0,150), flaggedItemsTruncated:flagged.length>150,
     note:'Read-only heuristic checks. Flags are review prompts, not proof that an answer is factually wrong. No question is edited or deleted. Review-pending means no recorded exam-realism review marker or verified-PYQ attestation.'
@@ -1787,7 +1820,12 @@ route('POST', '/api/admin/users/:id/permanent-delete', ADM, async (c) => {
     }
     removed.sessions = db.prepare('DELETE FROM sessions WHERE user_id=?').run(id).changes;
     // Keep student-authored questions if another learner has answered them; remove the owner's link only.
-    removed.shared_owned_questions = db.prepare('UPDATE questions SET owner_user_id=NULL WHERE owner_user_id=? AND (EXISTS (SELECT 1 FROM answers WHERE answers.question_id=questions.id AND answers.user_id<>?) OR EXISTS (SELECT 1 FROM tests WHERE tests.user_id<>? AND instr(tests.question_ids, CAST(questions.id AS TEXT))>0))').run(id, id, id).changes;
+    removed.shared_owned_questions = db.prepare(`UPDATE questions SET owner_user_id=NULL WHERE owner_user_id=? AND (
+      EXISTS (SELECT 1 FROM answers WHERE answers.question_id=questions.id AND answers.user_id<>?) OR
+      EXISTS (SELECT 1 FROM mistakes WHERE mistakes.question_id=questions.id AND mistakes.user_id<>?) OR
+      EXISTS (SELECT 1 FROM bookmarks WHERE bookmarks.user_id<>? AND bookmarks.kind IN ('question','pyq') AND bookmarks.ref_id=CAST(questions.id AS TEXT)) OR
+      EXISTS (SELECT 1 FROM tests WHERE tests.user_id<>? AND instr(tests.question_ids, CAST(questions.id AS TEXT))>0)
+    )`).run(id, id, id, id, id).changes;
     removed.owned_questions = db.prepare('DELETE FROM questions WHERE owner_user_id=?').run(id).changes;
     removed.otps = db.prepare('DELETE FROM otps WHERE lower(email)=?').run(email).changes;
     const deleted = db.prepare('DELETE FROM users WHERE id=?').run(id);
@@ -1909,7 +1947,24 @@ route('GET', '/api/admin/questions', ADM, (c) => {
   if (c.query.source) { w.push('source_type=?'); p.push(c.query.source); } if (c.query.subject) { w.push('subject=?'); p.push(c.query.subject); }
   return { questions: db.prepare(`SELECT * FROM questions WHERE ${w.join(' AND ')} ORDER BY id DESC LIMIT ? OFFSET ?`).all(...p, limit, offset).map(fullQ) };
 });
-route('DELETE', '/api/admin/questions/:id', ADM, (c) => { db.prepare("DELETE FROM questions WHERE id=? AND source_type!='AI_GENERATED'").run(+c.params.id); return { ok: true }; });
+route('DELETE', '/api/admin/questions/:id', ADM, (c) => {
+  const id = Number(c.params.id);
+  if (!Number.isSafeInteger(id) || id < 1) throw bad('Invalid question ID.');
+  const question = db.prepare('SELECT source_type FROM questions WHERE id=?').get(id);
+  if (!question) throw new HttpError(404, 'Question not found.');
+  if (question.source_type === 'AI_GENERATED') throw new HttpError(403, 'AI-generated questions cannot be deleted here.');
+  const referenced = db.prepare(`SELECT
+    EXISTS(SELECT 1 FROM answers WHERE question_id=?) OR
+    EXISTS(SELECT 1 FROM mistakes WHERE question_id=?) OR
+    EXISTS(SELECT 1 FROM bookmarks WHERE kind IN ('question','pyq') AND ref_id=?) OR
+    EXISTS(SELECT 1 FROM tests t WHERE
+      EXISTS(SELECT 1 FROM json_each(CASE WHEN json_valid(t.question_ids) THEN t.question_ids ELSE '[]' END) q WHERE CAST(q.value AS TEXT)=?) OR
+      (NOT json_valid(t.question_ids) AND instr(t.question_ids,?)>0)
+    ) AS referenced`).get(id, id, String(id), String(id), String(id)).referenced;
+  if (referenced) throw new HttpError(409, 'Question is referenced by student history, bookmarks, mistakes or tests and cannot be deleted.');
+  db.prepare('DELETE FROM questions WHERE id=?').run(id);
+  return { ok: true };
+});
 
 // ---------- automatic current-affairs refresh ----------
 let caRefreshBusy = false;
