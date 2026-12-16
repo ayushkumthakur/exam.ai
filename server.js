@@ -14,6 +14,7 @@ const aiMetrics = require('./ai-metrics');
 const dbBackup = require('./db-backup');
 const { validateOfficialPyqSource, validatePyqVerification } = require('./pyq-source-policy');
 const { allocateSectionTargets, createPaperBlueprint, mergeBlueprintAnswers, difficultyProfileForExam, difficultyTargets, findDuplicateQuestionStems } = require('./paper-blueprint');
+const { findMemoryPaper, listMemoryPapers } = require('./data/memory_papers');
 
 const PORT = +process.env.PORT || 3000;
 const PROD = process.env.NODE_ENV === 'production';
@@ -440,6 +441,20 @@ async function buildTest(user, exam, b) {
       : exam.pattern.sections.reduce((a, sec) => a + sec.questions, 0);
     if (qs.length < expected) throw bad(`This paper has ${qs.length} verified questions, but a complete ${exam.name} paper is expected to have about ${expected}. Import and verify the remaining questions before taking it as a real PYQ paper. You can still use PYQ-pattern mocks for practice.`);
     title = `${exam.name} ${year} PYQ · ${b.paper}`.trim();
+  } else if (kind === 'memory_paper') {
+    const paper = findMemoryPaper(exam.id, String(b.paper_id || ''));
+    if (!paper) throw bad('Choose an available memory-based practice paper.');
+    if (!exam.pattern.sections.some(section => section.subject === paper.paper.subject)) {
+      throw bad('This memory-based paper does not match a subject in the selected exam pattern.');
+    }
+    qs = paper.questions.map(q => db.prepare(`SELECT * FROM questions
+      WHERE exam_id=? AND subject=? AND text=? AND source_type='REVIEWED_ANSWERS' AND source_ref=?`).get(
+      paper.exam_id, q.subject, q.text, q.source_ref
+    ));
+    const missing = qs.filter(question => !question).length;
+    if (missing) throw bad(`This memory-based paper is missing ${missing} reviewed question(s) in the question bank. The paper was not started; reload the app or contact the administrator.`);
+    title = paper.paper.label;
+    minutes = b.minutes ? +b.minutes : paper.paper.minutes || 15;
   } else if (kind === 'pyq_pattern') {
     qs = pickQuestions(user, exam, { source: 'PYQ_PATTERN', limit: count });
     if (!qs.length) throw bad('No PYQ-pattern questions are available yet for your exam.');
@@ -953,6 +968,10 @@ route('POST', '/api/revision/complete', ONB, (c) => {
 route('POST', '/api/tests/create', ONB, async (c) => {
   const exam = requestExam(c.user, c.body.exam_id);
   return guarded(c.user, 'testcreate', async () => buildTest(c.user, exam, c.body));
+});
+route('GET', '/api/memory-papers', ONB, (c) => {
+  const exam = requestExam(c.user, c.query.exam_id);
+  return { papers: listMemoryPapers(exam.id) };
 });
 route('GET', '/api/tests', ONB, (c) => { const exam = requestExam(c.user, c.query.exam_id); return { tests: db.prepare('SELECT id,kind,title,status,minutes,result,started_at,submitted_at FROM tests WHERE user_id=? AND exam_id=? ORDER BY id DESC LIMIT 30').all(c.user.id, exam.id)
   .map(t => { const r = J(t.result); return { id: t.id, kind: t.kind, title: t.title, status: t.status, minutes: t.minutes, started_at: t.started_at, score: r?.score ?? null, max: r?.max ?? null, accuracy: r?.accuracy ?? null }; }) }; });

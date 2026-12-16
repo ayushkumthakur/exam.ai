@@ -1348,19 +1348,24 @@ async function pgTests(parts, params) {
           h('div', { class: 'upsc-paper-footer' }, h('span', {}, 'Start CSAT Practice'), h('span', { class: 'upsc-paper-arrow' }, '▶')))));
   }
   const examId = S.user.exam_id === 'UPSC_CSE' && ['UPSC_CSE','UPSC_CSAT'].includes(paperId) ? paperId : S.user.exam_id;
-  const [list, ex, pyqData] = await Promise.all([
+  const [list, ex, pyqData, memoryData] = await Promise.all([
     get('/api/tests' + q({ exam_id: examId })),
     get('/api/exams/' + examId),
-    get('/api/pyq/papers' + q({ exam_id: examId })).catch(() => ({ papers: [] }))
+    get('/api/pyq/papers' + q({ exam_id: examId })).catch(() => ({ papers: [] })),
+    get('/api/memory-papers' + q({ exam_id: examId }))
   ]); const exam = ex.exam;
   const availablePyqPapers = (pyqData.papers || []).filter(p => p.complete);
+  const availableMemoryPapers = memoryData.papers || [];
   const availableSubjects = examId === 'RRB_GROUP_D' ? exam.syllabus.map(section => section.subject) : (Array.isArray(S.user.selected_subjects) && S.user.selected_subjects.length ? S.user.selected_subjects : exam.subjects);
-  const o = { kind: 'full_mock', subject: availableSubjects[0], topic: '', count: 20, difficulty: 'any', minutes: '', mode: 'real', year: '', paper: '', shift: '' }; const form = h('div', { class: 'card stack mock-builder' });
-  const KINDS = [['full_mock', 'Full Mock'], ['sectional', 'Sectional Mock'], ['subject', 'Subject Test'], ['topic', 'Topic Test'], ['pyq', 'PYQ Test'], ['pyq_pattern', 'PYQ Pattern Mock'], ['ai_mock', 'AI Generated Mock'], ['weak_topic', 'Weak Topic Test']];
+  const o = { kind: 'full_mock', subject: availableSubjects[0], topic: '', count: 20, difficulty: 'any', minutes: '', mode: 'real', year: '', paper: '', shift: '', paper_id: availableMemoryPapers[0]?.id || '' }; const form = h('div', { class: 'card stack mock-builder' });
+  const KINDS = [['full_mock', 'Full Mock'], ['sectional', 'Sectional Mock'], ['subject', 'Subject Test'], ['topic', 'Topic Test'], ['pyq', 'PYQ Test'], ['pyq_pattern', 'PYQ Pattern Mock'], ['memory_paper', 'Memory-Based Paper'], ['ai_mock', 'AI Generated Mock'], ['weak_topic', 'Weak Topic Test']];
   function draw() {
     const realMode = o.kind === 'full_mock' && o.mode === 'real';
+    const memoryMode = o.kind === 'memory_paper';
     const needS = ['sectional', 'subject', 'topic'].includes(o.kind), needT = o.kind === 'topic', needN = ['subject', 'topic', 'weak_topic', 'pyq_pattern'].includes(o.kind), needD = ['subject', 'topic', 'sectional', 'ai_mock'].includes(o.kind) || (o.kind === 'full_mock' && !realMode);
     const topics = exam.syllabus.find(s => s.subject === o.subject)?.topics || []; if (needT && !topics.includes(o.topic)) o.topic = topics[0];
+    if (memoryMode && !availableMemoryPapers.some(p => p.id === o.paper_id)) o.paper_id = availableMemoryPapers[0]?.id || '';
+    const selectedMemoryPaper = availableMemoryPapers.find(p => p.id === o.paper_id);
     const pyqYears = [...new Set(availablePyqPapers.map(p => String(p.year)))];
     if (o.kind === 'pyq' && !pyqYears.includes(String(o.year))) { o.year = pyqYears[0] || ''; o.paper = ''; }
     const pyqPapersForYear = availablePyqPapers.filter(p => String(p.year) === String(o.year));
@@ -1376,13 +1381,19 @@ async function pgTests(parts, params) {
         f('Paper / shift', h('select', { value: o.paper, disabled: !pyqPapersForYear.length, onchange: (e) => { o.paper = e.target.value; o.shift = pyqPapersForYear.find(p => p.paper === o.paper)?.shift || ''; draw(); } },
           pyqPapersForYear.map(p => h('option', { value: p.paper, selected: p.paper === o.paper }, p.paper + (p.shift ? ' · ' + p.shift : '')))))) : null,
       o.kind === 'pyq' && !availablePyqPapers.length ? h('div', { class: 'info' }, 'No complete, item-verified PYQ paper is imported yet. Use PYQ Pattern Mock for exam-style practice; partial verified questions can be practised from the PYQ hub.') : null,
-      (needS || needT || needN || needD || !realMode) ? h('div', { class: 'grid g3' }, needS ? f('Subject', h('select', { onchange: (e) => { o.subject = e.target.value; draw(); } }, exam.syllabus.filter(s => availableSubjects.includes(s.subject)).map(s => h('option', { value: s.subject, selected: s.subject === o.subject }, s.subject)))) : null,
+      memoryMode ? (availableMemoryPapers.length
+        ? h('div', { class: 'stack' },
+          f('Memory-based paper', h('select', { value: o.paper_id, onchange: (e) => { o.paper_id = e.target.value; draw(); } },
+            availableMemoryPapers.map(p => h('option', { value: p.id, selected: p.id === o.paper_id }, `${p.label} · ${p.question_count} questions`)))),
+          selectedMemoryPaper ? h('div', { class: 'info' }, `${selectedMemoryPaper.provenance_note} This practice set contains ${selectedMemoryPaper.question_count} of ${selectedMemoryPaper.source_question_count} ${selectedMemoryPaper.subject} questions from the ${selectedMemoryPaper.full_paper_question_count}-question source paper${selectedMemoryPaper.held_questions.length ? `; ambiguous questions held out: ${selectedMemoryPaper.held_questions.join(', ')}.` : '.'} Duration: ${selectedMemoryPaper.minutes} minutes.`) : null)
+        : h('div', { class: 'info' }, 'No reviewed memory-based papers are available for this exam yet.')) : null,
+      (!memoryMode && (needS || needT || needN || needD || !realMode)) ? h('div', { class: 'grid g3' }, needS ? f('Subject', h('select', { onchange: (e) => { o.subject = e.target.value; draw(); } }, exam.syllabus.filter(s => availableSubjects.includes(s.subject)).map(s => h('option', { value: s.subject, selected: s.subject === o.subject }, s.subject)))) : null,
         needT ? f('Topic', h('select', { onchange: (e) => o.topic = e.target.value }, topics.map(t => h('option', { value: t, selected: t === o.topic }, t)))) : null,
         needN ? f('Number of questions', h('input', { type: 'number', min: 1, max: 100, value: o.count, oninput: (e) => o.count = +e.target.value })) : null,
         needD ? f('Difficulty', h('select', { onchange: (e) => o.difficulty = e.target.value }, [['any', 'Any'], ['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']].map(([v, l]) => h('option', { value: v, selected: v === o.difficulty }, l)))) : null,
         !realMode ? f('Duration (minutes, optional)', h('input', { type: 'number', min: 1, max: 300, placeholder: 'Auto', value: o.minutes, oninput: (e) => o.minutes = e.target.value })) : null) : null,
       o.kind === 'full_mock' && realMode ? h('p', { class: 'muted small mock-ready-message' }, 'Your exam is ready! Start your test and give it your best.') : null,
-      h('button', { class: 'btn primary', style: 'align-self:flex-start', disabled: o.kind === 'pyq' && (!o.year || !o.paper), onclick: async (e) => { if (o.kind === 'pyq' && (!o.year || !o.paper)) { toast('No complete verified PYQ paper is available yet.'); return; } e.target.disabled = true; e.target.replaceChildren(h('span', { class: 'spin' }), ' Building…'); await startTest({ ...o, exam_id: examId, difficulty: realMode ? 'any' : o.difficulty, minutes: realMode ? undefined : (o.minutes || undefined) }); e.target.disabled = false; e.target.textContent = 'Start Test'; } }, 'Start Test'));
+      h('button', { class: 'btn primary', style: 'align-self:flex-start', disabled: (o.kind === 'pyq' && (!o.year || !o.paper)) || (memoryMode && !selectedMemoryPaper), onclick: async (e) => { if (o.kind === 'pyq' && (!o.year || !o.paper)) { toast('No complete verified PYQ paper is available yet.'); return; } if (memoryMode && !selectedMemoryPaper) { toast('No reviewed memory-based paper is available yet.'); return; } e.target.disabled = true; e.target.replaceChildren(h('span', { class: 'spin' }), ' Building…'); await startTest({ ...o, exam_id: examId, difficulty: realMode ? 'any' : o.difficulty, minutes: memoryMode ? selectedMemoryPaper.minutes : realMode ? undefined : (o.minutes || undefined) }); e.target.disabled = false; e.target.textContent = 'Start Test'; } }, 'Start Test'));
   } draw();
   return h('div', { class: 'stack mock-hub' },
     h('section', { class: 'mock-brand-hero' },

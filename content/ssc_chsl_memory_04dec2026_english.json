@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "exam_id": "SSC_CHSL",
+  "source_type": "REVIEWED_ANSWERS",
+  "provenance_note": "SSC CHSL Tier-I memory-based English section from the user-provided PDF whose filename labels it 04 Dec 2026. The cover has conflicting, garbled date text, so the date follows the uploaded filename. Not an official SSC paper. Included answers were independently solved and cross-checked against the printed answer key; Q9 is held out because both “Consequently” and “Moreover” are defensible connectors in the supplied context.",
+  "paper": {
+    "id": "CHSL_MEMORY_04DEC2026_ENGLISH",
+    "label": "SSC CHSL Memory-Based English Practice — 04 Dec 2026",
+    "exam_date": "2026-12-04",
+    "total_questions_in_source": 100,
+    "imported_questions": 24,
+    "minutes": 15,
+    "subject": "English",
+    "held_questions": [
+      9
+    ]
+  },
+  "questions": [
+    {
+      "question_no": 1,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Select the most appropriate meaning of the idiom “Chip off the old block”.",
+      "options": [
+        "Someone who resembles their parent",
+        "Someone who makes the right decision",
+        "Someone who tries to escape from their parents",
+        "Someone who spoils others' enjoyment"
+      ],
+      "answer": 0,
+      "explanation": "“A chip off the old block” describes a person who is similar to a parent, especially in character or behaviour.",
+      "concept": "Idiom meaning",
+      "tip": "Interpret the whole idiom figuratively rather than literally.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q1",
+      "verification_notes": "Answer independently solved and matched to the printed key (A); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 2,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Select the wrongly spelt word.",
+      "options": [
+        "Pterodactyl",
+        "Phsychology",
+        "Pneumatic",
+        "Pseudo"
+      ],
+      "answer": 1,
+      "explanation": "The correct spelling is “psychology”; “Phsychology” has an extra initial h.",
+      "concept": "Spelling",
+      "tip": "Check common silent-letter combinations and prefixes.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q2",
+      "verification_notes": "Answer independently solved and matched to the printed key (B); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 3,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Select the option that correctly converts the indirect statement into direct speech: Swati told Kashvi that she had learned to fly in order to come to terms with her fear of heights, and to think highly of humanity by meeting labourers at their local inn who had led lives of destitution and had worked on towers that had been several feet tall.",
+      "options": [
+        "Swati said to Kashvi, “I learned to fly in order to come to terms with my fear of heights, and thought highly of humanity by meeting labourers at our local inn who led lives of destitution and worked on towers that were several feet tall.”",
+        "Swati said to Kashvi, “I learned to fly in order to come to terms with my fear of heights, and to think highly of humanity by having met labourers at our local inn who led lives of destitution and worked on towers that were several feet tall.”",
+        "Swati said to Kashvi, “I learned to fly in order to come to terms with my fear of heights, and to think highly of humanity by meeting labourers at our local inn who led lives of destitution and worked on towers that were several feet tall.”",
+        "Swati said to Kashvi, “I learned to fly in order to come to terms with my fear of heights, and to think highly of humanity by meeting labourers at our local inn who lead lives of destitution and worked on towers that were several feet tall.”"
+      ],
+      "answer": 2,
+      "explanation": "Option C restores first-person pronouns and the original infinitive construction while correctly backshifting the reported past-perfect verbs.",
+      "concept": "Direct and indirect speech",
+      "tip": "Restore the speaker's point of view and preserve the original meaning and parallel structure.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q3",
+      "verification_notes": "Answer independently solved and matched to the printed key (C); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 4,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Select the most appropriate antonym of “Diligent”.",
+      "options": [
+        "Lazy",
+        "Careful",
+        "Hardworking",
+        "Dedicated"
+      ],
+      "answer": 0,
+      "explanation": "Diligent means careful and persistent in effort; lazy is its opposite.",
+      "concept": "Antonym",
+      "tip": "Choose the option that reverses the word's central meaning.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q4",
+      "verification_notes": "Answer independently solved and matched to the printed key (A); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 5,
+      "subject": "English",
+      "topic": "Error Spotting",
+      "difficulty": "medium",
+      "text": "Find the part of the sentence that contains an error: “If he was knowing the answer (1) / he would have responded (2) / confidently in the interview (3) / yesterday (4).”",
+      "options": [
+        "(1)",
+        "(2)",
+        "(3)",
+        "(4)"
+      ],
+      "answer": 0,
+      "explanation": "“Know” is a stative verb and is not normally used in the progressive form here; the conditional should use “if he had known”.",
+      "concept": "Verb forms and conditionals",
+      "tip": "Check both the verb form and the tense sequence in conditional sentences.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q5",
+      "verification_notes": "Answer independently solved and matched to the printed key (A); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 6,
+      "subject": "English",
+      "topic": "Cloze Test",
+      "difficulty": "medium",
+      "text": "Choose the adverb that best fills blank (A): “Although algorithmic systems can identify patterns more quickly than human analysts, their reliability is (A) questioned when the data used to train them are incomplete or inaccurate.”",
+      "options": [
+        "Frequently",
+        "Accidentally",
+        "Mechanically",
+        "Silently"
+      ],
+      "answer": 0,
+      "explanation": "“Frequently questioned” naturally means that the reliability is often called into question under those conditions.",
+      "concept": "Word choice in context",
+      "tip": "Read the entire clause and choose the adverb that fits its meaning and collocation.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q6",
+      "verification_notes": "Answer independently solved and matched to the printed key (A); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 7,
+      "subject": "English",
+      "topic": "Cloze Test",
+      "difficulty": "medium",
+      "text": "Choose the adverb that best fills blank (B): “The implementation of algorithmic systems usually evolves through repeated feedback, during which technical adjustments and human supervision become (B) intertwined.”",
+      "options": [
+        "Independently",
+        "Temporarily",
+        "Superficially",
+        "Inextricably"
+      ],
+      "answer": 3,
+      "explanation": "“Inextricably intertwined” is the standard phrase for things that are closely and inseparably connected.",
+      "concept": "Word choice in context",
+      "tip": "Notice common collocations; they often identify the best cloze answer.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q7",
+      "verification_notes": "Answer independently solved and matched to the printed key (D); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 8,
+      "subject": "English",
+      "topic": "Cloze Test",
+      "difficulty": "easy",
+      "text": "Choose the preposition that best fills blank (C): “The credibility of such systems is often contingent (C) transparent evaluation procedures.”",
+      "options": [
+        "Across",
+        "Among",
+        "Beside",
+        "Upon"
+      ],
+      "answer": 3,
+      "explanation": "The standard construction is “contingent upon”, meaning dependent on something.",
+      "concept": "Prepositions",
+      "tip": "Learn fixed adjective-preposition combinations as phrases.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q8",
+      "verification_notes": "Answer independently solved and matched to the printed key (D); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 10,
+      "subject": "English",
+      "topic": "Cloze Test",
+      "difficulty": "medium",
+      "text": "Choose the verb that best fills blank (E): “The successful use of algorithmic systems will depend on whether organisations can (E) technological efficiency with responsible human supervision.”",
+      "options": [
+        "Postpone",
+        "Isolate",
+        "Discard",
+        "Reconcile"
+      ],
+      "answer": 3,
+      "explanation": "“Reconcile A with B” means bringing two considerations into a compatible balance.",
+      "concept": "Word choice in context",
+      "tip": "Check whether the option's usual grammatical pattern fits the sentence.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q10",
+      "verification_notes": "Answer independently solved and matched to the printed key (D); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 11,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Arrange the following sentence parts in the correct order: P. using advanced meteorological models; Q. cyclone warnings; R. are now issued with greater lead time; S. by the national weather bureau.",
+      "options": [
+        "QRSP",
+        "RQSP",
+        "SQRP",
+        "PRSQ"
+      ],
+      "answer": 0,
+      "explanation": "Q-R-S-P forms the sentence: “Cyclone warnings are now issued with greater lead time by the national weather bureau using advanced meteorological models.”",
+      "concept": "Sentence sequencing",
+      "tip": "Find the subject and main verb first, then place modifiers where they read naturally.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q11",
+      "verification_notes": "Answer independently solved and matched to the printed key (A); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 12,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Choose the passive form of: “They must have completed the construction by the time the inspection happens.”",
+      "options": [
+        "The construction must have been completed by the time of the inspection.",
+        "The construction is completed by inspection time.",
+        "The construction was to be completed for inspection.",
+        "The construction must have completed by the time of inspection."
+      ],
+      "answer": 0,
+      "explanation": "The object “the construction” becomes the subject, and the perfect modal passive is “must have been completed”.",
+      "concept": "Active and passive voice",
+      "tip": "Preserve the modal and perfect aspect when changing voice.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q12",
+      "verification_notes": "Answer independently solved and matched to the printed key (A); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 13,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Select the most appropriate meaning of the idiom “Give someone the cold shoulder”.",
+      "options": [
+        "Injure someone badly",
+        "Bully people who are kind",
+        "Ignore someone",
+        "Remain unaffected by the surroundings"
+      ],
+      "answer": 2,
+      "explanation": "To give someone the cold shoulder is to deliberately ignore or treat them in an unfriendly way.",
+      "concept": "Idiom meaning",
+      "tip": "Focus on the phrase's conventional figurative meaning.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q13",
+      "verification_notes": "Answer independently solved and matched to the printed key (C); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 14,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Arrange the parts to form a meaningful sentence: “The constitutional amendment …” P. to ensure greater fiscal transparency; Q. was introduced in the parliament; R. with provisions mandating periodic audits; S. of government expenditure across all departments.",
+      "options": [
+        "SRPQ",
+        "QPRS",
+        "PSQR",
+        "RQPS"
+      ],
+      "answer": 1,
+      "explanation": "Q-P-R-S forms the grammatical sequence: “The constitutional amendment was introduced in the parliament to ensure greater fiscal transparency, with provisions mandating periodic audits of government expenditure across all departments.”",
+      "concept": "Sentence sequencing",
+      "tip": "Check that each phrase attaches logically to the main clause and its modifiers.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q14",
+      "verification_notes": "Answer independently solved and matched to the printed key (B); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 15,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "Which option is NOT a meaning of the word “precipitate”?",
+      "options": [
+        "A solid substance that forms and settles out of a liquid solution",
+        "To cause something to happen suddenly or unexpectedly",
+        "To fall or drop suddenly, especially from a height",
+        "A steep or abrupt slope or cliff"
+      ],
+      "answer": 3,
+      "explanation": "A steep slope or cliff is a “precipice”; the other options describe meanings of “precipitate”.",
+      "concept": "Word meaning",
+      "tip": "Distinguish similarly formed words by checking their exact dictionary meanings.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q15",
+      "verification_notes": "Answer independently solved and matched to the printed key (D); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 16,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Choose the active form of: “The director was informed to have his team submit the revised plan by Friday.”",
+      "options": [
+        "The team submitted the plan as the director was informed.",
+        "Someone informed the director that he must have the team submit the revised plan.",
+        "The plan was submitted by Friday, as informed.",
+        "The director was told that he should submit the team’s plan."
+      ],
+      "answer": 1,
+      "explanation": "Option B makes the person giving the information the active subject and preserves the instruction for the director to have the team submit the plan.",
+      "concept": "Active and passive voice",
+      "tip": "In a voice change, preserve who receives the instruction and what action is required.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q16",
+      "verification_notes": "Answer independently solved and matched to the printed key (B); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 17,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Fill in the blanks: “When the storm hit, the people took ___ in the shelters and waited for the situation to ___.”",
+      "options": [
+        "Charge, intensify",
+        "Risks, worsen",
+        "Shelter, calm",
+        "Refuge, subside"
+      ],
+      "answer": 3,
+      "explanation": "“Take refuge” means seek shelter, and “subside” means to become less intense.",
+      "concept": "Word choice in context",
+      "tip": "Read both blanks together and check for natural collocations.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q17",
+      "verification_notes": "Answer independently solved and matched to the printed key (D); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 18,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Choose the active form of: “Was the report being edited by the communications team when you checked?”",
+      "options": [
+        "Was the communications team editing the report when you checked?",
+        "Did the team edit the report you checked?",
+        "Were you checking the report while it was edited?",
+        "The report was being edited after you checked."
+      ],
+      "answer": 0,
+      "explanation": "The passive past-progressive question becomes the active past-progressive question with “the communications team” as the subject.",
+      "concept": "Active and passive voice",
+      "tip": "Keep the tense, aspect, and question structure unchanged when changing voice.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q18",
+      "verification_notes": "Answer independently solved and matched to the printed key (A); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 19,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "Select the most appropriate antonym of “Cryptic”.",
+      "options": [
+        "Cloudy",
+        "Mystical",
+        "Fuzzy",
+        "Definite"
+      ],
+      "answer": 3,
+      "explanation": "Cryptic means mysterious or obscure; “definite” is the closest opposite among the options.",
+      "concept": "Antonym",
+      "tip": "Compare the full meanings rather than choosing an option based on a partial association.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q19",
+      "verification_notes": "Answer independently solved and matched to the printed key (D); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 20,
+      "subject": "English",
+      "topic": "Error Spotting",
+      "difficulty": "easy",
+      "text": "Find the part of the sentence that contains an error: “There are less than twenty applicants (1) / who meet the eligibility criteria (2) / for the advanced fellowship (3) / offered by the institute (4).”",
+      "options": [
+        "(1)",
+        "(2)",
+        "(3)",
+        "(4)"
+      ],
+      "answer": 0,
+      "explanation": "“Applicants” is countable, so the standard construction is “fewer than twenty applicants”, not “less than twenty applicants”.",
+      "concept": "Countable and uncountable nouns",
+      "tip": "Use “fewer” with countable plural nouns and “less” with amounts or uncountable nouns.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q20",
+      "verification_notes": "Answer independently solved and matched to the printed key (A); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 21,
+      "subject": "English",
+      "topic": "Grammar",
+      "difficulty": "medium",
+      "text": "Choose the active form of: “Not a single instruction is believed to have been followed correctly by the staff.”",
+      "options": [
+        "They believe that the staff did not follow a single instruction correctly.",
+        "The staff didn’t believe the instruction was followed.",
+        "The belief is that instructions followed incorrectly.",
+        "Staff believed the instruction was incorrect."
+      ],
+      "answer": 0,
+      "explanation": "Option A expresses the passive reporting structure actively and preserves the meaning that the staff followed none of the instructions correctly.",
+      "concept": "Active and passive voice",
+      "tip": "Preserve negative scope when rewriting “not a single” in active voice.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q21",
+      "verification_notes": "Answer independently solved and matched to the printed key (A); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 22,
+      "subject": "English",
+      "topic": "Error Spotting",
+      "difficulty": "medium",
+      "text": "Identify the segment with a lexical error: “(P) The coalition launched an aggressive media campaign to garter support / (Q) for the proposed labour reforms, seeking to mobilise constituent pressure / (R) and thereby influence critical swing-vote lawmakers whose final deliberations / (S) will dictate the outcome of the fast-approaching, high-stakes parliamentary vote.”",
+      "options": [
+        "P",
+        "Q",
+        "R",
+        "S"
+      ],
+      "answer": 0,
+      "explanation": "“Garter support” is incorrect in context; the intended phrase is “garner support”.",
+      "concept": "Word usage",
+      "tip": "Check whether each word forms a valid expression in its context.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q22",
+      "verification_notes": "Answer independently solved and matched to the printed key (A); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 23,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Choose the correctly spelt word for the science of molecular lattices.",
+      "options": [
+        "Crystallography",
+        "Crystallographi",
+        "Crystalography",
+        "Crystaloography"
+      ],
+      "answer": 0,
+      "explanation": "“Crystallography” is the correct spelling for the study of crystals and their structures.",
+      "concept": "Spelling",
+      "tip": "Remember the double l and double s in “crystallography”.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q23",
+      "verification_notes": "Answer independently solved and matched to the printed key (A); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 24,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "medium",
+      "text": "Match each phrase with its correct one-word substitution. A. the act of looking into one's mind; B. pleasure mixed with sadness at recalling happy moments in the past; C. a false perception of things that do not really exist; D. a state of absent-minded daydreaming. 1. hallucination; 2. reverie; 3. introspection; 4. nostalgia.",
+      "options": [
+        "A-4, B-2, C-3, D-1",
+        "A-2, B-1, C-4, D-3",
+        "A-3, B-4, C-1, D-2",
+        "A-3, B-2, C-4, D-1"
+      ],
+      "answer": 2,
+      "explanation": "Introspection is self-examination, nostalgia is wistful recollection, hallucination is a false perception, and reverie is daydreaming.",
+      "concept": "One-word substitution",
+      "tip": "Match each definition independently before selecting the complete option.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q24",
+      "verification_notes": "Answer independently solved and matched to the printed key (C); memory-based practice material, not an official SSC PYQ."
+    },
+    {
+      "question_no": 25,
+      "subject": "English",
+      "topic": "Vocabulary",
+      "difficulty": "easy",
+      "text": "Select the most appropriate meaning of the idiom “Miss the boat”.",
+      "options": [
+        "To do something carefully",
+        "To lose an opportunity",
+        "To reach the end",
+        "To settle down at a place"
+      ],
+      "answer": 1,
+      "explanation": "To miss the boat is to fail to take advantage of an opportunity, often because one acted too late.",
+      "concept": "Idiom meaning",
+      "tip": "Translate the idiom into its figurative meaning before comparing choices.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "User-provided PDF: SSC-CHSL-Tier-I-Memory-Based-Paper-04-Dec-2026-Eng.pdf, Q25",
+      "verification_notes": "Answer independently solved and matched to the printed key (B); memory-based practice material, not an official SSC PYQ."
+    }
+  ]
+}

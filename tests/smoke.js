@@ -100,6 +100,30 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   r = await api('PUT', '/api/me', { exam_id: 'SSC_CHSL' }); r = await api('GET', '/api/mistakes'); ok(r.data.total >= 1, 'history preserved after switching back');
   // test flow
   r = await api('POST', '/api/tests/create', { kind: 'pyq' }); ok(r.status === 400, 'PYQ test refused when no verified PYQs exist (no mislabelling)');
+  const memoryList = await api('GET', '/api/memory-papers');
+  ok(memoryList.status === 200 && memoryList.data.papers.length === 2 &&
+    memoryList.data.papers.find(p => p.id === 'CHSL_MEMORY_04DEC2026_ENGLISH')?.question_count === 24,
+  'reviewed memory-based papers are listed with held-out question counts');
+  r = await api('POST', '/api/tests/create', { kind: 'memory_paper', paper_id: 'missing-paper' });
+  ok(r.status === 400, 'unknown memory-based paper selection is rejected');
+  const memoryPaper = require('../content/ssc_chsl_memory_04dec2026_english.json');
+  const memoryTest = await api('POST', '/api/tests/create', { kind: 'memory_paper', paper_id: memoryPaper.paper.id });
+  if (memoryTest.status === 200 && Number.isInteger(memoryTest.data.id)) {
+    const activeMemoryTest = await api('GET', '/api/tests/' + memoryTest.data.id);
+    const memoryQuestions = activeMemoryTest.data.test.questions;
+    ok(activeMemoryTest.status === 200 && activeMemoryTest.data.test.kind === 'memory_paper' &&
+      memoryQuestions.length === memoryPaper.questions.length &&
+      memoryQuestions.every(q => q.source_type === 'REVIEWED_ANSWERS' && !('answer' in q)),
+    'memory-based practice test contains only its reviewed questions and hides answers before submission');
+    const correctAnswers = Object.fromEntries(memoryQuestions.map((q, index) =>
+      [q.id, memoryPaper.questions[index].answer]));
+    const submittedMemoryTest = await api('POST', '/api/tests/' + memoryTest.data.id + '/submit', { answers: correctAnswers });
+    ok(submittedMemoryTest.status === 200 && submittedMemoryTest.data.test.result.correct === memoryPaper.questions.length &&
+      submittedMemoryTest.data.test.questions.every((q, index) => q.answer === memoryPaper.questions[index].answer),
+    'memory-based test scoring and answer review match the imported paper key');
+  } else {
+    ok(false, `reviewed memory-based test starts successfully (${memoryTest.data.error || memoryTest.status})`);
+  }
   const fullMock = await api('POST', '/api/tests/create', { kind: 'full_mock', mode: 'real', difficulty: 'hard', minutes: 5 });
   if (fullMock.status === 200 && Number.isInteger(fullMock.data.id)) {
     const fullMockTest = await api('GET', '/api/tests/' + fullMock.data.id);
