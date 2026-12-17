@@ -150,3 +150,72 @@
   background: linear-gradient(145deg, #172d50, #30254f) !important;
   color: #a8c0ff !important;
 }
+
+/* Fix: several earlier stylesheets force a 2-column grid for .examgrid/.grid.g2/
+   .quick-grid on any viewport up to 820px wide, which overflows and clips card
+   text on ordinary phone widths (~360-430px, e.g. iPhone 12/13/14, most Android
+   phones). This file loads last, so it is the safe place to collapse those grids
+   back to a single column specifically on narrow phones without touching the
+   many earlier rules that intentionally keep 2 columns on tablets (561-820px). */
+@media (max-width: 480px) {
+  .examgrid,
+  .grid.g2,
+  .quick-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* Logged-out homepage hero (Product Hunt conversion). Additive only: the
+   existing login/signup card (.auth .card) is untouched, this just adds a
+   marketing hero beside/above it on the same screen. */
+.auth-with-hero {
+  min-height: 100vh;
+  padding: 2rem 1.2rem;
+}
+.auth-wrap {
+  width: 100%;
+  max-width: 1080px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 420px);
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (max-width: 820px) {
+  .auth-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+.auth-hero {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+}
+.auth-hero h1 {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  line-height: 1.2;
+  margin: 0;
+}
+.auth-hero-exams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+}
+.auth-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: .3rem;
+}
+.auth-hero-ctas .btn {
+  min-width: 170px;
+}
+@media (max-width: 480px) {
+  .auth-hero-ctas .btn {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+}

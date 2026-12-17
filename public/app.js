@@ -110,10 +110,22 @@ const go = (hash) => { if (location.hash === hash) route(); else location.hash =
 const q = (o) => '?' + new URLSearchParams(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '')).toString();
 
 // ---------- auth ----------
+const SUPPORTED_EXAM_HIGHLIGHTS = ['UPSC CSE', 'SSC CGL', 'SSC CHSL', 'RRB NTPC', 'Banking', 'Defence'];
+function authHero(onStart) {
+  return h('div', { class: 'auth-hero' },
+    h('div', { class: 'brand' }, logo(), 'Competitive Exam AI'),
+    h('h1', {}, 'Practise smarter for SSC, Railway, UPSC and more.'),
+    h('p', { class: 'muted' }, 'Topic-wise questions, full mock tests with a real timer, instant answer explanations and mistake review \u2014 all in one place, built for serious exam prep.'),
+    h('div', { class: 'auth-hero-exams' }, ...SUPPORTED_EXAM_HIGHLIGHTS.map(name => h('span', { class: 'badge' }, name)), h('span', { class: 'small muted' }, '+ more')),
+    h('div', { class: 'auth-hero-ctas' },
+      h('button', { class: 'btn primary', type: 'button', onclick: onStart }, 'Start Practising'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: onStart }, 'Try a Mock Test')));
+}
 function renderAuth() {
   const app = $('#app'); let email = '';
   const card = h('div', { class: 'card stack' });
-  app.replaceChildren(h('div', { class: 'auth' }, card));
+  const hero = authHero(() => { const signupBtn = card.querySelector('.auth-signup-link'); if (signupBtn) signupBtn.click(); card.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  app.replaceChildren(h('div', { class: 'auth auth-with-hero' }, h('div', { class: 'auth-wrap' }, hero, card)));
 
   function passwordField(placeholder, autocomplete, label) {
     const input = h('input', { type: 'password', autocomplete, placeholder, required: true, minlength: 8, 'aria-label': label });
@@ -135,7 +147,7 @@ function renderAuth() {
     const pass = passwordField('Password', 'current-password', 'Password');
     const err = h('div');
     const login = h('button', { class: 'btn primary', style: 'width:100%', type: 'submit' }, 'Log in');
-    const signup = h('button', { class: 'btn ghost sm', type: 'button' }, 'Create account');
+    const signup = h('button', { class: 'btn ghost sm auth-signup-link', type: 'button' }, 'Create account');
     signup.onclick = () => { email = emailInp.value.trim(); stepSignup(); };
 
     card.replaceChildren(
@@ -195,7 +207,7 @@ function renderAuth() {
 function renderOnboarding() {
   const d = { name: S.user.name || '', exam_id: S.user.exam_id || '', selected_subjects: [], level: '', target_date: '', daily_minutes: 0, stage: 'Preparing' };
   const app = $('#app'); const card = h('div', { class: 'card stack' });
-  app.replaceChildren(h('div', { class: 'auth' }, h('div', { style: 'width:100%;max-width:760px' }, card)));
+  app.replaceChildren(h('div', { class: 'auth' }, h('div', { style: 'width:100%;max-width:760px;min-width:0' }, card)));
 
   let step = 0;
   const selectedExam = () => S.exams.find(e => e.id === d.exam_id);
