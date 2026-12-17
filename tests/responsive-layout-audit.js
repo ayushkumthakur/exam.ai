@@ -79,6 +79,64 @@ assert.match(styles, /\.vocab-options/);
 assert.match(styles, /@media\(max-width:760px\)/);
 console.log('PASS responsive + Vocabulary Lab regression audit: viewport, mobile breakpoints, Mock Test Arena wrapping, safe-area spacing, mock timer/header wrapping, responsive question palette, desktop styling.');
 
+// ---- Product Hunt launch-readiness regressions ----
+
+// 1. Static files served with the correct MIME type (previously robots.txt,
+//    sitemap.xml and manifest.webmanifest were all served as
+//    application/octet-stream, hurting Google indexing and PWA installability).
+const serverSrc = read('server.js');
+const mimeLine = serverSrc.split('\n').find(line => line.includes('const MIME ='));
+assert.ok(mimeLine, 'server.js defines a MIME map');
+assert.match(mimeLine, /'\.txt':\s*'text\/plain/);
+assert.match(mimeLine, /'\.xml':\s*'application\/xml/);
+assert.match(mimeLine, /'\.webmanifest':\s*'application\/manifest\+json/);
+assert.match(mimeLine, /'\.jpg':\s*'image\/jpeg/);
+console.log('PASS static MIME map serves robots.txt/sitemap.xml/manifest.webmanifest/og-image.jpg with correct content types.');
+
+// 2. Onboarding exam-picker screen must not overflow narrow phone viewports.
+//    Root cause was a CSS-grid `.auth > div` wrapper with the browser default
+//    min-width:auto, which let the exam-card content force the wrapper (and
+//    the whole .examgrid) wider than the viewport. Guard both parts of the fix.
+assert.match(app, /h\('div', \{ style: 'width:100%;max-width:760px;min-width:0' \}, card\)/,
+  'onboarding wrapper div sets min-width:0 so it cannot overflow its grid track');
+const brandRefresh = read('public/brand-color-refresh.css');
+assert.match(brandRefresh, /@media \(max-width: 480px\) \{[\s\S]*\.examgrid,[\s\S]*grid-template-columns:\s*minmax\(0,\s*1fr\)\s*!important/,
+  'narrow phones collapse .examgrid back to a single column');
+console.log('PASS onboarding exam-picker no longer overflows narrow phone viewports (360-430px).');
+
+// 3. Social sharing metadata for Product Hunt link previews.
+assert.match(html, /<meta property="og:image" content="https:\/\/[^"]+\/og-image\.jpg">/);
+assert.match(html, /<meta property="og:image:width" content="1200">/);
+assert.match(html, /<meta property="og:image:height" content="630">/);
+assert.match(html, /<meta name="twitter:card" content="summary_large_image">/);
+assert.match(html, /<meta name="twitter:image" content="https:\/\/[^"]+\/og-image\.jpg">/);
+assert.match(html, /"@type":"WebApplication"/);
+assert.doesNotMatch(html, /aggregateRating|reviewCount|ratingValue/, 'structured data must not invent ratings/reviews');
+assert.ok(fs.existsSync(path.join(__dirname, '..', 'public', 'og-image.jpg')), 'og-image.jpg asset exists');
+console.log('PASS Open Graph/Twitter image metadata and honest WebApplication structured data are present.');
+
+// 4. Service worker precache list must stay in sync with index.html's actual
+//    stylesheet versions, so it doesn't silently go stale again.
+const swSrc = read('public/sw.js');
+const cssLinks = [...html.matchAll(/<link rel="stylesheet" href="(\/[^"]+\.css\?v=\d+)">/g)].map(m => m[1]);
+assert.ok(cssLinks.length > 10, 'index.html lists its stylesheets');
+for (const href of cssLinks) {
+  assert.ok(swSrc.includes(`'${href}'`), `sw.js precache list includes ${href}`);
+}
+console.log('PASS service worker precache list matches every stylesheet currently linked from index.html.');
+
+// 5. Logged-out homepage has a real hero/conversion section (Product Hunt),
+//    not just a bare login form, and names the exams it actually supports.
+assert.match(app, /function authHero\(/);
+assert.match(app, /Start Practising/);
+assert.match(app, /Try a Mock Test/);
+for (const exam of ['UPSC CSE', 'SSC CGL', 'SSC CHSL', 'RRB NTPC']) {
+  assert.ok(app.includes(exam), `homepage hero names a supported exam: ${exam}`);
+}
+assert.match(app, /class: 'auth auth-with-hero' \}, h\('div', \{ class: 'auth-wrap' \}, hero, card\)/,
+  'hero is added alongside the existing login/signup card, not replacing it');
+console.log('PASS logged-out homepage shows a real hero section with supported exams and Start Practising / Try a Mock Test CTAs.');
+
 assert.match(app, /upsc-mock-hero/);
 assert.match(app, /upsc-paper-card/);
 assert.match(app, /upsc-paper-gs/);
