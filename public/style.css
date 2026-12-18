@@ -674,3 +674,10 @@ details>summary{cursor:pointer;font-weight:650}
   overflow-wrap: anywhere;
 }
 .sol .explanation-text { overflow-wrap: anywhere; }
+
+
+/* Inline, dependency-free Venn option diagrams */
+.opt-content{display:flex;flex-direction:column;gap:.55rem;min-width:0;flex:1}
+.venn-option-diagram{display:block;width:min(100%,220px);height:auto;max-height:126px;overflow:visible;align-self:flex-start}
+.venn-svg-label{font:600 9px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--surface);stroke-width:2px;stroke-linejoin:round}
+@media(max-width:480px){.venn-option-diagram{width:min(100%,200px);max-height:116px}}
