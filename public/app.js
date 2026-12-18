@@ -708,7 +708,53 @@ function runSession(questions, { mode = 'practice', onFinish, title, examId } = 
           h('a', { href: qn.pyq.source_url, target: '_blank', rel: 'noopener' }, 'Official question paper'),
           h('a', { href: qn.pyq.answer_source_url, target: '_blank', rel: 'noopener' }, 'Official answer source'))
       : null;
-    const drawOpts = (res) => opts.replaceChildren(...qn.options.map((o, k) => h('button', { class: 'opt' + (res ? (k === res.correct_index ? ' right' : (k === chosen ? ' wrong' : '')) : (k === chosen ? ' sel' : '')), disabled: locked, 'aria-pressed': k === chosen, onclick: () => { chosen = k; submit.disabled = false; drawOpts(); } }, h('span', { class: 'k' }, letters[k]), h('span', {}, questionContent(o)))));
+    const isFruitVehicleVenn = /venn/i.test(String(qn.topic || '')) && /fruit/i.test(String(qn.text || '')) && /mango/i.test(String(qn.text || '')) && /vehicle/i.test(String(qn.text || ''));
+    const vennOptionDiagram = (index) => {
+      const ns = 'http://www.w3.org/2000/svg';
+      const s = document.createElementNS(ns, 'svg');
+      s.setAttribute('viewBox', '0 0 220 126');
+      s.setAttribute('class', 'venn-option-diagram');
+      s.setAttribute('role', 'img');
+      s.setAttribute('aria-label', 'Venn diagram illustration for option ' + letters[index]);
+      const add = (tag, attrs, value) => {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([key, val]) => node.setAttribute(key, val));
+        if (value) node.textContent = value;
+        s.append(node);
+        return node;
+      };
+      const circle = (cx, cy, r, label, color, fill = 'none') => {
+        add('circle', { cx, cy, r, fill, stroke: color, 'stroke-width': 2.5 });
+        if (label) add('text', { x: cx, y: cy - r - 5, 'text-anchor': 'middle', class: 'venn-svg-label' }, label);
+      };
+      if (index === 0) {
+        circle(68, 65, 45, 'Fruits', '#2563eb', '#dbeafe');
+        circle(68, 65, 19, 'Mangoes', '#16a34a', '#dcfce7');
+        circle(174, 65, 28, 'Vehicles', '#d97706', '#fef3c7');
+      } else if (index === 1) {
+        circle(75, 48, 34, 'Fruits', '#2563eb', '#dbeafe');
+        circle(125, 48, 34, 'Mangoes', '#16a34a', '#dcfce7');
+        circle(100, 83, 34, 'Vehicles', '#d97706', '#fef3c7');
+      } else if (index === 2) {
+        circle(76, 65, 43, 'Fruits', '#2563eb', '#dbeafe');
+        circle(76, 65, 19, 'Mangoes', '#16a34a', '#dcfce7');
+        circle(143, 65, 34, 'Vehicles', '#d97706', '#fef3c7');
+      } else {
+        circle(110, 65, 39, '', '#2563eb', '#dbeafe');
+        circle(110, 65, 39, '', '#16a34a');
+        circle(110, 65, 39, '', '#d97706');
+        add('text', { x: 110, y: 23, 'text-anchor': 'middle', class: 'venn-svg-label' }, 'Fruits');
+        add('text', { x: 110, y: 66, 'text-anchor': 'middle', class: 'venn-svg-label' }, 'Mangoes');
+        add('text', { x: 110, y: 82, 'text-anchor': 'middle', class: 'venn-svg-label' }, 'Vehicles');
+      }
+      return s;
+    };
+    const drawOpts = (res) => opts.replaceChildren(...qn.options.map((o, k) => {
+      const visual = isFruitVehicleVenn ? vennOptionDiagram(k) : null;
+      return h('button', { class: 'opt' + (res ? (k === res.correct_index ? ' right' : (k === chosen ? ' wrong' : '')) : (k === chosen ? ' sel' : '')), disabled: locked, 'aria-pressed': k === chosen, onclick: () => { chosen = k; submit.disabled = false; drawOpts(); } },
+        h('span', { class: 'k' }, letters[k]),
+        h('span', { class: 'opt-content' }, questionContent(o), visual));
+    }));
     submit.onclick = async () => {
       locked = true; submit.disabled = true; submit.replaceChildren(h('span', { class: 'spin' }));
       try {
