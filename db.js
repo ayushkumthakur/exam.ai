@@ -437,6 +437,26 @@ if (qCount === 0) {
 }
 
 
+// Refresh the untouched legacy RRB NTPC CBT-1 catalog row to the UG-specific
+// CEN 07/2025 verified baseline. Preserve administrator-customised names/patterns.
+{
+  const target = EXAMS.find(exam => exam.id === 'RRB_NTPC');
+  const row = db.prepare("SELECT name,pattern FROM exams WHERE id='RRB_NTPC'").get();
+  if (target && row && row.name === 'RRB NTPC (CBT 1)') {
+    const saved = JSON.parse(row.pattern || '{}');
+    const sections = (saved.sections || []).map(section =>
+      [section.subject, section.questions, section.marks, Math.round(Number(section.negative || 0) * 1000) / 1000]
+    );
+    const untouchedDefault = saved.minutes === 90 && JSON.stringify(sections) === JSON.stringify([
+      ['General Awareness',40,1,0.333],
+      ['Mathematics',30,1,0.333],
+      ['Reasoning',30,1,0.333]
+    ]);
+    if (untouchedDefault) db.prepare("UPDATE exams SET name=?,category=?,pattern=? WHERE id='RRB_NTPC'")
+      .run(target.name,target.category,JSON.stringify(target.pattern));
+  }
+}
+
 /*
  * Priority exam banks: deterministic, authored practice questions for UPSC CSE,
  * CSAT, SSC CGL Tier-I, RBI Grade B Phase-I and RRB Group D. Idempotent on persistent Railway
