@@ -146,8 +146,8 @@ if (!testColumns.some(c => c.name === 'blueprint')) db.exec("ALTER TABLE tests A
 
  
 // Retire school-level exams (CBSE IX-XII and any admin-created School category exams).
-// Keep historical answers, submitted tests, topic statistics and conversations intact.
-// Remove only their linked question-bank rows and return affected learners to exam selection.
+// Keep retired exam questions so historical answers, bookmarks and submitted tests
+// retain the content they reference. Inactive exams remain unavailable to learners.
 {
   const schoolIds = db.prepare("SELECT id FROM exams WHERE category LIKE 'School%' OR id GLOB 'CBSE_*'").all().map(row => row.id);
   if (schoolIds.length) {
@@ -156,7 +156,6 @@ if (!testColumns.some(c => c.name === 'blueprint')) db.exec("ALTER TABLE tests A
     try {
       db.prepare('UPDATE exams SET active=0 WHERE id IN (' + marks + ')').run(...schoolIds);
       db.prepare("UPDATE users SET exam_id=NULL, level=NULL, target_date=NULL, daily_minutes=NULL, stage=NULL, onboarded=0, selected_subjects='[]' WHERE exam_id IN (" + marks + ')').run(...schoolIds);
-      db.prepare('DELETE FROM questions WHERE exam_id IN (' + marks + ')').run(...schoolIds);
       db.exec('COMMIT');
     } catch (error) {
       db.exec('ROLLBACK');
@@ -584,9 +583,9 @@ if (qCount === 0) {
  * can still be sitting in the DB and get served to students exactly as broken as they
  * were generated. Sweep existing AI_GENERATED rows and delete any whose explanation
  * fails today's rule; a gap-fill will regenerate a clean replacement next time one is
- * needed. Mirrors the school-exam cleanup above: only the question-bank row is removed,
- * any historical answers/mistakes referencing it are left alone. Idempotent: nothing
- * left to delete on later boots once a row has been removed once.
+ * needed. Preserve any question referenced by an answer, mistake, bookmark or test so
+ * those student records remain reviewable. Idempotent: nothing left to delete on later
+ * boots once an unreferenced row has been removed once.
  */
 {
   const selfTalkRe = /\b(?:wait[,!]?\s*(?:let'?s|let me)|let'?s\s+(?:recheck|recompute|choose another|rewrite the question|make it medium)|another question|no, wait|ah,\s*)/i;
@@ -595,7 +594,14 @@ if (qCount === 0) {
     return text.length < 15 || text.length > 700 || selfTalkRe.test(text);
   };
   const rows = db.prepare(`SELECT id,explanation FROM questions WHERE source_type='AI_GENERATED'`).all();
-  const del = db.prepare(`DELETE FROM questions WHERE id=?`);
+  const del = db.prepare(`DELETE FROM questions WHERE id=?
+    AND NOT EXISTS (SELECT 1 FROM answers WHERE question_id=questions.id)
+    AND NOT EXISTS (SELECT 1 FROM mistakes WHERE question_id=questions.id)
+    AND NOT EXISTS (SELECT 1 FROM bookmarks WHERE kind IN ('question','pyq') AND ref_id=CAST(questions.id AS TEXT))
+    AND NOT EXISTS (SELECT 1 FROM tests t WHERE
+      EXISTS (SELECT 1 FROM json_each(CASE WHEN json_valid(t.question_ids) THEN t.question_ids ELSE '[]' END) q WHERE CAST(q.value AS TEXT)=CAST(questions.id AS TEXT)) OR
+      (NOT json_valid(t.question_ids) AND instr(t.question_ids,CAST(questions.id AS TEXT))>0)
+    )`);
   for (const row of rows) {
     if (isBrokenExplanation(row.explanation)) del.run(row.id);
   }

@@ -605,6 +605,9 @@ async function pgAdmin() {
           metric('Answer-index issues',d.qualityCounts?.invalidAnswer,'Outside available options'),
           metric('Explanation issues',d.qualityCounts?.missingExplanation,'Missing or very short'),
           metric('Syllabus mismatches',d.qualityCounts?.syllabusMismatch,'Against configured exam syllabus'),
+          metric('Exact duplicate candidates',d.exactDuplicateGroups,'Strict content + provenance match; review before cleanup'),
+          metric('Near-duplicate candidates',d.nearDuplicateGroups,'May be legitimate variants; never auto-remove'),
+          metric('Cross-exam reuse groups',d.crossExamReuseGroups,'Shared questions may be intentional'),
           metric('Reviewed questions',d.reviewedQuestions,'Review marker or verified PYQ attestation')),
         h('p',{class:'small muted'},d.note||''),
         d.flaggedItemsTruncated?h('p',{class:'small muted'},'Showing first 150 flagged records; summary counts include all records.'):null
