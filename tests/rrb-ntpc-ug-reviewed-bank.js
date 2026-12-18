@@ -20,7 +20,9 @@ const counts = Object.fromEntries(['General Awareness','Mathematics','Reasoning'
   [s, QUESTIONS.filter(q => q.subject === s).length]));
 assert.ok(counts['Mathematics'] >= 60, 'at least 60 reviewed maths questions');
 assert.ok(counts['Reasoning'] >= 60, 'at least 60 reviewed reasoning questions');
-assert.ok(counts['General Awareness'] >= 130, 'at least 130 reviewed GA questions after GK expansion');
+assert.ok(counts['General Awareness'] >= 150, 'at least 150 reviewed GA questions after final GK expansion');
+assert.ok(counts['Mathematics'] >= 85, 'at least 85 reviewed Mathematics questions');
+assert.ok(counts['Reasoning'] >= 85, 'at least 85 reviewed Reasoning questions');
 assert.ok(counts['General Awareness'] > counts['Mathematics'] && counts['General Awareness'] > counts['Reasoning'], 'NTPC bank must give General Awareness the largest share');
 
 for (const q of QUESTIONS) {
@@ -29,6 +31,7 @@ for (const q of QUESTIONS) {
   assert.ok((TOPICS[q.subject] || []).includes(q.topic), 'question topic must be in the NTPC syllabus: '+q.subject+'/'+q.topic);
   assert.ok(['easy','medium','hard'].includes(q.difficulty));
   assert.ok(q.text && Array.isArray(q.options) && q.options.length === 4);
+  assert.doesNotMatch(q.text + ' ' + q.options.join(' ') + ' ' + q.explanation, /[\\u0900-\\u097F]/, 'NTPC reviewed bank must remain English-medium');
   assert.equal(new Set(q.options.map(x => String(x).trim().toLowerCase())).size, 4, 'all four options must be distinct');
   assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4);
   assert.ok(q.explanation && q.explanation.length > 20);
@@ -38,7 +41,10 @@ const duplicateStems = findDuplicateQuestionStems(QUESTIONS);
 assert.deepEqual(duplicateStems, [], 'reviewed bank must not contain duplicate stems');
 const underlined = QUESTIONS.filter(q => /<u>/i.test(q.text));
 assert.ok(underlined.length >= 2, 'bank includes explicit underline-rendering regression cases');
-assert.ok(QUESTIONS.length >= 270, 'expanded RRB bank must contain at least 200 reviewed questions');
+assert.ok(QUESTIONS.length >= 330, 'final expanded RRB bank must contain at least 330 reviewed questions');
+assert.ok(counts['General Awareness'].hard >= 30, 'GK must include a substantial hard-question pool');
+assert.ok(counts['Mathematics'].hard >= 20, 'Mathematics must include a substantial hard-question pool');
+assert.ok(counts['Reasoning'].hard >= 20, 'Reasoning must include a substantial hard-question pool');
 for (const q of underlined) assert.match(q.text, /<u>[^<]+<\/u>/i, 'underline tags must be balanced');
 
 const app = fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8');
