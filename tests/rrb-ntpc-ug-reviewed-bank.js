@@ -46,6 +46,13 @@ assert.match(app, /h\('u', \{\}, explanationText\(source\.slice\(start \+ open\.
 
 const profile = difficultyProfileForExam('RRB_NTPC');
 assert.deepEqual(difficultyTargets(100, profile), {easy:35,medium:50,hard:15});
+for (const section of exam.pattern.sections) {
+  const required = difficultyTargets(section.questions, profile);
+  for (const difficulty of ['easy','medium','hard']) {
+    const available = QUESTIONS.filter(q => q.subject === section.subject && q.difficulty === difficulty).length;
+    assert.ok(available >= required[difficulty], section.subject + ' needs ' + required[difficulty] + ' ' + difficulty + ' questions for a full mock; found ' + available);
+  }
+}
 const blueprint = fs.readFileSync(path.join(__dirname,'../paper-blueprint.js'),'utf8');
 const db = fs.readFileSync(path.join(__dirname,'../db.js'),'utf8');
 assert.match(blueprint, /reviewed_practice: 0/);
