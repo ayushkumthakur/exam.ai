@@ -37,7 +37,7 @@ const duplicateStems = findDuplicateQuestionStems(QUESTIONS);
 assert.deepEqual(duplicateStems, [], 'reviewed bank must not contain duplicate stems');
 const underlined = QUESTIONS.filter(q => /<u>/i.test(q.text));
 assert.ok(underlined.length >= 2, 'bank includes explicit underline-rendering regression cases');
-assert.ok(QUESTIONS.length >= 200, 'expanded RRB bank must contain at least 200 reviewed questions');
+assert.ok(QUESTIONS.length >= 230, 'expanded RRB bank must contain at least 200 reviewed questions');
 for (const q of underlined) assert.match(q.text, /<u>[^<]+<\/u>/i, 'underline tags must be balanced');
 
 const app = fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8');
@@ -66,6 +66,7 @@ assert.match(db, /if \(untouchedDefault\)[\s\S]*?UPDATE exams SET name=\?,catego
 assert.match(server, /'VERIFIED_PYQ', 'REVIEWED_PRACTICE', 'AI_GENERATED'/, 'practice API must allow the reviewed bank as a source filter');
 assert.match(server, /function selectPracticeQuestions[\s\S]*?practiceExamFitSql\('q', exam\.id\)/, 'normal practice must query the exam-fit practice bank');
 assert.match(server, /function pickRealModeSectionQuestions[\s\S]*?reviewedOnly: true/, 'real-mode full mocks must prioritise the reviewed question bank');
+assert.match(server, /exam.id === 'RRB_NTPC' \? ' ORDER BY q.created_at DESC, q.id DESC'/, 'newer NTPC practice items must appear before older ones');
 assert.match(server, /excludeSources: \['VERIFIED_PYQ'\]/, 'mock practice pool must include reviewed practice items');
 
 console.log('PASS RRB NTPC UG reviewed practice bank:', counts, 'total', QUESTIONS.length, 'underlined stems', underlined.length);
