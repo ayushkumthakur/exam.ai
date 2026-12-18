@@ -10,13 +10,11 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run AI quality tests
-        run: node tests/ai-quality.js
-      - name: Run isolated end-to-end smoke tests
-        run: node tests/run-smoke.js
+      - name: Run full regression suite
+        run: npm test
