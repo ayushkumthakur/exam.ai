@@ -50,8 +50,8 @@ const blueprint = fs.readFileSync(path.join(__dirname,'../paper-blueprint.js'),'
 const db = fs.readFileSync(path.join(__dirname,'../db.js'),'utf8');
 assert.match(blueprint, /reviewed_practice: 0/);
 assert.match(blueprint, /source === 'REVIEWED_PRACTICE'/);
-assert.match(db, /source_type[\\s\\S]*?REVIEWED_PRACTICE/);
-assert.match(db, /row\.name === 'RRB NTPC \\(CBT 1\\)'/);
-assert.match(db, /if \(untouchedDefault\)[\\s\\S]*?UPDATE exams SET name=\?,category=\?,pattern=\?/);
+assert.match(db, /source_type[\s\S]*?REVIEWED_PRACTICE/);
+assert.match(db, /row\.name === 'RRB NTPC \(CBT 1\)'/);
+assert.match(db, /if \(untouchedDefault\)[\s\S]*?UPDATE exams SET name=\?,category=\?,pattern=\?/);
 
 console.log('PASS RRB NTPC UG reviewed practice bank:', counts, 'total', QUESTIONS.length, 'underlined stems', underlined.length);
