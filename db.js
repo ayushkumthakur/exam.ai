@@ -560,4 +560,36 @@ if (qCount === 0) {
   }
 }
 
+/*
+ * One-time cleanup: a handful of Non-verbal Reasoning practice questions
+ * (authored in content/ssc_chsl_batch3.json, content/ssc_chsl_batch4.json and
+ * content/ssc_chsl_similar_practice_papers_2025.json) ask students to count
+ * triangles in, mirror-image or complete a series from "the given figure" --
+ * but this app has no image-rendering support, so no figure is ever actually
+ * shown. Some of these have no description at all; the rest substitute a
+ * vague prose guess at what the figure might look like, which is not a
+ * verifiable basis for a definite numeric/visual answer. Serving them means
+ * a student sees an unanswerable question with no way to check the claimed
+ * answer themselves -- exactly the "don't mark an unverified answer as
+ * verified" problem. Removing them here (rather than editing every source
+ * JSON file) mirrors the AI_GENERATED cleanup above: only the question-bank
+ * row is removed, any historical answers/mistakes referencing it are left
+ * alone. Idempotent: nothing left to delete on later boots once a row has
+ * been removed once, and a source file reinserting the same exact text on a
+ * later boot (its loader has no way to know this row was deliberately
+ * retired) is swept again by this same block before it reaches a student.
+ */
+{
+  const noFigureAvailable = [
+    'How many triangles are there in the given figure?',
+    "How many triangles are there in the given figure?\n[A cross-shaped figure made of four overlapping triangular arrow-like shapes]",
+    "Identify the figure given in the options which when put in place of ? will logically complete the series.\n[A series of boxes with circle, star, and corner-bracket symbols in rotating positions]",
+    "Select the correct mirror image of the given figure when the mirror is placed at MN as shown.\n[Figure: word 'HELP' inside a circle, mirror line MN horizontal below]",
+    "How many triangles are there in the given figure (a shape resembling a zigzag 'M/W' pattern with internal diagonal lines)?",
+    "How many triangles are there in the given figure (a rectangle divided by diagonals and a vertical/horizontal line)?",
+  ];
+  const del = db.prepare(`DELETE FROM questions WHERE text=? AND source_type='ADMIN_PRACTICE'`);
+  for (const text of noFigureAvailable) del.run(text);
+}
+
 module.exports = db;

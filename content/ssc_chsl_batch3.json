@@ -70,7 +70,7 @@
    "subject": "English",
    "topic": "Sentence Improvement",
    "difficulty": "medium",
-   "text": "Select the most appropriate option that can substitute the underlined segment in the following sentence.\nAlthough he was exhausted from working all day, John continues to study for his upcoming exam.",
+   "text": "Select the most appropriate option that can substitute the underlined segment in the following sentence.\nAlthough he was exhausted from working all day, John <u>continues to study for his upcoming exam</u>.",
    "options": [
     "will continue to study for his upcoming exam",
     "has been studying for his upcoming exam",
@@ -102,7 +102,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate ANTONYM of the underlined word in the given sentence.\nOne needs to be free of prejudices while dealing with judicial cases.",
+   "text": "Select the most appropriate ANTONYM of the underlined word in the given sentence.\nOne needs to be free of <u>prejudices</u> while dealing with judicial cases.",
    "options": [
     "Favours",
     "Discriminations",
@@ -150,7 +150,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate synonym of the underlined word.\nAccess to safe water, sanitation and hygiene is a human right—fundamental to everyone's health, dignity and prosperity.",
+   "text": "Select the most appropriate synonym of the underlined word.\nAccess to safe water, sanitation and hygiene is a human right—fundamental to everyone's health, <u>dignity</u> and prosperity.",
    "options": [
     "enthusiasm",
     "immorality",
@@ -182,7 +182,7 @@
    "subject": "English",
    "topic": "Sentence Improvement",
    "difficulty": "medium",
-   "text": "Select the most appropriate option that can substitute the underlined words in the following sentence.\nMy parents had not call me yesterday.",
+   "text": "Select the most appropriate option that can substitute the underlined words in the following sentence.\nMy parents <u>had not call</u> me yesterday.",
    "options": [
     "does not calling",
     "did not call",
@@ -214,7 +214,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate option that can substitute the underlined word in the given sentence.\nOne cannot exactly predict the way she behaves in public gatherings.",
+   "text": "Select the most appropriate option that can substitute the underlined word in the given sentence.\nOne cannot exactly <u>predict</u> the way she behaves in public gatherings.",
    "options": [
     "deliberate",
     "precipitate",
@@ -246,7 +246,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "easy",
-   "text": "Select the most appropriate idiom for the underlined segment in the following sentence.\nWe should protect ourselves from jealous people.",
+   "text": "Select the most appropriate idiom for the underlined segment in the following sentence.\nWe should protect ourselves from <u>jealous</u> people.",
    "options": [
     "High-spirited",
     "Any Tom, Dick or Harry",
@@ -262,7 +262,7 @@
    "subject": "English",
    "topic": "Sentence Improvement",
    "difficulty": "hard",
-   "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nThe most important fruit in Kinnaur is apricot. It is possible to get it at everyplace in huge amount.",
+   "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nThe most important fruit in Kinnaur is apricot. It is <u>possible to get it at everyplace in huge amount</u>.",
    "options": [
     "found for a huge amount everywhere",
     "found everywhere in a huge amount",
@@ -1526,7 +1526,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate ANTONYM of the underlined word in the given sentence.\nIt is a misconception that the more you learn, the more likely you are to succeed.",
+   "text": "Select the most appropriate ANTONYM of the underlined word in the given sentence.\nIt is a <u>misconception</u> that the more you learn, the more likely you are to succeed.",
    "options": [
     "Illusion",
     "Hallucination",
@@ -1558,7 +1558,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate synonym of the underlined word.\nAll the employees feel that continuing working there is perilous to their careers.",
+   "text": "Select the most appropriate synonym of the underlined word.\nAll the employees feel that continuing working there is <u>perilous</u> to their careers.",
    "options": [
     "Convenient",
     "Dangerous",
@@ -1654,7 +1654,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate ANTONYM of the underlined word in the following sentence.\nThe doctor assured the patient that the tumour was benign and could be easily removed",
+   "text": "Select the most appropriate ANTONYM of the underlined word in the following sentence.\nThe doctor assured the patient that the tumour was <u>benign</u> and could be easily removed",
    "options": [
     "Favourable",
     "Malignant",
@@ -1718,7 +1718,7 @@
    "subject": "English",
    "topic": "Sentence Improvement",
    "difficulty": "medium",
-   "text": "Select the most appropriate option that can substitute the underlined segment in the following sentence.\nCan you please make sure that all the guest are gathered on the stage before the performance begins?",
+   "text": "Select the most appropriate option that can substitute the underlined segment in the following sentence.\nCan you please make sure that all the <u>guest are gathered on</u> the stage before the performance begins?",
    "options": [
     "guest is gathered on",
     "guests are gathered in",
@@ -1750,7 +1750,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate option that can be used as a one-word substitute for the underlined segment in the following sentence.\nThe king's coronation ceremony was a grand affair, with all the nobles and dignitaries dressed in their finest insignia of royalty.",
+   "text": "Select the most appropriate option that can be used as a one-word substitute for the underlined segment in the following sentence.\nThe king's coronation ceremony was a grand affair, with all the nobles and dignitaries dressed in their finest <u>insignia of royalty</u>.",
    "options": [
     "ornaments",
     "regalia",
@@ -1782,7 +1782,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "easy",
-   "text": "Select the most appropriate synonym of the underlined word.\nShe was completely baffled by his strange behaviour.",
+   "text": "Select the most appropriate synonym of the underlined word.\nShe was completely <u>baffled</u> by his strange behaviour.",
    "underlined_word": "baffled",
    "options": [
     "confused",
@@ -3319,7 +3319,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate synonym of the underlined word.\nThe decision of the committee may mitigate the growth of the organisation.",
+   "text": "Select the most appropriate synonym of the underlined word.\nThe decision of the committee may <u>mitigate</u> the growth of the organisation.",
    "options": [
     "Show",
     "Accelerate",
@@ -4647,7 +4647,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "easy",
-   "text": "Identify the correct spelling of the underlined word.\nThose friends meet occassionaly.",
+   "text": "Identify the correct spelling of the underlined word.\nThose friends meet <u>occassionaly</u>.",
    "underlined_word": "occassionaly",
    "options": [
     "accationally",
@@ -4680,7 +4680,7 @@
    "subject": "English",
    "topic": "Sentence Improvement",
    "difficulty": "medium",
-   "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nShe makes sure that all the newly realised books are available in her personal library.",
+   "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nShe makes sure that all <u>the newly realised books</u> are available in her personal library.",
    "options": [
     "the newly released books",
     "the newly regaled books",
@@ -4744,7 +4744,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate synonym of the underlined word in the given sentence.\nThe children did not like the abominable table manners of old aunt.",
+   "text": "Select the most appropriate synonym of the underlined word in the given sentence.\nThe children did not like the <u>abominable</u> table manners of old aunt.",
    "options": [
     "delectable",
     "stringent",
@@ -4808,7 +4808,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate ANTONYM to replace the underlined word in the following sentence.\nDarwin drew our attention to the gradual accumulation of unfavourable traits and its direct relationship with the survival of those presumed lucky species, which then serve as breeding grounds for more desirable traits.",
+   "text": "Select the most appropriate ANTONYM to replace the underlined word in the following sentence.\nDarwin drew our attention to the gradual accumulation of <u>unfavourable</u> traits and its direct relationship with the survival of those presumed lucky species, which then serve as breeding grounds for more desirable traits.",
    "options": [
     "advantageous",
     "fulfilling",
@@ -4840,7 +4840,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the appropriate ANTONYM of the underlined word to fill in the blank.\nOur administration uses _____ techniques to get their work done. They do not rely on overt tactics.",
+   "text": "Select the appropriate ANTONYM of the underlined word to fill in the blank.\nOur administration uses _____ techniques to get their work done. They do not rely on <u>overt</u> tactics.",
    "options": [
     "covert",
     "apparent",
@@ -4856,7 +4856,7 @@
    "subject": "English",
    "topic": "Grammar",
    "difficulty": "medium",
-   "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence. If there is no need to substitute it, select 'No substitution required'.\nIf I was you, I would not have appeared for the entrance exam.",
+   "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence. If there is no need to substitute it, select 'No substitution required'.\nIf I <u>was</u> you, I would not have appeared for the entrance exam.",
    "options": [
     "would",
     "would have been",
@@ -4872,7 +4872,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate ANTONYM of the underlined word in the following sentence.\nConducting in-depth research and analysis of a startup as part of creating an investment memo is an important step for potential investors to evaluate the viability and potential of the startup.",
+   "text": "Select the most appropriate ANTONYM of the underlined word in the following sentence.\nConducting in-depth research and analysis of a startup as part of creating an investment memo is an important step for potential investors to evaluate the <u>viability</u> and potential of the startup.",
    "options": [
     "Liability",
     "Incredibility",
@@ -4920,7 +4920,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate ANTONYM of the underlined word.\nMy friend believes in supernatural elements in the universe.",
+   "text": "Select the most appropriate ANTONYM of the underlined word.\nMy friend believes in <u>supernatural</u> elements in the universe.",
    "options": [
     "Magical",
     "Usual",
@@ -6136,7 +6136,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate idiom for the underlined segment in the sentence given below.\nRicha was provoking her neighbours against her maid Shanta who spoke against her but none of them responded.",
+   "text": "Select the most appropriate idiom for the underlined segment in the sentence given below.\nRicha was <u>provoking</u> her neighbours against her maid Shanta who spoke against her but none of them responded.",
    "options": [
     "Smelling a rat",
     "Egging on",
@@ -6152,7 +6152,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "easy",
-   "text": "Select the most appropriate synonym of the underlined word in the given sentence.\nThe chubby player was clearly told to bring his corpulent body into a good shape.",
+   "text": "Select the most appropriate synonym of the underlined word in the given sentence.\nThe chubby player was clearly told to bring his <u>corpulent</u> body into a good shape.",
    "options": [
     "rotund",
     "lanky",
@@ -6184,7 +6184,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nTourists from all around the world visit Agra to see the Taj mahal.",
+   "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nTourists from <u>all around the world</u> visit Agra to see the Taj mahal.",
    "options": [
     "Ever and anon",
     "Cut and dried",
@@ -6216,7 +6216,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nThe old castle, with its towering walls, creaky gates, and secret passages, was the perfect example of a medieval fortress.",
+   "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nThe old castle, with its towering walls, creaky gates, and secret passages, was the <u>perfect example</u> of a medieval fortress.",
    "options": [
     "epicentre",
     "crux",
@@ -6248,7 +6248,7 @@
    "subject": "English",
    "topic": "Grammar",
    "difficulty": "medium",
-   "text": "Select the most appropriate option that can substitute the underlined words in the given sentence.\nShe was not allowed for going outside by her mother.",
+   "text": "Select the most appropriate option that can substitute the underlined words in the given sentence.\nShe was <u>not allowed for going</u> outside by her mother.",
    "options": [
     "not allowed to go",
     "not allowed to going",
@@ -6264,7 +6264,7 @@
    "subject": "English",
    "topic": "Grammar",
    "difficulty": "medium",
-   "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nHer determination impressed all of the other colleagues and inspires them to continue pursuing their dreams.",
+   "text": "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nHer determination impressed all of the other colleagues and <u>inspires them to continue pursuing their</u> dreams.",
    "options": [
     "inspires them in continuing pursuing their",
     "inspired them to continue pursuing their",
@@ -6360,7 +6360,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the most appropriate ANTONYM of the underlined word in the following sentence.\nThe singer's performance captivated the audience and left them mesmerised.",
+   "text": "Select the most appropriate ANTONYM of the underlined word in the following sentence.\nThe singer's performance <u>captivated</u> the audience and left them mesmerised.",
    "options": [
     "Enthralled",
     "Disillusioned",
@@ -6392,7 +6392,7 @@
    "subject": "English",
    "topic": "Vocabulary",
    "difficulty": "medium",
-   "text": "Select the option with the correct spellings to replace the underlined words in the given sentence.\nHis charesmatic attitude is admirble.",
+   "text": "Select the option with the correct spellings to replace the underlined words in the given sentence.\nHis <u>charesmatic</u> attitude is <u>admirble</u>.",
    "options": [
     "karismatic; admerable",
     "charismatic; admarable",
@@ -6856,7 +6856,7 @@
    "subject": "Reasoning",
    "topic": "Non-verbal Reasoning",
    "difficulty": "medium",
-   "text": "Identify the figure given in the options which when put in place of the question mark (?) will logically complete the series.\nPENCIL, LPENCI, ILPENC, CILPEN, ?",
+   "text": "Identify the term given in the options which when put in place of the question mark (?) will logically complete the series.\nPENCIL, LPENCI, ILPENC, CILPEN, ?",
    "options": [
     "NCILPE",
     "NINCLP",
