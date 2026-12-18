@@ -38,6 +38,9 @@ function difficultyProfileForExam(examId) {
   if (examId === 'UPSC_CSE' || examId === 'UPSC_CSAT') {
     return { easy: 0.20, medium: 0.50, hard: 0.30, label: 'UPSC-style conceptual balance (practice estimate)' };
   }
+  if (examId === 'SSC_CHSL') {
+    return { easy: 0.30, medium: 0.50, hard: 0.20, label: 'SSC CHSL Tier-I speed-and-accuracy balance (practice estimate; official difficulty quotas are not published)' };
+  }
   if (examId === 'SSC_CGL') {
     return { easy: 0.35, medium: 0.45, hard: 0.20, label: 'SSC-style speed-and-accuracy balance (practice estimate)' };
   }
