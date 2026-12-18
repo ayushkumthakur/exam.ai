@@ -18,9 +18,9 @@ assert.ok(exam.pattern.audit.approximateFields.includes('difficultyDistribution'
 
 const counts = Object.fromEntries(['General Awareness','Mathematics','Reasoning'].map(s =>
   [s, QUESTIONS.filter(q => q.subject === s).length]));
-assert.ok(counts['Mathematics'] >= 30, 'at least 30 reviewed maths questions');
-assert.ok(counts['Reasoning'] >= 30, 'at least 30 reviewed reasoning questions');
-assert.ok(counts['General Awareness'] >= 40, 'at least 40 reviewed GA questions');
+assert.ok(counts['Mathematics'] >= 60, 'at least 60 reviewed maths questions');
+assert.ok(counts['Reasoning'] >= 60, 'at least 60 reviewed reasoning questions');
+assert.ok(counts['General Awareness'] >= 80, 'at least 80 reviewed GA questions');
 
 for (const q of QUESTIONS) {
   assert.equal(q.exam_id, 'RRB_NTPC');
@@ -37,6 +37,7 @@ const duplicateStems = findDuplicateQuestionStems(QUESTIONS);
 assert.deepEqual(duplicateStems, [], 'reviewed bank must not contain duplicate stems');
 const underlined = QUESTIONS.filter(q => /<u>/i.test(q.text));
 assert.ok(underlined.length >= 2, 'bank includes explicit underline-rendering regression cases');
+assert.ok(QUESTIONS.length >= 200, 'expanded RRB bank must contain at least 200 reviewed questions');
 for (const q of underlined) assert.match(q.text, /<u>[^<]+<\/u>/i, 'underline tags must be balanced');
 
 const app = fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8');
@@ -55,10 +56,15 @@ for (const section of exam.pattern.sections) {
 }
 const blueprint = fs.readFileSync(path.join(__dirname,'../paper-blueprint.js'),'utf8');
 const db = fs.readFileSync(path.join(__dirname,'../db.js'),'utf8');
+const server = fs.readFileSync(path.join(__dirname,'../server.js'),'utf8');
 assert.match(blueprint, /reviewed_practice: 0/);
 assert.match(blueprint, /source === 'REVIEWED_PRACTICE'/);
 assert.match(db, /source_type[\s\S]*?REVIEWED_PRACTICE/);
 assert.match(db, /row\.name === 'RRB NTPC \(CBT 1\)'/);
 assert.match(db, /if \(untouchedDefault\)[\s\S]*?UPDATE exams SET name=\?,category=\?,pattern=\?/);
+assert.match(server, /'VERIFIED_PYQ', 'REVIEWED_PRACTICE', 'AI_GENERATED'/, 'practice API must allow the reviewed bank as a source filter');
+assert.match(server, /function selectPracticeQuestions[\s\S]*?practiceExamFitSql\('q', exam\.id\)/, 'normal practice must query the exam-fit practice bank');
+assert.match(server, /function pickRealModeSectionQuestions[\s\S]*?reviewedOnly: true/, 'real-mode full mocks must prioritise the reviewed question bank');
+assert.match(server, /excludeSources: \['VERIFIED_PYQ'\]/, 'mock practice pool must include reviewed practice items');
 
 console.log('PASS RRB NTPC UG reviewed practice bank:', counts, 'total', QUESTIONS.length, 'underlined stems', underlined.length);
