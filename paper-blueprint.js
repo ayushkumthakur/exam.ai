@@ -118,6 +118,7 @@ function createPaperBlueprint({ exam, kind, mode = 'practice', questions, minute
       sourceCounts.verified_pyq++;
       verifiedItems.push(question);
     } else if (source === 'VERIFIED_PYQ') sourceCounts.legacy_unverified++;
+    else if (source === 'REVIEWED_PRACTICE') sourceCounts.reviewed_practice++;
     else if (source === 'ADMIN_PRACTICE') sourceCounts.admin_practice++;
     else if (source === 'PYQ_PATTERN') sourceCounts.pyq_pattern++;
     else if (source === 'AI_GENERATED') sourceCounts.ai_generated++;
