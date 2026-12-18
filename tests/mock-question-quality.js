@@ -13,3 +13,31 @@ assert.match(responsive, /\.test-palette-card \.pal\s*\{\s*grid-template-columns
 assert.match(responsive, /@media \(max-width: 820px\)[\s\S]*?\.test-layout\s*\{\s*grid-template-columns:\s*minmax\(0, 1fr\)/);
 assert.match(server, /const repeatedConcepts = findDuplicateQuestionGroups\(qs\)/, 'test creation must reject reworded vocabulary duplicates');
 console.log('PASS mock question formatting, missing-underline warning, palette sizing and semantic duplicate guard');
+
+// Data regression: every question bank file under content/ that asks about
+// "the underlined word(s)" must actually mark which word(s) are underlined,
+// either with an explicit <u>...</u> tag or an underlined_word-style metadata
+// field. Found 17 SSC CHSL vocabulary/grammar questions in
+// content/ssc_chsl_batch3.json that referenced "the underlined word" with no
+// underline anywhere in the question, so every student just saw the
+// "Underline formatting is missing" warning instead of a real question.
+const path = require('node:path');
+const contentDir = path.join(__dirname, '..', 'content');
+const contentFiles = fs.readdirSync(contentDir).filter(f => f.endsWith('.json'));
+assert.ok(contentFiles.length > 0, 'question bank content files exist');
+const brokenUnderlineQuestions = [];
+for (const file of contentFiles) {
+  const data = JSON.parse(fs.readFileSync(path.join(contentDir, file), 'utf8'));
+  const qs = Array.isArray(data) ? data
+    : Array.isArray(data.questions) ? data.questions
+    : Array.isArray(data.papers) ? data.papers.flatMap(p => p.questions || [])
+    : [];
+  for (const q of qs) {
+    if (!q || typeof q.text !== 'string' || !/underlined word/i.test(q.text)) continue;
+    const hasTag = /<u>/i.test(q.text);
+    const hasMeta = !!(q.underlined_word || q.underline_word || q.target_word || q.highlight_word || (q.formatting && q.formatting.underlined_word));
+    if (!hasTag && !hasMeta) brokenUnderlineQuestions.push(file + ': ' + q.text.slice(0, 70));
+  }
+}
+assert.deepEqual(brokenUnderlineQuestions, [], 'every question mentioning "the underlined word(s)" must mark the word with <u> or underlined_word metadata');
+console.log('PASS every "underlined word" question across all content/*.json banks actually underlines a word.');
