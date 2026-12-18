@@ -58,7 +58,7 @@ function md(text) {
   }
   return root;
 }
-const SRC = { REVIEWED_ANSWERS: ['Verified Answers · Memory-Based', 'pyq'], VERIFIED_PYQ: ['Verified PYQ', 'pyq'], AI_GENERATED: ['AI Generated Practice', 'ai'], PYQ_PATTERN: ['PYQ Pattern Question', 'pat'], ADMIN_PRACTICE: ['Admin Practice Question', 'adm'] };
+const SRC = { REVIEWED_PRACTICE: ['Answer-Checked Practice', 'adm'], REVIEWED_ANSWERS: ['Verified Answers · Memory-Based', 'pyq'], VERIFIED_PYQ: ['Verified PYQ', 'pyq'], AI_GENERATED: ['AI Generated Practice', 'ai'], PYQ_PATTERN: ['PYQ Pattern Question', 'pat'], ADMIN_PRACTICE: ['Admin Practice Question', 'adm'] };
 const srcBadge = (q) => { const [l, c] = SRC[q.source_type] || ['', 'adm']; return h('span', { class: 'badge ' + c }, q.pyq ? `${l} · ${q.pyq.year || ''} ${q.pyq.paper || ''}`.trim() : l); };
 
 function errBox(e, retryFn) {
