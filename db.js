@@ -462,6 +462,27 @@ if (qCount === 0) {
 
 
 /*
+ * RRB NTPC Undergraduate CBT-1 answer-reviewed original practice bank.
+ * These are REVIEWED_PRACTICE items, not official previous-year questions.
+ * Idempotent on persistent Railway volumes; no student records are modified.
+ */
+{
+  const { QUESTIONS } = require('./data/rrb_ntpc_ug_bank');
+  const insertReviewed = db.prepare(`INSERT INTO questions
+    (exam_id,subject,topic,difficulty,text,options,answer,explanation,concept,tip,source_type,
+     pyq_year,pyq_paper,pyq_shift,source_ref,owner_user_id,created_at)
+    SELECT ?,?,?,?,?,?,?,?,?,?,'REVIEWED_PRACTICE',NULL,NULL,NULL,NULL,NULL,?
+    WHERE NOT EXISTS (
+      SELECT 1 FROM questions
+      WHERE exam_id=? AND subject=? AND text=? AND source_type='REVIEWED_PRACTICE'
+    )`);
+  for (const q of QUESTIONS) {
+    insertReviewed.run(q.exam_id,q.subject,q.topic,q.difficulty,q.text,JSON.stringify(q.options),
+      q.answer,q.explanation,q.concept,q.tip,now(),q.exam_id,q.subject,q.text);
+  }
+}
+
+/*
  * SSC CHSL memory-based English subsets.
  * Human-reviewed answers are surfaced as Verified Answers (Memory-Based), never
  * as official SSC PYQs; ambiguous questions are deliberately held out.
