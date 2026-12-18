@@ -43,8 +43,8 @@ function examFitHardExclusionSql(alias) {
   return clauses.length ? `NOT (${clauses.join(' OR ')})` : '1=1';
 }
 
-// Only item-level reviewed questions, fully source-verified PYQs, and admin-curated
-// practice content enter normal Practice and Mock selection. ADMIN_PRACTICE is
+// Only item-level reviewed questions (including REVIEWED_PRACTICE), fully source-verified
+// PYQs, and admin-curated practice content enter normal Practice and Mock selection. ADMIN_PRACTICE is
 // human/admin-authored (not arbitrary user or raw AI output) and goes through its
 // own provenance/schema checks before being added, so it is trusted the same way
 // VERIFIED_PYQ is, without needing the per-item AI independent-review marker that
