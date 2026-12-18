@@ -865,7 +865,8 @@ function selectPracticeQuestions(user, exam, q) {
   const practiceModes = "'practice','pyq','mistake'";
   const unseenWhere = ` AND NOT EXISTS (SELECT 1 FROM answers a WHERE a.user_id=? AND a.exam_id=? AND a.question_id=q.id AND a.mode IN (${practiceModes}) AND a.correct IN (0,1))`;
   const unseenCount = db.prepare('SELECT COUNT(*) c FROM questions q WHERE ' + sql.slice(sql.indexOf('WHERE ') + 6) + unseenWhere).get(...p, user.id, exam.id).c;
-  const unseenSql = sql + unseenWhere + ' ORDER BY q.id LIMIT ? OFFSET ?';
+  const unseenOrder = exam.id === 'RRB_NTPC' ? ' ORDER BY q.created_at DESC, q.id DESC' : ' ORDER BY q.id';
+  const unseenSql = sql + unseenWhere + unseenOrder + ' LIMIT ? OFFSET ?';
   const unseen = offset < unseenCount
     ? db.prepare(unseenSql).all(...p, user.id, exam.id, Math.min(limit * 5, 500), offset)
     : [];
@@ -876,7 +877,7 @@ function selectPracticeQuestions(user, exam, q) {
       AND a.mode IN ('practice','pyq','mistake')
       AND a.id=(SELECT MAX(a2.id) FROM answers a2 WHERE a2.user_id=a.user_id AND a2.exam_id=a.exam_id AND a2.question_id=a.question_id AND a2.mode IN ('practice','pyq','mistake'))
       AND a.correct=0
-    ) ORDER BY q.id LIMIT ? OFFSET ?`;
+     )` + (exam.id === 'RRB_NTPC' ? ' ORDER BY q.created_at DESC, q.id DESC' : ' ORDER BY q.id') + ' LIMIT ? OFFSET ?';
     const wrong = db.prepare(wrongSql).all(...p, user.id, exam.id, Math.min(limit * 5, 500), Math.max(0, offset - unseenCount));
     candidates = candidates.concat(wrong);
   }
