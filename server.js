@@ -841,7 +841,7 @@ function selectPracticeQuestions(user, exam, q) {
   if (q.subject) { if (!exam.subjects.includes(q.subject)) throw bad('Subject is not part of your exam.'); sql += ' AND q.subject=?'; p.push(q.subject); }
   if (q.topic) { sql += ' AND q.topic=?'; p.push(q.topic); }
   if (['easy', 'medium', 'hard'].includes(q.difficulty)) { sql += ' AND q.difficulty=?'; p.push(q.difficulty); }
-  if (['VERIFIED_PYQ', 'AI_GENERATED', 'PYQ_PATTERN', 'ADMIN_PRACTICE'].includes(q.source)) { sql += ' AND q.source_type=?'; p.push(q.source); }
+  if (['VERIFIED_PYQ', 'REVIEWED_PRACTICE', 'AI_GENERATED', 'PYQ_PATTERN', 'ADMIN_PRACTICE'].includes(q.source)) { sql += ' AND q.source_type=?'; p.push(q.source); }
   // Optional year/paper filters are accepted only for strictly verified PYQ records.
   if (q.year || q.paper) {
     if (q.source !== 'VERIFIED_PYQ') throw bad('Year and paper filters are available only for verified PYQs.');
