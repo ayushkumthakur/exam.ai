@@ -41,6 +41,9 @@ function difficultyProfileForExam(examId) {
   if (examId === 'SSC_CGL') {
     return { easy: 0.35, medium: 0.45, hard: 0.20, label: 'SSC-style speed-and-accuracy balance (practice estimate)' };
   }
+  if (examId === 'RRB_NTPC') {
+    return { easy: 0.35, medium: 0.50, hard: 0.15, label: 'RRB NTPC UG CBT-1 practice estimate; official difficulty quotas are not published' };
+  }
   if (examId === 'RBI_B') {
     return { easy: 0.20, medium: 0.50, hard: 0.30, label: 'RBI-style applied and analytical balance (practice estimate)' };
   }
@@ -100,7 +103,7 @@ function createPaperBlueprint({ exam, kind, mode = 'practice', questions, minute
   // still be made from practice/AI items. Count a PYQ only with complete item-level
   // source and reviewer metadata; legacy rows with a PYQ label but missing proof
   // are reported separately instead of being trusted.
-  const sourceCounts = { verified_pyq: 0, admin_practice: 0, pyq_pattern: 0, ai_generated: 0, legacy_unverified: 0, other: 0 };
+  const sourceCounts = { verified_pyq: 0, reviewed_practice: 0, admin_practice: 0, pyq_pattern: 0, ai_generated: 0, legacy_unverified: 0, other: 0 };
   const verifiedItems = [];
   for (const question of questions) {
     const source = String(question.source_type || '').toUpperCase();
@@ -115,6 +118,7 @@ function createPaperBlueprint({ exam, kind, mode = 'practice', questions, minute
       sourceCounts.verified_pyq++;
       verifiedItems.push(question);
     } else if (source === 'VERIFIED_PYQ') sourceCounts.legacy_unverified++;
+    else if (source === 'REVIEWED_PRACTICE') sourceCounts.reviewed_practice++;
     else if (source === 'ADMIN_PRACTICE') sourceCounts.admin_practice++;
     else if (source === 'PYQ_PATTERN') sourceCounts.pyq_pattern++;
     else if (source === 'AI_GENERATED') sourceCounts.ai_generated++;

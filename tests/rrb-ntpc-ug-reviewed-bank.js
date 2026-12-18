@@ -1,0 +1,64 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { EXAMS, TOPICS } = require('../data/catalog');
+const { QUESTIONS } = require('../data/rrb_ntpc_ug_bank');
+const { difficultyProfileForExam, difficultyTargets, findDuplicateQuestionStems } = require('../paper-blueprint');
+
+const exam = EXAMS.find(x => x.id === 'RRB_NTPC');
+assert.ok(exam, 'RRB NTPC UG exam must exist');
+assert.equal(exam.name, 'RRB NTPC Undergraduate (CBT-1)');
+assert.equal(exam.pattern.minutes, 90);
+assert.deepEqual(exam.pattern.sections.map(s => [s.subject, s.questions, s.marks, s.negative]), [
+  ['General Awareness',40,1,1/3], ['Mathematics',30,1,1/3], ['Reasoning',30,1,1/3]
+]);
+assert.equal(exam.pattern.audit.status, 'verified_baseline');
+assert.ok(exam.pattern.audit.approximateFields.includes('difficultyDistribution'));
+
+const counts = Object.fromEntries(['General Awareness','Mathematics','Reasoning'].map(s =>
+  [s, QUESTIONS.filter(q => q.subject === s).length]));
+assert.ok(counts['Mathematics'] >= 30, 'at least 30 reviewed maths questions');
+assert.ok(counts['Reasoning'] >= 30, 'at least 30 reviewed reasoning questions');
+assert.ok(counts['General Awareness'] >= 40, 'at least 40 reviewed GA questions');
+
+for (const q of QUESTIONS) {
+  assert.equal(q.exam_id, 'RRB_NTPC');
+  assert.equal(q.source_type, 'REVIEWED_PRACTICE', 'reviewed practice must not be mislabeled as a PYQ');
+  assert.ok((TOPICS[q.subject] || []).includes(q.topic), 'question topic must be in the NTPC syllabus: '+q.subject+'/'+q.topic);
+  assert.ok(['easy','medium','hard'].includes(q.difficulty));
+  assert.ok(q.text && Array.isArray(q.options) && q.options.length === 4);
+  assert.equal(new Set(q.options.map(x => String(x).trim().toLowerCase())).size, 4, 'all four options must be distinct');
+  assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4);
+  assert.ok(q.explanation && q.explanation.length > 20);
+  assert.match(q.concept, /^Exam-realism reviewed:/);
+}
+const duplicateStems = findDuplicateQuestionStems(QUESTIONS);
+assert.deepEqual(duplicateStems, [], 'reviewed bank must not contain duplicate stems');
+const underlined = QUESTIONS.filter(q => /<u>/i.test(q.text));
+assert.ok(underlined.length >= 2, 'bank includes explicit underline-rendering regression cases');
+for (const q of underlined) assert.match(q.text, /<u>[^<]+<\/u>/i, 'underline tags must be balanced');
+
+const app = fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8');
+assert.match(app, /REVIEWED_PRACTICE: \['Answer-Checked Practice'/, 'reviewed practice must have its own honest source badge');
+assert.match(app, /questionStemContent\(qn\)/, 'mock stems must use underline-aware question rendering');
+assert.match(app, /h\('u', \{\}, explanationText\(source\.slice\(start \+ open\.length, finish\)\)\)/, 'explicit underline tags must render as underline nodes');
+
+const profile = difficultyProfileForExam('RRB_NTPC');
+assert.deepEqual(difficultyTargets(100, profile), {easy:35,medium:50,hard:15});
+for (const section of exam.pattern.sections) {
+  const required = difficultyTargets(section.questions, profile);
+  for (const difficulty of ['easy','medium','hard']) {
+    const available = QUESTIONS.filter(q => q.subject === section.subject && q.difficulty === difficulty).length;
+    assert.ok(available >= required[difficulty], section.subject + ' needs ' + required[difficulty] + ' ' + difficulty + ' questions for a full mock; found ' + available);
+  }
+}
+const blueprint = fs.readFileSync(path.join(__dirname,'../paper-blueprint.js'),'utf8');
+const db = fs.readFileSync(path.join(__dirname,'../db.js'),'utf8');
+assert.match(blueprint, /reviewed_practice: 0/);
+assert.match(blueprint, /source === 'REVIEWED_PRACTICE'/);
+assert.match(db, /source_type[\s\S]*?REVIEWED_PRACTICE/);
+assert.match(db, /row\.name === 'RRB NTPC \(CBT 1\)'/);
+assert.match(db, /if \(untouchedDefault\)[\s\S]*?UPDATE exams SET name=\?,category=\?,pattern=\?/);
+
+console.log('PASS RRB NTPC UG reviewed practice bank:', counts, 'total', QUESTIONS.length, 'underlined stems', underlined.length);

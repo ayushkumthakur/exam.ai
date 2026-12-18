@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS exams (
   id TEXT PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, pattern TEXT NOT NULL,
   syllabus TEXT, verified INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1
 );
--- source_type: VERIFIED_PYQ | AI_GENERATED | PYQ_PATTERN | ADMIN_PRACTICE
+-- source_type: VERIFIED_PYQ | REVIEWED_PRACTICE | AI_GENERATED | PYQ_PATTERN | ADMIN_PRACTICE
 CREATE TABLE IF NOT EXISTS questions (
   id INTEGER PRIMARY KEY, exam_id TEXT, subject TEXT NOT NULL, topic TEXT NOT NULL, difficulty TEXT NOT NULL,
   text TEXT NOT NULL, options TEXT NOT NULL, answer INTEGER NOT NULL, explanation TEXT NOT NULL,
@@ -437,6 +437,26 @@ if (qCount === 0) {
 }
 
 
+// Refresh the untouched legacy RRB NTPC CBT-1 catalog row to the UG-specific
+// CEN 07/2025 verified baseline. Preserve administrator-customised names/patterns.
+{
+  const target = EXAMS.find(exam => exam.id === 'RRB_NTPC');
+  const row = db.prepare("SELECT name,pattern FROM exams WHERE id='RRB_NTPC'").get();
+  if (target && row && row.name === 'RRB NTPC (CBT 1)') {
+    const saved = JSON.parse(row.pattern || '{}');
+    const sections = (saved.sections || []).map(section =>
+      [section.subject, section.questions, section.marks, Math.round(Number(section.negative || 0) * 1000) / 1000]
+    );
+    const untouchedDefault = saved.minutes === 90 && JSON.stringify(sections) === JSON.stringify([
+      ['General Awareness',40,1,0.333],
+      ['Mathematics',30,1,0.333],
+      ['Reasoning',30,1,0.333]
+    ]);
+    if (untouchedDefault) db.prepare("UPDATE exams SET name=?,category=?,pattern=? WHERE id='RRB_NTPC'")
+      .run(target.name,target.category,JSON.stringify(target.pattern));
+  }
+}
+
 /*
  * Priority exam banks: deterministic, authored practice questions for UPSC CSE,
  * CSAT, SSC CGL Tier-I, RBI Grade B Phase-I and RRB Group D. Idempotent on persistent Railway
@@ -460,6 +480,27 @@ if (qCount === 0) {
   }
 }
 
+
+/*
+ * RRB NTPC Undergraduate CBT-1 answer-reviewed original practice bank.
+ * These are REVIEWED_PRACTICE items, not official previous-year questions.
+ * Idempotent on persistent Railway volumes; no student records are modified.
+ */
+{
+  const { QUESTIONS } = require('./data/rrb_ntpc_ug_bank');
+  const insertReviewed = db.prepare(`INSERT INTO questions
+    (exam_id,subject,topic,difficulty,text,options,answer,explanation,concept,tip,source_type,
+     pyq_year,pyq_paper,pyq_shift,source_ref,owner_user_id,created_at)
+    SELECT ?,?,?,?,?,?,?,?,?,?,'REVIEWED_PRACTICE',NULL,NULL,NULL,NULL,NULL,?
+    WHERE NOT EXISTS (
+      SELECT 1 FROM questions
+      WHERE exam_id=? AND subject=? AND text=? AND source_type='REVIEWED_PRACTICE'
+    )`);
+  for (const q of QUESTIONS) {
+    insertReviewed.run(q.exam_id,q.subject,q.topic,q.difficulty,q.text,JSON.stringify(q.options),
+      q.answer,q.explanation,q.concept,q.tip,now(),q.exam_id,q.subject,q.text);
+  }
+}
 
 /*
  * SSC CHSL memory-based English subsets.

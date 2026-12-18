@@ -9,6 +9,7 @@ const CSAT = require('../data/csat_questions');
 const { buildExamQuestionBank } = require('../data/question_bank');
 const { buildPriorityQuestionBank } = require('../data/priority_question_bank');
 const { buildCatalogQuestionBank } = require('../data/catalog_question_bank');
+const RRB_NTPC_UG = require('../data/rrb_ntpc_ug_bank').QUESTIONS;
 
 const audit = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/pyq_source_audit.json'), 'utf8'));
 assert.equal(audit.verified_question_count_in_static_seed_banks, 0,
@@ -28,7 +29,8 @@ const banks = [
   ['CSAT bank', CSAT],
   ['base/expanded mapped bank', buildExamQuestionBank(EXAMS, TOPICS, BASE, EXPANDED)],
   ['priority bank', buildPriorityQuestionBank(EXAMS, TOPICS)],
-  ['catalog bank', buildCatalogQuestionBank(EXAMS, TOPICS, BASE, EXPANDED)]
+  ['catalog bank', buildCatalogQuestionBank(EXAMS, TOPICS, BASE, EXPANDED)],
+  ['RRB NTPC UG reviewed practice bank', RRB_NTPC_UG]
 ];
 const provenanceBanks = [
   ['base/expanded mapped bank', banks.find(([name]) => name === 'base/expanded mapped bank')[1]],
@@ -37,6 +39,11 @@ const provenanceBanks = [
 ];
 for (const [name, questions] of banks) {
   assert.ok(questions.length > 0, name + ' should not be empty');
+}
+for (const q of RRB_NTPC_UG) {
+  assert.equal(q.source_type, 'REVIEWED_PRACTICE', 'RRB answer-checked practice must not be mislabeled as an official PYQ');
+  assert.equal(q.pyq_year ?? null, null);
+  assert.equal(q.source_ref ?? null, null);
 }
 for (const [name, questions] of provenanceBanks) {
   for (const q of questions) {

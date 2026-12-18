@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "audit_date": "2026-10-11",
+  "audit_date": "2026-12-18",
   "policy": "A question is VERIFIED_PYQ only after its exact wording, options, exam/year/paper, and official answer are checked against authoritative evidence. An official portal URL alone is not per-question verification.",
   "verified_question_count_in_static_seed_banks": 0,
   "sources": [
@@ -79,6 +79,13 @@
       "phase2_information_handouts_2025": "https://opportunities.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=4791",
       "status": "official_handouts_available_actual_question_paper_and_answer_key_not_established",
       "notes": "The official RBI portal provides Grade B recruitment handouts, including the 2026 Phase-I handout and 2025 Phase-II handouts. Handouts establish exam instructions/format, not that an item appeared in an actual previous exam. No static bank item has been matched to an official past-paper record in this audit."
+    },
+    {
+      "exam_id": "RRB_NTPC",
+      "official_listing_url": "https://www.rrbbbs.gov.in/notice.php?pg=15",
+      "official_notification": "CEN 07/2025 NTPC Undergraduate",
+      "status": "official_pattern_and_syllabus_verified_item_level_paper_key_matching_not_completed",
+      "notes": "The RRB official notice confirms the NTPC Undergraduate CBT-1 notification and the limited candidate question/response/answer-key viewing window. The window is not a permanent public question-paper archive. The new RRB bank contains original answer-checked practice items only; none is represented as a past-year question or promoted to VERIFIED_PYQ."
     }
   ],
   "question_bank_audit": {
@@ -88,7 +95,8 @@
     "data/csat_questions.js": "ADMIN_PRACTICE original CSAT practice material",
     "data/catalog_question_bank.js": "ADMIN_PRACTICE generated/adapted practice bank",
     "data/question_bank.js": "Builder hard-codes source_type=ADMIN_PRACTICE",
-    "result": "No item in these source-code banks has been verified against an exact official paper and official answer key in this audit. Do not seed any of these records as VERIFIED_PYQ. Production database questions have not been directly queried and are outside this static-bank count."
+    "result": "No item in the static banks has been promoted to VERIFIED_PYQ without an exact official paper and official answer-key match. The RRB NTPC UG bank adds answer-checked original practice material, kept separate from official PYQs. Production database questions remain outside this static-bank audit.",
+    "data/rrb_ntpc_ug_bank.js": "REVIEWED_PRACTICE original answer-checked RRB NTPC UG items; not official PYQs"
   },
   "spot_checks": {
     "scope": "Targeted exact-phrase checks against the official UPSC CSE Prelims 2023 GS Paper I PDF. This is a sample, not a complete bank-wide or multi-year audit.",
