@@ -13,6 +13,43 @@ function item(subject, topic, difficulty, text, options, answer, explanation, co
 }
 
 const QUESTIONS = [
+
+  // NEW EXPANSION — Mathematics
+  item('Mathematics','Percentage','medium','The price of an item is reduced by 20% and then increased by 20%. What is the net change?',['No change','4% decrease','4% increase','2% decrease'],1,'Take 100 as the original price. After a 20% reduction it becomes 80; increasing 80 by 20% gives 96. Net change = 4% decrease.','Successive percentage change'),
+  item('Mathematics','Averages','medium','The average of 8 numbers is 24. If one number, 32, is replaced by 20, what is the new average?',['21.5','22','22.5','23'],2,'The total decreases by 12. New total = 8 × 24 − 32 + 20 = 180. New average = 180/8 = 22.5.','Change in average'),
+  item('Mathematics','Time Speed Distance','medium','A car covers 150 km in 3 hours and 100 km in 2 hours. What is its average speed for the whole journey?',['45 km/h','48 km/h','50 km/h','55 km/h'],2,'Total distance = 250 km and total time = 5 hours. Average speed = 250/5 = 50 km/h.','Average speed'),
+  item('Mathematics','Ratio & Proportion','medium','If A:B = 4:7 and B:C = 14:9, what is A:C?',['4:9','8:9','7:9','2:3'],1,'Make the B terms equal: A:B = 8:14 and B:C = 14:9. Therefore A:C = 8:9.','Compound ratio'),
+  item('Mathematics','Simple & Compound Interest','medium','At what simple interest rate will ₹2,400 earn ₹576 in 4 years?',['4%','5%','6%','8%'],2,'Rate = (SI × 100)/(Principal × Time) = 576 × 100/(2400 × 4) = 6% per annum.','Simple interest rate'),
+  item('Mathematics','Mensuration','medium','The area of a square is 196 cm². What is its perimeter?',['48 cm','52 cm','56 cm','64 cm'],2,'Side = √196 = 14 cm. Perimeter = 4 × 14 = 56 cm.','Square perimeter'),
+  item('Mathematics','Time & Work','hard','A pipe fills a tank in 6 hours while a leak empties it in 9 hours. If both are open, how long will the tank take to fill?',['12 hours','15 hours','18 hours','20 hours'],2,'Net filling rate = 1/6 − 1/9 = 1/18 tank per hour. The tank fills in 18 hours.','Pipes and cisterns'),
+  item('Mathematics','Profit & Loss','hard','An article is sold for ₹1,080 at a profit of 20%. What was its cost price?',['₹850','₹900','₹920','₹960'],1,'Selling price = 120% of cost price. CP = 1080 × 100/120 = ₹900.','Cost price'),
+  item('Mathematics','Algebra','medium','If x + 1/x = 5, find x² + 1/x².',['21','23','25','27'],1,'Squaring gives x² + 2 + 1/x² = 25. Hence x² + 1/x² = 23.','Algebraic identity'),
+  item('Mathematics','Decimals & Fractions','easy','What is 0.08 expressed as a fraction in simplest form?',['1/8','2/25','4/25','8/25'],1,'0.08 = 8/100. Dividing numerator and denominator by 4 gives 2/25.','Decimal to fraction'),
+
+  // NEW EXPANSION — Reasoning
+  item('Reasoning','Series','medium','Find the next number: 4, 9, 19, 39, 79, __.',['149','155','159','161'],2,'Each term is twice the previous term plus 1: 79 × 2 + 1 = 159.','Number series'),
+  item('Reasoning','Analogy','easy','12 : 144 :: 15 : ?',['180','200','215','225'],3,'The second number is the square of the first: 12² = 144, so 15² = 225.','Number analogy'),
+  item('Reasoning','Coding-Decoding','medium','If MANGO is coded as NBOHP by moving every letter one step forward, how is PEAR coded?',['QFBS','QFBR','PFBS','QGBS'],0,'Move each letter one position forward: P→Q, E→F, A→B, R→S. The code is QFBS.','Letter coding'),
+  item('Reasoning','Direction Sense','medium','A person walks 6 km south, turns right and walks 8 km, then turns right and walks 6 km. How far and in which direction is the person from the start?',['6 km east','8 km east','8 km west','6 km west'],1,'The south and north movements cancel. The remaining displacement is 8 km east.','Direction and displacement'),
+  item('Reasoning','Order & Ranking','medium','In a row of  treinta 30 students, Neha is 9th from the left. What is her position from the right?',['20th','21st','22nd','23rd'],2,'Position from right = 30 − 9 + 1 = 22nd.','Ranking'),
+  item('Reasoning','Syllogism','medium','Statements: All roses are flowers. Some flowers are red. Conclusions: I. Some roses are red. II. All roses are flowers.',['Only I follows','Only II follows','Both follow','Neither follows'],1,'Conclusion II repeats the given universal statement. The red flowers are not necessarily roses, so I does not follow.','Syllogism'),
+  item('Reasoning','Classification','easy','Choose the odd one out.',['January','March','May','June'],3,'January, March and May have 31 days; June has 30 days.','Calendar classification'),
+  item('Reasoning','Mathematical Operations','medium','If − means ÷ and ÷ means +, evaluate 18 − 3 ÷ 4.',['6','10','14','18'],2,'Replace the symbols: 18 ÷ 3 + 4. By order of operations, 6 + 4 = 10.','Symbol substitution'),
+  item('Reasoning','Blood Relations','medium','Karan is the son of Meera. Meera is the sister of Rohan. How is Rohan related to Karan?',['Paternal uncle','Maternal uncle','Brother','Grandfather'],1,'Rohan is the brother of Karan’s mother, so he is Karan’s maternal uncle.','Family relation'),
+  item('Reasoning','Series','hard','Find the missing term: 1, 4, 9, 16, 25, __.',['30','32','35','36'],3,'These are consecutive squares: 1², 2², 3², 4², 5². The next is 6² = 36.','Square number series'),
+
+  // NEW EXPANSION — General Awareness
+  item('General Awareness','Indian Polity','easy','Who is the constitutional head of the Union Government of India?',['Prime Minister','President','Chief Justice of India','Speaker of Lok Sabha'],1,'The President is the constitutional head of the Union, while the Council of Ministers headed by the Prime Minister exercises executive authority.','Constitutional offices'),
+  item('General Awareness','Indian History','medium','Who founded the Brahmo Samaj in 1828?',['Swami Dayanand Saraswati','Raja Ram Mohan Roy','Ishwar Chandra Vidyasagar','Keshab Chandra Sen'],1,'Raja Ram Mohan Roy founded the Brahmo Sabha in 1828, later known as the Brahmo Samaj.','Socio-religious reform'),
+  item('General Awareness','Indian Geography','easy','Which is the largest Indian state by area?',['Madhya Pradesh','Maharashtra','Rajasthan','Uttar Pradesh'],2,'Rajasthan is the largest Indian state by geographical area.','Indian states'),
+  item('General Awareness','Science','easy','Which gas is released by green plants during photosynthesis?',['Carbon dioxide','Nitrogen','Oxygen','Hydrogen'],2,'During photosynthesis, plants release oxygen as a by-product of the light reactions.','Photosynthesis'),
+  item('General Awareness','Indian Economy','medium','Which institution issues most currency notes in India?',['State Bank of India','Reserve Bank of India','Ministry of Finance','NITI Aayog'],1,'The Reserve Bank of India issues banknotes, except the one-rupee note, which is issued by the Government of India.','Indian currency'),
+  item('General Awareness','Railway Awareness','easy','Which organisation is responsible for recruitment to Group C posts in Indian Railways through RRBs?',['Union Public Service Commission','Railway Recruitment Boards','Staff Selection Commission','National Testing Agency'],1,'Railway Recruitment Boards conduct recruitment for notified railway posts within their remit.','Railway recruitment'),
+  item('General Awareness','Environment','medium','Which of the following is a biodiversity hotspot that includes parts of India?',['Sahara','Western Ghats','Gobi Desert','Siberian Plain'],1,'The Western Ghats are one of the global biodiversity hotspots and have high endemism.','Biodiversity'),
+  item('General Awareness','Static GK','easy','The headquarters of UNESCO is located in which city?',['Rome','Paris','New York','Geneva'],1,'UNESCO is headquartered in Paris, France.','International organisations'),
+  item('General Awareness','Sports','easy','The term “love” is used for a score of zero in which sport?',['Cricket','Hockey','Tennis','Badminton'],2,'In tennis scoring, “love” denotes zero points.','Sports terminology'),
+  item('General Awareness','Indian Geography','medium','The Tropic of Cancer passes through how many Indian states?',['6','7','8','9'],2,'The Tropic of Cancer passes through eight Indian states.','Latitudes of India')
+,
   // MATHEMATICS — easy
   item('Mathematics','Percentage','easy','What is 25% of 640?',['120','140','160','180'],2,'25% = 1/4; 640 ÷ 4 = 160.','Percentage'),
   item('Mathematics','Decimals & Fractions','easy','What is 3/5 of 250?',['125','150','175','200'],1,'250 × 3/5 = 50 × 3 = 150.','Fractions'),
