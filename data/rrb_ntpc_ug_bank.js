@@ -45,6 +45,11 @@ const QUESTIONS = [
   item('Mathematics','Simple & Compound Interest','hard','Find the compound interest on ₹10,000 at 10% per annum for one year, compounded half-yearly.',['₹1,000','₹1,025','₹1,050','₹1,100'],1,'Half-yearly rate = 5%; two periods. Amount = 10,000 × 1.05² = ₹11,025; CI = ₹1,025.','Half-yearly compounding'),
   item('Mathematics','Time Speed Distance','hard','A person travels equal distances at 40 km/h and 60 km/h. What is the average speed for the whole journey?',['45 km/h','48 km/h','50 km/h','52 km/h'],1,'For equal distances, average speed = 2uv/(u+v) = 2×40×60/100 = 48 km/h.','Average speed'),
 
+  item('Mathematics','LCM & HCF','medium','Find the HCF of 48 and 60.',['6','10','12','15'],2,'48 = 2⁴ × 3 and 60 = 2² × 3 × 5. The common prime factors give HCF = 12.','HCF'),
+  item('Mathematics','Mensuration','medium','Find the area of a circle of radius 7 cm. Use π = 22/7.',['144 cm²','154 cm²','164 cm²','176 cm²'],1,'Area = πr² = (22/7) × 7 × 7 = 154 cm².','Circle area'),
+  item('Mathematics','Profit & Loss','medium','An article is bought for ₹500 and sold for ₹450. What is the loss percentage?',['5%','8%','10%','12%'],2,'Loss = ₹50. Loss percentage = 50/500 × 100 = 10%.','Loss percentage'),
+  item('Mathematics','Time Speed Distance','medium','How much time is required to cover 60 km at a constant speed of 30 km/h?',['1 hour','1.5 hours','2 hours','2.5 hours'],2,'Time = distance/speed = 60/30 = 2 hours.','Time calculation'),
+
   // REASONING — easy
   item('Reasoning','Series','easy','Find the next number: 2, 6, 12, 20, 30, __.',['36','40','42','44'],2,'The terms are 1×2, 2×3, 3×4, 4×5 and 5×6. Next is 6×7 = 42.','Number series'),
   item('Reasoning','Series','easy','Find the next term: 3, 9, 27, 81, __.',['162','189','216','243'],3,'Each term is multiplied by 3. Therefore, 81 × 3 = 243.','Geometric series'),
@@ -65,7 +70,7 @@ const QUESTIONS = [
   item('Reasoning','Classification','medium','Choose the pair that does not follow the same relationship.',['3 : 9','4 : 16','5 : 25','6 : 30'],3,'In the first three pairs, the second number is the square of the first. 6² is 36, not 30.','Number relationship'),
   item('Reasoning','Series','medium','Find the missing number: 5, 11, 23, 47, __.',['89','93','95','97'],2,'Each term is twice the previous term plus 1: 47 × 2 + 1 = 95.','Number series'),
   item('Reasoning','Order & Ranking','medium','A is taller than B but shorter than C. D is shorter than B. Who is the tallest?',['A','B','C','D'],2,'The order is C > A > B > D. Therefore, C is tallest.','Ranking'),
-  item('Reasoning','Mathematical Operations','medium','If + means × and × means −, what is 8 + 3 × 4?',['12','16','20','28'],1,'Replace the signs: 8 × 3 − 4 = 24 − 4 = 20.','Symbol substitution'),
+  item('Reasoning','Mathematical Operations','medium','If + means × and × means −, what is 8 + 3 × 4?',['12','16','20','28'],2,'Replace the signs: 8 × 3 − 4 = 24 − 4 = 20.','Symbol substitution'),
   item('Reasoning','Analogy','medium','Island is related to Ocean in the same way as Oasis is related to __.',['Mountain','Desert','River','Forest'],1,'An island is surrounded by ocean; an oasis is a fertile spot within a desert.','Word analogy'),
   item('Reasoning','Venn Diagrams','medium','Which relationship is correct for Roses, Flowers and Animals?',['Roses inside Flowers; Animals separate','Flowers inside Roses; Animals overlap','All three sets overlap','Roses and Animals inside Flowers'],0,'Every rose is a flower, while animals are a separate category from flowers.','Set relation'),
   item('Reasoning','Series','medium','Find the next number: 7, 14, 28, 56, __.',['84','98','112','120'],2,'Each term is twice the preceding term. The next term is 56 × 2 = 112.','Number series'),
@@ -79,7 +84,7 @@ const QUESTIONS = [
   item('Reasoning','Order & Ranking','hard','In a queue, A is 12th from the front and B is 17th from the back. If 8 persons are between them and A is ahead of B, how many persons are in the queue?',['35','36','37','38'],2,'B is 12 + 8 + 1 = 21st from the front. Total = 21 + 17 − 1 = 37.','Queue ranking'),
   item('Reasoning','Mathematical Operations','hard','If 5 @ 3 = 34 and 6 @ 2 = 40, using the rule a @ b = a² + b², find 7 @ 4.',['55','60','65','70'],2,'7 @ 4 = 7² + 4² = 49 + 16 = 65. Both examples follow the stated rule.','Number operation'),
   item('Reasoning','Series','hard','Find the missing term: 2, 5, 11, 23, 47, __.',['89','93','95','97'],2,'Each term is twice the previous term plus 1. Thus 47 × 2 + 1 = 95.','Number series'),
-  item('Reasoning','Venn Diagrams','hard','In a group, 28 people like tea, 22 like coffee and 10 like both. How many like tea or coffee?',['38','40','50','60'],0,'By inclusion-exclusion, n(T ∪ C) = 28 + 22 − 10 = 40.','Set counting'),
+  item('Reasoning','Venn Diagrams','hard','In a group, 28 people like tea, 22 like coffee and 10 like both. How many like tea or coffee?',['38','40','50','60'],1,'By inclusion-exclusion, n(T ∪ C) = 28 + 22 − 10 = 40.','Set counting'),
 
   // GENERAL AWARENESS — easy
   item('General Awareness','Railway Awareness','easy','India’s first passenger train ran between which two places in 1853?',['Howrah and Hooghly','Bombay and Thane','Madras and Arakkonam','Delhi and Agra'],1,'The first passenger train in India ran from Bombay (Bori Bunder) to Thane on 16 April 1853.','Indian Railways'),
