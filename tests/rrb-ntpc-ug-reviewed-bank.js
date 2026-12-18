@@ -42,6 +42,7 @@ for (const q of underlined) assert.match(q.text, /<u>[^<]+<\/u>/i, 'underline ta
 
 const app = fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8');
 assert.match(app, /REVIEWED_PRACTICE: \['Answer-Checked Practice'/, 'reviewed practice must have its own honest source badge');
+assert.match(app, /examId === 'RRB_NTPC' \? \[\['REVIEWED_PRACTICE', 'Answer-Checked RRB NTPC Practice'\]\] : \[\]/, 'RRB reviewed questions must be selectable as a dedicated practice source');
 assert.match(app, /questionStemContent\(qn\)/, 'mock stems must use underline-aware question rendering');
 assert.match(app, /h\('u', \{\}, explanationText\(source\.slice\(start \+ open\.length, finish\)\)\)/, 'explicit underline tags must render as underline nodes');
 
