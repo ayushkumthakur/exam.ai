@@ -31,7 +31,7 @@ for (const q of QUESTIONS) {
   assert.ok((TOPICS[q.subject] || []).includes(q.topic), 'question topic must be in the NTPC syllabus: '+q.subject+'/'+q.topic);
   assert.ok(['easy','medium','hard'].includes(q.difficulty));
   assert.ok(q.text && Array.isArray(q.options) && q.options.length === 4);
-  assert.doesNotMatch(q.text + ' ' + q.options.join(' ') + ' ' + q.explanation, /[\\u0900-\\u097F]/, 'NTPC reviewed bank must remain English-medium');
+  assert.doesNotMatch(q.text + ' ' + q.options.join(' ') + ' ' + q.explanation, /[\u0900-\u097F]/, 'NTPC reviewed bank must remain English-medium');
   assert.equal(new Set(q.options.map(x => String(x).trim().toLowerCase())).size, 4, 'all four options must be distinct');
   assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4);
   assert.ok(q.explanation && q.explanation.length > 20);
