@@ -25,6 +25,8 @@ const QUESTIONS = [
   item('Mathematics','Time Speed Distance','easy','Convert 54 km/h into metres per second.',['12 m/s','15 m/s','18 m/s','20 m/s'],1,'To convert km/h to m/s, multiply by 5/18: 54 × 5/18 = 15 m/s.','Speed conversion'),
   item('Mathematics','Decimals & Fractions','easy','Evaluate 2/3 + 1/6.',['1/2','2/3','5/6','1'],2,'Using denominator 6: 2/3 = 4/6; 4/6 + 1/6 = 5/6.','Fraction addition'),
 
+  item('Mathematics','Percentage','easy','What is 10% of 450?',['35','40','45','50'],2,'10% means one-tenth; 450 ÷ 10 = 45.','Percentage'),
+
   // MATHEMATICS — medium
   item('Mathematics','Time & Work','medium','A can complete a work in 15 days and B in 10 days. In how many days can they complete it together?',['5 days','6 days','8 days','12 days'],1,'Their combined daily work is 1/15 + 1/10 = 1/6. Therefore, they finish in 6 days.','Combined work'),
   item('Mathematics','Profit & Loss','medium','An article is bought for ₹800 and sold for ₹920. What is the profit percentage?',['12%','15%','18%','20%'],1,'Profit = 920 − 800 = ₹120. Profit percentage = 120/800 × 100 = 15%.','Profit percentage'),
@@ -61,6 +63,8 @@ const QUESTIONS = [
   item('Reasoning','Series','easy','Complete the letter series: AZ, BY, CX, DW, __.',['EU','EV','FU','FV'],1,'The first letters move forward A, B, C, D, E; the second move backward Z, Y, X, W, V.','Letter series'),
   item('Reasoning','Analogy','easy','Book is related to Reading in the same way as Food is related to __.',['Cooking','Eating','Buying','Serving'],1,'A book is used for reading; food is used for eating.','Word analogy'),
   item('Reasoning','Order & Ranking','easy','In a class of 18 students, Ravi is 7th from the top. What is his rank from the bottom?',['10th','11th','12th','13th'],2,'Rank from bottom = 18 − 7 + 1 = 12th.','Ranking'),
+
+  item('Reasoning','Series','easy','Complete the letter series: A, C, E, G, __.',['H','I','J','K'],1,'The series advances by two letters each time: A, C, E, G, I.','Letter series'),
 
   // REASONING — medium
   item('Reasoning','Syllogism','medium','Statements: All pens are tools. All tools are useful. Conclusions: I. All pens are useful. II. All useful things are pens.',['Only conclusion I follows','Only conclusion II follows','Both conclusions follow','Neither conclusion follows'],0,'All pens belong to the set of tools, and all tools are useful. Thus I follows; the reverse claim II does not.','Syllogism'),
@@ -99,6 +103,9 @@ const QUESTIONS = [
   item('General Awareness','Static GK','easy','How many bits make one byte?',['4','8','16','32'],1,'One byte consists of 8 bits.','Computer fundamentals'),
   item('General Awareness','Indian Geography','easy','The Tropic of Cancer passes through how many Indian states?',['6','7','8','9'],2,'The Tropic of Cancer passes through eight states in India.','Latitude'),
   item('General Awareness','Science','easy','Which gas is essential for ordinary combustion?',['Nitrogen','Oxygen','Carbon dioxide','Hydrogen'],1,'Oxygen supports combustion; it is not itself a fuel.','Chemistry'),
+
+  item('General Awareness','Static GK','easy','What is the national animal of India?',['Lion','Bengal tiger','Elephant','Leopard'],1,'The tiger, specifically the Bengal tiger, is recognised as India’s national animal.','National symbols'),
+  item('General Awareness','Science','easy','Which organ pumps blood throughout the human body?',['Lungs','Liver','Heart','Kidney'],2,'The heart contracts rhythmically to pump blood through the circulatory system.','Human physiology'),
 
   // GENERAL AWARENESS — medium
   item('General Awareness','Indian History','medium','The Dandi March of 1930 was associated with which movement?',['Khilafat Movement','Civil Disobedience Movement','Quit India Movement','Swadeshi Movement'],1,'Gandhi’s Salt March to Dandi in 1930 became the launch point of the Civil Disobedience Movement.','Freedom struggle'),
