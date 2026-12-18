@@ -20,7 +20,8 @@ const counts = Object.fromEntries(['General Awareness','Mathematics','Reasoning'
   [s, QUESTIONS.filter(q => q.subject === s).length]));
 assert.ok(counts['Mathematics'] >= 60, 'at least 60 reviewed maths questions');
 assert.ok(counts['Reasoning'] >= 60, 'at least 60 reviewed reasoning questions');
-assert.ok(counts['General Awareness'] >= 80, 'at least 80 reviewed GA questions');
+assert.ok(counts['General Awareness'] >= 130, 'at least 130 reviewed GA questions after GK expansion');
+assert.ok(counts['General Awareness'] > counts['Mathematics'] && counts['General Awareness'] > counts['Reasoning'], 'NTPC bank must give General Awareness the largest share');
 
 for (const q of QUESTIONS) {
   assert.equal(q.exam_id, 'RRB_NTPC');
@@ -37,7 +38,7 @@ const duplicateStems = findDuplicateQuestionStems(QUESTIONS);
 assert.deepEqual(duplicateStems, [], 'reviewed bank must not contain duplicate stems');
 const underlined = QUESTIONS.filter(q => /<u>/i.test(q.text));
 assert.ok(underlined.length >= 2, 'bank includes explicit underline-rendering regression cases');
-assert.ok(QUESTIONS.length >= 230, 'expanded RRB bank must contain at least 200 reviewed questions');
+assert.ok(QUESTIONS.length >= 270, 'expanded RRB bank must contain at least 200 reviewed questions');
 for (const q of underlined) assert.match(q.text, /<u>[^<]+<\/u>/i, 'underline tags must be balanced');
 
 const app = fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8');
