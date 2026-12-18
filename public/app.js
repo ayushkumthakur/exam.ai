@@ -1129,7 +1129,7 @@ async function pgPractice(parts, params) {
     const topics = ex.syllabus.find(s => s.subject === sel.subject)?.topics || [];
     const top = h('select', { 'aria-label': 'Topic', disabled: !sel.subject, onchange: (e) => sel.topic = e.target.value }, h('option', { value: '' }, 'All topics'), topics.map(t => h('option', { value: t, selected: t === sel.topic }, t)));
     const dif = h('select', { 'aria-label': 'Difficulty', onchange: (e) => sel.difficulty = e.target.value }, [['', 'Any difficulty'], ['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']].map(([v, l]) => h('option', { value: v, selected: v === sel.difficulty }, l)));
-    const sourceOptions = [['', 'All question sources'], ['VERIFIED_PYQ', 'Verified Previous Year Questions'], ['PYQ_PATTERN', 'PYQ-pattern practice'], ['ADMIN_PRACTICE', 'Practice bank'], ['AI_GENERATED', 'AI-generated practice']];
+    const sourceOptions = [['', 'All question sources'], ['VERIFIED_PYQ', 'Verified Previous Year Questions'], ['REVIEWED_PRACTICE', 'Answer-Checked RRB NTPC Practice'], ['PYQ_PATTERN', 'PYQ-pattern practice'], ['ADMIN_PRACTICE', 'Practice bank'], ['AI_GENERATED', 'AI-generated practice']];
     const source = h('select', { 'aria-label': 'Question source', onchange: (e) => { sel.source = e.target.value; sel.year = ''; sel.paper = ''; setup(); } }, sourceOptions.map(([v,l]) => h('option', { value:v, selected:v===sel.source },l)));
     const yearOptions = [...new Set(pyqPapers.map(p => String(p.year)))];
     if (sel.source === 'VERIFIED_PYQ' && !yearOptions.includes(String(sel.year))) sel.year = yearOptions[0] || '';
