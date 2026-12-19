@@ -851,8 +851,16 @@ function questionContent(value) {
 }
 function questionStemContent(question) {
   const source = String(question?.text ?? '');
-  const target = String(question?.underlined_word || question?.underline_word ||
+  let target = String(question?.underlined_word || question?.underline_word ||
     question?.target_word || question?.highlight_word || question?.formatting?.underlined_word || '').trim();
+  // Legacy admin sentence-improvement items sometimes omit underline metadata.
+  // If option A exactly appears in the stem, use that phrase as the visible target.
+  if (!target && /improve the underlined part/i.test(source) && Array.isArray(question?.options)) {
+    const firstOption = String(question.options[0] ?? '').trim();
+    if (firstOption && source.toLocaleLowerCase().includes(firstOption.toLocaleLowerCase())) {
+      target = firstOption;
+    }
+  }
   if (target && !source.toLowerCase().includes('<u>')) {
     const lower = source.toLocaleLowerCase();
     const needle = target.toLocaleLowerCase();
