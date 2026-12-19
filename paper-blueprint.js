@@ -45,7 +45,7 @@ function difficultyProfileForExam(examId) {
     return { easy: 0.35, medium: 0.45, hard: 0.20, label: 'SSC-style speed-and-accuracy balance (practice estimate)' };
   }
   if (examId === 'RRB_NTPC') {
-    return { easy: 0.30, medium: 0.50, hard: 0.20, label: 'RRB NTPC UG CBT-1 practice estimate with a stronger hard-question mix; official difficulty quotas are not published' };
+    return { easy: 0.35, medium: 0.50, hard: 0.15, label: 'RRB NTPC UG CBT-1 practice estimate; actual shift difficulty can vary and official difficulty quotas are not published' };
   }
   if (examId === 'RBI_B') {
     return { easy: 0.20, medium: 0.50, hard: 0.30, label: 'RBI-style applied and analytical balance (practice estimate)' };
