@@ -226,10 +226,10 @@ function statementQuestions(examId, subject, topic, facts, limit, startSeed) {
             if (m !== mask && !wrongMasks.includes(m)) wrongMasks.push(m);
           }
           const built = makeOptions(maskLabel(mask), wrongMasks.slice(0,3).map(maskLabel), startSeed + serial);
-          const statementText = triple.map((f, i) => (i + 1) + ". " + f[0]).join("\\n");
+          const statementText = triple.map((f, i) => (i + 1) + ". " + f[0]).join("\n");
           rows.push({
             exam_id: examId, subject, topic, difficulty: "medium",
-            text: "Consider the following statements:\\n" + statementText + "\\nWhich of the statements given above are correct?",
+            text: "Consider the following statements:\n" + statementText + "\nWhich of the statements given above are correct?",
             options: built.options, answer: built.answer,
             explanation: triple.map((f,i) => "Statement " + (i+1) + " is " + (f[1] ? "correct. " : "incorrect. ") + f[2]).join(" "),
             concept: topic, tip: "Evaluate each statement independently before matching the correct combination.",
