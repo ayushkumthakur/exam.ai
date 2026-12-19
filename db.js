@@ -667,4 +667,183 @@ if (qCount === 0) {
   }
 }
 
+/*
+ * One-time repair: the 32-question "underlined word/part/segment" fix (plus one
+ * unrelated "figure" -> "term" stem correction) landed by editing
+ * content/ssc_chsl_batch1-3.json's text field directly. But the CHSL batch loader
+ * above matches an already-seeded row by its *exact current* text (the ins/upd pair),
+ * so once a question's text changed, neither query matched the original seeded row
+ * any more: the INSERT fired (nothing had the new text yet) and created a brand-new
+ * row with the corrected text, while the ORIGINAL row -- still missing its <u> tag --
+ * was left behind untouched. Both rows then coexisted in the practice pool, and since
+ * practice serves unseen questions in ascending id order, the lower-id original
+ * (still-broken) row kept surfacing to students. So the content fix never actually
+ * reached anyone already running against a live database that was seeded before it
+ * shipped -- only a brand-new install ever saw the corrected text. This is exactly
+ * why a student could still report no underline after the "fix" was merged.
+ *
+ * Repair this in place for every row still holding an old pre-fix text: rewrite that
+ * row's text to the corrected version (preserving its id and any answer/mistake
+ * history already recorded against it), then remove any separate, newly-inserted
+ * duplicate row carrying the exact corrected text -- keeping whichever of the two
+ * rows already has recorded answers/mistakes (if either does), so no student's
+ * history is ever lost. Scoped to exam_id='SSC_CHSL' and source_type='ADMIN_PRACTICE',
+ * and matched against this exact, known list of old/new text pairs, so it can never
+ * touch anything this specific fix didn't create.
+ */
+{
+  const FIXED_TEXT_PAIRS = [
+    [
+      "Improve the underlined part: 'He is working in this company since 2015.'",
+      "Improve the underlined part: 'He <u>is working</u> in this company since 2015.'"
+    ],
+    [
+      "Improve the underlined part: 'He has gone to market to buy some vegetables.'",
+      "Improve the underlined part: 'He <u>has gone to market</u> to buy some vegetables.'"
+    ],
+    [
+      "Select the most appropriate option that can substitute the underlined segment in the following sentence.\nAlthough he was exhausted from working all day, John continues to study for his upcoming exam.",
+      "Select the most appropriate option that can substitute the underlined segment in the following sentence.\nAlthough he was exhausted from working all day, John <u>continues to study for his upcoming exam</u>."
+    ],
+    [
+      "Select the most appropriate ANTONYM of the underlined word in the given sentence.\nOne needs to be free of prejudices while dealing with judicial cases.",
+      "Select the most appropriate ANTONYM of the underlined word in the given sentence.\nOne needs to be free of <u>prejudices</u> while dealing with judicial cases."
+    ],
+    [
+      "Select the most appropriate synonym of the underlined word.\nAccess to safe water, sanitation and hygiene is a human right—fundamental to everyone's health, dignity and prosperity.",
+      "Select the most appropriate synonym of the underlined word.\nAccess to safe water, sanitation and hygiene is a human right—fundamental to everyone's health, <u>dignity</u> and prosperity."
+    ],
+    [
+      "Select the most appropriate option that can substitute the underlined words in the following sentence.\nMy parents had not call me yesterday.",
+      "Select the most appropriate option that can substitute the underlined words in the following sentence.\nMy parents <u>had not call</u> me yesterday."
+    ],
+    [
+      "Select the most appropriate option that can substitute the underlined word in the given sentence.\nOne cannot exactly predict the way she behaves in public gatherings.",
+      "Select the most appropriate option that can substitute the underlined word in the given sentence.\nOne cannot exactly <u>predict</u> the way she behaves in public gatherings."
+    ],
+    [
+      "Select the most appropriate idiom for the underlined segment in the following sentence.\nWe should protect ourselves from jealous people.",
+      "Select the most appropriate idiom for the underlined segment in the following sentence.\nWe should protect ourselves from <u>jealous</u> people."
+    ],
+    [
+      "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nThe most important fruit in Kinnaur is apricot. It is possible to get it at everyplace in huge amount.",
+      "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nThe most important fruit in Kinnaur is apricot. It is <u>possible to get it at everyplace in huge amount</u>."
+    ],
+    [
+      "Select the most appropriate ANTONYM of the underlined word in the given sentence.\nIt is a misconception that the more you learn, the more likely you are to succeed.",
+      "Select the most appropriate ANTONYM of the underlined word in the given sentence.\nIt is a <u>misconception</u> that the more you learn, the more likely you are to succeed."
+    ],
+    [
+      "Select the most appropriate synonym of the underlined word.\nAll the employees feel that continuing working there is perilous to their careers.",
+      "Select the most appropriate synonym of the underlined word.\nAll the employees feel that continuing working there is <u>perilous</u> to their careers."
+    ],
+    [
+      "Select the most appropriate ANTONYM of the underlined word in the following sentence.\nThe doctor assured the patient that the tumour was benign and could be easily removed",
+      "Select the most appropriate ANTONYM of the underlined word in the following sentence.\nThe doctor assured the patient that the tumour was <u>benign</u> and could be easily removed"
+    ],
+    [
+      "Select the most appropriate option that can substitute the underlined segment in the following sentence.\nCan you please make sure that all the guest are gathered on the stage before the performance begins?",
+      "Select the most appropriate option that can substitute the underlined segment in the following sentence.\nCan you please make sure that all the <u>guest are gathered on</u> the stage before the performance begins?"
+    ],
+    [
+      "Select the most appropriate option that can be used as a one-word substitute for the underlined segment in the following sentence.\nThe king's coronation ceremony was a grand affair, with all the nobles and dignitaries dressed in their finest insignia of royalty.",
+      "Select the most appropriate option that can be used as a one-word substitute for the underlined segment in the following sentence.\nThe king's coronation ceremony was a grand affair, with all the nobles and dignitaries dressed in their finest <u>insignia of royalty</u>."
+    ],
+    [
+      "Select the most appropriate synonym of the underlined word.\nShe was completely baffled by his strange behaviour.",
+      "Select the most appropriate synonym of the underlined word.\nShe was completely <u>baffled</u> by his strange behaviour."
+    ],
+    [
+      "Select the most appropriate synonym of the underlined word.\nThe decision of the committee may mitigate the growth of the organisation.",
+      "Select the most appropriate synonym of the underlined word.\nThe decision of the committee may <u>mitigate</u> the growth of the organisation."
+    ],
+    [
+      "Identify the correct spelling of the underlined word.\nThose friends meet occassionaly.",
+      "Identify the correct spelling of the underlined word.\nThose friends meet <u>occassionaly</u>."
+    ],
+    [
+      "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nShe makes sure that all the newly realised books are available in her personal library.",
+      "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nShe makes sure that all <u>the newly realised books</u> are available in her personal library."
+    ],
+    [
+      "Select the most appropriate synonym of the underlined word in the given sentence.\nThe children did not like the abominable table manners of old aunt.",
+      "Select the most appropriate synonym of the underlined word in the given sentence.\nThe children did not like the <u>abominable</u> table manners of old aunt."
+    ],
+    [
+      "Select the most appropriate ANTONYM to replace the underlined word in the following sentence.\nDarwin drew our attention to the gradual accumulation of unfavourable traits and its direct relationship with the survival of those presumed lucky species, which then serve as breeding grounds for more desirable traits.",
+      "Select the most appropriate ANTONYM to replace the underlined word in the following sentence.\nDarwin drew our attention to the gradual accumulation of <u>unfavourable</u> traits and its direct relationship with the survival of those presumed lucky species, which then serve as breeding grounds for more desirable traits."
+    ],
+    [
+      "Select the appropriate ANTONYM of the underlined word to fill in the blank.\nOur administration uses _____ techniques to get their work done. They do not rely on overt tactics.",
+      "Select the appropriate ANTONYM of the underlined word to fill in the blank.\nOur administration uses _____ techniques to get their work done. They do not rely on <u>overt</u> tactics."
+    ],
+    [
+      "Select the most appropriate option that can substitute the underlined segment in the given sentence. If there is no need to substitute it, select 'No substitution required'.\nIf I was you, I would not have appeared for the entrance exam.",
+      "Select the most appropriate option that can substitute the underlined segment in the given sentence. If there is no need to substitute it, select 'No substitution required'.\nIf I <u>was</u> you, I would not have appeared for the entrance exam."
+    ],
+    [
+      "Select the most appropriate ANTONYM of the underlined word in the following sentence.\nConducting in-depth research and analysis of a startup as part of creating an investment memo is an important step for potential investors to evaluate the viability and potential of the startup.",
+      "Select the most appropriate ANTONYM of the underlined word in the following sentence.\nConducting in-depth research and analysis of a startup as part of creating an investment memo is an important step for potential investors to evaluate the <u>viability</u> and potential of the startup."
+    ],
+    [
+      "Select the most appropriate ANTONYM of the underlined word.\nMy friend believes in supernatural elements in the universe.",
+      "Select the most appropriate ANTONYM of the underlined word.\nMy friend believes in <u>supernatural</u> elements in the universe."
+    ],
+    [
+      "Select the most appropriate idiom for the underlined segment in the sentence given below.\nRicha was provoking her neighbours against her maid Shanta who spoke against her but none of them responded.",
+      "Select the most appropriate idiom for the underlined segment in the sentence given below.\nRicha was <u>provoking</u> her neighbours against her maid Shanta who spoke against her but none of them responded."
+    ],
+    [
+      "Select the most appropriate synonym of the underlined word in the given sentence.\nThe chubby player was clearly told to bring his corpulent body into a good shape.",
+      "Select the most appropriate synonym of the underlined word in the given sentence.\nThe chubby player was clearly told to bring his <u>corpulent</u> body into a good shape."
+    ],
+    [
+      "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nTourists from all around the world visit Agra to see the Taj mahal.",
+      "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nTourists from <u>all around the world</u> visit Agra to see the Taj mahal."
+    ],
+    [
+      "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nThe old castle, with its towering walls, creaky gates, and secret passages, was the perfect example of a medieval fortress.",
+      "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nThe old castle, with its towering walls, creaky gates, and secret passages, was the <u>perfect example</u> of a medieval fortress."
+    ],
+    [
+      "Select the most appropriate option that can substitute the underlined words in the given sentence.\nShe was not allowed for going outside by her mother.",
+      "Select the most appropriate option that can substitute the underlined words in the given sentence.\nShe was <u>not allowed for going</u> outside by her mother."
+    ],
+    [
+      "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nHer determination impressed all of the other colleagues and inspires them to continue pursuing their dreams.",
+      "Select the most appropriate option that can substitute the underlined segment in the given sentence.\nHer determination impressed all of the other colleagues and <u>inspires them to continue pursuing their</u> dreams."
+    ],
+    [
+      "Select the most appropriate ANTONYM of the underlined word in the following sentence.\nThe singer's performance captivated the audience and left them mesmerised.",
+      "Select the most appropriate ANTONYM of the underlined word in the following sentence.\nThe singer's performance <u>captivated</u> the audience and left them mesmerised."
+    ],
+    [
+      "Select the option with the correct spellings to replace the underlined words in the given sentence.\nHis charesmatic attitude is admirble.",
+      "Select the option with the correct spellings to replace the underlined words in the given sentence.\nHis <u>charesmatic</u> attitude is <u>admirble</u>."
+    ],
+    [
+      "Identify the figure given in the options which when put in place of the question mark (?) will logically complete the series.\nPENCIL, LPENCI, ILPENC, CILPEN, ?",
+      "Identify the term given in the options which when put in place of the question mark (?) will logically complete the series.\nPENCIL, LPENCI, ILPENC, CILPEN, ?"
+    ]
+  ];
+  const findByText = db.prepare(`SELECT id FROM questions WHERE exam_id='SSC_CHSL' AND source_type='ADMIN_PRACTICE' AND text=?`);
+  const historyOf = db.prepare(`SELECT
+      (SELECT COUNT(*) FROM answers WHERE question_id=?) + (SELECT COUNT(*) FROM mistakes WHERE question_id=?) AS c`);
+  const setText = db.prepare(`UPDATE questions SET text=? WHERE id=?`);
+  const deleteQuestion = db.prepare(`DELETE FROM questions WHERE id=?`);
+  for (const [oldText, newText] of FIXED_TEXT_PAIRS) {
+    const oldRow = findByText.get(oldText);
+    const newRow = oldText === newText ? null : findByText.get(newText);
+    if (oldRow && newRow && oldRow.id !== newRow.id) {
+      const oldHistory = historyOf.get(oldRow.id, oldRow.id).c;
+      const newHistory = historyOf.get(newRow.id, newRow.id).c;
+      const [surviveId, removeId] = newHistory >= oldHistory ? [newRow.id, oldRow.id] : [oldRow.id, newRow.id];
+      setText.run(newText, surviveId);
+      deleteQuestion.run(removeId);
+    } else if (oldRow && !newRow) {
+      setText.run(newText, oldRow.id);
+    }
+  }
+}
+
 module.exports = db;

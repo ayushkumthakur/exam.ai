@@ -80,3 +80,29 @@ console.log('PASS priority_question_bank.js statementQuestions() uses real newli
 assert.match(dbSrc, /text LIKE 'Consider the following statements%'/, 'db.js must still repair already-seeded rows carrying the old literal backslash-n text');
 assert.match(dbSrc, /row\.text\.split\('\\\\n'\)\.join\('\\n'\)/, 'repair migration must replace the literal backslash-n sequence with a real newline');
 console.log('PASS db.js still repairs already-seeded "Consider the following statements" rows carrying the old literal backslash-n text.');
+
+// Data regression: the content/ssc_chsl_batch1-3.json underline fix above (the 32
+// "underlined word/part/segment" fixes plus one "figure"->"term" stem fix) edits a
+// question's text field directly, and the CHSL batch loader above matches an
+// already-seeded row by its *exact current* text (ins/upd pair). So the moment the
+// JSON text changed, that loader could no longer find the old seeded row: it inserted
+// a brand-new corrected-text row alongside the untouched original broken one, and
+// since practice serves unseen questions in ascending id order, the lower-id original
+// (still-broken) row kept surfacing to students -- a student could still see no
+// underline on an already-running (not freshly seeded) database even after this "fix"
+// was merged. db.js must keep a dedicated one-time repair migration for this exact
+// known list of old/new text pairs that heals the original row in place and removes
+// any duplicate, preserving whichever row already has recorded answer/mistake history.
+const fixedPairsMatch = dbSrc.match(/const FIXED_TEXT_PAIRS = (\[[\s\S]*?\n  \]);/);
+assert.ok(fixedPairsMatch, 'db.js must still carry the FIXED_TEXT_PAIRS repair migration for the SSC CHSL underline/figure text fix');
+const fixedPairs = JSON.parse(fixedPairsMatch[1]);
+assert.ok(fixedPairs.length >= 33, 'repair migration must cover all 33 known old/new text pairs from that fix');
+const underlinePairs = fixedPairs.filter(([oldText]) => underlineRefRe.test(oldText));
+assert.ok(underlinePairs.length >= 32, 'repair migration must cover all 32 underline text pairs');
+for (const [oldText, newText] of underlinePairs) {
+  assert.ok(!/<u>/i.test(oldText), 'each pair\'s old text must be the original text without a <u> tag');
+  assert.ok(/<u>/i.test(newText), 'each pair\'s new text must be the corrected text with a <u> tag');
+}
+assert.match(dbSrc, /exam_id='SSC_CHSL' AND source_type='ADMIN_PRACTICE' AND text=\?/, 'repair migration must stay scoped to SSC CHSL admin-practice rows');
+assert.match(dbSrc, /FROM answers WHERE question_id=\?.*FROM mistakes WHERE question_id=\?/s, 'repair migration must check existing answer/mistake history before deciding which duplicate row to keep');
+console.log('PASS db.js still repairs already-seeded SSC CHSL rows left behind by the underline/figure text fix, without losing student history.');
