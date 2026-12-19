@@ -56,7 +56,7 @@ assert.match(app, /questionStemContent\(qn\)/, 'mock stems must use underline-aw
 assert.match(app, /h\('u', \{\}, explanationText\(source\.slice\(start \+ open\.length, finish\)\)\)/, 'explicit underline tags must render as underline nodes');
 
 const profile = difficultyProfileForExam('RRB_NTPC');
-assert.deepEqual(difficultyTargets(100, profile), {easy:35,medium:50,hard:15});
+assert.deepEqual(difficultyTargets(100, profile), {easy:30,medium:50,hard:20});
 for (const section of exam.pattern.sections) {
   const required = difficultyTargets(section.questions, profile);
   for (const difficulty of ['easy','medium','hard']) {
