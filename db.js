@@ -633,4 +633,38 @@ if (qCount === 0) {
   for (const text of noFigureAvailable) del.run(text);
 }
 
+/*
+ * One-time repair: data/priority_question_bank.js's statementQuestions()
+ * generator (used for "Consider the following statements: 1. ... 2. ... 3.
+ * ... Which of the statements given above are correct?" questions across
+ * almost every exam in the catalog -- UPSC, SSC, RRB, banking, teaching,
+ * defence, CUET/CLAT and more) used a literal two-character "\n" in its
+ * string-building instead of an actual newline, so every one of these rows
+ * was seeded with the raw backslash-n sequence sitting in the middle of the
+ * question text instead of a line break, e.g. a student would see
+ * "Consider the following statements:\n1. The United Nations was founded in
+ * 1945...." verbatim with no formatting. Affected roughly 7,800 questions
+ * (about a quarter of the whole bank) the first time this was audited.
+ * The generator itself is now fixed, so a fresh install never creates this,
+ * but an already-seeded row's stored text never gets touched by the
+ * insert-only priority-bank loader above, so repair it here in place: swap
+ * the literal "\n" back to a real newline character for every row that still
+ * has it. Scoped to source_type='ADMIN_PRACTICE' and this generator's exact
+ * known template prefix, so it can never touch a verified PYQ, a
+ * human-reviewed row, or any question this generator didn't create.
+ * Idempotent: once a row's text has a real newline instead of the literal
+ * sequence, this UPDATE is a no-op for it on every later boot.
+ */
+{
+  const broken = db.prepare(`SELECT id, text FROM questions
+    WHERE source_type='ADMIN_PRACTICE'
+      AND text LIKE 'Consider the following statements%'
+      AND text LIKE '%' || char(92) || 'n%'`).all();
+  const fixText = db.prepare(`UPDATE questions SET text=? WHERE id=?`);
+  for (const row of broken) {
+    const fixed = row.text.split('\\n').join('\n');
+    if (fixed !== row.text) fixText.run(fixed, row.id);
+  }
+}
+
 module.exports = db;

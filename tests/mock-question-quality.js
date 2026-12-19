@@ -59,3 +59,24 @@ const noFigureBlockMatch = dbSrc.match(/noFigureAvailable = \[([\s\S]*?)\];/);
 assert.ok(noFigureBlockMatch, 'db.js still has the no-figure-available cleanup list');
 assert.match(dbSrc, /DELETE FROM questions WHERE text=\? AND source_type='ADMIN_PRACTICE'/, 'cleanup only ever removes the exact known-broken ADMIN_PRACTICE rows, never touches other data');
 console.log('PASS db.js still retires the known unanswerable "needs a real figure" Non-verbal Reasoning questions on every boot.');
+
+// Data regression: data/priority_question_bank.js's statementQuestions()
+// generator once built "Consider the following statements: ..." questions
+// using a literal two-character "\n" (backslash + n) instead of a real
+// newline, so ~7,800 questions across nearly every exam (UPSC, SSC, RRB,
+// banking, teaching, defence, CUET/CLAT and more -- about a quarter of the
+// whole bank) rendered with the raw escape sequence sitting in the question
+// text instead of line breaks. Guard against this ever recurring in the
+// generator source itself.
+const priorityBankSrc = fs.readFileSync(path.join(__dirname, '..', 'data', 'priority_question_bank.js'), 'utf8');
+assert.ok(!/\\\\n/.test(priorityBankSrc.match(/function statementQuestions[\s\S]*?\n\}/)[0]), 'statementQuestions() must build text with real newlines, never a literal backslash-n escape sequence');
+console.log('PASS priority_question_bank.js statementQuestions() uses real newlines, not literal "\\n" escapes.');
+
+// And guard the already-seeded side: db.js must still carry the one-time
+// repair migration that fixes any row seeded by the old buggy generator
+// (matched by source_type='ADMIN_PRACTICE' + the exact template prefix),
+// so an old production database gets healed on every boot even though the
+// insert-only priority-bank loader never re-writes existing rows.
+assert.match(dbSrc, /text LIKE 'Consider the following statements%'/, 'db.js must still repair already-seeded rows carrying the old literal backslash-n text');
+assert.match(dbSrc, /row\.text\.split\('\\\\n'\)\.join\('\\n'\)/, 'repair migration must replace the literal backslash-n sequence with a real newline');
+console.log('PASS db.js still repairs already-seeded "Consider the following statements" rows carrying the old literal backslash-n text.');
