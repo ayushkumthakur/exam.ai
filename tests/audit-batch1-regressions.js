@@ -128,4 +128,9 @@ function flatten(node) {
   }
 }
 
+// 7. Legacy sentence-improvement questions: if underline metadata is absent but option A
+//    exactly appears in the stem, the renderer must use that phrase as the visible underline.
+assert.match(app, /improve the underlined part[\s\S]*?question\.options\[0\]/i);
+assert.match(app, /target = firstOption/);
+
 console.log('audit batch 1 regressions: all checks passed');
