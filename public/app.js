@@ -80,11 +80,12 @@ const NAV = [['home', 'Home'], ['practice', 'Practice'], ['revision', 'Revision'
 const MOBILE = [['home', 'Home'], ['practice', 'Practice'], ['tests', 'Tests'], ['tutor', 'AI Tutor'], ['more', 'More']];
 
 function getTheme() {
-  return localStorage.getItem('cea-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  try { return localStorage.getItem('cea-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  catch { return 'light'; }
 }
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  localStorage.setItem('cea-theme', theme);
+  try { localStorage.setItem('cea-theme', theme); } catch { /* storage may be unavailable */ }
 }
 function toggleTheme() { applyTheme(getTheme() === 'dark' ? 'light' : 'dark'); route(); }
 applyTheme(getTheme());
@@ -232,7 +233,11 @@ function renderAuth() {
   }
 
   function showDemoQuestions(data, savedAnswers = {}, resumed = false) {
-    const selected = new Map(Object.entries(savedAnswers || {}).map(([id, choice]) => [Number(id), Number(choice)]));
+    const validAnswers = Object.entries(savedAnswers || {}).filter(([id, choice]) => {
+      const question = data.questions.find(item => String(item.id) === id);
+      return question && Number.isInteger(Number(choice)) && Number(choice) >= 0 && Number(choice) < question.options.length;
+    });
+    const selected = new Map(validAnswers.map(([id, choice]) => [Number(id), Number(choice)]));
     const error = h('div', { 'aria-live': 'polite' });
     const questionCards = data.questions.map((question, index) => {
       const group = h('div', { class: 'demo-options', role: 'group', 'aria-label': 'Answer options for question ' + (index + 1) });
