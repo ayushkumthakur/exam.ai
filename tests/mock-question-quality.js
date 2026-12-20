@@ -106,3 +106,30 @@ for (const [oldText, newText] of underlinePairs) {
 assert.match(dbSrc, /exam_id='SSC_CHSL' AND source_type='ADMIN_PRACTICE' AND text=\?/, 'repair migration must stay scoped to SSC CHSL admin-practice rows');
 assert.match(dbSrc, /FROM answers WHERE question_id=\?.*FROM mistakes WHERE question_id=\?/s, 'repair migration must check existing answer/mistake history before deciding which duplicate row to keep');
 console.log('PASS db.js still repairs already-seeded SSC CHSL rows left behind by the underline/figure text fix, without losing student history.');
+
+// Data regression: the same bug class as the SSC CHSL one above also affected the
+// RRB NTPC reviewed bank (data/rrb_ntpc_ug_bank.js) -- its loader was insert-only
+// with no update at all, so even an unrelated answer-key fix never reached an
+// already-seeded database, and any historical text correction (an underline add, a
+// typo fix, a reworded stem) left the original uncorrected row behind while a
+// corrected duplicate was silently inserted alongside it. db.js must keep both: an
+// update step that now syncs every row by (exam_id, subject, text) on every boot,
+// and a dedicated repair migration for the known, verified-unique old/new pairs that
+// heals an already-diverged row in place and removes any duplicate, preserving
+// whichever row already has recorded history.
+assert.match(dbSrc, /updateReviewed = db\.prepare\(`UPDATE questions SET topic=\?,difficulty=\?,options=\?,answer=\?,explanation=\?,concept=\?,tip=\?\s*\n\s*WHERE exam_id=\? AND subject=\? AND text=\? AND source_type='REVIEWED_PRACTICE'`\)/, 'RRB NTPC reviewed-bank loader must sync existing rows on every boot, not just insert new ones');
+const rrbPairsMatch = dbSrc.match(/const FIXED_RRB_NTPC_PAIRS = (\[[\s\S]*?\n  \]);/);
+assert.ok(rrbPairsMatch, 'db.js must still carry the FIXED_RRB_NTPC_PAIRS repair migration');
+assert.ok(/oldSubject: 'Reasoning', oldText: 'Which relation best represents Doctors, Women and Mothers\?'/.test(dbSrc), 'repair migration must cover the Venn Diagrams ambiguous-wording fix');
+assert.ok(/oldSubject: 'General Awareness', oldText: 'The 73rd Constitutional Amendment is principally associated with which institution\?'/.test(dbSrc), 'repair migration must cover the 73rd Amendment underline fix');
+assert.match(dbSrc, /exam_id='RRB_NTPC' AND source_type='REVIEWED_PRACTICE' AND subject=\? AND text=\?/, 'RRB NTPC repair migration must stay scoped to RRB_NTPC reviewed-practice rows');
+console.log('PASS db.js syncs the RRB NTPC reviewed bank on every boot and repairs rows left behind by its historical text fixes, without losing student history.');
+
+// Data regression: the UPSC_CSAT loader that reuses the shared Quantitative Aptitude
+// seed pool (data/seed_questions.js / data/csat_questions.js) was also insert-only.
+// Confirmed concretely: the "average of 8 numbers" question once had two identical
+// options ('14' twice), fixed in the source in commit 1c44dc3, but the CSAT copy of
+// that same question had no update step to ever receive the fix on an already-seeded
+// database. db.js must keep the sync step that heals this on every boot.
+assert.match(dbSrc, /upd = db\.prepare\(`UPDATE questions SET subject=\?,topic=\?,difficulty=\?,options=\?,answer=\?,explanation=\?,concept=\?,tip=\?\s*\n\s*WHERE exam_id='UPSC_CSAT' AND text=\? AND source_type='ADMIN_PRACTICE'`\)/, 'UPSC_CSAT loader must sync existing rows on every boot, not just insert new ones');
+console.log('PASS db.js syncs the UPSC_CSAT Quantitative Aptitude pool on every boot.');

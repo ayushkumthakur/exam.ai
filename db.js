@@ -329,6 +329,18 @@ if (qCount === 0) {
 /* Idempotently seed CSAT Paper II questions under the separate UPSC_CSAT exam option.
  * Questions are original ADMIN_PRACTICE content, never labelled as official PYQs.
  * Quantitative Aptitude items reuse the existing authored aptitude bank.
+ *
+ * Also previously insert-only, with the same consequence as every other loader of
+ * this shape: a correction to one of these questions in data/seed_questions.js or
+ * data/csat_questions.js (an options/answer/explanation fix that leaves the text
+ * unchanged) would silently never reach an already-seeded database. Confirmed
+ * concretely: data/seed_questions.js's Averages question ("The average of 8
+ * numbers is 15...") once had two identical options ('14' appeared twice) and
+ * was corrected in commit 1c44dc3, but its CSAT copy -- reusing the same
+ * Quantitative Aptitude pool -- had no update step to ever receive that fix.
+ * Add the missing sync, matched the same way the insert above always has
+ * (exam_id, text), scoped to this exam/source_type so it can't touch anything
+ * this loader didn't itself create.
  */
 {
   const csatSeed = SEED.filter(s => s.subject === 'Quantitative Aptitude').concat(CSAT_SEED);
@@ -336,9 +348,12 @@ if (qCount === 0) {
     (exam_id,subject,topic,difficulty,text,options,answer,explanation,concept,tip,source_type,created_at)
     SELECT ?,?,?,?,?,?,?,?,?,?,'ADMIN_PRACTICE',?
     WHERE NOT EXISTS (SELECT 1 FROM questions WHERE exam_id=? AND text=?)`);
+  const upd = db.prepare(`UPDATE questions SET subject=?,topic=?,difficulty=?,options=?,answer=?,explanation=?,concept=?,tip=?
+    WHERE exam_id='UPSC_CSAT' AND text=? AND source_type='ADMIN_PRACTICE'`);
   for (const s of csatSeed) {
     ins.run('UPSC_CSAT', s.subject, s.topic, s.difficulty, s.text, JSON.stringify(s.options),
       s.answer, s.explanation, s.concept, s.tip, now(), 'UPSC_CSAT', s.text);
+    upd.run(s.subject, s.topic, s.difficulty, JSON.stringify(s.options), s.answer, s.explanation, s.concept, s.tip, s.text);
   }
 }
 
@@ -485,6 +500,15 @@ if (qCount === 0) {
  * RRB NTPC Undergraduate CBT-1 answer-reviewed original practice bank.
  * These are REVIEWED_PRACTICE items, not official previous-year questions.
  * Idempotent on persistent Railway volumes; no student records are modified.
+ *
+ * This loader used to be insert-only: a later correction to an already-seeded
+ * question's options/answer/explanation (an answer-key fix, say) never reached
+ * an already-running database, since nothing here ever re-synced an existing
+ * row. Add the same ins/upd pair the SSC CHSL batch loader uses, matched the
+ * same way the insert above always has (exam_id, subject, text), so every
+ * future correction that doesn't also change the question's text now self-heals
+ * on every boot. Scoped to source_type='REVIEWED_PRACTICE' so it can never
+ * touch a verified PYQ or another bank's row that happens to share the text.
  */
 {
   const { QUESTIONS } = require('./data/rrb_ntpc_ug_bank');
@@ -496,9 +520,110 @@ if (qCount === 0) {
       SELECT 1 FROM questions
       WHERE exam_id=? AND subject=? AND text=? AND source_type='REVIEWED_PRACTICE'
     )`);
+  const updateReviewed = db.prepare(`UPDATE questions SET topic=?,difficulty=?,options=?,answer=?,explanation=?,concept=?,tip=?
+    WHERE exam_id=? AND subject=? AND text=? AND source_type='REVIEWED_PRACTICE'`);
   for (const q of QUESTIONS) {
     insertReviewed.run(q.exam_id,q.subject,q.topic,q.difficulty,q.text,JSON.stringify(q.options),
       q.answer,q.explanation,q.concept,q.tip,now(),q.exam_id,q.subject,q.text);
+    updateReviewed.run(q.topic,q.difficulty,JSON.stringify(q.options),q.answer,q.explanation,q.concept,q.tip,
+      q.exam_id,q.subject,q.text);
+  }
+}
+
+/*
+ * One-time repair: several RRB NTPC reviewed-bank questions were corrected by
+ * editing their text directly (e.g. adding a missing <u> underline tag, fixing
+ * a typo, or rewording an ambiguous stem) -- the same class of bug fixed for
+ * SSC CHSL above. Because the loader just above matches an already-seeded row
+ * by its *exact* (subject, text), and was insert-only with no update at all
+ * until this same change, every one of these historical text corrections left
+ * the original, uncorrected row behind in any database that was already
+ * running, while silently inserting a second, corrected duplicate.
+ *
+ * Repair the confirmed, verified-unique cases below the same way as the CHSL
+ * fix: find a row still on an old (subject, text) pair, rewrite every mutable
+ * field to the final, current correct values, and remove any duplicate the
+ * insert-only loader already created, keeping whichever row already has
+ * recorded answer/mistake history. A couple of other historical text changes
+ * in this file are deliberately NOT repaired here: their old stem text (e.g.
+ * "Choose the odd one out.") was reused verbatim by more than one distinct
+ * question at different points in this file's history, so a (subject, text)
+ * match could silently overwrite or delete an unrelated, still-valid question
+ * sharing that same generic stem. Those are low-severity (cosmetic rewording,
+ * not a correctness bug) and are left alone rather than risk that.
+ */
+{
+  const FIXED_RRB_NTPC_PAIRS = [
+    {
+      oldSubject: 'Reasoning', oldText: 'Which relation best represents Doctors, Women and Mothers?',
+      subject: 'Reasoning', topic: 'Venn Diagrams', difficulty: 'medium',
+      text: 'Which statement must be true about the sets Women and Mothers?',
+      options: ['All mothers are women', 'All women are mothers', 'No mother is a woman', 'All women are doctors'],
+      answer: 0, explanation: 'Mother is a subset of Woman: every mother is a woman, but not every woman is a mother.',
+      concept: 'Set relationships'
+    },
+    {
+      oldSubject: 'Reasoning', oldText: 'If 7 # 3 = 40 and 6 # 2 = 40, using a # b = a\u00b2 \u2212 b\u00b2 + 24, find 5 # 1.',
+      subject: 'Reasoning', topic: 'Mathematical Operations', difficulty: 'medium',
+      text: 'An operation # is defined by a # b = a\u00b2 \u2212 b\u00b2 + 24. Find 5 # 1.',
+      options: ['40', '44', '48', '52'], answer: 2,
+      explanation: 'Using the stated rule: 5\u00b2 \u2212 1\u00b2 + 24 = 25 \u2212 1 + 24 = 48.', concept: 'Defined operation'
+    },
+    {
+      oldSubject: 'Reasoning', oldText: 'If 7 # 3 = 40 and 6 # 2 = 40, where a # b = a\u00b2 \u2212 b\u00b2 + 24, find 5 # 1.',
+      subject: 'Reasoning', topic: 'Mathematical Operations', difficulty: 'medium',
+      text: 'An operation # is defined by a # b = a\u00b2 \u2212 b\u00b2 + 24. Find 5 # 1.',
+      options: ['40', '44', '48', '52'], answer: 2,
+      explanation: 'Using the stated rule: 5\u00b2 \u2212 1\u00b2 + 24 = 25 \u2212 1 + 24 = 48.', concept: 'Defined operation'
+    },
+    {
+      oldSubject: 'Reasoning', oldText: 'In a queue, R is 17th from the front and 21st from the back. How many people are between the two ends of the queue excluding R?',
+      subject: 'Reasoning', topic: 'Order & Ranking', difficulty: 'hard',
+      text: 'In a queue, R is 17th from the front and 21st from the back. How many people are in the queue altogether?',
+      options: ['35', '36', '37', '38'], answer: 2,
+      explanation: 'Total people = 17 + 21 \u2212 1 = 37. Excluding R leaves 36 other people.', concept: 'Queue count'
+    },
+    {
+      oldSubject: 'Reasoning', oldText: 'In a row of  treinta 30 students, Neha is 9th from the left. What is her position from the right?',
+      subject: 'Reasoning', topic: 'Order & Ranking', difficulty: 'medium',
+      text: 'In a row of 30 students, Neha is 9th from the left. What is her position from the right?',
+      options: ['20th', '21st', '22nd', '23rd'], answer: 2,
+      explanation: 'Position from right = 30 \u2212 9 + 1 = 22nd.', concept: 'Ranking'
+    },
+    {
+      oldSubject: 'Reasoning', oldText: '7 : 350 :: 9 : ?',
+      subject: 'Reasoning', topic: 'Analogy', difficulty: 'medium',
+      text: '7 : 343 :: 9 : ?',
+      options: ['729', '7290', '81', '512'], answer: 0,
+      explanation: 'The second number is the cube of the first: 7\u00b3=343 and 9\u00b3=729.', concept: 'Number analogy'
+    },
+    {
+      oldSubject: 'General Awareness', oldText: 'The 73rd Constitutional Amendment is principally associated with which institution?',
+      subject: 'General Awareness', topic: 'Indian Polity', difficulty: 'hard',
+      text: 'The <u>73rd Constitutional Amendment</u> is principally associated with which institution?',
+      options: ['Municipalities', 'Panchayati Raj institutions', 'Co-operative societies', 'Fundamental Duties'], answer: 1,
+      explanation: 'The 73rd Amendment gave constitutional status to Panchayati Raj institutions and added Part IX.',
+      concept: 'Local self-government'
+    }
+  ];
+  const findRrb = db.prepare(`SELECT id FROM questions WHERE exam_id='RRB_NTPC' AND source_type='REVIEWED_PRACTICE' AND subject=? AND text=?`);
+  const historyOfRrb = db.prepare(`SELECT
+      (SELECT COUNT(*) FROM answers WHERE question_id=?) + (SELECT COUNT(*) FROM mistakes WHERE question_id=?) AS c`);
+  const setRow = db.prepare(`UPDATE questions SET subject=?,topic=?,difficulty=?,text=?,options=?,answer=?,explanation=?,concept=? WHERE id=?`);
+  const deleteRrbQuestion = db.prepare(`DELETE FROM questions WHERE id=?`);
+  for (const p of FIXED_RRB_NTPC_PAIRS) {
+    const oldRow = findRrb.get(p.oldSubject, p.oldText);
+    const newRow = (p.oldSubject === p.subject && p.oldText === p.text) ? null : findRrb.get(p.subject, p.text);
+    const newValues = [p.subject, p.topic, p.difficulty, p.text, JSON.stringify(p.options), p.answer, p.explanation, p.concept];
+    if (oldRow && newRow && oldRow.id !== newRow.id) {
+      const oldHistory = historyOfRrb.get(oldRow.id, oldRow.id).c;
+      const newHistory = historyOfRrb.get(newRow.id, newRow.id).c;
+      const [surviveId, removeId] = newHistory >= oldHistory ? [newRow.id, oldRow.id] : [oldRow.id, newRow.id];
+      setRow.run(...newValues, surviveId);
+      deleteRrbQuestion.run(removeId);
+    } else if (oldRow && !newRow) {
+      setRow.run(...newValues, oldRow.id);
+    }
   }
 }
 
