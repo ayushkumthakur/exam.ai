@@ -24,6 +24,7 @@
 <meta name="twitter:image" content="https://web-production-b7a92.up.railway.app/og-image.jpg">
 <meta name="theme-color" content="#102a56">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Competitive Exam AI","url":"https://web-production-b7a92.up.railway.app/","description":"Practise for SSC CHSL, RRB NTPC and UPSC CSE with focused questions, mock tests, answer explanations and mistake review.","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)"}</script>
+<script src="/app-config.js"></script>
 <link rel="stylesheet" href="/style.css?v=12">
 <link rel="stylesheet" href="/dashboard-theme.css?v=10">
 <link rel="stylesheet" href="/mobile-reference.css?v=4">
@@ -45,12 +46,34 @@
 <link rel="stylesheet" href="/home-dashboard-premium.css?v=2">
 <link rel="stylesheet" href="/light-mode-polish.css?v=2">
 <link rel="stylesheet" href="/brand-color-refresh.css?v=1">
-<link rel="stylesheet" href="/auth-account-upgrade.css?v=3">
+<link rel="stylesheet" href="/auth-account-upgrade.css?v=4">
 </head>
 <body>
-<div id="app"><div class="boot">Loading…</div></div>
+<div id="app">
+<div class="boot-shell" aria-busy="true">
+  <header class="boot-header"><div class="boot-header-inner">
+    <div class="boot-brand"><span class="boot-mark" aria-hidden="true">✦</span> Competitive Exam AI</div>
+    <nav aria-label="Homepage"><a href="#features">Features</a><a href="#exams">Exams</a><a href="#faq">FAQ</a><span class="boot-cta">Try Demo</span><span class="boot-cta">Sign In</span></nav>
+  </div></header>
+  <main class="boot-main">
+    <section class="boot-hero">
+      <div class="boot-hero-copy">
+        <p class="boot-eyebrow">A focused preparation workspace</p>
+        <h1>Prepare with clarity. Practise with purpose.</h1>
+        <p>Exam-focused practice, timed mock tests, clear explanations and mistake review — organised around the exam you choose.</p>
+        <div class="boot-chip-row" id="exams"><span>UPSC CSE</span><span>SSC CGL</span><span>SSC CHSL</span><span>RRB NTPC</span><span>Banking</span><span>Defence</span></div>
+        <div class="boot-action-row"><span></span><span></span></div>
+      </div>
+      <div class="boot-card" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+    </section>
+    <section class="boot-feature-row" id="features"><div><b>Targeted practice</b><span>Practise by subject and topic.</span></div><div><b>Real mock experience</b><span>Timed tests with exam-style marking.</span></div><div><b>Learn from mistakes</b><span>Review explanations and weak areas.</span></div></section>
+    <section class="boot-faq-preview" id="faq"><h2>Frequently asked questions</h2><span></span><span></span></section>
+  </main>
+  <footer class="boot-footer"><span>Competitive Exam AI</span><span>Terms of Service · Privacy Policy · Contact</span></footer>
+</div>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="/app2.js?v=17"></script>
-<script src="/app.js?v=30"></script>
+<script src="/app.js?v=31"></script>
 </body>
 </html>
