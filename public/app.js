@@ -74,7 +74,7 @@ const onLeave = (f) => cleanups.push(f);
 function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } catch { } } }
 
 // ---------- state ----------
-const S = { user: null, config: {}, exams: [], exam: null };
+const S = { user: null, config: {}, exams: [], exam: null, pendingExamId: null };
 const NAV = [['home', 'Home'], ['practice', 'Practice'], ['revision', 'Revision'], ['pyqs', 'PYQs'], ['tests', 'Tests'], ['ca', 'Current Affairs'], ['tutor', 'AI Tutor'], ['progress', 'Progress'], ['profile', 'Profile']];
 const MOBILE = [['home', 'Home'], ['practice', 'Practice'], ['tests', 'Tests'], ['tutor', 'AI Tutor'], ['more', 'More']];
 
@@ -111,49 +111,53 @@ const q = (o) => '?' + new URLSearchParams(Object.entries(o).filter(([, v]) => v
 
 // ---------- auth ----------
 const SUPPORTED_EXAM_HIGHLIGHTS = ['UPSC CSE', 'SSC CGL', 'SSC CHSL', 'RRB NTPC', 'Banking', 'Defence'];
-function authHero(onStart) {
-  return h('div', { class: 'auth-hero' },
+function authHero(onSignup, onLogin, onExam) {
+  return h('section', { class: 'auth-hero', 'aria-labelledby': 'auth-hero-title' },
     h('div', { class: 'brand' }, logo(), 'Competitive Exam AI'),
-    h('h1', {}, 'Practise smarter for SSC, Railway, UPSC and more.'),
-    h('p', { class: 'muted' }, 'Topic-wise questions, full mock tests with a real timer, instant answer explanations and mistake review \u2014 all in one place, built for serious exam prep.'),
-    h('div', { class: 'auth-hero-exams' }, ...SUPPORTED_EXAM_HIGHLIGHTS.map(name => h('span', { class: 'badge' }, name)), h('span', { class: 'small muted' }, '+ more')),
+    h('p', { class: 'auth-eyebrow' }, 'A focused preparation workspace'),
+    h('h1', { id: 'auth-hero-title' }, 'Prepare with clarity. Practise with purpose.'),
+    h('p', { class: 'muted auth-hero-copy' }, 'Exam-focused practice, timed mock tests, clear explanations and mistake review — organised around the exam you choose.'),
+    h('div', { class: 'auth-hero-exams', 'aria-label': 'Supported exam categories' },
+      ...SUPPORTED_EXAM_HIGHLIGHTS.map(name => h('button', { type: 'button', class: 'badge auth-exam-tag', onclick: () => onExam(name), 'aria-label': 'Choose ' + name }, name)),
+      h('span', { class: 'small muted' }, 'and more')),
+    h('div', { class: 'auth-feature-grid' },
+      ...[['Targeted practice','Practise by subject and topic.'],['Real mock experience','Timed tests with exam-style marking.'],['Learn from mistakes','Review explanations and weak areas.']].map(([title,copy]) => h('div', { class: 'auth-feature' }, h('b', {}, title), h('span', {}, copy)))),
     h('div', { class: 'auth-hero-ctas' },
-      h('button', { class: 'btn primary', type: 'button', onclick: onStart }, 'Start Practising'),
-      h('button', { class: 'btn ghost', type: 'button', onclick: onStart }, 'Try a Mock Test')));
+      h('button', { class: 'btn primary', type: 'button', onclick: onSignup }, 'Create your account'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: onLogin }, 'I already have an account')));
 }
 function renderAuth() {
   const app = $('#app'); let email = '';
-  const card = h('div', { class: 'card stack' });
-  const hero = authHero(() => { const signupBtn = card.querySelector('.auth-signup-link'); if (signupBtn) signupBtn.click(); card.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  const card = h('div', { class: 'card stack auth-card' });
+  const scrollToCard = () => card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const hero = authHero(() => { stepSignup(); scrollToCard(); }, () => { stepLogin(); scrollToCard(); }, (name) => { const exact = S.exams.find(e => e.name.toLowerCase() === name.toLowerCase()); const match = exact || S.exams.find(e => (e.name + ' ' + e.category).toLowerCase().includes(name.toLowerCase())); S.pendingExamId = match ? match.id : null; stepSignup(); scrollToCard(); });
   app.replaceChildren(h('div', { class: 'auth auth-with-hero' }, h('div', { class: 'auth-wrap' }, hero, card)));
 
-  function passwordField(placeholder, autocomplete, label) {
-    const input = h('input', { type: 'password', autocomplete, placeholder, required: true, minlength: 8, 'aria-label': label });
-    const toggle = h('button', { type: 'button', class: 'password-toggle', 'aria-label': 'Show password', title: 'Show password' }, '◉');
+  function passwordField(placeholder, autocomplete, label, id) {
+    const input = h('input', { id, type: 'password', autocomplete, placeholder, required: true, minlength: 8, maxlength: 128, 'aria-label': label });
+    const toggle = h('button', { type: 'button', class: 'password-toggle', 'aria-label': 'Show password', title: 'Show password' }, 'Show');
     const wrap = h('div', { class: 'password-wrap' }, input, toggle);
     toggle.onclick = () => {
       const visible = input.type === 'text';
       input.type = visible ? 'password' : 'text';
-      toggle.textContent = visible ? '◉' : '◌';
+      toggle.textContent = visible ? 'Show' : 'Hide';
       toggle.setAttribute('aria-label', visible ? 'Show password' : 'Hide password');
       toggle.title = visible ? 'Show password' : 'Hide password';
       input.focus();
     };
-    return { input, wrap };
+    return { input, wrap, field: h('div', { class: 'auth-field' }, h('label', { for: id }, label), wrap) };
   }
 
-  function stepLogin(msg) {
-    const emailInp = h('input', { type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: 'you@example.com', value: email, required: true, 'aria-label': 'Email address' });
-    const pass = passwordField('Password', 'current-password', 'Password');
-    const err = h('div');
+  function stepLogin() {
+    const emailInp = h('input', { id: 'auth-email', type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: 'you@example.com', value: email, required: true, 'aria-label': 'Email address' });
+    const pass = passwordField('Password', 'current-password', 'Password', 'auth-password');
+    const err = h('div', { 'aria-live': 'polite' });
     const login = h('button', { class: 'btn primary', style: 'width:100%', type: 'submit' }, 'Log in');
-    const signup = h('button', { class: 'btn ghost sm auth-signup-link', type: 'button' }, 'Create account');
-    signup.onclick = () => { email = emailInp.value.trim(); stepSignup(); };
-
+    const signup = h('button', { class: 'btn ghost sm auth-signup-link', type: 'button', onclick: () => { email = emailInp.value.trim(); stepSignup(); } }, 'Create account');
+    const forgot = h('a', { class: 'auth-forgot', href: 'mailto:ayush1503008@gmail.com?subject=Competitive%20Exam%20AI%20-%20Password%20Recovery' }, 'Need help accessing your account? Contact support');
     card.replaceChildren(
-      h('div', { class: 'brand' }, logo(), 'Competitive Exam AI'),
-      h('div', {}, h('h1', {}, 'Welcome back'), h('p', { class: 'muted' }, 'Log in with your email and password.')),
-      h('form', { onsubmit: async (ev) => {
+      h('div', {}, h('h2', {}, 'Welcome back'), h('p', { class: 'muted' }, 'Log in to continue your preparation.')),
+      h('form', { class: 'auth-form', onsubmit: async (ev) => {
         ev.preventDefault(); email = emailInp.value.trim(); err.replaceChildren();
         login.disabled = true; login.replaceChildren(h('span', { class: 'spin' }));
         try {
@@ -163,26 +167,26 @@ function renderAuth() {
           err.replaceChildren(errBox(e));
           login.disabled = false; login.replaceChildren('Log in');
         }
-      } }, emailInp, pass.wrap, err, h('div', { style: 'margin-top:1rem' }, login)),
-      h('div', { class: 'row between', style: 'margin-top:.5rem' }, h('span', { class:'small muted' }, 'New here?'), signup),
-      h('p', { class: 'small muted', style: 'margin-top:1rem' },
-        h('a', { href: '/terms.html', target: '_blank', rel: 'noopener' }, 'Terms'), ' · ',
-        h('a', { href: '/privacy.html', target: '_blank', rel: 'noopener' }, 'Privacy'))
+      } },
+        h('div', { class: 'auth-field' }, h('label', { for: 'auth-email' }, 'Email address'), emailInp),
+        pass.field, forgot, err, h('div', { class: 'auth-submit' }, login)),
+      h('div', { class: 'row between auth-switch' }, h('span', { class: 'small muted' }, 'New to Competitive Exam AI?'), signup),
+      h('p', { class: 'small muted auth-legal' }, 'By continuing, you agree to our ',
+        h('a', { href: '/terms.html', target: '_blank', rel: 'noopener' }, 'Terms of Service'), ' and ',
+        h('a', { href: '/privacy.html', target: '_blank', rel: 'noopener' }, 'Privacy Policy'))
     );
-    emailInp.focus();
   }
 
   function stepSignup() {
-    const emailInp = h('input', { type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: 'you@example.com', value: email, required: true, 'aria-label': 'Email address' });
-    const p1 = passwordField('Password', 'new-password', 'Password');
-    const p2 = passwordField('Confirm password', 'new-password', 'Confirm password');
-    const err = h('div');
+    const emailInp = h('input', { id: 'signup-email', type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: 'you@example.com', value: email, required: true, 'aria-label': 'Email address' });
+    const p1 = passwordField('At least 8 characters', 'new-password', 'Password', 'signup-password');
+    const p2 = passwordField('Enter password again', 'new-password', 'Confirm password', 'signup-confirm-password');
+    const err = h('div', { 'aria-live': 'polite' });
     const create = h('button', { class: 'btn primary', style: 'width:100%', type: 'submit' }, 'Create account');
 
     card.replaceChildren(
-      h('div', { class: 'brand' }, logo(), 'Competitive Exam AI'),
-      h('div', {}, h('h1', {}, 'Create your account'), h('p', { class: 'muted' }, 'Create an account with email and password. No OTP required.')),
-      h('form', { onsubmit: async (ev) => {
+      h('div', {}, h('h2', {}, 'Create your account'), h('p', { class: 'muted' }, 'Set up your account to save progress across practice and mock tests.')),
+      h('form', { class: 'auth-form', onsubmit: async (ev) => {
         ev.preventDefault(); email = emailInp.value.trim(); err.replaceChildren();
         create.disabled = true; create.replaceChildren(h('span', { class: 'spin' }));
         try {
@@ -192,20 +196,21 @@ function renderAuth() {
           err.replaceChildren(errBox(e));
           create.disabled = false; create.replaceChildren('Create account');
         }
-      } }, emailInp, p1.wrap, p2.wrap, err, h('div', { style: 'margin-top:1rem' }, create)),
-      h('p', { class: 'small muted', style: 'margin-top:.75rem' }, 'By creating an account you agree to our ',
+      } },
+        h('div', { class: 'auth-field' }, h('label', { for: 'signup-email' }, 'Email address'), emailInp),
+        p1.field, p2.field, err, h('div', { class: 'auth-submit' }, create)),
+      h('p', { class: 'small muted auth-legal' }, 'By creating an account you agree to our ',
         h('a', { href: '/terms.html', target: '_blank', rel: 'noopener' }, 'Terms of Service'), ' and ',
         h('a', { href: '/privacy.html', target: '_blank', rel: 'noopener' }, 'Privacy Policy'), '.'),
-      h('button', { class: 'btn ghost sm', onclick: () => stepLogin() }, 'Back to login')
+      h('button', { class: 'btn ghost sm', type: 'button', onclick: () => stepLogin() }, 'Back to login')
     );
-    emailInp.focus();
   }
 
   stepLogin();
 }
 // ---------- onboarding ----------
 function renderOnboarding() {
-  const d = { name: S.user.name || '', exam_id: S.user.exam_id || '', selected_subjects: [], level: '', target_date: '', daily_minutes: 0, stage: 'Preparing' };
+  const d = { name: S.user.name || '', exam_id: S.pendingExamId || S.user.exam_id || '', selected_subjects: [], level: '', target_date: '', daily_minutes: 0, stage: 'Preparing' }; S.pendingExamId = null;
   const app = $('#app'); const card = h('div', { class: 'card stack' });
   app.replaceChildren(h('div', { class: 'auth' }, h('div', { style: 'width:100%;max-width:760px;min-width:0' }, card)));
 

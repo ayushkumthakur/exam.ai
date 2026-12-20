@@ -128,14 +128,15 @@ console.log('PASS service worker precache list matches every stylesheet currentl
 // 5. Logged-out homepage has a real hero/conversion section (Product Hunt),
 //    not just a bare login form, and names the exams it actually supports.
 assert.match(app, /function authHero\(/);
-assert.match(app, /Start Practising/);
-assert.match(app, /Try a Mock Test/);
+assert.match(app, /Create your account/);
+assert.match(app, /I already have an account/);
+assert.doesNotMatch(app, /Try a Mock Test/, 'the signed-out page must not promise guest mock access');
 for (const exam of ['UPSC CSE', 'SSC CGL', 'SSC CHSL', 'RRB NTPC']) {
   assert.ok(app.includes(exam), `homepage hero names a supported exam: ${exam}`);
 }
 assert.match(app, /class: 'auth auth-with-hero' \}, h\('div', \{ class: 'auth-wrap' \}, hero, card\)/,
   'hero is added alongside the existing login/signup card, not replacing it');
-console.log('PASS logged-out homepage shows a real hero section with supported exams and Start Practising / Try a Mock Test CTAs.');
+console.log('PASS logged-out homepage shows a real hero section with supported exams and honest signup/login CTAs.');
 
 assert.match(app, /upsc-mock-hero/);
 assert.match(app, /upsc-paper-card/);
