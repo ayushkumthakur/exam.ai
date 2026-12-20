@@ -321,7 +321,7 @@ function renderAuth() {
           const r = await post('/api/auth/login', { email, password: pass.input.value });
           S.user = r.user; location.hash = '#/'; route();
         } catch (e) {
-          err.replaceChildren(errBox(e));
+          err.replaceChildren(errBox(e, () => login.click()));
           login.disabled = false; login.replaceChildren('Log in');
         }
       } },
@@ -350,7 +350,7 @@ function renderAuth() {
           const r = await post('/api/auth/signup', { email, password: p1.input.value, confirm_password: p2.input.value });
           S.user = r.user; location.hash = '#/'; route();
         } catch (e) {
-          err.replaceChildren(errBox(e));
+          err.replaceChildren(errBox(e, () => create.click()));
           create.disabled = false; create.replaceChildren('Create account');
         }
       } },
@@ -1649,7 +1649,7 @@ async function pgTestTake(parts) {
   const localProgress = safeStorageRead(localStorage, localProgressKey);
   const validQuestionIds = new Set(test.questions.map(question => String(question.id)));
   const st = { answers: { ...test.answers }, marked: new Set(test.marked.map(String)), times: { ...test.times }, idx: Math.min(test.current_idx || 0, test.questions.length - 1), dirty: false, submitting: false, paletteFilter: 'all', sectionId: null, feedback: {}, feedbackLoading: {}, checking: false };
-  if (localProgress && Number(localProgress.savedAt) > Number(test.updated_at || test.started_at)) {
+  if (localProgress && Number(localProgress.savedAt) + skew > Number(test.updated_at || test.started_at)) {
     for (const [id, choice] of Object.entries(localProgress.answers || {})) {
       const question = test.questions.find(q => String(q.id) === id);
       if (validQuestionIds.has(id) && Number.isInteger(choice) && choice >= 0 && choice < (question?.options?.length || 0)) st.answers[id] = choice;
