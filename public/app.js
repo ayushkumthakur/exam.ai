@@ -177,9 +177,9 @@ function renderAuth() {
     h('div', { class: 'landing-nav-wrap' },
       h('a', { class: 'landing-brand', href: '/', 'aria-label': 'Competitive Exam AI home' }, logo(), 'Competitive Exam AI'),
       h('nav', { class: 'landing-nav', 'aria-label': 'Homepage' },
-        h('a', { href: '#features' }, 'Features'),
-        h('a', { href: '#exams' }, 'Exams'),
-        h('a', { href: '#faq' }, 'FAQ'),
+        h('a', { href: '#features', onclick: ev => { ev.preventDefault(); document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' }); } }, 'Features'),
+        h('a', { href: '#exams', onclick: ev => { ev.preventDefault(); document.getElementById('exams')?.scrollIntoView({ behavior: 'smooth' }); } }, 'Exams'),
+        h('a', { href: '#faq', onclick: ev => { ev.preventDefault(); document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' }); } }, 'FAQ'),
         h('button', { class: 'btn primary', type: 'button', onclick: () => { showDemoSetup(); scrollToCard(); } }, 'Try Demo'),
         h('button', { class: 'btn ghost', type: 'button', onclick: () => { stepLogin(); scrollToCard(); } }, 'Sign In'))));
   app.replaceChildren(
