@@ -135,8 +135,10 @@ assert.doesNotMatch(app, /Try a Mock Test/, 'the signed-out page must not promis
 for (const exam of ['UPSC CSE', 'SSC CGL', 'SSC CHSL', 'RRB NTPC']) {
   assert.ok(app.includes(exam), `homepage hero names a supported exam: ${exam}`);
 }
-assert.match(app, /class: 'auth auth-with-hero' \}, h\('div', \{ class: 'auth-wrap' \}, hero, card\)/,
-  'hero is added alongside the existing login/signup card, not replacing it');
+assert.match(app, /h\('div', \{ class: 'auth-wrap' \}, hero, card\)/,
+  'hero and account card remain together in the semantic landing main');
+assert.match(app, /h\('main', \{ class: 'landing-main' \}/);
+assert.match(app, /siteFooter\('landing-footer'\)/);
 console.log('PASS logged-out homepage shows a real hero section with supported exams and honest signup/login CTAs.');
 
 assert.match(app, /upsc-mock-hero/);
