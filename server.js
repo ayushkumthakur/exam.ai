@@ -790,6 +790,26 @@ route('POST', '/api/me/reset', ONB, (c) => {
   if (c.body.wipe_history === true) for (const t of ['answers', 'mistakes', 'topic_stats', 'tests', 'bookmarks', 'ai_conversations', 'plan_done']) db.prepare(`DELETE FROM ${t} WHERE user_id=?`).run(c.user.id);
   return { ok: true };
 });
+route('POST', '/api/me/delete', A, (c) => {
+  const password = String(c.body.password || '');
+  if (!password || !c.user.password_hash || !verifyPassword(c.user.password_hash, password)) {
+    throw new HttpError(401, 'Your current password is incorrect.');
+  }
+  if (String(c.body.confirm_text || '') !== 'DELETE') throw bad('Type DELETE exactly to confirm account deletion.');
+  rateLimit('account-delete:' + c.user.id, 3, 3600000);
+  const userId = c.user.id;
+  const removeAccount = db.transaction(() => {
+    for (const table of ['sessions','device_logins','answers','mistakes','topic_stats','tests','bookmarks','ai_conversations','ai_feedback','plan_done']) {
+      db.prepare('DELETE FROM ' + table + ' WHERE user_id=?').run(userId);
+    }
+    db.prepare('DELETE FROM questions WHERE owner_user_id=?').run(userId);
+    db.prepare('DELETE FROM users WHERE id=?').run(userId);
+  });
+  removeAccount();
+  c.res.setHeader('Set-Cookie', 'sid=; HttpOnly; Path=/; Max-Age=0; SameSite=Lax' + (PROD ? '; Secure' : ''));
+  return { ok: true };
+});
+
 
 // Home
 route('GET', '/api/home', ONB, (c) => {
