@@ -666,6 +666,51 @@ route('GET', '/api/config', {}, () => ({ ai_enabled: ai.aiEnabled(), ai_provider
 route('GET', '/api/exams', {}, () => ({ exams: listExams().map(e => ({ id: e.id, name: e.name, category: e.category, verified: e.verified, subjects: e.subjects, minutes: e.pattern.minutes, questions: e.pattern.sections.reduce((a, s) => a + s.questions, 0) })) }));
 route('GET', '/api/exams/:id', {}, (c) => { const e = loadExam(c.params.id); if (!e) throw new HttpError(404, 'Exam not found'); return { exam: e }; });
 
+function demoQuestionScope(exam, alias = 'q') {
+  const fit = examFitSql(alias, exam.id);
+  const syllabusParts = [], syllabusParams = [];
+  for (const section of exam.syllabus || []) {
+    if (!section.subject || !Array.isArray(section.topics) || !section.topics.length) continue;
+    syllabusParts.push(`(${alias}.subject=? AND ${alias}.topic IN (${section.topics.map(() => '?').join(',')}))`);
+    syllabusParams.push(section.subject, ...section.topics);
+  }
+  if (!syllabusParts.length) throw new HttpError(404, 'Demo questions are not available for this exam yet.');
+  return { sql: `${fit} AND ${alias}.owner_user_id IS NULL AND (${syllabusParts.join(' OR ')})`, params: [exam.id, ...syllabusParams] };
+}
+route('GET', '/api/demo/questions', {}, (c) => {
+  rateLimit('demo-start:' + c.ip, 30, 3600000);
+  const exam = loadExam(String(c.query.exam_id || '').slice(0, 64));
+  if (!exam || exam.id === 'UPSC_CSAT') throw new HttpError(404, 'Choose a supported exam for the demo.');
+  const scope = demoQuestionScope(exam);
+  const questions = db.prepare(`SELECT q.id,q.subject,q.topic,q.difficulty,q.text,q.options FROM questions q WHERE ${scope.sql} ORDER BY RANDOM() LIMIT 5`).all(...scope.params);
+  if (questions.length < 5) throw new HttpError(404, 'A 5-question demo is not available for this exam yet. Please try another exam.');
+  return { exam: { id: exam.id, name: exam.name }, questions: questions.map(q => ({ id: q.id, subject: q.subject, topic: q.topic, difficulty: q.difficulty, text: q.text, options: J(q.options) || [] })) };
+});
+route('POST', '/api/demo/submit', {}, (c) => {
+  rateLimit('demo-submit:' + c.ip, 12, 3600000);
+  const exam = loadExam(String(c.body.exam_id || '').slice(0, 64));
+  const answers = c.body.answers;
+  if (!exam || exam.id === 'UPSC_CSAT' || !Array.isArray(answers) || answers.length !== 5) throw bad('Submit all five demo answers.');
+  const ids = answers.map(a => Number(a && a.question_id));
+  if (ids.some(id => !Number.isSafeInteger(id) || id <= 0) || new Set(ids).size !== 5) throw bad('Invalid demo question set.');
+  const scope = demoQuestionScope(exam);
+  const rows = db.prepare(`SELECT q.id,q.subject,q.topic,q.text,q.options,q.answer,q.explanation,q.concept,q.tip FROM questions q WHERE q.id IN (${ids.map(() => '?').join(',')}) AND ${scope.sql}`).all(...ids, ...scope.params);
+  if (rows.length !== 5) throw bad('This demo question set is no longer available. Please start again.');
+  const byId = new Map(rows.map(q => [q.id, q]));
+  const results = answers.map(a => {
+    const question = byId.get(Number(a.question_id));
+    const choice = Number(a.choice);
+    const options = J(question.options) || [];
+    if (!Number.isInteger(choice) || choice < 0 || choice >= options.length) throw bad('Choose an option for every question.');
+    const correctIndex = Number(question.answer);
+    return { id: question.id, subject: question.subject, topic: question.topic, text: question.text, options,
+      choice, correct: choice === correctIndex, correct_index: correctIndex,
+      explanation: question.explanation || '', concept: question.concept || '', tip: question.tip || '' };
+  });
+  return { score: results.filter(r => r.correct).length, total: 5, results };
+});
+
+
 route('POST', '/api/auth/signup', {}, (c) => {
   const email = String(c.body.email || '').trim().toLowerCase();
   const password = String(c.body.password || '');
