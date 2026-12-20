@@ -133,3 +133,18 @@ console.log('PASS db.js syncs the RRB NTPC reviewed bank on every boot and repai
 // database. db.js must keep the sync step that heals this on every boot.
 assert.match(dbSrc, /upd = db\.prepare\(`UPDATE questions SET subject=\?,topic=\?,difficulty=\?,options=\?,answer=\?,explanation=\?,concept=\?,tip=\?\s*\n\s*WHERE exam_id='UPSC_CSAT' AND text=\? AND source_type='ADMIN_PRACTICE'`\)/, 'UPSC_CSAT loader must sync existing rows on every boot, not just insert new ones');
 console.log('PASS db.js syncs the UPSC_CSAT Quantitative Aptitude pool on every boot.');
+
+// Data regression: the SSC CHSL memory-based English subsets loader (data/memory_papers.js)
+// has the same bug class in a milder form -- not yet triggered, but one correction away
+// from it. Its insert keys an already-seeded row by (exam_id, source_type, source_ref)
+// alone, but its update used to additionally require the row's *current* text to match,
+// so a future correction to a memory-paper question's text (fixing a typo, or reworking
+// an ambiguous stem the way question 18 of the 03 Dec English paper was later reworded)
+// would silently never reach an already-seeded database: the insert's NOT EXISTS check
+// would still find the row (same source_ref), so no duplicate would be created, but the
+// update's extra text condition would never match it either, so the correction would
+// simply never land -- no duplicate, just a permanently stale row. The update must match
+// the same key the insert always has, with no extra text condition, so every future
+// correction (including a text change) self-heals on every boot.
+assert.match(dbSrc, /updateMemory = db\.prepare\(`UPDATE questions SET subject=\?,topic=\?,difficulty=\?,text=\?,options=\?,answer=\?,explanation=\?,\s*\n\s*concept=\?,tip=\?,verification_notes=\? WHERE exam_id=\? AND source_type='REVIEWED_ANSWERS' AND source_ref=\?`\)/, 'memory-papers loader must sync existing rows by the same key the insert uses (exam_id, source_type, source_ref), with no extra text condition that could make the update a silent no-op after a future text correction');
+console.log('PASS db.js syncs the SSC CHSL memory-based English subsets loader on every boot, keyed the same way its insert is.');
