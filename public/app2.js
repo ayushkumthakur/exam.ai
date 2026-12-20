@@ -447,6 +447,26 @@ async function pgProfile() {
   } }, h('div', {}, h('label', {}, 'New password'), newPassword), h('div', {}, h('label', {}, 'Confirm new password'), confirmPassword), passwordMsg, changePassword);
   const passwordSection = h('div', { class: 'card stack' }, h('h3', {}, 'Account security'),
     h('p', { class: 'muted small' }, 'Still signed in on this device? You can set a new password without remembering the old one. Use at least 8 characters (up to 128). This device remains signed in, while other device sessions are signed out.'), passwordForm);
+  const deletePassword = h('input', { type: 'password', autocomplete: 'current-password', required: true, placeholder: 'Your current password', 'aria-label': 'Current password to confirm account deletion' });
+  const deleteWord = h('input', { type: 'text', autocomplete: 'off', required: true, placeholder: 'Type DELETE to confirm', 'aria-label': 'Type DELETE to confirm account deletion' });
+  const deleteMsg = h('div', { 'aria-live': 'polite' });
+  const deleteAccount = h('button', { class: 'btn danger', type: 'button', onclick: async () => {
+    deleteMsg.replaceChildren();
+    if (deleteWord.value.trim() !== 'DELETE') { deleteMsg.replaceChildren(h('div', { class: 'err', role: 'alert' }, 'Type DELETE exactly to confirm.')); deleteWord.focus(); return; }
+    if (!confirm('Permanently delete your account and all associated study data? This cannot be undone.')) return;
+    deleteAccount.disabled = true; deleteAccount.textContent = 'Deleting account…';
+    try {
+      await post('/api/me/delete', { password: deletePassword.value, confirm_text: deleteWord.value.trim() });
+      S.user = null; location.hash = '#/'; toast('Account deleted'); route();
+    } catch (e) { deleteMsg.replaceChildren(errBox(e)); }
+    finally { deleteAccount.disabled = false; deleteAccount.textContent = 'Permanently delete account'; }
+  } }, 'Permanently delete account');
+  const deletionSection = h('div', { class: 'card stack account-danger-zone' },
+    h('h3', {}, 'Delete account'),
+    h('p', { class: 'small muted' }, 'This permanently removes your account, profile, practice history, mock-test records, bookmarks and AI chat history. Your current password and an explicit confirmation are required.'),
+    h('div', {}, h('label', {}, 'Current password'), deletePassword),
+    h('div', {}, h('label', {}, 'Type DELETE to confirm'), deleteWord),
+    deleteMsg, deleteAccount);
   const feedbackCategory = h('select', {}, [['bug','Report a problem'],['content','Question/content issue'],['suggestion','Suggest an improvement'],['other','Other']].map(([v,l]) => h('option', { value: v }, l)));
   const feedbackMessage = h('textarea', { rows: 4, maxlength: 2000, placeholder: 'Tell us what happened or what would make the app better…', 'aria-label': 'Feedback message' });
   const feedbackStatus = h('div');
@@ -481,7 +501,8 @@ async function pgProfile() {
     h('div', { class: 'card stack' }, h('h3', {}, 'Reset preferences'), h('p', { class: 'muted small' }, 'Sends you back through setup. Your history stays unless you tick the box.'), h('label', { class: 'row', style: 'font-weight:500' }, wipe, 'Also permanently delete my history (answers, mistakes, tests, bookmarks, AI chats)'),
       h('button', { class: 'btn', style: 'align-self:flex-start', onclick: async () => { if (!confirm(wipe.checked ? 'This permanently deletes your history. Continue?' : 'Reset your preferences?')) return; try { await post('/api/me/reset', { confirm: true, wipe_history: wipe.checked }); S.user = (await get('/api/me')).user; route(); } catch (e) { toast(e.message); } } }, 'Reset preferences')),
     feedbackSection,
-     adminSection,
+    deletionSection,
+    adminSection,
     h('button', { class: 'btn', style: 'align-self:flex-start', onclick: async () => { await post('/api/auth/logout'); S.user = null; location.hash = '#/'; route(); } }, 'Log out'),
     h('p', { class: 'small muted' },
       h('a', { href: '/terms.html', target: '_blank', rel: 'noopener' }, 'Terms of Service'), ' · ',
