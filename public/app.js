@@ -131,7 +131,7 @@ function renderAuth() {
   const card = h('div', { class: 'card stack auth-card' });
   const scrollToCard = () => card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   const hero = authHero(() => { stepSignup(); scrollToCard(); }, () => { stepLogin(); scrollToCard(); }, (name) => { const exact = S.exams.find(e => e.name.toLowerCase() === name.toLowerCase()); const match = exact || S.exams.find(e => (e.name + ' ' + e.category).toLowerCase().includes(name.toLowerCase())); S.pendingExamId = match ? match.id : null; stepSignup(); scrollToCard(); });
-  app.replaceChildren(h('main', { class: 'auth auth-with-hero' }, h('div', { class: 'auth-wrap' }, hero, card)));
+  app.replaceChildren(h('div', { class: 'auth auth-with-hero' }, h('div', { class: 'auth-wrap' }, hero, card)));
 
   function passwordField(placeholder, autocomplete, label, id) {
     const input = h('input', { id, type: 'password', autocomplete, placeholder, required: true, minlength: 8, maxlength: 128, 'aria-label': label });
