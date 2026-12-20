@@ -74,7 +74,7 @@ const onLeave = (f) => cleanups.push(f);
 function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } catch { } } }
 
 // ---------- state ----------
-const S = { user: null, config: {}, exams: [], exam: null };
+const S = { user: null, config: {}, exams: [], exam: null, pendingExamId: null };
 const NAV = [['home', 'Home'], ['practice', 'Practice'], ['revision', 'Revision'], ['pyqs', 'PYQs'], ['tests', 'Tests'], ['ca', 'Current Affairs'], ['tutor', 'AI Tutor'], ['progress', 'Progress'], ['profile', 'Profile']];
 const MOBILE = [['home', 'Home'], ['practice', 'Practice'], ['tests', 'Tests'], ['tutor', 'AI Tutor'], ['more', 'More']];
 
@@ -111,14 +111,14 @@ const q = (o) => '?' + new URLSearchParams(Object.entries(o).filter(([, v]) => v
 
 // ---------- auth ----------
 const SUPPORTED_EXAM_HIGHLIGHTS = ['UPSC CSE', 'SSC CGL', 'SSC CHSL', 'RRB NTPC', 'Banking', 'Defence'];
-function authHero(onSignup, onLogin) {
+function authHero(onSignup, onLogin, onExam) {
   return h('section', { class: 'auth-hero', 'aria-labelledby': 'auth-hero-title' },
     h('div', { class: 'brand' }, logo(), 'Competitive Exam AI'),
     h('p', { class: 'auth-eyebrow' }, 'A focused preparation workspace'),
     h('h1', { id: 'auth-hero-title' }, 'Prepare with clarity. Practise with purpose.'),
     h('p', { class: 'muted auth-hero-copy' }, 'Exam-focused practice, timed mock tests, clear explanations and mistake review — organised around the exam you choose.'),
     h('div', { class: 'auth-hero-exams', 'aria-label': 'Supported exam categories' },
-      ...SUPPORTED_EXAM_HIGHLIGHTS.map(name => h('span', { class: 'badge' }, name)),
+      ...SUPPORTED_EXAM_HIGHLIGHTS.map(name => h('button', { type: 'button', class: 'badge auth-exam-tag', onclick: () => onExam(name), 'aria-label': 'Choose ' + name }, name)),
       h('span', { class: 'small muted' }, 'and more')),
     h('div', { class: 'auth-feature-grid' },
       ...[['Targeted practice','Practise by subject and topic.'],['Real mock experience','Timed tests with exam-style marking.'],['Learn from mistakes','Review explanations and weak areas.']].map(([title,copy]) => h('div', { class: 'auth-feature' }, h('b', {}, title), h('span', {}, copy)))),
@@ -130,7 +130,7 @@ function renderAuth() {
   const app = $('#app'); let email = '';
   const card = h('div', { class: 'card stack auth-card' });
   const scrollToCard = () => card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  const hero = authHero(() => { stepSignup(); scrollToCard(); }, () => { stepLogin(); scrollToCard(); });
+  const hero = authHero(() => { stepSignup(); scrollToCard(); }, () => { stepLogin(); scrollToCard(); }, (name) => { const exact = S.exams.find(e => e.name.toLowerCase() === name.toLowerCase()); const match = exact || S.exams.find(e => (e.name + ' ' + e.category).toLowerCase().includes(name.toLowerCase())); S.pendingExamId = match ? match.id : null; stepSignup(); scrollToCard(); });
   app.replaceChildren(h('main', { class: 'auth auth-with-hero' }, h('div', { class: 'auth-wrap' }, hero, card)));
 
   function passwordField(placeholder, autocomplete, label, id) {
@@ -210,7 +210,7 @@ function renderAuth() {
 }
 // ---------- onboarding ----------
 function renderOnboarding() {
-  const d = { name: S.user.name || '', exam_id: S.user.exam_id || '', selected_subjects: [], level: '', target_date: '', daily_minutes: 0, stage: 'Preparing' };
+  const d = { name: S.user.name || '', exam_id: S.pendingExamId || S.user.exam_id || '', selected_subjects: [], level: '', target_date: '', daily_minutes: 0, stage: 'Preparing' }; S.pendingExamId = null;
   const app = $('#app'); const card = h('div', { class: 'card stack' });
   app.replaceChildren(h('div', { class: 'auth' }, h('div', { style: 'width:100%;max-width:760px;min-width:0' }, card)));
 
