@@ -111,7 +111,7 @@ const q = (o) => '?' + new URLSearchParams(Object.entries(o).filter(([, v]) => v
 
 // ---------- auth ----------
 const SUPPORTED_EXAM_HIGHLIGHTS = ['UPSC CSE', 'SSC CGL', 'SSC CHSL', 'RRB NTPC', 'Banking', 'Defence'];
-function authHero(onSignup, onLogin, onExam) {
+function authHero(onSignup, onLogin, onExam, onDemo) {
   return h('section', { class: 'auth-hero', 'aria-labelledby': 'auth-hero-title' },
     h('div', { class: 'brand' }, logo(), 'Competitive Exam AI'),
     h('p', { class: 'auth-eyebrow' }, 'A focused preparation workspace'),
@@ -122,16 +122,102 @@ function authHero(onSignup, onLogin, onExam) {
       h('span', { class: 'small muted' }, 'and more')),
     h('div', { class: 'auth-feature-grid' },
       ...[['Targeted practice','Practise by subject and topic.'],['Real mock experience','Timed tests with exam-style marking.'],['Learn from mistakes','Review explanations and weak areas.']].map(([title,copy]) => h('div', { class: 'auth-feature' }, h('b', {}, title), h('span', {}, copy)))),
-    h('div', { class: 'auth-hero-ctas' },
-      h('button', { class: 'btn primary', type: 'button', onclick: onSignup }, 'Create your account'),
-      h('button', { class: 'btn ghost', type: 'button', onclick: onLogin }, 'I already have an account')));
+    h('div', { class: 'auth-choice-grid', 'aria-label': 'Choose how to get started' },
+      h('section', { class: 'auth-choice auth-choice-demo' },
+        h('span', { class: 'auth-choice-number' }, '01'),
+        h('h2', {}, 'Try Demo Quiz'),
+        h('p', {}, 'Explore the exam experience with 5 questions. No account required.'),
+        h('button', { class: 'btn primary', type: 'button', onclick: onDemo }, 'Start free demo')),
+      h('section', { class: 'auth-choice auth-choice-account' },
+        h('span', { class: 'auth-choice-number' }, '02'),
+        h('h2', {}, 'Sign Up / Sign In'),
+        h('p', {}, 'Create your account or continue with an existing account for full access.'),
+        h('div', { class: 'auth-choice-actions' },
+          h('button', { class: 'btn primary', type: 'button', onclick: onSignup }, 'Sign Up'),
+          h('button', { class: 'btn ghost', type: 'button', onclick: onLogin }, 'Sign In')))));
 }
 function renderAuth() {
   const app = $('#app'); let email = '';
   const card = h('div', { class: 'card stack auth-card' });
   const scrollToCard = () => card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  const hero = authHero(() => { stepSignup(); scrollToCard(); }, () => { stepLogin(); scrollToCard(); }, (name) => { const exact = S.exams.find(e => e.name.toLowerCase() === name.toLowerCase()); const match = exact || S.exams.find(e => (e.name + ' ' + e.category).toLowerCase().includes(name.toLowerCase())); S.pendingExamId = match ? match.id : null; stepSignup(); scrollToCard(); });
+  const hero = authHero(() => { stepSignup(); scrollToCard(); }, () => { stepLogin(); scrollToCard(); }, (name) => { const exact = S.exams.find(e => e.name.toLowerCase() === name.toLowerCase()); const match = exact || S.exams.find(e => (e.name + ' ' + e.category).toLowerCase().includes(name.toLowerCase())); S.pendingExamId = match ? match.id : null; stepSignup(); scrollToCard(); }, () => { showDemoSetup(); scrollToCard(); });
   app.replaceChildren(h('div', { class: 'auth auth-with-hero' }, h('div', { class: 'auth-wrap' }, hero, card)));
+
+
+  function showDemoSetup() {
+    const examSelect = h('select', { 'aria-label': 'Choose an exam for the demo', required: true },
+      h('option', { value: '' }, 'Choose your exam'),
+      S.exams.filter(ex => ex.id !== 'UPSC_CSAT').map(ex => h('option', { value: ex.id }, ex.name)));
+    const error = h('div', { 'aria-live': 'polite' });
+    const start = h('button', { class: 'btn primary', type: 'button', onclick: async () => {
+      if (!examSelect.value) { error.textContent = 'Choose an exam to continue.'; return; }
+      start.disabled = true; start.textContent = 'Loading questions…'; error.replaceChildren();
+      try {
+        const data = await get('/api/demo/questions' + q({ exam_id: examSelect.value }));
+        showDemoQuestions(data);
+      } catch (e) {
+        error.replaceChildren(errBox(e));
+        start.disabled = false; start.textContent = 'Start demo quiz';
+      }
+    } }, 'Start demo quiz');
+    card.replaceChildren(
+      h('div', { class: 'demo-quiz-head' }, h('span', { class: 'badge' }, 'FREE DEMO'), h('h2', {}, 'Try a 5-question quiz'),
+        h('p', { class: 'muted' }, 'No account needed. Your answers and score are not saved to any student account.')),
+      h('div', { class: 'auth-field' }, h('label', {}, 'Select your exam'), examSelect),
+      h('div', { class: 'demo-quiz-meta' }, '5 questions · Instant score · Explanations after submission'),
+      error, start,
+      h('button', { class: 'btn ghost sm', type: 'button', onclick: () => stepLogin() }, 'Back to login'));
+  }
+
+  function showDemoQuestions(data) {
+    const selected = new Map();
+    const error = h('div', { 'aria-live': 'polite' });
+    const questionCards = data.questions.map((question, index) => {
+      const group = h('div', { class: 'demo-options', role: 'group', 'aria-label': 'Answer options for question ' + (index + 1) });
+      question.options.forEach((option, choice) => {
+        const button = h('button', { type: 'button', class: 'demo-option', 'aria-pressed': 'false', onclick: () => {
+          selected.set(question.id, choice);
+          [...group.children].forEach((node, i) => { node.classList.toggle('selected', i === choice); node.setAttribute('aria-pressed', String(i === choice)); });
+        } }, String.fromCharCode(65 + choice) + '. ' + option);
+        group.append(button);
+      });
+      return h('section', { class: 'demo-question-card' },
+        h('div', { class: 'demo-question-meta' }, h('b', {}, 'Question ' + (index + 1) + ' of 5'), h('span', { class: 'small muted' }, question.subject)),
+        h('div', { class: 'q-text' }, question.text), group);
+    });
+    const submit = h('button', { class: 'btn primary', type: 'button', onclick: async () => {
+      if (selected.size !== 5) { error.textContent = 'Please answer all 5 questions before submitting.'; return; }
+      submit.disabled = true; submit.textContent = 'Checking answers…'; error.replaceChildren();
+      try {
+        const result = await post('/api/demo/submit', { exam_id: data.exam.id, answers: data.questions.map(question => ({ question_id: question.id, choice: selected.get(question.id) })) });
+        showDemoResults(result, data.exam);
+      } catch (e) { error.replaceChildren(errBox(e)); submit.disabled = false; submit.textContent = 'Submit demo quiz'; }
+    } }, 'Submit demo quiz');
+    card.replaceChildren(
+      h('div', { class: 'demo-quiz-head' }, h('span', { class: 'badge' }, 'DEMO QUIZ'), h('h2', {}, data.exam.name),
+        h('p', { class: 'muted' }, 'Select one answer for each question. Your attempt will not be saved.')),
+      h('div', { class: 'demo-progress' }, h('span', {}, '5 questions'), h('span', {}, 'No timer')),
+      ...questionCards, error, submit,
+      h('button', { class: 'btn ghost sm', type: 'button', onclick: () => showDemoSetup() }, 'Choose another exam'));
+  }
+
+  function showDemoResults(result, exam) {
+    const correct = Number(result.score) || 0;
+    card.replaceChildren(
+      h('div', { class: 'demo-quiz-head' }, h('span', { class: 'badge' }, 'DEMO RESULT'), h('h2', {}, exam.name + ' · Quiz complete'),
+        h('p', { class: 'muted' }, 'Your demo result is temporary and has not been added to any account.')),
+      h('div', { class: 'demo-score' }, h('strong', {}, correct + '/5'), h('span', {}, correct === 5 ? 'Excellent work!' : correct >= 3 ? 'Good effort — review the explanations.' : 'Keep practising and build your accuracy.')),
+      ...result.results.map((item, index) => h('section', { class: 'demo-result-card' },
+        h('div', { class: 'row between' }, h('b', {}, 'Question ' + (index + 1)), h('span', { class: 'badge ' + (item.correct ? 'good' : 'bad') }, item.correct ? 'Correct' : 'Incorrect')),
+        h('p', {}, item.text),
+        h('p', {}, h('b', {}, 'Your answer: '), item.options[item.choice] || 'Not answered'),
+        h('p', {}, h('b', {}, 'Correct answer: '), item.options[item.correct_index]),
+        item.explanation ? h('div', { class: 'sol' }, md(item.explanation)) : null,
+        item.tip ? h('p', { class: 'small muted' }, h('b', {}, 'Exam tip: '), item.tip) : null)),
+      h('button', { class: 'btn primary', type: 'button', onclick: () => showDemoSetup() }, 'Try another demo'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: () => stepSignup() }, 'Create a free account'),
+      h('button', { class: 'btn ghost sm', type: 'button', onclick: () => stepLogin() }, 'Log in'));
+  }
 
   function passwordField(placeholder, autocomplete, label, id) {
     const input = h('input', { id, type: 'password', autocomplete, placeholder, required: true, minlength: 8, maxlength: 128, 'aria-label': label });
