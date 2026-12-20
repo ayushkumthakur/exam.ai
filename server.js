@@ -1351,9 +1351,18 @@ route('POST', '/api/question-reports', {}, (c) => {
   const reason = String(c.body.reason || '').trim().slice(0, 500);
   if (!loadExam(examId) || !Number.isSafeInteger(questionId) || questionId <= 0) throw bad('Invalid question report.');
   if (reason.length < 10) throw bad('Please describe the issue in at least 10 characters.');
-  const fit = examFitSql('q', examId);
-  const question = db.prepare(`SELECT q.id,q.text FROM questions q WHERE q.id=? AND ${fit} AND (q.owner_user_id IS NULL OR q.owner_user_id=?)`)
-    .get(questionId, examId, c.user?.id || -1);
+  let question = null;
+  const testId = Number(c.body.test_id);
+  if (c.user && Number.isSafeInteger(testId) && testId > 0) {
+    const test = db.prepare('SELECT exam_id,question_ids FROM tests WHERE id=? AND user_id=?').get(testId, c.user.id);
+    if (test && test.exam_id === examId && J(test.question_ids).some(id => Number(id) === questionId)) {
+      question = db.prepare('SELECT id,text FROM questions WHERE id=?').get(questionId) || null;
+    }
+  } else {
+    const exam = loadExam(examId);
+    const scope = c.user ? visible(c.user, exam, 'q') : demoQuestionScope(exam, 'q');
+    question = db.prepare(`SELECT q.id,q.text FROM questions q WHERE q.id=? AND ${scope.sql}`).get(questionId, ...scope.params) || null;
+  }
   if (!question) throw new HttpError(404, 'This question is no longer available for reporting.');
   const requestKey = String(c.req.headers['idempotency-key'] || '').slice(0, 100) || null;
   if (requestKey) {
