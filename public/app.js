@@ -321,7 +321,7 @@ function renderAuth() {
       h('div', {}, h('h2', {}, 'Welcome back'), h('p', { class: 'muted' }, 'Log in to continue your preparation.')),
       h('form', { class: 'auth-form', onsubmit: async (ev) => {
         ev.preventDefault(); email = emailInp.value.trim(); err.replaceChildren();
-        login.disabled = true; login.replaceChildren(h('span', { class: 'spin' }));
+        login.disabled = true; login.replaceChildren(h('span', { class: 'spin' }), ' Logging in…');
         try {
           const r = await post('/api/auth/login', { email, password: pass.input.value });
           S.user = r.user; location.hash = '#/'; route();
@@ -350,7 +350,7 @@ function renderAuth() {
       h('div', {}, h('h2', {}, 'Create your account'), h('p', { class: 'muted' }, 'Set up your account to save progress across practice and mock tests.')),
       h('form', { class: 'auth-form', onsubmit: async (ev) => {
         ev.preventDefault(); email = emailInp.value.trim(); err.replaceChildren();
-        create.disabled = true; create.replaceChildren(h('span', { class: 'spin' }));
+        create.disabled = true; create.replaceChildren(h('span', { class: 'spin' }), ' Creating account…');
         try {
           const r = await post('/api/auth/signup', { email, password: p1.input.value, confirm_password: p2.input.value });
           S.user = r.user; location.hash = '#/'; route();
