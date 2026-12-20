@@ -121,3 +121,12 @@ Ensure the SQLite data directory persists across restarts and deployments. Never
 ## License and sale terms
 
 The repository currently declares the ISC license in `package.json`. Before selling or transferring the code, confirm that you own or are authorized to transfer all code, content, dependencies, logos, and other assets, and specify in writing what rights the buyer receives. Do not advertise user numbers, revenue, verified PYQ coverage, or test coverage beyond what you can substantiate.
+
+
+## Architecture and safe changes
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the folder map, runtime configuration, local commands, request flow, and the checklist for adding an exam. The browser uses the shared `public/api-client.js` transport (same-origin HttpOnly cookie credentials, bounded request timeouts, JSON error normalization, and in-flight duplicate coalescing). AI calls receive a longer timeout than ordinary API requests.
+
+Mock-test answers, marked questions, elapsed question time, and current index are persisted server-side through the existing test save API. A per-user/per-test local recovery snapshot is also retained when a save fails; the server deadline remains authoritative for timed tests. Demo progress is kept only in the current browser session and is not attached to a student account.
+
+Run `npm run lint`, `npm run build`, and `npm test` before deploying. The project intentionally has no bundler or generated build output.
