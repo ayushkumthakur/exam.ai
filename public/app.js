@@ -114,13 +114,13 @@ function safeStorageRead(storage, key) { try { const raw = storage.getItem(key);
 function safeStorageWrite(storage, key, value) { try { storage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } }
 function safeStorageRemove(storage, key) { try { storage.removeItem(key); } catch { /* storage can be disabled or full */ } }
 const DEMO_SESSION_KEY = 'cea-demo-progress-v1';
-function reportQuestionButton(question, examId) {
+function reportQuestionButton(question, examId, testId = null) {
   const button = h('button', { class: 'btn sm', type: 'button', style: 'min-height:44px', onclick: async () => {
     const reason = prompt('What seems wrong with this question? (10–500 characters)');
     if (reason === null) return;
     if (reason.trim().length < 10 || reason.trim().length > 500) { toast('Please enter 10–500 characters describing the issue.'); return; }
     button.disabled = true; button.textContent = 'Sending report…';
-    try { await post('/api/question-reports', { exam_id: examId, question_id: question.id, reason: reason.trim() }); button.textContent = 'Reported ✓'; toast('Thanks. This question has been flagged for review.'); }
+    try { await post('/api/question-reports', { exam_id: examId, question_id: question.id, test_id: testId, reason: reason.trim() }); button.textContent = 'Reported ✓'; toast('Thanks. This question has been flagged for review.'); }
     catch (e) { button.disabled = false; button.textContent = 'Report wrong question'; toast(e.message || 'Could not send report. Please retry.'); }
   } }, 'Report wrong question');
   return button;
@@ -1848,7 +1848,7 @@ async function pgResult(parts) {
       safeStorageRemove(localStorage, 'cea-test-progress-v1:' + S.user.id + ':' + test.id);
       const reviewActions = h('div', { class: 'row wrap' },
         bookmarkBtn('question', qn.id, qn.text),
-        reportQuestionButton(qn, test.exam_id),
+        reportQuestionButton(qn, test.exam_id, test.id),
         !ok ? h('button', { class: 'btn sm', onclick: () => go('#/practice' + q({ subject: qn.subject, topic: qn.topic, start: 1 })) }, 'Practise this topic') : null,
         !ok ? h('button', { class: 'btn sm accent', onclick: () => go('#/tutor' + q({ ask: 'Explain this question step by step for ' + test.title + '. Question: ' + qn.text + '\nOptions: ' + qn.options.map((option, index) => 'ABCDEF'[index] + '. ' + option).join(' | ') + ' ' + (ch === undefined ? 'I skipped it. ' : 'My answer: ' + qn.options[ch] + '. ') + 'Correct answer: ' + qn.options[qn.answer] + '. Explain the concept and one common trap.' })) }, 'Ask AI to explain') : null);
       return h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('span', { class: 'row' }, h('b', {}, 'Q' + (i + 1)), srcBadge(qn), h('span', { class: 'badge' }, qn.topic)), h('span', { class: 'badge ' + (ch === undefined ? '' : ok ? 'ok' : 'bad') }, ch === undefined ? 'Skipped' : ok ? 'Correct' : 'Wrong')), h('div', { class: 'q-text' }, questionStemContent(qn)),
