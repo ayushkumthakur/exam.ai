@@ -15,6 +15,7 @@ assert.match(app2, /Permanently delete account/);
 assert.match(app2, /confirm_text: deleteWord\.value\.trim\(\)/);
 assert.match(server, /route\('POST', '\/api\/me\/delete', A/);
 assert.match(server, /verifyPassword\(c\.user\.password_hash, password\)/);
+assert.match(server, /new HttpError\(403, 'Your current password is incorrect\.'\)/, 'a wrong deletion password must not be treated as an expired login session');
 assert.match(server, /DELETE FROM questions WHERE owner_user_id=\?/);
 assert.match(server, /DELETE FROM otps WHERE email=\?/);
 assert.match(privacy, /Profile → Delete account/);
