@@ -914,7 +914,24 @@ async function pgAdmin() {
   const ea = area(JSON.stringify({ id: 'MY_EXAM', name: 'My Exam', category: 'Other', minutes: 60, verified: false, sections: [{ subject: 'Reasoning', questions: 25, marks: 1, negative: 0.25 }, { subject: 'English', questions: 25, marks: 1, negative: 0.25 }] }, null, 2), 12);
   const run = (path, ta) => async (e) => { e.target.disabled = true; try { const r = await post(path, JSON.parse(ta.value)); out.replaceChildren(h('div', { class: r.errors && r.errors.length ? 'note' : 'info' }, JSON.stringify(r))); } catch (er) { out.replaceChildren(errBox(er)); } e.target.disabled = false; };
   const ct = h('input', { placeholder: 'Title' }), cs = h('textarea', { rows: 3, placeholder: 'Summary (facts you have verified)' }), cc = h('select', {}, ['National', 'International', 'Defence', 'Economy', 'Science & Technology', 'Environment', 'Sports', 'Awards', 'Appointments', 'Government Schemes', 'Important Days', 'Reports & Indexes', 'Books & Authors', 'Important Persons', 'Defence Exercises'].map(c => h('option', { value: c }, c))), cd = h('input', { type: 'date' }), csrc = h('input', { placeholder: 'Source (publication / URL)' });
-  async function loadReports() { try { const r = await get('/api/admin/reports'); reports.replaceChildren(r.reports.length ? h('div', { class: 'list' }, r.reports.map(x => h('div', { class: 'stack' }, h('div', { class: 'row between' }, h('span', { class: 'small muted' }, `${x.email} · ${fmtDate(x.created_at)}`), h('span', { class: 'badge ' + (x.status === 'open' ? 'bad' : 'ok') }, x.status)), h('div', {}, h('b', {}, 'Q: '), x.question || ''), h('div', { class: 'small' }, h('b', {}, 'Note: '), x.note || '–'), x.answer ? h('details', {}, h('summary', {}, 'AI answer'), md(x.answer)) : null, x.status === 'open' ? h('button', { class: 'btn sm', style: 'align-self:flex-start', onclick: async () => { await post('/api/admin/reports/' + x.id + '/resolve'); loadReports(); } }, 'Mark resolved') : null))) : h('p', { class: 'muted' }, 'No reported answers.')); } catch (e) { reports.replaceChildren(errBox(e)); } }
+  async function loadReports() {
+    try {
+      const r = await get('/api/admin/reports');
+      const cards = [
+        ...(r.reports || []).map(x => h('div', { class: 'stack' },
+          h('div', { class: 'row between' }, h('span', { class: 'small muted' }, `${x.email} · ${fmtDate(x.created_at)}`), h('span', { class: 'badge ' + (x.status === 'open' ? 'bad' : 'ok') }, x.status)),
+          h('div', {}, h('b', {}, 'Q: '), x.question || ''), h('div', { class: 'small' }, h('b', {}, 'Note: '), x.note || '–'),
+          x.answer ? h('details', {}, h('summary', {}, 'AI answer'), md(x.answer)) : null,
+          x.status === 'open' ? h('button', { class: 'btn sm', style: 'align-self:flex-start;min-height:44px', onclick: async () => { await post('/api/admin/reports/' + x.id + '/resolve'); loadReports(); } }, 'Mark resolved') : null)),
+        ...(r.questionReports || []).map(x => h('div', { class: 'stack' },
+          h('div', { class: 'row between' }, h('span', { class: 'small muted' }, `${x.email || 'Demo visitor'} · ${x.exam_id} · ${fmtDate(x.created_at)}`), h('span', { class: 'badge ' + (x.status === 'open' ? 'bad' : 'ok') }, x.status)),
+          h('div', {}, h('b', {}, 'Reported question: '), x.question_text),
+          h('div', { class: 'small' }, h('b', {}, 'Reason: '), x.reason),
+          x.status === 'open' ? h('button', { class: 'btn sm', style: 'align-self:flex-start;min-height:44px', onclick: async () => { await post('/api/admin/question-reports/' + x.id + '/resolve'); loadReports(); } }, 'Mark resolved') : null))
+      ];
+      reports.replaceChildren(cards.length ? h('div', { class: 'list' }, cards) : h('p', { class: 'muted' }, 'No reported answers or questions.'));
+    } catch (e) { reports.replaceChildren(errBox(e, loadReports)); }
+  }
   loadReports();
   const caFeedPanel = h('div', { class: 'stack' });
   async function loadCaFeedStatus() {
