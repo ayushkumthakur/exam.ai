@@ -36,3 +36,20 @@ assert.match(server, /rateLimit\('demo-submit:'/);
 assert.match(server, /owner_user_id IS NULL/);
 
 console.log('Auth/account upgrade regression checks passed.');
+
+assert.match(app, /const CONTACT_EMAIL = window\.CEA_CONFIG\.contactEmail/);
+assert.match(app, /Need help accessing your account\? Contact support/);
+assert.match(app, /function showDemoSetup\(preselectedExamId = ''\)/);
+assert.match(app, /examSelect\.value = S\.exams\.some/);
+assert.match(app, /DEMO_EXAM_PRESETS/);
+assert.match(app, /all-supported-exams/);
+assert.match(app, /Try demo for /);
+assert.match(app, /Frequently asked questions/);
+assert.match(app, /Profile → Delete account/);
+assert.match(app, /siteFooter\('landing-footer'\)/);
+assert.match(app, /siteFooter\('app-footer'\)/);
+assert.match(app, /h\('header'/);
+assert.match(app, /h\('main'/);
+assert.match(app, /h\('footer'/);
+assert.match(app, /href: 'mailto:' \+ CONTACT_EMAIL/);
+console.log('Landing polish, demo exam preselection, semantic layout and contact config regressions passed.');
