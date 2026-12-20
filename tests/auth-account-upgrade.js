@@ -19,4 +19,15 @@ assert.match(server, /new HttpError\(403, 'Your current password is incorrect\.'
 assert.match(server, /DELETE FROM questions WHERE owner_user_id=\?/);
 assert.match(server, /DELETE FROM otps WHERE email=\?/);
 assert.match(privacy, /Profile → Delete account/);
+
+assert.match(app, /Try 5-question demo/);
+assert.match(app, /\/api\/demo\/questions/);
+assert.match(app, /\/api\/demo\/submit/);
+assert.match(app, /Your attempt will not be saved/);
+assert.match(server, /route\('GET', '\/api\/demo\/questions'/);
+assert.match(server, /route\('POST', '\/api\/demo\/submit'/);
+assert.match(server, /demoQuestionScope\(exam\)/);
+assert.match(server, /rateLimit\('demo-submit:'/);
+assert.match(server, /owner_user_id IS NULL/);
+
 console.log('Auth/account upgrade regression checks passed.');
