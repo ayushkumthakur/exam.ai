@@ -1352,8 +1352,8 @@ route('POST', '/api/question-reports', {}, (c) => {
   if (!loadExam(examId) || !Number.isSafeInteger(questionId) || questionId <= 0) throw bad('Invalid question report.');
   if (reason.length < 10) throw bad('Please describe the issue in at least 10 characters.');
   const fit = examFitSql('q', examId);
-  const question = db.prepare(`SELECT q.id,q.text FROM questions q WHERE q.id=? AND ${fit.sql} AND (q.owner_user_id IS NULL OR q.owner_user_id=?)`)
-    .get(questionId, ...fit.params, c.user?.id || -1);
+  const question = db.prepare(`SELECT q.id,q.text FROM questions q WHERE q.id=? AND ${fit} AND (q.owner_user_id IS NULL OR q.owner_user_id=?)`)
+    .get(questionId, examId, c.user?.id || -1);
   if (!question) throw new HttpError(404, 'This question is no longer available for reporting.');
   const requestKey = String(c.req.headers['idempotency-key'] || '').slice(0, 100) || null;
   if (requestKey) {
