@@ -1,4 +1,5 @@
 'use strict';
+const CONTACT_EMAIL = window.CEA_CONFIG.contactEmail;
 // ---------- helpers ----------
 const $ = (s, el = document) => el.querySelector(s);
 // The DOM's own append/prepend/replaceChildren turn null, undefined and false into the
@@ -92,7 +93,7 @@ async function boot() {
   try {
     S.config = await get('/api/config'); S.exams = (await get('/api/exams')).exams;
     S.user = (await get('/api/me')).user;
-  } catch (e) { $('#app').replaceChildren(h('div', { class: 'auth' }, h('div', { class: 'card' }, errBox(e, () => location.reload())))); return; }
+  } catch (e) { $('#app').replaceChildren(h('main', { class: 'auth' }, h('div', { class: 'card' }, errBox(e, () => location.reload())), siteFooter('app-footer'))); return; }
   route();
 }
 window.addEventListener('hashchange', () => route());
@@ -111,16 +112,36 @@ const q = (o) => '?' + new URLSearchParams(Object.entries(o).filter(([, v]) => v
 
 // ---------- auth ----------
 const SUPPORTED_EXAM_HIGHLIGHTS = ['UPSC CSE', 'SSC CGL', 'SSC CHSL', 'RRB NTPC', 'Banking', 'Defence'];
+const DEMO_EXAM_PRESETS = Object.freeze({ 'UPSC CSE': 'UPSC_CSE', 'SSC CGL': 'SSC_CGL', 'SSC CHSL': 'SSC_CHSL', 'RRB NTPC': 'RRB_NTPC', Banking: 'SBI_PO', Defence: 'NDA' });
+function siteFooter(className = 'site-footer') {
+  return h('footer', { class: className },
+    h('div', { class: 'site-footer-inner' },
+      h('span', { class: 'small muted' }, 'Competitive Exam AI'),
+      h('nav', { class: 'site-footer-links', 'aria-label': 'Legal and contact links' },
+        h('a', { href: '/terms.html' }, 'Terms of Service'),
+        h('a', { href: '/privacy.html' }, 'Privacy Policy'),
+        h('a', { href: 'mailto:' + CONTACT_EMAIL }, CONTACT_EMAIL))));
+}
 function authHero(onSignup, onLogin, onExam, onDemo) {
+  const allExams = S.exams.filter(ex => ex.id !== 'UPSC_CSAT');
+  const allExamsList = h('div', { class: 'auth-all-exams', id: 'all-supported-exams', hidden: true },
+    ...allExams.map(ex => h('button', { type: 'button', class: 'badge auth-exam-tag', onclick: () => onExam(ex.name, ex.id), 'aria-label': 'Try demo for ' + ex.name }, ex.name)));
+  const moreToggle = h('button', { type: 'button', class: 'auth-more-toggle', 'aria-expanded': 'false', 'aria-controls': 'all-supported-exams', onclick: () => {
+    const expanded = moreToggle.getAttribute('aria-expanded') !== 'true';
+    moreToggle.setAttribute('aria-expanded', String(expanded));
+    allExamsList.hidden = !expanded;
+    moreToggle.textContent = expanded ? 'Show fewer' : 'and more';
+  } }, 'and more');
   return h('section', { class: 'auth-hero', 'aria-labelledby': 'auth-hero-title' },
     h('div', { class: 'brand' }, logo(), 'Competitive Exam AI'),
     h('p', { class: 'auth-eyebrow' }, 'A focused preparation workspace'),
     h('h1', { id: 'auth-hero-title' }, 'Prepare with clarity. Practise with purpose.'),
     h('p', { class: 'muted auth-hero-copy' }, 'Exam-focused practice, timed mock tests, clear explanations and mistake review — organised around the exam you choose.'),
-    h('div', { class: 'auth-hero-exams', 'aria-label': 'Supported exam categories' },
-      ...SUPPORTED_EXAM_HIGHLIGHTS.map(name => h('button', { type: 'button', class: 'badge auth-exam-tag', onclick: () => onExam(name), 'aria-label': 'Choose ' + name }, name)),
-      h('span', { class: 'small muted' }, 'and more')),
-    h('div', { class: 'auth-feature-grid' },
+    h('div', { class: 'auth-hero-exams', id: 'exams', 'aria-label': 'Supported exam categories' },
+      ...SUPPORTED_EXAM_HIGHLIGHTS.map(name => h('button', { type: 'button', class: 'badge auth-exam-tag', onclick: () => onExam(name, DEMO_EXAM_PRESETS[name]), 'aria-label': 'Try demo for ' + name }, name)),
+      moreToggle),
+    allExamsList,
+    h('div', { class: 'auth-feature-grid', id: 'features' },
       ...[['Targeted practice','Practise by subject and topic.'],['Real mock experience','Timed tests with exam-style marking.'],['Learn from mistakes','Review explanations and weak areas.']].map(([title,copy]) => h('div', { class: 'auth-feature' }, h('b', {}, title), h('span', {}, copy)))),
     h('div', { class: 'auth-choice-grid', 'aria-label': 'Choose how to get started' },
       h('section', { class: 'auth-choice auth-choice-demo' },
@@ -140,14 +161,38 @@ function renderAuth() {
   const app = $('#app'); let email = '';
   const card = h('div', { class: 'card stack auth-card' });
   const scrollToCard = () => card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  const hero = authHero(() => { stepSignup(); scrollToCard(); }, () => { stepLogin(); scrollToCard(); }, (name) => { const exact = S.exams.find(e => e.name.toLowerCase() === name.toLowerCase()); const match = exact || S.exams.find(e => (e.name + ' ' + e.category).toLowerCase().includes(name.toLowerCase())); S.pendingExamId = match ? match.id : null; stepSignup(); scrollToCard(); }, () => { showDemoSetup(); scrollToCard(); });
-  app.replaceChildren(h('div', { class: 'auth auth-with-hero' }, h('div', { class: 'auth-wrap' }, hero, card)));
+  const hero = authHero(() => { stepSignup(); scrollToCard(); }, () => { stepLogin(); scrollToCard(); }, (name, examId) => {
+    const exactId = examId || DEMO_EXAM_PRESETS[name] || S.exams.find(e => e.name.toLowerCase() === String(name).toLowerCase())?.id;
+    showDemoSetup(exactId || '');
+    scrollToCard();
+  }, () => { showDemoSetup(); scrollToCard(); });
+  const faq = h('section', { class: 'landing-faq', id: 'faq', 'aria-labelledby': 'landing-faq-title' },
+    h('h2', { id: 'landing-faq-title' }, 'Frequently asked questions'),
+    h('div', { class: 'landing-faq-grid' },
+      h('details', {}, h('summary', {}, 'Is Competitive Exam AI free to try?'), h('p', {}, 'Yes. You can try a 5-question demo quiz for free before creating an account.')),
+      h('details', {}, h('summary', {}, 'Do I need an account to take the demo quiz?'), h('p', {}, 'No. The demo quiz works without an account, and your demo attempt is not saved to a student account.')),
+      h('details', {}, h('summary', {}, 'Which exams are supported?'), h('p', {}, 'The demo exam list includes UPSC, SSC, Railway, Banking, Defence, teaching, JEE Main, JEE Advanced, NEET UG and other listed exams. Open “and more” above to see the current full list.')),
+      h('details', {}, h('summary', {}, 'How can I delete my account and data?'), h('p', {}, 'After signing in, open Profile → Delete account and follow the on-screen confirmation steps.'))));
+  const header = h('header', { class: 'landing-header' },
+    h('div', { class: 'landing-nav-wrap' },
+      h('a', { class: 'landing-brand', href: '/', 'aria-label': 'Competitive Exam AI home' }, logo(), 'Competitive Exam AI'),
+      h('nav', { class: 'landing-nav', 'aria-label': 'Homepage' },
+        h('a', { href: '#features' }, 'Features'),
+        h('a', { href: '#exams' }, 'Exams'),
+        h('a', { href: '#faq' }, 'FAQ'),
+        h('button', { class: 'btn primary', type: 'button', onclick: () => { showDemoSetup(); scrollToCard(); } }, 'Try Demo'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => { stepLogin(); scrollToCard(); } }, 'Sign In'))));
+  app.replaceChildren(
+    h('div', { class: 'auth auth-with-hero landing-page' }, header,
+      h('main', { class: 'landing-main' }, h('div', { class: 'auth-wrap' }, hero, card), faq),
+      siteFooter('landing-footer')));
 
 
-  function showDemoSetup() {
+  function showDemoSetup(preselectedExamId = '') {
     const examSelect = h('select', { 'aria-label': 'Choose an exam for the demo', required: true },
       h('option', { value: '' }, 'Choose your exam'),
       S.exams.filter(ex => ex.id !== 'UPSC_CSAT').map(ex => h('option', { value: ex.id }, ex.name)));
+    examSelect.value = S.exams.some(ex => ex.id === preselectedExamId && ex.id !== 'UPSC_CSAT') ? preselectedExamId : '';
     const error = h('div', { 'aria-live': 'polite' });
     const start = h('button', { class: 'btn primary', type: 'button', onclick: async () => {
       if (!examSelect.value) { error.textContent = 'Choose an exam to continue.'; return; }
@@ -240,7 +285,7 @@ function renderAuth() {
     const err = h('div', { 'aria-live': 'polite' });
     const login = h('button', { class: 'btn primary', style: 'width:100%', type: 'submit' }, 'Log in');
     const signup = h('button', { class: 'btn ghost sm auth-signup-link', type: 'button', onclick: () => { email = emailInp.value.trim(); stepSignup(); } }, 'Create account');
-    const forgot = h('a', { class: 'auth-forgot', href: 'mailto:ayush1503008@gmail.com?subject=Competitive%20Exam%20AI%20-%20Password%20Recovery' }, 'Need help accessing your account? Contact support');
+    const forgot = h('a', { class: 'auth-forgot', href: 'mailto:' + CONTACT_EMAIL + '?subject=Competitive%20Exam%20AI%20-%20Password%20Recovery' }, 'Need help accessing your account? Contact support');
     card.replaceChildren(
       h('div', {}, h('h2', {}, 'Welcome back'), h('p', { class: 'muted' }, 'Log in to continue your preparation.')),
       h('form', { class: 'auth-form', onsubmit: async (ev) => {
@@ -298,7 +343,7 @@ function renderAuth() {
 function renderOnboarding() {
   const d = { name: S.user.name || '', exam_id: S.pendingExamId || S.user.exam_id || '', selected_subjects: [], level: '', target_date: '', daily_minutes: 0, stage: 'Preparing' }; S.pendingExamId = null;
   const app = $('#app'); const card = h('div', { class: 'card stack' });
-  app.replaceChildren(h('div', { class: 'auth' }, h('div', { style: 'width:100%;max-width:760px;min-width:0' }, card)));
+  app.replaceChildren(h('main', { class: 'auth' }, h('div', { style: 'width:100%;max-width:760px;min-width:0' }, card), siteFooter('app-footer')));
 
   let step = 0;
   const selectedExam = () => S.exams.find(e => e.id === d.exam_id);
@@ -471,7 +516,7 @@ function renderShell(page, parts, params) {
     }
   };
   const navItem = ([k, label], cls = '') => h('a', { class: 'nav' + (k === page || (k === 'more' && !MOBILE.some(m => m[0] === page)) ? ' on' : '') + cls, href: '#/' + k }, svg(ICONS[k] || ICONS.more), label);
-  const main = h('div', { class: 'page', id: 'page' });
+  const main = h('main', { class: 'page', id: 'page' });
   const isAdmin = S.user.role === 'admin';
   const sideItems = [
     { label: 'Dashboard', icon: 'dashboard', href: '#/home', active: page === 'home' },
@@ -531,14 +576,15 @@ function renderShell(page, parts, params) {
     side,
     mobileScrim,
     h('div', { class: 'main' },
-      h('div', { class: 'top' },
+      h('header', { class: 'top' },
         mobileMenuButton,
         h('div', { class: 'top-brand' }, h('div', { class: 'brand' }, logo(), h('span', {}, 'Competitive Exam AI'))),
         search,
         h('span', { class: 'badge top-exam' }, S.exam ? S.exam.name : ''),
         theme,
         profile),
-      main)),
+      main,
+      siteFooter('app-footer'))),
     h('nav', { class: 'bottom', 'aria-label': 'Primary' }, MOBILE.map(i => navItem(i))));
   const pages = { home: pgHome, practice: pgPractice, revision: pgRevision, pyqs: pgPyqs, tests: pgTests, test: pgTestTake, result: pgResult, tutor: pgTutor, progress: pgProgress, profile: pgProfile, library: pgLibrary, search: pgSearch, ca: pgCA, vocabulary: pgVocabulary, more: pgMore, admin: pgAdmin };
   const fn = pages[page] || pgHome; window.scrollTo(0, 0);
