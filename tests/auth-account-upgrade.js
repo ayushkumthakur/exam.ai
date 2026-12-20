@@ -20,7 +20,12 @@ assert.match(server, /DELETE FROM questions WHERE owner_user_id=\?/);
 assert.match(server, /DELETE FROM otps WHERE email=\?/);
 assert.match(privacy, /Profile → Delete account/);
 
-assert.match(app, /Try 5-question demo/);
+assert.match(app, /Try Demo Quiz/);
+assert.match(app, /Sign Up \/ Sign In/);
+assert.match(app, /Start free demo/);
+assert.match(app, /Sign Up/);
+assert.match(app, /Sign In/);
+
 assert.match(app, /\/api\/demo\/questions/);
 assert.match(app, /\/api\/demo\/submit/);
 assert.match(app, /Your attempt will not be saved/);
