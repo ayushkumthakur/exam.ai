@@ -110,6 +110,13 @@ CREATE TABLE IF NOT EXISTS ai_feedback (
   id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, conversation_id INTEGER, kind TEXT NOT NULL, note TEXT,
   status TEXT NOT NULL DEFAULT 'open', created_at INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS question_reports (
+  id INTEGER PRIMARY KEY, user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  exam_id TEXT NOT NULL, question_id INTEGER NOT NULL, question_text TEXT NOT NULL,
+  reason TEXT NOT NULL, request_key TEXT UNIQUE, status TEXT NOT NULL DEFAULT 'open',
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS question_reports_status_time ON question_reports(status, created_at DESC);
 CREATE TABLE IF NOT EXISTS plan_done (
   user_id INTEGER NOT NULL, day TEXT NOT NULL, task_key TEXT NOT NULL, PRIMARY KEY(user_id, day, task_key)
 );
