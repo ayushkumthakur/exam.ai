@@ -36,13 +36,11 @@ const pct = (v) => v === null || v === undefined ? '–' : v + '%';
 const fmtDate = (t) => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
 async function api(method, url, body) {
-  let r;
-  try { r = await fetch(url, { method, headers: body ? { 'content-type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin' }); }
-  catch { throw Object.assign(new Error('Network problem. Check your connection and try again.'), { network: true, retry: true }); }
-  const data = await r.json().catch(() => ({}));
-  if (r.status === 401 && S.user) { S.user = null; location.hash = '#/'; renderAuth(); }
-  if (!r.ok) throw Object.assign(new Error(data.error || 'Something went wrong.'), { status: r.status, data, retry: data.retry });
-  return data;
+  try { return await window.CEAApi.request(method, url, body); }
+  catch (e) {
+    if (e.status === 401 && S.user) { S.user = null; location.hash = '#/'; renderAuth(); }
+    throw e;
+  }
 }
 const get = (u) => api('GET', u), post = (u, b) => api('POST', u, b || {}), put = (u, b) => api('PUT', u, b);
 
@@ -63,7 +61,9 @@ const SRC = { REVIEWED_PRACTICE: ['Answer-Checked Practice', 'adm'], REVIEWED_AN
 const srcBadge = (q) => { const [l, c] = SRC[q.source_type] || ['', 'adm']; return h('span', { class: 'badge ' + c }, q.pyq ? `${l} · ${q.pyq.year || ''} ${q.pyq.paper || ''}`.trim() : l); };
 
 function errBox(e, retryFn) {
-  return h('div', { class: 'err', role: 'alert' }, h('div', {}, e.message || 'Something went wrong.'), retryFn && e.retry !== false ? h('button', { class: 'btn sm', style: 'margin-top:.5rem', onclick: retryFn }, 'Try Again') : null);
+  return h('div', { class: 'err', role: 'alert', 'aria-live': 'assertive' },
+    h('div', {}, e.message || 'Something went wrong. Please try again.'),
+    retryFn && e.retry !== false ? h('button', { class: 'btn sm', style: 'margin-top:.5rem;min-height:44px', onclick: retryFn }, 'Retry') : null);
 }
 // Run an async loader into a container; failures stay local so the rest of the app keeps working.
 async function load(box, fn) {
@@ -109,6 +109,21 @@ function route() {
 }
 const go = (hash) => { if (location.hash === hash) route(); else location.hash = hash; };
 const q = (o) => '?' + new URLSearchParams(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== '')).toString();
+function safeStorageRead(storage, key) { try { const raw = storage.getItem(key); return raw ? JSON.parse(raw) : null; } catch { return null; } }
+function safeStorageWrite(storage, key, value) { try { storage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } }
+function safeStorageRemove(storage, key) { try { storage.removeItem(key); } catch { /* storage can be disabled or full */ } }
+const DEMO_SESSION_KEY = 'cea-demo-progress-v1';
+function reportQuestionButton(question, examId) {
+  const button = h('button', { class: 'btn sm', type: 'button', style: 'min-height:44px', onclick: async () => {
+    const reason = prompt('What seems wrong with this question? (10–500 characters)');
+    if (reason === null) return;
+    if (reason.trim().length < 10 || reason.trim().length > 500) { toast('Please enter 10–500 characters describing the issue.'); return; }
+    button.disabled = true; button.textContent = 'Sending report…';
+    try { await post('/api/question-reports', { exam_id: examId, question_id: question.id, reason: reason.trim() }); button.textContent = 'Reported ✓'; toast('Thanks. This question has been flagged for review.'); }
+    catch (e) { button.disabled = false; button.textContent = 'Report wrong question'; toast(e.message || 'Could not send report. Please retry.'); }
+  } }, 'Report wrong question');
+  return button;
+}
 
 // ---------- auth ----------
 const SUPPORTED_EXAM_HIGHLIGHTS = ['UPSC CSE', 'SSC CGL', 'SSC CHSL', 'RRB NTPC', 'Banking', 'Defence'];
@@ -197,11 +212,13 @@ function renderAuth() {
     const start = h('button', { class: 'btn primary', type: 'button', onclick: async () => {
       if (!examSelect.value) { error.textContent = 'Choose an exam to continue.'; return; }
       start.disabled = true; start.textContent = 'Loading questions…'; error.replaceChildren();
+      safeStorageRemove(sessionStorage, DEMO_SESSION_KEY);
       try {
         const data = await get('/api/demo/questions' + q({ exam_id: examSelect.value }));
+        safeStorageWrite(sessionStorage, DEMO_SESSION_KEY, { data, answers: {}, savedAt: Date.now() });
         showDemoQuestions(data);
       } catch (e) {
-        error.replaceChildren(errBox(e));
+        error.replaceChildren(errBox(e, () => start.click()));
         start.disabled = false; start.textContent = 'Start demo quiz';
       }
     } }, 'Start demo quiz');
@@ -214,14 +231,15 @@ function renderAuth() {
       h('button', { class: 'btn ghost sm', type: 'button', onclick: () => stepLogin() }, 'Back to login'));
   }
 
-  function showDemoQuestions(data) {
-    const selected = new Map();
+  function showDemoQuestions(data, savedAnswers = {}, resumed = false) {
+    const selected = new Map(Object.entries(savedAnswers || {}).map(([id, choice]) => [Number(id), Number(choice)]));
     const error = h('div', { 'aria-live': 'polite' });
     const questionCards = data.questions.map((question, index) => {
       const group = h('div', { class: 'demo-options', role: 'group', 'aria-label': 'Answer options for question ' + (index + 1) });
       question.options.forEach((option, choice) => {
         const button = h('button', { type: 'button', class: 'demo-option', 'aria-pressed': 'false', onclick: () => {
           selected.set(question.id, choice);
+          safeStorageWrite(sessionStorage, DEMO_SESSION_KEY, { data, answers: Object.fromEntries(selected), savedAt: Date.now() });
           [...group.children].forEach((node, i) => { node.classList.toggle('selected', i === choice); node.setAttribute('aria-pressed', String(i === choice)); });
         } }, String.fromCharCode(65 + choice) + '. ' + option);
         group.append(button);
@@ -236,17 +254,24 @@ function renderAuth() {
       try {
         const result = await post('/api/demo/submit', { exam_id: data.exam.id, answers: data.questions.map(question => ({ question_id: question.id, choice: selected.get(question.id) })) });
         showDemoResults(result, data.exam);
-      } catch (e) { error.replaceChildren(errBox(e)); submit.disabled = false; submit.textContent = 'Submit demo quiz'; }
+      } catch (e) { error.replaceChildren(errBox(e, () => submit.click())); submit.disabled = false; submit.textContent = 'Submit demo quiz'; }
     } }, 'Submit demo quiz');
+    questionCards.forEach((cardNode, index) => {
+      const choice = selected.get(data.questions[index].id), option = cardNode.querySelectorAll('.demo-option')[choice];
+      if (choice !== undefined && option) { option.classList.add('selected'); option.setAttribute('aria-pressed', 'true'); }
+    });
     card.replaceChildren(
       h('div', { class: 'demo-quiz-head' }, h('span', { class: 'badge' }, 'DEMO QUIZ'), h('h2', {}, data.exam.name),
         h('p', { class: 'muted' }, 'Select one answer for each question. Your attempt will not be saved.')),
-      h('div', { class: 'demo-progress' }, h('span', {}, '5 questions'), h('span', {}, 'No timer')),
+      h('div', { class: 'demo-progress' }, h('span', {}, '5 questions'), h('span', {}, resumed ? 'Previous attempt restored' : 'No timer')),
+      resumed ? h('p', { class: 'small muted' }, 'Your unfinished demo was restored on this device. Continue or reset it.') : null,
       ...questionCards, error, submit,
-      h('button', { class: 'btn ghost sm', type: 'button', onclick: () => showDemoSetup() }, 'Choose another exam'));
+      resumed ? h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { safeStorageRemove(sessionStorage, DEMO_SESSION_KEY); showDemoSetup(data.exam.id); } }, 'Reset demo') : null,
+      h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { safeStorageRemove(sessionStorage, DEMO_SESSION_KEY); showDemoSetup(); } }, 'Choose another exam'));
   }
 
   function showDemoResults(result, exam) {
+    safeStorageRemove(sessionStorage, DEMO_SESSION_KEY);
     const correct = Number(result.score) || 0;
     card.replaceChildren(
       h('div', { class: 'demo-quiz-head' }, h('span', { class: 'badge' }, 'DEMO RESULT'), h('h2', {}, exam.name + ' · Quiz complete'),
@@ -258,7 +283,8 @@ function renderAuth() {
         h('p', {}, h('b', {}, 'Your answer: '), item.options[item.choice] || 'Not answered'),
         h('p', {}, h('b', {}, 'Correct answer: '), item.options[item.correct_index]),
         item.explanation ? h('div', { class: 'sol' }, md(item.explanation)) : null,
-        item.tip ? h('p', { class: 'small muted' }, h('b', {}, 'Exam tip: '), item.tip) : null)),
+        item.tip ? h('p', { class: 'small muted' }, h('b', {}, 'Exam tip: '), item.tip) : null,
+        reportQuestionButton({ id: item.id, text: item.text }, exam.id))),
       h('button', { class: 'btn primary', type: 'button', onclick: () => showDemoSetup() }, 'Try another demo'),
       h('button', { class: 'btn ghost', type: 'button', onclick: () => stepSignup() }, 'Create a free account'),
       h('button', { class: 'btn ghost sm', type: 'button', onclick: () => stepLogin() }, 'Log in'));
@@ -338,6 +364,10 @@ function renderAuth() {
   }
 
   stepLogin();
+  const savedDemo = safeStorageRead(sessionStorage, DEMO_SESSION_KEY);
+  if (savedDemo?.data?.exam?.id && Array.isArray(savedDemo.data.questions) && savedDemo.data.questions.length === 5) {
+    showDemoQuestions(savedDemo.data, savedDemo.answers || {}, true);
+  }
 }
 // ---------- onboarding ----------
 function renderOnboarding() {
@@ -1614,8 +1644,21 @@ async function pgTestTake(parts) {
   if (test.status !== 'active') { location.replace('#/result/' + test.id); return h('div'); }
   const blueprint = test.blueprint || {};
   const timedSections = blueprint.timedSections ? (blueprint.sections || []).filter(s => Number(s.durationSeconds) > 0) : [];
-  const st = { answers: { ...test.answers }, marked: new Set(test.marked.map(String)), times: { ...test.times }, idx: Math.min(test.current_idx || 0, test.questions.length - 1), dirty: false, submitting: false, paletteFilter: 'all', sectionId: null, feedback: {}, feedbackLoading: {}, checking: false };
   const skew = test.serverNow - Date.now(); // keeps the timer honest even if the device clock is off
+  const localProgressKey = 'cea-test-progress-v1:' + S.user.id + ':' + test.id;
+  const localProgress = safeStorageRead(localStorage, localProgressKey);
+  const validQuestionIds = new Set(test.questions.map(question => String(question.id)));
+  const st = { answers: { ...test.answers }, marked: new Set(test.marked.map(String)), times: { ...test.times }, idx: Math.min(test.current_idx || 0, test.questions.length - 1), dirty: false, submitting: false, paletteFilter: 'all', sectionId: null, feedback: {}, feedbackLoading: {}, checking: false };
+  if (localProgress && Number(localProgress.savedAt) > Number(test.updated_at || test.started_at)) {
+    for (const [id, choice] of Object.entries(localProgress.answers || {})) {
+      const question = test.questions.find(q => String(q.id) === id);
+      if (validQuestionIds.has(id) && Number.isInteger(choice) && choice >= 0 && choice < (question?.options?.length || 0)) st.answers[id] = choice;
+    }
+    st.marked = new Set((localProgress.marked || []).map(String).filter(id => validQuestionIds.has(id)));
+    for (const [id, ms] of Object.entries(localProgress.times || {})) if (validQuestionIds.has(id) && Number.isFinite(ms) && ms >= 0 && ms <= 3600000) st.times[id] = ms;
+    st.idx = Math.max(0, Math.min(test.questions.length - 1, Number(localProgress.current_idx) || 0));
+    st.dirty = true;
+  }
   const remaining = () => Math.max(0, Math.round((test.deadline - (Date.now() + skew)) / 1000));
   const elapsed = () => Math.max(0, ((Date.now() + skew) - test.started_at) / 1000);
   const currentSection = () => timedSections.find(s => elapsed() < s.endsAtOffsetSeconds) || timedSections[timedSections.length - 1] || null;
@@ -1623,8 +1666,9 @@ async function pgTestTake(parts) {
   if (timedSections.length) { const sec = currentSection(); const ix = indexesFor(sec); if (!ix.includes(st.idx)) st.idx = ix[0] ?? 0; st.sectionId = sec?.id || null; }
   let enteredAt = Date.now(); const root = h('div', { class: 'stack test-taking-screen' }), body = h('div'), pal = h('div'), timerEl = h('span', { class: 'timer' }), saveEl = h('span', { class: 'small muted', 'aria-live': 'polite' }), progressCard = h('div', { class: 'test-progress-card', 'aria-live': 'polite' });
   const payload = () => ({ answers: st.answers, marked: [...st.marked].map(Number), times: st.times, current_idx: st.idx });
-  const bank = () => { const id = test.questions[st.idx].id; st.times[id] = (st.times[id] || 0) + (Date.now() - enteredAt); enteredAt = Date.now(); };
-  async function save() { if (!st.dirty || st.submitting) return; bank(); try { await put('/api/tests/' + test.id + '/save', payload()); st.dirty = false; saveEl.textContent = 'Saved ✓'; } catch { saveEl.textContent = 'Offline, will retry…'; } }
+  const persistLocal = () => safeStorageWrite(localStorage, localProgressKey, { ...payload(), savedAt: Date.now() });
+  const bank = () => { const id = test.questions[st.idx].id; st.times[id] = (st.times[id] || 0) + (Date.now() - enteredAt); enteredAt = Date.now(); persistLocal(); };
+  async function save() { if (!st.dirty || st.submitting) return; bank(); persistLocal(); try { await put('/api/tests/' + test.id + '/save', payload()); st.dirty = false; safeStorageRemove(localStorage, localProgressKey); saveEl.textContent = 'Saved ✓'; } catch { saveEl.textContent = 'Offline — progress kept on this device; will retry.'; } }
   const autosave = setInterval(save, 8000);
   const updateClock = () => {
     const total = remaining();
@@ -1649,8 +1693,10 @@ async function pgTestTake(parts) {
     else if (event.key.toLowerCase() === 'm') { event.preventDefault(); const key = String(test.questions[st.idx].id); st.marked.has(key) ? st.marked.delete(key) : st.marked.add(key); touch(); draw(); }
   };
   document.addEventListener('keydown', onTestKeydown);
-  onLeave(() => { clearInterval(autosave); clearInterval(tk); document.removeEventListener('visibilitychange', onHide); document.removeEventListener('keydown', onTestKeydown); save(); });
-  const touch = () => { st.dirty = true; saveEl.textContent = ''; };
+  const onPageHide = () => { bank(); persistLocal(); };
+  window.addEventListener('pagehide', onPageHide);
+  onLeave(() => { clearInterval(autosave); clearInterval(tk); document.removeEventListener('visibilitychange', onHide); document.removeEventListener('keydown', onTestKeydown); window.removeEventListener('pagehide', onPageHide); bank(); persistLocal(); save(); });
+  const touch = () => { st.dirty = true; persistLocal(); saveEl.textContent = ''; };
   function draw() {
     const sec = timedSections.length ? currentSection() : null;
     const visibleIndexes = indexesFor(sec);
@@ -1717,8 +1763,8 @@ async function pgTestTake(parts) {
       if (!confirm(`Submit ${test.title}?\n\nAnswered: ${Object.keys(st.answers).length}/${test.questions.length}${warning}${markedNote}\n\nYou cannot change answers after submission.`)) return;
     }
     st.submitting = true; bank(); const btn = $('#submitBtn'); if (btn) { btn.disabled = true; btn.replaceChildren(h('span', { class: 'spin' }), ' Submitting…'); }
-    try { await post('/api/tests/' + test.id + '/submit', payload()); location.hash = '#/result/' + test.id; }
-    catch (e) { st.submitting = false; if (btn) { btn.disabled = false; btn.textContent = 'Retry Submit'; } toast('Submit failed. Your answers are safe. Tap Retry Submit.'); }
+    try { await post('/api/tests/' + test.id + '/submit', payload()); safeStorageRemove(localStorage, localProgressKey); location.hash = '#/result/' + test.id; }
+    catch (e) { st.submitting = false; if (btn) { btn.disabled = false; btn.textContent = 'Retry Submit'; } saveEl.textContent = 'Submission not confirmed. Your answers are saved locally; retry when connected.'; if (btn) btn.textContent = 'Retry Submit'; }
   }
   const overallTimerEl = h('span', { class: 'timer overall-timer' });
   draw(); updateClock();
@@ -1794,8 +1840,10 @@ async function pgResult(parts) {
     h('div', { class: 'card' }, h('h3', {}, 'By subject'), h('table', {}, h('thead', {}, h('tr', {}, ['Subject', 'Attempted', 'Correct', 'Accuracy', 'Score'].map(x => h('th', {}, x)))), h('tbody', {}, Object.entries(r.by_subject).map(([s, v]) => h('tr', {}, h('td', {}, s), h('td', {}, `${v.attempted}/${v.total}`), h('td', {}, v.correct), h('td', {}, v.attempted ? `${Math.round(100 * v.correct / v.attempted)}%` : '—'), h('td', {}, `${Math.round(v.score * 100) / 100}/${v.max}`)))))),
     r.by_topic && r.by_topic.length ? h('div', { class: 'card' }, h('h3', {}, 'Topic performance'), h('p', {}, 'Use this breakdown to decide what to revise next. Topics with fewer than two attempts are early signals, not firm conclusions.'), h('table', {}, h('thead', {}, h('tr', {}, ['Topic', 'Subject', 'Attempted', 'Accuracy', 'Focus'].map(x => h('th', {}, x)))), h('tbody', {}, [...r.by_topic].sort((x, y) => (x.accuracy ?? 101) - (y.accuracy ?? 101)).map(t => h('tr', {}, h('td', {}, t.topic), h('td', {}, t.subject), h('td', {}, `${t.attempted}/${t.total}`), h('td', {}, t.attempted ? `${Math.round(t.accuracy)}%` : '—'), h('td', {}, t.attempted < 2 ? 'Keep practising' : t.accuracy < 50 ? 'Revise first' : t.accuracy < 75 ? 'Practise more' : 'Maintain')))))) : null,
     h('h2', {}, 'Review'), test.questions.map((qn, i) => { const ch = test.answers[qn.id], ok = ch === qn.answer;
+      safeStorageRemove(localStorage, 'cea-test-progress-v1:' + S.user.id + ':' + test.id);
       const reviewActions = h('div', { class: 'row wrap' },
         bookmarkBtn('question', qn.id, qn.text),
+        reportQuestionButton(qn, test.exam_id),
         !ok ? h('button', { class: 'btn sm', onclick: () => go('#/practice' + q({ subject: qn.subject, topic: qn.topic, start: 1 })) }, 'Practise this topic') : null,
         !ok ? h('button', { class: 'btn sm accent', onclick: () => go('#/tutor' + q({ ask: 'Explain this question step by step for ' + test.title + '. Question: ' + qn.text + '\nOptions: ' + qn.options.map((option, index) => 'ABCDEF'[index] + '. ' + option).join(' | ') + ' ' + (ch === undefined ? 'I skipped it. ' : 'My answer: ' + qn.options[ch] + '. ') + 'Correct answer: ' + qn.options[qn.answer] + '. Explain the concept and one common trap.' })) }, 'Ask AI to explain') : null);
       return h('div', { class: 'card stack' }, h('div', { class: 'row between' }, h('span', { class: 'row' }, h('b', {}, 'Q' + (i + 1)), srcBadge(qn), h('span', { class: 'badge' }, qn.topic)), h('span', { class: 'badge ' + (ch === undefined ? '' : ok ? 'ok' : 'bad') }, ch === undefined ? 'Skipped' : ok ? 'Correct' : 'Wrong')), h('div', { class: 'q-text' }, questionStemContent(qn)),
