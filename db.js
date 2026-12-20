@@ -632,6 +632,21 @@ if (qCount === 0) {
  * Human-reviewed answers are surfaced as Verified Answers (Memory-Based), never
  * as official SSC PYQs; ambiguous questions are deliberately held out.
  * Idempotent on persistent Railway volumes.
+ *
+ * The update step used to require exam_id+subject+text+source_ref to match an
+ * already-seeded row, while the insert above only ever keyed on exam_id+source_ref.
+ * That meant a future correction to one of these questions' text (fixing a typo,
+ * clarifying an ambiguous stem the way question 18 of the 03 Dec paper was later
+ * reworded, say) would silently stop reaching an already-seeded row: the insert's
+ * NOT EXISTS check would still find the row (same source_ref) so no duplicate was
+ * created, but the update's extra `text=?` condition would never match it either,
+ * so the fix would just never land. Match the update the same way the insert
+ * always has -- exam_id+source_type+source_ref -- so every future correction,
+ * including a text change, now self-heals on every boot. (Checked concretely: no
+ * row has ever actually gone stale this way yet, since the one historical content
+ * edit that held out ambiguous questions 6, 9 and 18 of the 03 Dec paper happened
+ * before this loader was ever wired up, so those rows were never seeded in the
+ * first place -- but the next text correction would have hit exactly this gap.)
  */
 {
   const { MEMORY_PAPERS } = require('./data/memory_papers');
@@ -643,15 +658,15 @@ if (qCount === 0) {
       SELECT 1 FROM questions
       WHERE exam_id=? AND source_type='REVIEWED_ANSWERS' AND source_ref=?
     )`);
-  const updateMemory = db.prepare(`UPDATE questions SET topic=?,difficulty=?,options=?,answer=?,explanation=?,
-    concept=?,tip=?,verification_notes=? WHERE exam_id=? AND subject=? AND text=? AND source_type='REVIEWED_ANSWERS' AND source_ref=?`);
+  const updateMemory = db.prepare(`UPDATE questions SET subject=?,topic=?,difficulty=?,text=?,options=?,answer=?,explanation=?,
+    concept=?,tip=?,verification_notes=? WHERE exam_id=? AND source_type='REVIEWED_ANSWERS' AND source_ref=?`);
   for (const paper of MEMORY_PAPERS) for (const q of paper.questions) {
     const concept = 'Exam-realism reviewed: Human-reviewed SSC CHSL memory-based answer; practice-only, not an official PYQ. ' + q.concept;
     insertMemory.run(paper.exam_id, q.subject, q.topic, q.difficulty, q.text, JSON.stringify(q.options),
       q.answer, q.explanation, concept, q.tip, q.source_ref, q.verification_notes, now(),
       paper.exam_id, q.source_ref);
-    updateMemory.run(q.topic, q.difficulty, JSON.stringify(q.options), q.answer, q.explanation,
-      concept, q.tip, q.verification_notes, paper.exam_id, q.subject, q.text, q.source_ref);
+    updateMemory.run(q.subject, q.topic, q.difficulty, q.text, JSON.stringify(q.options), q.answer, q.explanation,
+      concept, q.tip, q.verification_notes, paper.exam_id, q.source_ref);
   }
 }
 
