@@ -1,0 +1,10 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'public/index.html'), 'utf8');
+const sw = fs.readFileSync(path.join(root, 'public/sw.js'), 'utf8');
+for (const asset of ['/api-client.js?v=1', '/app2.js?v=17', '/app.js?v=32']) if (!html.includes(asset)) throw new Error('Missing script asset: ' + asset);
+for (const asset of ['/api-client.js?v=1', '/resilience.css?v=1']) if (!sw.includes(asset)) throw new Error('Missing cached shell asset: ' + asset);
+for (const file of ['server.js','db.js','ai.js','public/api-client.js','public/app.js','public/app2.js','public/sw.js']) if (!fs.existsSync(path.join(root,file))) throw new Error('Missing runtime file: ' + file);
+console.log('Build validation passed: runtime files and versioned shell assets are present.');

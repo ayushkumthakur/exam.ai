@@ -565,7 +565,7 @@ function testView(t, user) {
   const byId = new Map(rows.map(r => [r.id, r]));
   const deadline = t.started_at + t.minutes * 60000;
   const blueprint = J(t.blueprint) || {};
-  const base = { id: t.id, kind: t.kind, title: t.title, status: t.status, minutes: t.minutes, started_at: t.started_at, deadline, remaining_sec: Math.max(0, Math.round((deadline - now()) / 1000)),
+  const base = { id: t.id, exam_id: t.exam_id, updated_at: t.updated_at, kind: t.kind, title: t.title, status: t.status, minutes: t.minutes, started_at: t.started_at, deadline, remaining_sec: Math.max(0, Math.round((deadline - now()) / 1000)),
     answers: J(t.answers), marked: J(t.marked), times: J(t.times), current_idx: t.current_idx, marking: J(t.marking), blueprint };
   if (t.status === 'active') return { ...base, questions: ids.map(i => byId.get(i)).filter(q => isQuestionInTestExam(q, t.exam_id)).map(pubQ), serverNow: now() };
   return { ...base, result: J(t.result), questions: ids.map(i => byId.get(i)).filter(q => isQuestionInTestExam(q, t.exam_id)).map(fullQ) };
@@ -1343,6 +1343,36 @@ route('POST', '/api/feedback', ONB, (c) => {
     .run(c.user.id, JSON.stringify({ category, message }), now());
   return { ok: true };
 });
+route('POST', '/api/question-reports', {}, (c) => {
+  rateLimit('question-report-ip:' + c.ip, 12, 3600000);
+  if (c.user) rateLimit('question-report-user:' + c.user.id, 8, 3600000);
+  const examId = String(c.body.exam_id || '').slice(0, 64);
+  const questionId = Number(c.body.question_id);
+  const reason = String(c.body.reason || '').trim().slice(0, 500);
+  if (!loadExam(examId) || !Number.isSafeInteger(questionId) || questionId <= 0) throw bad('Invalid question report.');
+  if (reason.length < 10) throw bad('Please describe the issue in at least 10 characters.');
+  let question = null;
+  const testId = Number(c.body.test_id);
+  if (c.user && Number.isSafeInteger(testId) && testId > 0) {
+    const test = db.prepare('SELECT exam_id,question_ids FROM tests WHERE id=? AND user_id=?').get(testId, c.user.id);
+    if (test && test.exam_id === examId && J(test.question_ids).some(id => Number(id) === questionId)) {
+      question = db.prepare('SELECT id,text FROM questions WHERE id=?').get(questionId) || null;
+    }
+  } else {
+    const exam = loadExam(examId);
+    const scope = c.user ? visible(c.user, exam, 'q') : demoQuestionScope(exam, 'q');
+    question = db.prepare(`SELECT q.id,q.text FROM questions q WHERE q.id=? AND ${scope.sql}`).get(questionId, ...scope.params) || null;
+  }
+  if (!question) throw new HttpError(404, 'This question is no longer available for reporting.');
+  const requestKey = String(c.req.headers['idempotency-key'] || '').slice(0, 100) || null;
+  if (requestKey) {
+    const existing = db.prepare('SELECT id FROM question_reports WHERE request_key=?').get(requestKey);
+    if (existing) return { ok: true, duplicate: true };
+  }
+  db.prepare('INSERT INTO question_reports (user_id,exam_id,question_id,question_text,reason,request_key,created_at) VALUES (?,?,?,?,?,?,?)')
+    .run(c.user?.id || null, examId, question.id, String(question.text).slice(0, 2000), reason, requestKey, now());
+  return { ok: true };
+});
 
 // ---------- admin ----------
 route('GET', '/api/admin/system-health', ADM, () => {
@@ -1969,7 +1999,14 @@ route('POST', '/api/admin/ca/refresh', ADM, async () => {
 
 route('GET', '/api/admin/reports', ADM, () => ({ reports: db.prepare(`SELECT f.id,f.kind,f.note,f.status,f.created_at,u.email, c.content answer,
   (SELECT content FROM ai_conversations p WHERE p.user_id=c.user_id AND p.id<c.id AND p.role='user' ORDER BY p.id DESC LIMIT 1) question
-  FROM ai_feedback f JOIN users u ON u.id=f.user_id LEFT JOIN ai_conversations c ON c.id=f.conversation_id WHERE f.kind='report' ORDER BY f.status='open' DESC, f.id DESC LIMIT 100`).all() }));
+  FROM ai_feedback f JOIN users u ON u.id=f.user_id LEFT JOIN ai_conversations c ON c.id=f.conversation_id WHERE f.kind='report' ORDER BY f.status='open' DESC, f.id DESC LIMIT 100`).all(),
+  questionReports: db.prepare(`SELECT r.id,r.exam_id,r.question_id,r.question_text,r.reason,r.status,r.created_at,u.email
+    FROM question_reports r LEFT JOIN users u ON u.id=r.user_id ORDER BY r.status='open' DESC,r.id DESC LIMIT 100`).all() }));
+route('POST', '/api/admin/question-reports/:id/resolve', ADM, (c) => {
+  const result = db.prepare("UPDATE question_reports SET status='resolved' WHERE id=?").run(+c.params.id);
+  if (!result.changes) throw new HttpError(404, 'Question report not found.');
+  return { ok: true };
+});
 route('POST', '/api/admin/reports/:id/resolve', ADM, (c) => { db.prepare("UPDATE ai_feedback SET status='resolved' WHERE id=?").run(+c.params.id); return { ok: true }; });
 route('GET', '/api/admin/questions', ADM, (c) => {
   const limit = Math.min(+c.query.limit || 25, 100), offset = +c.query.offset || 0; const p = [], w = ["source_type!='AI_GENERATED'"];

@@ -23,5 +23,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Validate syntax and browser shell build
+        run: npm run build
       - name: Run AI quality, provider fallback, and isolated smoke tests
         run: npm test

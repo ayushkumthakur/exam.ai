@@ -76,6 +76,11 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   r = await api('GET', '/api/practice/questions?subject=Mathematics'); ok(r.status === 400, 'SSC CHSL cannot pull Mathematics (not in its pattern)');
   r = await api('GET', '/api/practice/questions?subject=Quantitative%20Aptitude&limit=20'); ok(r.data.questions.length > 0 && !('answer' in r.data.questions[0]), 'practice questions hide answers');
   const qs = r.data.questions;
+  const questionReport = await api('POST', '/api/question-reports', {
+    exam_id: 'SSC_CHSL', question_id: qs[0].id,
+    reason: 'The answer or explanation appears inaccurate and needs review.'
+  });
+  ok(questionReport.status === 200 && questionReport.data.ok, 'student can report a potentially incorrect question');
   const largerPracticeSet = await api('GET', '/api/practice/questions?subject=Quantitative%20Aptitude&limit=30');
   ok(largerPracticeSet.status === 200 && largerPracticeSet.data.questions.length > 0 &&
     largerPracticeSet.data.questions.length <= 30, 'Practice returns up to the requested count after removing duplicate question stems');

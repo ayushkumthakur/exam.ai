@@ -1,0 +1,10 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const read = p => fs.readFileSync(p, 'utf8');
+const api = read('public/api-client.js'), app = read('public/app.js'), server = read('server.js'), db = read('db.js'), html = read('public/index.html'), sw = read('public/sw.js'), css = read('public/resilience.css');
+assert.match(api, /AbortController/); assert.match(api, /DEFAULT_TIMEOUT_MS/); assert.match(api, /AI_TIMEOUT_MS/); assert.match(api, /credentials: 'same-origin'/); assert.match(api, /pending\.has\(key\)/);
+assert.match(app, /window\.CEAApi\.request/); assert.match(app, /DEMO_SESSION_KEY/); assert.match(app, /safeStorageWrite\(sessionStorage/); assert.match(app, /cea-test-progress-v1/); assert.match(app, /persistLocal/); assert.match(app, /testSnapshot/); assert.match(app, /restoredOffline/); assert.match(app, /reportQuestionButton/);
+assert.match(server, /route\('POST', '\/api\/question-reports'/); assert.match(server, /question_reports/); assert.match(server, /status='submitted'.*WHERE id=\? AND status='active'/s);
+assert.match(db, /CREATE TABLE IF NOT EXISTS question_reports/); assert.match(html, /api-client\.js\?v=1/); assert.match(sw, /resilience\.css\?v=1/); assert.match(css, /max-width:430px/); assert.match(css, /min-height:44px/);
+console.log('PASS resilience regressions: API timeout/coalescing, local recovery, question reporting and mobile touch targets.');
