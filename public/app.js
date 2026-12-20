@@ -1645,13 +1645,21 @@ async function pgTests(parts, params) {
 const fmtClock = (s) => `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
 async function pgTestTake(parts) {
-  const { test } = await get('/api/tests/' + parts[1]);
+  const localProgressKey = 'cea-test-progress-v1:' + S.user.id + ':' + parts[1];
+  const localProgress = safeStorageRead(localStorage, localProgressKey);
+  let test, restoredOffline = false;
+  try { ({ test } = await get('/api/tests/' + parts[1])); }
+  catch (error) {
+    const cached = localProgress?.testSnapshot;
+    if (!(error.network || error.timeout) || !cached || String(cached.id) !== String(parts[1]) || !Array.isArray(cached.questions)) throw error;
+    test = { ...cached, serverNow: Date.now() + (Number(localProgress.serverOffset) || 0) };
+    restoredOffline = true;
+    toast('Connection unavailable — resumed from this device’s latest saved progress.');
+  }
   if (test.status !== 'active') { location.replace('#/result/' + test.id); return h('div'); }
   const blueprint = test.blueprint || {};
   const timedSections = blueprint.timedSections ? (blueprint.sections || []).filter(s => Number(s.durationSeconds) > 0) : [];
   const skew = test.serverNow - Date.now(); // keeps the timer honest even if the device clock is off
-  const localProgressKey = 'cea-test-progress-v1:' + S.user.id + ':' + test.id;
-  const localProgress = safeStorageRead(localStorage, localProgressKey);
   const validQuestionIds = new Set(test.questions.map(question => String(question.id)));
   const st = { answers: { ...test.answers }, marked: new Set(test.marked.map(String)), times: { ...test.times }, idx: Math.min(test.current_idx || 0, test.questions.length - 1), dirty: false, submitting: false, paletteFilter: 'all', sectionId: null, feedback: {}, feedbackLoading: {}, checking: false };
   if (localProgress && Number(localProgress.savedAt) + skew > Number(test.updated_at || test.started_at)) {
@@ -1671,9 +1679,21 @@ async function pgTestTake(parts) {
   if (timedSections.length) { const sec = currentSection(); const ix = indexesFor(sec); if (!ix.includes(st.idx)) st.idx = ix[0] ?? 0; st.sectionId = sec?.id || null; }
   let enteredAt = Date.now(); const root = h('div', { class: 'stack test-taking-screen' }), body = h('div'), pal = h('div'), timerEl = h('span', { class: 'timer' }), saveEl = h('span', { class: 'small muted', 'aria-live': 'polite' }), progressCard = h('div', { class: 'test-progress-card', 'aria-live': 'polite' });
   const payload = () => ({ answers: st.answers, marked: [...st.marked].map(Number), times: st.times, current_idx: st.idx });
-  const persistLocal = () => safeStorageWrite(localStorage, localProgressKey, { ...payload(), savedAt: Date.now() });
+  const persistLocal = () => safeStorageWrite(localStorage, localProgressKey, {
+    ...payload(), savedAt: Date.now(), serverOffset: skew,
+    testSnapshot: { ...test, answers: { ...st.answers }, marked: [...st.marked].map(Number), times: { ...st.times }, current_idx: st.idx, serverNow: Date.now() + skew }
+  });
   const bank = () => { const id = test.questions[st.idx].id; st.times[id] = (st.times[id] || 0) + (Date.now() - enteredAt); enteredAt = Date.now(); persistLocal(); };
-  async function save() { if (!st.dirty || st.submitting) return; bank(); persistLocal(); try { await put('/api/tests/' + test.id + '/save', payload()); st.dirty = false; safeStorageRemove(localStorage, localProgressKey); saveEl.textContent = 'Saved ✓'; } catch { saveEl.textContent = 'Offline — progress kept on this device; will retry.'; } }
+  persistLocal(); // retain the question set as well as progress for a refresh while offline
+  async function save() {
+    if (!st.dirty || st.submitting) return;
+    bank(); persistLocal();
+    try {
+      const result = await put('/api/tests/' + test.id + '/save', payload());
+      st.dirty = false; test.updated_at = result.saved_at || Date.now() + skew;
+      persistLocal(); saveEl.textContent = 'Saved ✓';
+    } catch { saveEl.textContent = 'Offline — progress kept on this device; will retry.'; }
+  }
   const autosave = setInterval(save, 8000);
   const updateClock = () => {
     const total = remaining();
@@ -1778,7 +1798,7 @@ async function pgTestTake(parts) {
   const provenanceNotice = h('div', { class: 'card stack test-provenance-notice', role: 'note' },
     h('b', {}, 'Question source transparency'),
     h('p', { class: 'muted', style: 'margin:0' }, `${verifiedPyqCount} verified PYQs · ${practiceCount} practice/pattern questions. Each question has its own source label. Practice questions are not verified previous-year questions.`));
-  root.append(provenanceNotice, h('div', { class: 'card row between test-sticky-header', style: 'position:sticky;top:60px;z-index:4' }, h('div', {}, h('b', {}, test.title), h('div', {}, saveEl)), timedSections.length ? h('div', { class: 'test-timers' }, h('span', { class: 'timer-caption' }, 'Section'), timerEl, h('span', { class: 'timer-caption' }, 'Overall'), overallTimerEl) : timerEl, h('button', { class: 'btn accent', id: 'submitBtn', onclick: () => submit(false) }, 'Submit Test')), progressCard,
+  root.append(restoredOffline ? h('div', { class: 'info', role: 'status' }, 'Offline recovery mode: your last locally saved questions and answers are available. Reconnect before submitting so the server can confirm the final result.') : null, provenanceNotice, h('div', { class: 'card row between test-sticky-header', style: 'position:sticky;top:60px;z-index:4' }, h('div', {}, h('b', {}, test.title), h('div', {}, saveEl)), timedSections.length ? h('div', { class: 'test-timers' }, h('span', { class: 'timer-caption' }, 'Section'), timerEl, h('span', { class: 'timer-caption' }, 'Overall'), overallTimerEl) : timerEl, h('button', { class: 'btn accent', id: 'submitBtn', onclick: () => submit(false) }, 'Submit Test')), progressCard,
     h('div', { class: 'split test-layout' }, body, h('div', { class: 'card test-palette-card' }, h('h3', {}, 'Question palette'), pal)));
   return root;
 }
