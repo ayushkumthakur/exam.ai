@@ -85,6 +85,6 @@ assert.match(css, /\.boot-hero[^{]*\{[^}]*minmax\(0,1fr\)/);
 assert.match(sw, /'\/app-config\.js'/);
 assert.match(sw, /auth-account-upgrade\.css\?v=4/);
 assert.match(html, /auth-account-upgrade\.css\?v=4/);
-assert.match(html, /app\\.js\\?v=32/);
+assert.match(html, /app\.js\?v=32/);
 
 console.log('PASS landing polish: first paint shell, semantic landmarks, demo exam chips, full exam list, FAQ, contact config, protected account flows and responsive layout checks.');
