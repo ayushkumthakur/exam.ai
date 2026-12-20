@@ -44,3 +44,18 @@
 
 .auth-exam-tag { appearance:none; cursor:pointer; font:inherit; font-size:.78rem; line-height:1.2; min-height:36px; }
 .auth-exam-tag:focus-visible { outline:3px solid var(--ceai-v3-ring); outline-offset:3px; }
+
+/* Guest demo quiz: contained, mobile-first, and isolated from student account data. */
+.demo-quiz-cta { border-color:var(--line); }
+.demo-quiz-head { display:grid; gap:8px; margin-bottom:14px; }
+.demo-quiz-head h2 { margin:0; }
+.demo-quiz-meta,.demo-progress { color:var(--muted); font-size:.88rem; padding:10px 12px; border:1px solid var(--line); border-radius:12px; }
+.demo-question-card,.demo-result-card { display:grid; gap:12px; padding:16px; border:1px solid var(--line); border-radius:14px; background:var(--surface); min-width:0; }
+.demo-question-meta { display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap; }
+.demo-options { display:grid; gap:8px; }
+.demo-option { display:flex; align-items:flex-start; text-align:left; gap:8px; min-height:46px; padding:11px 13px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--text); cursor:pointer; font:inherit; overflow-wrap:anywhere; }
+.demo-option:hover,.demo-option.selected { border-color:var(--brand); background:var(--surface-2,var(--surface)); }
+.demo-option:focus-visible { outline:3px solid var(--ceai-v3-ring); outline-offset:2px; }
+.demo-score { display:flex; align-items:center; gap:14px; padding:16px; border-radius:14px; background:var(--surface); border:1px solid var(--line); }
+.demo-score strong { font-size:2rem; }
+@media(max-width:480px) { .demo-question-card,.demo-result-card { padding:13px; } .demo-score { align-items:flex-start; flex-direction:column; gap:4px; } }
