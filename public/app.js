@@ -122,10 +122,19 @@ function authHero(onSignup, onLogin, onExam, onDemo) {
       h('span', { class: 'small muted' }, 'and more')),
     h('div', { class: 'auth-feature-grid' },
       ...[['Targeted practice','Practise by subject and topic.'],['Real mock experience','Timed tests with exam-style marking.'],['Learn from mistakes','Review explanations and weak areas.']].map(([title,copy]) => h('div', { class: 'auth-feature' }, h('b', {}, title), h('span', {}, copy)))),
-    h('div', { class: 'auth-hero-ctas' },
-      h('button', { class: 'btn primary', type: 'button', onclick: onSignup }, 'Create your account'),
-      h('button', { class: 'btn ghost', type: 'button', onclick: onLogin }, 'I already have an account'),
-      h('button', { class: 'btn ghost demo-quiz-cta', type: 'button', onclick: onDemo }, 'Try 5-question demo')));
+    h('div', { class: 'auth-choice-grid', 'aria-label': 'Choose how to get started' },
+      h('section', { class: 'auth-choice auth-choice-demo' },
+        h('span', { class: 'auth-choice-number' }, '01'),
+        h('h2', {}, 'Try Demo Quiz'),
+        h('p', {}, 'Explore the exam experience with 5 questions. No account required.'),
+        h('button', { class: 'btn primary', type: 'button', onclick: onDemo }, 'Start free demo')),
+      h('section', { class: 'auth-choice auth-choice-account' },
+        h('span', { class: 'auth-choice-number' }, '02'),
+        h('h2', {}, 'Sign Up / Sign In'),
+        h('p', {}, 'Create your account or continue with an existing account for full access.'),
+        h('div', { class: 'auth-choice-actions' },
+          h('button', { class: 'btn primary', type: 'button', onclick: onSignup }, 'Sign Up'),
+          h('button', { class: 'btn ghost', type: 'button', onclick: onLogin }, 'Sign In')))));
 }
 function renderAuth() {
   const app = $('#app'); let email = '';
