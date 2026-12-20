@@ -27,7 +27,7 @@ const SHELL = [
   '/api-client.js?v=1',
   '/app-config.js',
   '/app2.js?v=17',
-  '/app.js?v=31',
+  '/app.js?v=32',
   '/icon.svg'
 ];
 
