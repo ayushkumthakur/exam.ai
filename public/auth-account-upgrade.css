@@ -59,3 +59,14 @@
 .demo-score { display:flex; align-items:center; gap:14px; padding:16px; border-radius:14px; background:var(--surface); border:1px solid var(--line); }
 .demo-score strong { font-size:2rem; }
 @media(max-width:480px) { .demo-question-card,.demo-result-card { padding:13px; } .demo-score { align-items:flex-start; flex-direction:column; gap:4px; } }
+
+/* Two clear entry paths: demo or account. */
+.auth-choice-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:22px; }
+.auth-choice { display:flex; flex-direction:column; align-items:flex-start; gap:9px; min-width:0; padding:17px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+.auth-choice h2 { margin:0; font-size:1.08rem; }
+.auth-choice p { margin:0 0 5px; color:var(--muted); font-size:.88rem; line-height:1.5; }
+.auth-choice-number { color:var(--brand); font-size:.74rem; font-weight:800; letter-spacing:.12em; }
+.auth-choice > .btn { margin-top:auto; width:100%; min-height:46px; }
+.auth-choice-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; margin-top:auto; }
+.auth-choice-actions .btn { width:100%; min-height:46px; padding-inline:10px; }
+@media(max-width:480px) { .auth-choice-grid { grid-template-columns:minmax(0,1fr); gap:10px; } .auth-choice { padding:15px; } }
