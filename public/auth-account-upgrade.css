@@ -41,3 +41,6 @@
   .auth-switch { align-items:flex-start; }
 }
 @media(prefers-reduced-motion:reduce) { .auth-with-hero { scroll-behavior:auto; } }
+
+.auth-exam-tag { appearance:none; cursor:pointer; font:inherit; font-size:.78rem; line-height:1.2; min-height:36px; }
+.auth-exam-tag:focus-visible { outline:3px solid var(--ceai-v3-ring); outline-offset:3px; }
