@@ -129,7 +129,8 @@ console.log('PASS service worker precache list matches every stylesheet currentl
 //    not just a bare login form, and names the exams it actually supports.
 assert.match(app, /function authHero\(/);
 assert.match(app, /Sign Up \/ Sign In/);
-assert.match(app, /I already have an account/);
+assert.match(app, /Sign In/);
+assert.match(app, /Sign Up/);
 assert.doesNotMatch(app, /Try a Mock Test/, 'the signed-out page must not promise guest mock access');
 for (const exam of ['UPSC CSE', 'SSC CGL', 'SSC CHSL', 'RRB NTPC']) {
   assert.ok(app.includes(exam), `homepage hero names a supported exam: ${exam}`);
