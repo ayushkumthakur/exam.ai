@@ -799,6 +799,7 @@ route('POST', '/api/me/delete', A, (c) => {
   rateLimit('account-delete:' + c.user.id, 3, 3600000);
   const userId = c.user.id;
   const removeAccount = db.transaction(() => {
+    db.prepare('DELETE FROM otps WHERE email=?').run(c.user.email);
     for (const table of ['sessions','device_logins','answers','mistakes','topic_stats','tests','bookmarks','ai_conversations','ai_feedback','plan_done']) {
       db.prepare('DELETE FROM ' + table + ' WHERE user_id=?').run(userId);
     }
