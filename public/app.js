@@ -1651,7 +1651,7 @@ async function pgTestTake(parts) {
   try { ({ test } = await get('/api/tests/' + parts[1])); }
   catch (error) {
     const cached = localProgress?.testSnapshot;
-    if (!(error.network || error.timeout) || !cached || String(cached.id) !== String(parts[1]) || !Array.isArray(cached.questions)) throw error;
+    if (!(error.network || error.timeout || error.status === 408 || error.status >= 500) || !cached || String(cached.id) !== String(parts[1]) || !Array.isArray(cached.questions)) throw error;
     test = { ...cached, serverNow: Date.now() + (Number(localProgress.serverOffset) || 0) };
     restoredOffline = true;
     toast('Connection unavailable — resumed from this device’s latest saved progress.');
