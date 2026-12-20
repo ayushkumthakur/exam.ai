@@ -135,8 +135,10 @@ assert.doesNotMatch(app, /Try a Mock Test/, 'the signed-out page must not promis
 for (const exam of ['UPSC CSE', 'SSC CGL', 'SSC CHSL', 'RRB NTPC']) {
   assert.ok(app.includes(exam), `homepage hero names a supported exam: ${exam}`);
 }
-assert.match(app, /class: 'auth auth-with-hero' \}, h\('div', \{ class: 'auth-wrap' \}, hero, card\)/,
-  'hero is added alongside the existing login/signup card, not replacing it');
+assert.match(app, /h\('div', \{ class: 'auth-wrap' \}, hero, card\)/,
+  'hero and account card remain together in the semantic landing main');
+assert.match(app, /h\('main', \{ class: 'landing-main' \}/);
+assert.match(app, /siteFooter\('landing-footer'\)/);
 console.log('PASS logged-out homepage shows a real hero section with supported exams and honest signup/login CTAs.');
 
 assert.match(app, /upsc-mock-hero/);
@@ -249,3 +251,22 @@ assert.match(themeRuntime, /Switch to light mode/);
 assert.match(themeRuntime, /Switch to dark mode/);
 assert.match(themeRuntime, /aria-pressed/);
 console.log('PASS premium home dashboard responsive styles and persistent accessible light/dark theme control.');
+
+const landingCss = read('public/auth-account-upgrade.css');
+assert.match(html, /<html lang="en">/);
+assert.match(html, /name="description"/);
+assert.match(html, /property="og:title"/);
+assert.match(html, /name="twitter:card"/);
+assert.match(html, /viewport-fit=cover/);
+assert.match(html, /boot-shell/);
+assert.match(html, /app-config\.js/);
+assert.match(html, /auth-account-upgrade\.css\?v=4/);
+assert.match(landingCss, /\.landing-nav-wrap[^{]*\{[^}]*flex-wrap:wrap/);
+assert.match(landingCss, /\.landing-faq-grid[^{]*\{[^}]*minmax\(0,1fr\)/);
+assert.match(landingCss, /@media\(max-width:380px\)/);
+assert.match(landingCss, /overflow-x:clip/);
+assert.match(landingCss, /\.auth-all-exams\[hidden\]/);
+assert.match(landingCss, /\.boot-hero[^{]*\{[^}]*minmax\(0,1fr\)/);
+assert.match(swSrc, /'\/app-config\.js'/);
+assert.match(swSrc, /auth-account-upgrade\.css\?v=4/);
+console.log('PASS landing shell, mobile-safe grids, 360px breakpoint, legal/contact config and service-worker cache audit.');
