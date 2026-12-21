@@ -190,3 +190,12 @@
   .demo-actions .btn{flex:1 1 auto}
 }
 @media(prefers-reduced-motion:reduce){.demo-option{transition:none}}
+
+
+/* Demo quiz final polish and restore behavior. */
+.demo-progress { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.demo-submit-error { color:#a93226; font-weight:650; }
+.demo-resume-cta { width:fit-content; min-height:44px; }
+.question-report .report-trigger { width:fit-content; }
+.question-report .report-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.demo-actions.result-actions { margin-top:18px; }
