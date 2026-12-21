@@ -5,6 +5,7 @@ const path = require('node:path');
 
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const html = read('public/index.html');
+const bundle = read('public/styles.bundle.css');
 const mobile = read('public/mobile-reference.css');
 const desktop = read('public/full-site-premium.css');
 const base = read('public/style.css');
@@ -12,8 +13,9 @@ const mockTest = read('public/mock-test-responsive.css');
 const upgrade = read('public/site-upgrade-v3.css');
 
 assert.match(html, /name="viewport"[^>]*width=device-width[^>]*viewport-fit=cover/i);
-assert.match(html, /mobile-reference\.css\?v=\d+/);
-assert.match(html, /full-site-premium\.css\?v=\d+/);
+assert.match(html, /styles\.bundle\.css\?v=1/);
+assert.match(bundle, /\.mock-brand-hero/);
+assert.match(bundle, /\.landing-nav-wrap/);
 
 assert.match(mobile, /@media\s*\(max-width:\s*820px\)/);
 assert.match(mobile, /@media\s*\(max-width:\s*520px\)/);
@@ -123,7 +125,7 @@ assert.ok(cssLinks.length > 10, 'index.html lists its stylesheets');
 for (const href of cssLinks) {
   assert.ok(swSrc.includes(`'${href}'`), `sw.js precache list includes ${href}`);
 }
-console.log('PASS service worker precache list matches every stylesheet currently linked from index.html.');
+console.log('PASS service worker precache list includes the single bundled stylesheet.');
 
 // 5. Logged-out homepage has a real hero/conversion section (Product Hunt),
 //    not just a bare login form, and names the exams it actually supports.
@@ -228,7 +230,7 @@ assert.match(testTakingCss, /#submitBtn/);
 console.log('PASS focused mobile test-taking layout: hides global bottom nav during exam, compacts header, stacks question and palette, and keeps controls touch-sized.');
 
 const mobileComfort = read('public/mobile-app-comfort.css');
-assert.ok(html.includes('mobile-app-comfort.css?v=1'));
+assert.ok(bundle.includes('grid-template-columns: repeat(5, minmax(0, 1fr))'));
 assert.ok(mobileComfort.includes('grid-template-columns: repeat(5, minmax(0, 1fr))'));
 assert.ok(mobileComfort.includes('env(safe-area-inset-bottom)'));
 assert.ok(mobileComfort.includes('min-height: 50px'));
@@ -238,7 +240,7 @@ assert.ok(mobileComfort.includes('prefers-reduced-motion'));
 console.log('PASS mobile app navigation, touch targets, reading comfort and overflow audit.');
 
 const premiumHomeCss = read('public/home-dashboard-premium.css');
-assert.ok(html.includes('home-dashboard-premium.css?v=2'));
+assert.ok(bundle.includes('.dashboard.stack'));
 assert.match(premiumHomeCss, /\.dashboard\.stack/);
 assert.match(premiumHomeCss, /\.dashboard-hero::after/);
 assert.match(premiumHomeCss, /:root\[data-theme="dark"\]/);
@@ -260,7 +262,7 @@ assert.match(html, /name="twitter:card"/);
 assert.match(html, /viewport-fit=cover/);
 assert.match(html, /boot-shell/);
 assert.match(html, /app-config\.js/);
-assert.match(html, /auth-account-upgrade\.css\?v=5/);
+assert.match(html, /styles\.bundle\.css\?v=1/);
 assert.match(landingCss, /\.landing-nav-wrap[^{]*\{[^}]*flex-wrap:wrap/);
 assert.match(landingCss, /\.landing-faq-grid[^{]*\{[^}]*minmax\(0,1fr\)/);
 assert.match(landingCss, /@media\(max-width:380px\)/);
@@ -268,5 +270,5 @@ assert.match(landingCss, /overflow-x:clip/);
 assert.match(landingCss, /\.auth-all-exams\[hidden\]/);
 assert.match(landingCss, /\.boot-hero[^{]*\{[^}]*minmax\(0,1fr\)/);
 assert.match(swSrc, /'\/app-config\.js'/);
-assert.match(swSrc, /auth-account-upgrade\.css\?v=5/);
+assert.match(swSrc, /styles\.bundle\.css\?v=1/);
 console.log('PASS landing shell, mobile-safe grids, 360px breakpoint, legal/contact config and service-worker cache audit.');
