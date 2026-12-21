@@ -86,7 +86,7 @@ assert.match(sw, /'\/app-config\.js'/);
 assert.match(sw, /styles\.bundle\.css\?v=1/);
 assert.match(html, /styles\.bundle\.css\?v=1/);
 assert.equal((html.match(/<link rel="stylesheet"/g) || []).length, 1, 'homepage should load a single stylesheet bundle');
-assert.match(html, /app\.js\?v=34/);
+assert.match(html, /app\.js\?v=35/);
 
 console.log('PASS landing polish: shell, semantic landmarks, demo selection/reporting/restoration, FAQ, contact config, protected account flows and responsive layout checks.');
 
@@ -100,6 +100,7 @@ assert.match(app, /Not saved to an account \(stored only on this device until su
 assert.match(app, /Previous attempt restored/);
 assert.match(app, /Resume unfinished demo/);
 assert.match(app, /const resumableDemo =/);
+assert.match(app, /function isValidSavedDemo\(saved\)/);
 assert.doesNotMatch(app, /showDemoQuestions\(savedDemo\.data/, 'saved demo must not hijack the homepage');
 assert.match(app, /5 questions · No timer/);
 assert.match(app, /5 questions · Previous attempt restored/);
