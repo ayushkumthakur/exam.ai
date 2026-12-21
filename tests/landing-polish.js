@@ -86,7 +86,7 @@ assert.match(sw, /'\/app-config\.js'/);
 assert.match(sw, /styles\.bundle\.css\?v=1/);
 assert.match(html, /styles\.bundle\.css\?v=1/);
 assert.equal((html.match(/<link rel="stylesheet"/g) || []).length, 1, 'homepage should load a single stylesheet bundle');
-assert.match(html, /app\.js\?v=37/);
+assert.match(html, /app\.js\?v=38/);
 
 console.log('PASS landing polish: shell, semantic landmarks, demo selection/reporting/restoration, FAQ, contact config, protected account flows and responsive layout checks.');
 
