@@ -116,7 +116,7 @@ function safeStorageRemove(storage, key) { try { storage.removeItem(key); } catc
 const DEMO_SESSION_KEY = 'cea-demo-progress-v1';
 function reportQuestionButton(question, examId, testId = null) {
   const reasons = ['Wrong answer key', 'Outdated info', 'Unclear question', 'Typo/Formatting', 'Other'];
-  const trigger = h('button', { class: 'btn sm', type: 'button', style: 'min-height:44px', 'aria-expanded': 'false' }, 'Report wrong question');
+  const trigger = h('button', { class: 'btn sm report-trigger', type: 'button', style: 'min-height:44px;width:fit-content', 'aria-expanded': 'false' }, 'Report wrong question');
   const reason = h('select', { 'aria-label': 'Reason for report', required: true },
     h('option', { value: '' }, 'Choose a reason'), ...reasons.map(value => h('option', { value }, value)));
   const detail = h('textarea', { 'aria-label': 'Additional details (optional)', rows: 3, maxlength: 500, placeholder: 'Add details (optional, 10–500 characters)' });
@@ -124,11 +124,13 @@ function reportQuestionButton(question, examId, testId = null) {
   const validation = h('p', { class: 'small report-validation', role: 'status', 'aria-live': 'polite' });
   const status = h('p', { class: 'small report-status', role: 'status', 'aria-live': 'polite' });
   const send = h('button', { class: 'btn primary sm', type: 'button', disabled: true }, 'Send report');
+  const cancel = h('button', { class: 'btn ghost sm', type: 'button' }, 'Cancel');
   const panel = h('div', { class: 'question-report-panel', hidden: true },
     h('label', {}, 'What is wrong?', reason),
     h('label', {}, 'Additional details (optional)', detail),
     h('div', { class: 'report-count-row' }, count),
-    validation, status, send);
+    validation, status, h('div', { class: 'report-actions' }, send, cancel));
+  cancel.onclick = () => { panel.hidden = true; trigger.setAttribute('aria-expanded', 'false'); trigger.focus(); };
   const update = () => {
     const length = detail.value.trim().length;
     const maxDetails = Math.max(0, 500 - reason.value.length - 2);
@@ -177,7 +179,7 @@ function siteFooter(className = 'site-footer') {
         h('a', { href: '/privacy.html' }, 'Privacy Policy'),
         h('a', { href: 'mailto:' + CONTACT_EMAIL }, CONTACT_EMAIL))));
 }
-function authHero(onSignup, onLogin, onExam, onDemo) {
+function authHero(onSignup, onLogin, onExam, onDemo, onResume) {
   const allExams = S.exams.filter(ex => ex.id !== 'UPSC_CSAT');
   const allExamsList = h('div', { class: 'auth-all-exams', id: 'all-supported-exams', hidden: true },
     ...allExams.map(ex => h('button', { type: 'button', class: 'badge auth-exam-tag', onclick: () => onExam(ex.name, ex.id), 'aria-label': 'Try demo for ' + ex.name }, ex.name)));
@@ -202,7 +204,8 @@ function authHero(onSignup, onLogin, onExam, onDemo) {
         h('span', { class: 'auth-choice-number' }, '01'),
         h('h2', {}, 'Try Demo Quiz'),
         h('p', {}, 'Explore the exam experience with 5 questions. No account required.'),
-        h('button', { class: 'btn primary', type: 'button', onclick: onDemo }, 'Start free demo')),
+        h('button', { class: 'btn primary', type: 'button', onclick: onDemo }, 'Start free demo'),
+        onResume ? h('button', { class: 'btn ghost sm demo-resume-cta', type: 'button', onclick: onResume }, 'Resume unfinished demo') : null),
       h('section', { class: 'auth-choice auth-choice-account' },
         h('span', { class: 'auth-choice-number' }, '02'),
         h('h2', {}, 'Sign Up / Sign In'),
@@ -213,13 +216,15 @@ function authHero(onSignup, onLogin, onExam, onDemo) {
 }
 function renderAuth() {
   const app = $('#app'); let email = '';
+  const savedDemo = safeStorageRead(sessionStorage, DEMO_SESSION_KEY);
+  const resumableDemo = savedDemo?.data?.exam?.id && Array.isArray(savedDemo.data.questions) && savedDemo.data.questions.length === 5 ? savedDemo : null;
   const card = h('div', { class: 'card stack auth-card' });
   const scrollToCard = () => card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   const hero = authHero(() => { stepSignup(); scrollToCard(); }, () => { stepLogin(); scrollToCard(); }, (name, examId) => {
     const exactId = examId || DEMO_EXAM_PRESETS[name] || S.exams.find(e => e.name.toLowerCase() === String(name).toLowerCase())?.id;
     showDemoSetup(exactId || '');
     scrollToCard();
-  }, () => { showDemoSetup(); scrollToCard(); });
+  }, () => { showDemoSetup(); scrollToCard(); }, resumableDemo ? () => { showDemoQuestions(resumableDemo.data, resumableDemo.answers || {}, true); scrollToCard(); } : null);
   const faq = h('section', { class: 'landing-faq', id: 'faq', 'aria-labelledby': 'landing-faq-title' },
     h('h2', { id: 'landing-faq-title' }, 'Frequently asked questions'),
     h('div', { class: 'landing-faq-grid' },
@@ -279,7 +284,7 @@ function renderAuth() {
       return question && Number.isInteger(Number(choice)) && Number(choice) >= 0 && Number(choice) < question.options.length;
     });
     const selected = new Map(validAnswers.map(([id, choice]) => [Number(id), Number(choice)]));
-    const error = h('div', { 'aria-live': 'polite' });
+    const error = h('div', { class: 'demo-submit-error', 'aria-live': 'polite', role: 'alert' });
     const questionCards = data.questions.map((question, index) => {
       const group = h('div', { class: 'demo-options', role: 'group', 'aria-label': 'Answer options for question ' + (index + 1) });
       question.options.forEach((option, choice) => {
@@ -312,7 +317,7 @@ function renderAuth() {
     card.replaceChildren(
       h('div', { class: 'demo-quiz-head' }, h('span', { class: 'badge' }, 'DEMO QUIZ'), h('h2', {}, data.exam.name),
         h('p', { class: 'muted' }, 'Not saved to an account (stored only on this device until submitted).')),
-      h('div', { class: 'demo-progress' }, h('span', {}, '5 questions'), h('span', {}, resumed ? '· Previous attempt restored' : '· No timer')),
+      h('div', { class: 'demo-progress' }, h('span', {}, resumed ? '5 questions · Previous attempt restored' : '5 questions · No timer')),
       ...questionCards, error,
       h('div', { class: 'demo-actions' }, submit,
         resumed ? h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { safeStorageRemove(sessionStorage, DEMO_SESSION_KEY); showDemoSetup(data.exam.id); } }, 'Reset demo') : null,
@@ -336,7 +341,7 @@ function renderAuth() {
         item.explanation ? h('div', { class: 'sol' }, md(item.explanation)) : null,
         item.tip ? h('p', { class: 'small muted' }, h('b', {}, 'Exam tip: '), item.tip) : null,
         reportQuestionButton({ id: item.id, text: item.text }, exam.id))),
-      h('div', { class: 'demo-actions' },
+      h('div', { class: 'demo-actions result-actions' },
         h('button', { class: 'btn primary', type: 'button', onclick: () => showDemoSetup() }, 'Try another demo'),
         h('button', { class: 'btn ghost', type: 'button', onclick: () => stepSignup() }, 'Create a free account'),
         h('button', { class: 'btn ghost sm', type: 'button', onclick: () => stepLogin() }, 'Log in')));
@@ -358,13 +363,14 @@ function renderAuth() {
   }
 
   function stepLogin() {
+    email = '';
     card.classList.remove('demo-active');
     card.parentElement?.classList.remove('demo-active');
     const emailInp = h('input', { id: 'auth-email', type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: 'you@example.com', value: email, required: true, 'aria-label': 'Email address' });
     const pass = passwordField('Password', 'current-password', 'Password', 'auth-password');
     const err = h('div', { 'aria-live': 'polite' });
     const login = h('button', { class: 'btn primary', style: 'width:100%', type: 'submit' }, 'Log in');
-    const signup = h('button', { class: 'btn ghost sm auth-signup-link', type: 'button', onclick: () => { email = emailInp.value.trim(); stepSignup(); } }, 'Create account');
+    const signup = h('button', { class: 'btn ghost sm auth-signup-link', type: 'button', onclick: () => { email = ''; stepSignup(); } }, 'Create account');
     const forgot = h('a', { class: 'auth-forgot', href: 'mailto:' + CONTACT_EMAIL + '?subject=Competitive%20Exam%20AI%20-%20Password%20Recovery' }, 'Need help accessing your account? Contact support');
     card.replaceChildren(
       h('div', {}, h('h2', {}, 'Welcome back'), h('p', { class: 'muted' }, 'Log in to continue your preparation.')),
@@ -389,6 +395,7 @@ function renderAuth() {
   }
 
   function stepSignup() {
+    email = '';
     card.classList.remove('demo-active');
     card.parentElement?.classList.remove('demo-active');
     const emailInp = h('input', { id: 'signup-email', type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: 'you@example.com', value: email, required: true, 'aria-label': 'Email address' });
@@ -420,10 +427,6 @@ function renderAuth() {
   }
 
   stepLogin();
-  const savedDemo = safeStorageRead(sessionStorage, DEMO_SESSION_KEY);
-  if (savedDemo?.data?.exam?.id && Array.isArray(savedDemo.data.questions) && savedDemo.data.questions.length === 5) {
-    showDemoQuestions(savedDemo.data, savedDemo.answers || {}, true);
-  }
 }
 // ---------- onboarding ----------
 function renderOnboarding() {
