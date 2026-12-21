@@ -272,3 +272,23 @@ assert.match(landingCss, /\.boot-hero[^{]*\{[^}]*minmax\(0,1fr\)/);
 assert.match(swSrc, /'\/app-config\.js'/);
 assert.match(swSrc, /styles\.bundle\.css\?v=1/);
 console.log('PASS landing shell, mobile-safe grids, 360px breakpoint, legal/contact config and service-worker cache audit.');
+
+// Contrast regression: the submitted-test result page's score banner (the one place
+// that renders a bare `.hero` -- see the `h('div', { class: 'hero' }` call in app.js's
+// result-page renderer) used to lose its white text to light-mode-polish.css's generic
+// `:root[data-theme="light"] h1` / `...p` rules. Those have equal-or-higher specificity
+// than style.css's plain `.hero h1` / `.hero p` and load after them (light-mode-polish.css
+// is bundled near the end, see scripts/build-css-bundle.js's stylesheet order), so in
+// light mode -- the default theme -- a student's own score rendered in dark navy/grey on
+// the same dark blue gradient background right after they submitted a test: almost
+// unreadable. The same bug was already fixed once for `.mock-brand-hero` and separately
+// for `.upsc-mock-hero` (both forcing `color:#fff !important`); `.hero` was the one
+// variant that was missed. Guard that the fix stays in place in the bundle source and
+// isn't silently dropped again.
+const fullSitePremium = read('public/full-site-premium.css');
+assert.match(fullSitePremium, /\.hero h1,\s*\n\.hero p \{\s*\n\s*color:\s*#ffffff\s*!important;/,
+  'the plain .hero h1/.hero p (test-result score banner) must force white text the same way .mock-brand-hero and .upsc-mock-hero already do');
+const stylesBundle = read('public/styles.bundle.css');
+assert.match(stylesBundle, /\.hero h1,\s*\n\.hero p \{\s*\n\s*color:\s*#ffffff\s*!important;/,
+  'the built styles.bundle.css must carry the .hero contrast fix too, not just the unbundled source file');
+console.log('PASS test-result score banner (.hero) keeps its white-text contrast fix against light-mode-polish.css\'s generic h1/p color rules, in both the source file and the built bundle.');
