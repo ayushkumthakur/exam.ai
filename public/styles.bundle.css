@@ -2180,6 +2180,28 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:#6ba5ff;box-shado
   color: rgba(255,255,255,.92) !important;
 }
 
+/* Contrast fix: the test-result score banner (.hero, used only by the submitted-test
+ * result page's score headline) has the exact same bug this file already fixed above
+ * for .mock-brand-hero and that style.css separately fixed for .upsc-mock-hero --
+ * light-mode-polish.css's generic h1/p color rules are :root[data-theme="light"] h1
+ * / :root[data-theme="light"] p, which have equal-or-higher specificity than style.css's
+ * plain .hero h1 / .hero p rules and load after them, so in light mode (the default
+ * theme) they silently win: the score headline and every line under it render in dark
+ * navy/grey instead of white, on top of the same dark blue gradient background, making
+ * the student's own score barely legible right after they submit a test. This was the
+ * one hero variant that was missed when the other two were patched.
+ */
+.hero h1,
+.hero p {
+  color: #ffffff !important;
+}
+.hero h1 {
+  text-shadow: 0 2px 12px rgba(5, 20, 55, .18);
+}
+.hero p {
+  opacity: .92;
+}
+
 
 /* Source 6: /mobile-bottom-clearance.css */
 /* Mobile-first usability and lightweight motion; preserve app DOM, routes and handlers. */
