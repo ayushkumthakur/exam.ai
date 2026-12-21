@@ -94,6 +94,7 @@ assert.match(app, /Wrong answer key/);
 assert.match(app, /Outdated info/);
 assert.match(app, /Unclear question/);
 assert.match(app, /Typo\/Formatting/);
+assert.match(app, /reason\.value === 'Other'/);
 assert.match(app, /Not saved to an account \(stored only on this device until submitted\)/);
 assert.match(app, /Previous attempt restored/);
 assert.match(app, /selected\.size === data\.questions\.length/);
