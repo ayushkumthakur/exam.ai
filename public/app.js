@@ -1045,7 +1045,7 @@ function explanationText(value) {
     const trailingSpace = (raw.match(/\s*$/) || [''])[0];
     let text = raw.trim()
       .replace(/\\text\s*\{([^{}]*)\}/g, '$1')
-      .replace(/\(?:Rightarrow|rightarrow|to)(?![A-Za-z])/g, ' ⇒ ')
+      .replace(/\\(?:Rightarrow|rightarrow|to)(?![A-Za-z])/g, ' ⇒ ')
       .replace(/\(?:Leftarrow|leftarrow)(?![A-Za-z])/g, ' ⇐ ')
       .replace(/\\times(?![A-Za-z])/g, ' × ')
       .replace(/\\cdot(?![A-Za-z])/g, ' · ')
