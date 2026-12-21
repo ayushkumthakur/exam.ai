@@ -260,7 +260,7 @@ assert.match(html, /name="twitter:card"/);
 assert.match(html, /viewport-fit=cover/);
 assert.match(html, /boot-shell/);
 assert.match(html, /app-config\.js/);
-assert.match(html, /auth-account-upgrade\.css\?v=4/);
+assert.match(html, /auth-account-upgrade\.css\?v=5/);
 assert.match(landingCss, /\.landing-nav-wrap[^{]*\{[^}]*flex-wrap:wrap/);
 assert.match(landingCss, /\.landing-faq-grid[^{]*\{[^}]*minmax\(0,1fr\)/);
 assert.match(landingCss, /@media\(max-width:380px\)/);
