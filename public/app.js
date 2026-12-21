@@ -997,7 +997,7 @@ function runSession(questions, { mode = 'practice', onFinish, title, examId } = 
       };
       const optionText = String(qn.options[index] || '').toLowerCase();
       const separate = /completely separate|separate circles|disjoint|no overlap|do not overlap/.test(optionText);
-      const insideMatch = optionText.match(/([a-z][a-z ]*?)\\s+(?:circle\\s+)?(?:is\\s+)?(?:fully|completely)\\s+inside\\s+(?:the\\s+)?([a-z][a-z ]*?)(?:\\s+circle)?(?:$|[,.])/i);
+      const insideMatch = optionText.match(/([a-z][a-z ]*?)\s+(?:circle\s+)?(?:is\s+)?(?:fully|completely)\s+inside\s+(?:the\s+)?([a-z][a-z ]*?)(?:\s+circle)?(?:$|[,.])/i);
       const genericNested = !insideMatch && /one circle (?:is )?(?:fully|completely) inside another/.test(optionText);
       const overlap = /overlap|intersect|same time|partially/.test(optionText);
       if (separate) {
@@ -1082,7 +1082,7 @@ function explanationText(value) {
       .replace(/\\approx(?![A-Za-z])/g, ' ≈ ')
       .replace(/\\infty(?![A-Za-z])/g, '∞')
       .replace(/\\pi(?![A-Za-z])/g, 'π')
-      .replace(/\\sqrt\s*\{([^{}]*)\}/g, '√($1)')
+      .replace(/\sqrt\s*\{([^{}]*)\}/g, '√($1)')
       .replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '($1)/($2)')
       .replace(/\\left(?![A-Za-z])|\\right(?![A-Za-z])/g, '')
       .replace(/\\%/g, '%')
