@@ -121,7 +121,7 @@ console.log('PASS Open Graph/Twitter image metadata and honest WebApplication st
 //    stylesheet versions, so it doesn't silently go stale again.
 const swSrc = read('public/sw.js');
 const cssLinks = [...html.matchAll(/<link rel="stylesheet" href="(\/[^"]+\.css\?v=\d+)">/g)].map(m => m[1]);
-assert.ok(cssLinks.length > 10, 'index.html lists its stylesheets');
+assert.equal(cssLinks.length, 1, 'index.html loads one versioned stylesheet bundle');
 for (const href of cssLinks) {
   assert.ok(swSrc.includes(`'${href}'`), `sw.js precache list includes ${href}`);
 }
