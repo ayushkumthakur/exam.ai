@@ -136,7 +136,7 @@ function isValidSavedDemo(saved) {
       facts.add(fact);
     }
     const concept = normalize(question.concept || question.topic || '');
-    if (concept && !['general','miscellaneous','other'].includes(concept)) {
+    if (concept && !['general','miscellaneous','other','general awareness','static gk','quantitative aptitude','mathematics','math','reasoning','english','general ability','general science','science','practice'].includes(concept)) {
       if (concepts.has(concept)) return false;
       concepts.add(concept);
     }
