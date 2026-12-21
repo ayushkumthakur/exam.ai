@@ -131,9 +131,10 @@ function reportQuestionButton(question, examId, testId = null) {
     validation, status, send);
   const update = () => {
     const length = detail.value.trim().length;
+    const maxDetails = Math.max(0, 500 - reason.value.length - 2);
     count.textContent = length + '/500';
-    const invalid = length > 0 && (length < 10 || length > 500);
-    validation.textContent = invalid ? 'If you add details, enter 10–500 characters.' : '';
+    const invalid = length > 0 && (length < 10 || length > maxDetails);
+    validation.textContent = invalid ? 'If you add details, enter at least 10 characters; the complete report must stay within 500 characters.' : '';
     send.disabled = !reason.value || invalid || send.dataset.sending === 'true' || send.dataset.sent === 'true';
   };
   reason.addEventListener('change', update);
