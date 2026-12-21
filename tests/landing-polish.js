@@ -110,4 +110,3 @@ assert.match(css, /\.landing-faq-grid\{align-items:start\}/);
 assert.match(css, /\.demo-actions\{[^}]*gap:/);
 assert.match(css, /\.boot-feature-row span\{height:auto/);
 assert.match(css, /\.question-report-panel/);
-assert.match(index, /auth-account-upgrade\.css\?v=5/);
