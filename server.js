@@ -15,7 +15,7 @@ const dbBackup = require('./db-backup');
 const { validateOfficialPyqSource, validatePyqVerification } = require('./pyq-source-policy');
 const { allocateSectionTargets, createPaperBlueprint, mergeBlueprintAnswers, difficultyProfileForExam, difficultyTargets, findDuplicateQuestionStems } = require('./paper-blueprint');
 const { findMemoryPaper, listMemoryPapers } = require('./data/memory_papers');
-const { selectDemoQuestions, validDemoOptions, demoTip } = require('./demo-question-selection');
+const { selectDemoQuestions, validDemoOptions, demoTip, demoExplanation } = require('./demo-question-selection');
 
 const PORT = +process.env.PORT || 3000;
 const PROD = process.env.NODE_ENV === 'production';
@@ -711,7 +711,7 @@ route('POST', '/api/demo/submit', {}, (c) => {
     const correctIndex = Number(question.answer);
     return { id: question.id, subject: question.subject, topic: question.topic, text: question.text, options,
       choice, correct: choice === correctIndex, correct_index: correctIndex,
-      explanation: question.explanation || '', concept: question.concept || '', tip: demoTip(question, usedTips) };
+      explanation: demoExplanation(question), concept: question.concept || '', tip: demoTip(question, usedTips) };
   });
   return { score: results.filter(r => r.correct).length, total: 5, results };
 });
