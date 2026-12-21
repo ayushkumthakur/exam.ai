@@ -32,7 +32,7 @@ const stylesheets = [
 ];
 
 const bundle = stylesheets.map((file, index) =>
-  `/* Source ${index + 1}: /${file} — original cascade order preserved. */\n${fs.readFileSync(path.join(publicDir, file), 'utf8')}\n`
+  `/* Source ${index + 1}: /${file} */\n${fs.readFileSync(path.join(publicDir, file), 'utf8')}\n`
 ).join('\n');
 fs.writeFileSync(path.join(publicDir, 'styles.bundle.css'), bundle);
 console.log(`Bundled ${stylesheets.length} stylesheets into public/styles.bundle.css (${Buffer.byteLength(bundle)} bytes).`);
