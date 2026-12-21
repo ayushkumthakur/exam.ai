@@ -358,6 +358,8 @@ function renderAuth() {
   }
 
   function stepLogin() {
+    card.classList.remove('demo-active');
+    card.parentElement?.classList.remove('demo-active');
     const emailInp = h('input', { id: 'auth-email', type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: 'you@example.com', value: email, required: true, 'aria-label': 'Email address' });
     const pass = passwordField('Password', 'current-password', 'Password', 'auth-password');
     const err = h('div', { 'aria-live': 'polite' });
@@ -387,6 +389,8 @@ function renderAuth() {
   }
 
   function stepSignup() {
+    card.classList.remove('demo-active');
+    card.parentElement?.classList.remove('demo-active');
     const emailInp = h('input', { id: 'signup-email', type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: 'you@example.com', value: email, required: true, 'aria-label': 'Email address' });
     const p1 = passwordField('At least 8 characters', 'new-password', 'Password', 'signup-password');
     const p2 = passwordField('Enter password again', 'new-password', 'Confirm password', 'signup-confirm-password');
