@@ -146,4 +146,4 @@ function selectDemoQuestions(candidates, sections, count = 5) {
   return selected.map(question => ({ ...question, demo_tip: demoTip(question, usedTips) }));
 }
 
-module.exports = { normalizeText, validDemoOptions, questionFormat, demoTip, demoExplanation, hasMixedStatementTruth, selectDemoQuestions };
+module.exports = { normalizeText, validDemoOptions, questionFormat, demoTip, demoExplanation, hasMixedStatementTruth, isGenericConcept, selectDemoQuestions };
