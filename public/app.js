@@ -115,14 +115,16 @@ function safeStorageWrite(storage, key, value) { try { storage.setItem(key, JSON
 function safeStorageRemove(storage, key) { try { storage.removeItem(key); } catch { /* storage can be disabled or full */ } }
 function isValidSavedDemo(saved) {
   const questions = saved?.data?.questions;
-  if (!saved?.data?.exam?.id || !Array.isArray(questions) || questions.length !== 5) return false;
+  if (!saved?.data?.exam?.id || !Array.isArray(saved.data.exam.subjects) || !Array.isArray(questions) || questions.length !== 5) return false;
   const normalize = value => String(value ?? '').toLocaleLowerCase('en')
     .replace(/<[^>]*>/g, ' ').replace(/[^\p{L}\p{N}%]+/gu, ' ').replace(/\s+/g, ' ').trim();
-  const stems = new Set(), facts = new Set(), concepts = new Set();
+  const stems = new Set(), facts = new Set(), concepts = new Set(), subjects = new Set();
   for (const question of questions) {
     if (!Array.isArray(question.options) || question.options.length !== 4) return false;
     const options = question.options.map(option => String(option ?? '').trim().toLocaleLowerCase('en'));
     if (options.some(option => !option) || new Set(options).size !== 4) return false;
+    const subject = normalize(question.subject);
+    if (subject) subjects.add(subject);
     const stem = normalize(question.text);
     if (!stem || stems.has(stem)) return false;
     stems.add(stem);
@@ -139,6 +141,7 @@ function isValidSavedDemo(saved) {
       concepts.add(concept);
     }
   }
+  if (subjects.size < Math.min(5, new Set(saved.data.exam.subjects.map(normalize)).size)) return false;
   return true;
 }
 const DEMO_SESSION_KEY = 'cea-demo-progress-v1';
