@@ -127,7 +127,7 @@ function isValidSavedDemo(saved) {
     if (!stem || stems.has(stem)) return false;
     stems.add(stem);
     const statementLines = String(question.text || '').split('\n')
-      .map(line => /^\s*(?:\\(?\\d+\\)?[.)])\s*(.+?)\s*$/.exec(line))
+      .map(line => /^\s*(?:\(?\d+\)?[.)])\s*(.+?)\s*$/.exec(line))
       .filter(Boolean).map(match => normalize(match[1]));
     for (const fact of statementLines.length ? statementLines : [stem]) {
       if (!fact || facts.has(fact)) return false;
@@ -1045,11 +1045,11 @@ function explanationText(value) {
     const trailingSpace = (raw.match(/\s*$/) || [''])[0];
     let text = raw.trim()
       .replace(/\\text\s*\{([^{}]*)\}/g, '$1')
-      .replace(/\\(?:Rightarrow|rightarrow|to)(?![A-Za-z])/g, ' ⇒ ')
-      .replace(/\\(?:Leftarrow|leftarrow)(?![A-Za-z])/g, ' ⇐ ')
+      .replace(/\(?:Rightarrow|rightarrow|to)(?![A-Za-z])/g, ' ⇒ ')
+      .replace(/\(?:Leftarrow|leftarrow)(?![A-Za-z])/g, ' ⇐ ')
       .replace(/\\times(?![A-Za-z])/g, ' × ')
       .replace(/\\cdot(?![A-Za-z])/g, ' · ')
-      .replace(/\\div(?![A-Za-z])/g, ' ÷ ')
+      .replace(/\div(?![A-Za-z])/g, ' ÷ ')
       .replace(/\pm(?![A-Za-z])/g, ' ± ')
       .replace(/\\leq?(?![A-Za-z])/g, ' ≤ ')
       .replace(/\\geq?(?![A-Za-z])/g, ' ≥ ')
