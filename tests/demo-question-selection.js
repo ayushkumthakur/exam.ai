@@ -60,7 +60,7 @@ for (const examId of ['UPSC_CSE','SSC_CGL']) {
   const exam = EXAMS.find(item => item.id === examId);
   const realSet = selectDemoQuestions(priorityBank.filter(question => question.exam_id === examId), syllabusFor(exam), 5);
   assert.equal(realSet.length, 5, examId + ' priority bank can produce five demo questions');
-  assert.equal(new Set(realSet.map(question => question.subject)).size, 5, examId + ' sample uses five distinct subjects when available');
+  assert.equal(new Set(realSet.map(question => question.subject)).size, Math.min(5, syllabusFor(exam).length), examId + ' sample covers every available subject before repeating one');
   assert.ok(realSet.every(question => validDemoOptions(question.options)), examId + ' sample has four unique options per question');
   assert.equal(new Set(realSet.map(question => question.demo_tip)).size, 5, examId + ' sample has distinct tips');
   console.log('PASS ' + examId + ' demo sample:', realSet.map(question => question.subject + '/' + questionFormat(question) + '/answer-' + String.fromCharCode(65 + question.answer)).join(', '));
