@@ -1,0 +1,52 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { selectDemoQuestions, validDemoOptions, questionFormat, demoTip } = require('../demo-question-selection');
+
+const sections = ['Polity','Geography','Economics','Environment','History','General Awareness'].map(subject => ({ subject }));
+const make = (id, subject, text, answer = id % 4, options = ['Correct','Wrong A','Wrong B','Wrong C'], topic = subject) => ({
+  id, subject, topic, text, options, answer, explanation: 'A question-specific explanation with enough detail to support the answer.',
+  tip: 'Identify the concept being tested and eliminate options that contradict it.'
+});
+const candidates = [
+  make(1,'Polity','With reference to a Money Bill, which statement is correct?'),
+  make(2,'Geography','A rain-shadow region is most likely to occur on which side of a mountain range?',1),
+  make(3,'Economics','If the repo rate rises, what is the most direct transmission effect?',2),
+  make(4,'Environment','Which situation best illustrates biomagnification?',3),
+  make(5,'History','The main political significance of the Gandhi–Irwin Pact was that it:',0),
+  make(6,'General Awareness','The Finance Commission of India is constituted under which Article?',1),
+  make(7,'History','Consider the following statements:\n1. The Revolt of 1857 began at Meerut.\n2. The INC was founded in 1885.\n3. Quit India began in 1942.\nWhich statements are correct?',2),
+  make(8,'History','Consider the following statements:\n1. The Revolt of 1857 began at Meerut.\n2. The Jallianwala Bagh massacre occurred in 1919.\n3. Quit India began in 1942.\nWhich statements are correct?',3),
+  make(9,'Polity','Which constitutional article establishes the Finance Commission?',0),
+  make(10,'Geography','Match the following rivers with their drainage basins.',1),
+  make(11,'Economics','Which statement best explains the difference between nominal and real GDP?',2),
+  make(12,'Environment','Which is the correct example of a food-chain transfer?',3),
+  make(13,'History','Which event is associated with the Cabinet Mission?',0),
+  make(14,'General Awareness','Which of the following institutions is a constitutional body?',1),
+  make(15,'Polity','Invalid option sample: which body is established by the Constitution? ',0,['Same',' same ','Third','Fourth'])
+];
+
+assert.equal(validDemoOptions(['A','B','C','D']), true);
+assert.equal(validDemoOptions(['A',' a ','C','D']), false);
+assert.equal(validDemoOptions(['A','B','C']), false);
+assert.equal(questionFormat(candidates[6]), 'statement');
+assert.equal(questionFormat(candidates[9]), 'match');
+
+const selected = selectDemoQuestions(candidates, sections, 5);
+assert.equal(selected.length, 5, 'returns exactly five valid questions');
+assert.equal(new Set(selected.map(q => q.subject)).size, 5, 'covers five distinct subjects');
+assert.ok(selected.every(q => validDemoOptions(q.options)), 'all selected questions have four unique options');
+assert.ok(selected.every(q => Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 4));
+const allFacts = selected.flatMap(q => {
+  const matches = [...q.text.matchAll(/^\s*(?:\(?\d+\)?[.)])\s*(.+?)\s*$/gm)];
+  return matches.length ? matches.map(m => m[1].toLowerCase().replace(/[^a-z0-9 ]/g,'').trim()) : [];
+});
+assert.equal(new Set(allFacts).size, allFacts.length, 'numbered facts do not repeat in a quiz');
+assert.equal(new Set(selected.map(q => q.demo_tip)).size, selected.length, 'exam tips are distinct within a quiz');
+assert.ok(selected.some(q => q.demo_tip.includes(q.topic)), 'tips are topic-specific');
+
+const badOnly = selectDemoQuestions([candidates[14]], [{subject:'Polity'}], 1);
+assert.equal(badOnly.length, 0, 'duplicate options are rejected rather than displayed');
+const tipSet = new Set();
+assert.notEqual(demoTip(candidates[0], tipSet), demoTip(candidates[0], tipSet));
+
+console.log('PASS demo question selection: subject diversity, statement deduplication, option uniqueness, format detection and distinct topic-specific tips.');
