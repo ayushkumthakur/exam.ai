@@ -15,7 +15,7 @@ function questionFacts(question) {
 
 function validDemoOptions(options) {
   if (!Array.isArray(options) || options.length !== 4) return false;
-  const normalized = options.map(option => normalizeText(option));
+  const normalized = options.map(option => String(option ?? '').trim().toLocaleLowerCase('en'));
   return normalized.every(Boolean) && new Set(normalized).size === 4;
 }
 
