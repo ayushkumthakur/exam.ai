@@ -73,6 +73,10 @@ function demoExplanation(question) {
   return `The correct answer is “${correct}”. This tests ${concept}. ${notes[questionFormat(question)]}`;
 }
 
+function isGenericConcept(value) {
+  return ['general','miscellaneous','other','general awareness','static gk','quantitative aptitude','mathematics','math','reasoning','english','general ability','general science','science','practice'].includes(value);
+}
+
 function selectDemoQuestions(candidates, sections, count = 5) {
   const rows = (Array.isArray(candidates) ? candidates : []).filter(question =>
     question && Number.isSafeInteger(Number(question.id)) && validDemoOptions(question.options) &&
@@ -90,7 +94,7 @@ function selectDemoQuestions(candidates, sections, count = 5) {
     if (!stem || usedStems.has(stem)) return false;
     const facts = questionFacts(question);
     const concept = normalizeText(question.concept || question.topic || '');
-    const conceptIsGeneric = ['general','miscellaneous','other'].includes(concept);
+    const conceptIsGeneric = isGenericConcept(concept);
     const correctAnswer = normalizeText(question.options[Number(question.answer)]);
     return facts.length && facts.every(fact => fact && !usedFacts.has(fact)) &&
       (!concept || conceptIsGeneric || !usedConcepts.has(concept)) &&
@@ -102,7 +106,7 @@ function selectDemoQuestions(candidates, sections, count = 5) {
     usedStems.add(normalizeText(question.text));
     questionFacts(question).forEach(fact => usedFacts.add(fact));
     const concept = normalizeText(question.concept || question.topic || '');
-    if (concept && !['general','miscellaneous','other'].includes(concept)) usedConcepts.add(concept);
+    if (concept && !isGenericConcept(concept)) usedConcepts.add(concept);
     usedCorrectAnswers.add(normalizeText(question.options[Number(question.answer)]));
     formatCounts[format]++;
     answerCounts[Number(question.answer)]++;
