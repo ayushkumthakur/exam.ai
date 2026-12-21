@@ -13,6 +13,11 @@ function questionFacts(question) {
   return statements.length ? statements : [normalizeText(text)];
 }
 
+function hasMixedStatementTruth(question) {
+  const explanation = String(question?.explanation || '');
+  return /statement\\s*\\d+\\s+is\\s+correct/i.test(explanation) && /statement\\s*\\d+\\s+is\\s+incorrect/i.test(explanation);
+}
+
 function validDemoOptions(options) {
   if (!Array.isArray(options) || options.length !== 4) return false;
   const normalized = options.map(option => String(option ?? '').trim().toLocaleLowerCase('en'));
@@ -72,9 +77,10 @@ function selectDemoQuestions(candidates, sections, count = 5) {
   const rows = (Array.isArray(candidates) ? candidates : []).filter(question =>
     question && Number.isSafeInteger(Number(question.id)) && validDemoOptions(question.options) &&
     Number.isInteger(Number(question.answer)) && Number(question.answer) >= 0 && Number(question.answer) < 4 &&
-    String(question.text || '').trim().length >= 12
+    String(question.text || '').trim().length >= 12 &&
+    (questionFormat(question) !== 'statement' || hasMixedStatementTruth(question))
   );
-  const selected = [], usedStems = new Set(), usedFacts = new Set(), usedConcepts = new Set();
+  const selected = [], usedStems = new Set(), usedFacts = new Set(), usedConcepts = new Set(), usedCorrectAnswers = new Set();
   const formatCounts = { conceptual: 0, direct: 0, match: 0, statement: 0 };
   const answerCounts = [0, 0, 0, 0], subjectCounts = new Map();
   const subjects = [...new Set((sections || []).map(section => section?.subject).filter(Boolean))];
@@ -85,7 +91,10 @@ function selectDemoQuestions(candidates, sections, count = 5) {
     const facts = questionFacts(question);
     const concept = normalizeText(question.concept || question.topic || '');
     const conceptIsGeneric = ['general','miscellaneous','other'].includes(concept);
-    return facts.length && facts.every(fact => fact && !usedFacts.has(fact)) && (!concept || conceptIsGeneric || !usedConcepts.has(concept));
+    const correctAnswer = normalizeText(question.options[Number(question.answer)]);
+    return facts.length && facts.every(fact => fact && !usedFacts.has(fact)) &&
+      (!concept || conceptIsGeneric || !usedConcepts.has(concept)) &&
+      correctAnswer && !usedCorrectAnswers.has(correctAnswer);
   };
   const add = question => {
     const format = questionFormat(question);
@@ -94,6 +103,7 @@ function selectDemoQuestions(candidates, sections, count = 5) {
     questionFacts(question).forEach(fact => usedFacts.add(fact));
     const concept = normalizeText(question.concept || question.topic || '');
     if (concept && !['general','miscellaneous','other'].includes(concept)) usedConcepts.add(concept);
+    usedCorrectAnswers.add(normalizeText(question.options[Number(question.answer)]));
     formatCounts[format]++;
     answerCounts[Number(question.answer)]++;
     subjectCounts.set(question.subject, (subjectCounts.get(question.subject) || 0) + 1);
@@ -132,4 +142,4 @@ function selectDemoQuestions(candidates, sections, count = 5) {
   return selected.map(question => ({ ...question, demo_tip: demoTip(question, usedTips) }));
 }
 
-module.exports = { normalizeText, validDemoOptions, questionFormat, demoTip, demoExplanation, selectDemoQuestions };
+module.exports = { normalizeText, validDemoOptions, questionFormat, demoTip, demoExplanation, hasMixedStatementTruth, selectDemoQuestions };
