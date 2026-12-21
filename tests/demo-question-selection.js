@@ -1,6 +1,8 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { selectDemoQuestions, validDemoOptions, questionFormat, demoTip } = require('../demo-question-selection');
+const { selectDemoQuestions, validDemoOptions, questionFormat, demoTip, demoExplanation } = require('../demo-question-selection');
+const { EXAMS, TOPICS, syllabusFor } = require('../data/catalog');
+const { buildPriorityQuestionBank } = require('../data/priority_question_bank');
 
 const sections = ['Polity','Geography','Economics','Environment','History','General Awareness'].map(subject => ({ subject }));
 const make = (id, subject, text, answer = id % 4, options = ['Correct','Wrong A','Wrong B','Wrong C'], topic = subject) => ({
@@ -43,6 +45,26 @@ const allFacts = selected.flatMap(q => {
 assert.equal(new Set(allFacts).size, allFacts.length, 'numbered facts do not repeat in a quiz');
 assert.equal(new Set(selected.map(q => q.demo_tip)).size, selected.length, 'exam tips are distinct within a quiz');
 assert.ok(selected.some(q => q.demo_tip.includes(q.topic)), 'tips are topic-specific');
+assert.equal(new Set(selected.map(q => q.concept || q.topic)).size, 5, 'concepts do not repeat within the quiz');
+assert.ok(new Set(selected.map(q => q.answer)).size >= 3, 'correct answer positions are varied');
+assert.match(demoExplanation({ ...candidates[0], explanation: 'Review the stated concept and eliminate options using the underlying rule.' }), /The correct answer is/);
+
+const duplicateConcept = selectDemoQuestions([
+  { ...make(30,'Polity','Which constitutional provision applies?'), concept:'Constitutional bodies' },
+  { ...make(31,'History','Which event occurred first?'), concept:'Constitutional bodies' }
+], [{subject:'Polity'},{subject:'History'}], 2);
+assert.equal(duplicateConcept.length, 0, 'repeated concepts are not allowed even across subjects');
+
+const priorityBank = buildPriorityQuestionBank(EXAMS, TOPICS);
+for (const examId of ['UPSC_CSE','SSC_CGL']) {
+  const exam = EXAMS.find(item => item.id === examId);
+  const realSet = selectDemoQuestions(priorityBank.filter(question => question.exam_id === examId), syllabusFor(exam), 5);
+  assert.equal(realSet.length, 5, examId + ' priority bank can produce five demo questions');
+  assert.equal(new Set(realSet.map(question => question.subject)).size, 5, examId + ' sample uses five distinct subjects when available');
+  assert.ok(realSet.every(question => validDemoOptions(question.options)), examId + ' sample has four unique options per question');
+  assert.equal(new Set(realSet.map(question => question.demo_tip)).size, 5, examId + ' sample has distinct tips');
+  console.log('PASS ' + examId + ' demo sample:', realSet.map(question => question.subject + '/' + questionFormat(question) + '/answer-' + String.fromCharCode(65 + question.answer)).join(', '));
+}
 
 const badOnly = selectDemoQuestions([candidates[14]], [{subject:'Polity'}], 1);
 assert.equal(badOnly.length, 0, 'duplicate options are rejected rather than displayed');
