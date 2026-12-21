@@ -28,7 +28,7 @@ assert.match(app, /Sign In/);
 
 assert.match(app, /\/api\/demo\/questions/);
 assert.match(app, /\/api\/demo\/submit/);
-assert.match(app, /Your attempt will not be saved/);
+assert.match(app, /Not saved to an account \(stored only on this device until submitted\)\./);
 assert.match(server, /route\('GET', '\/api\/demo\/questions'/);
 assert.match(server, /route\('POST', '\/api\/demo\/submit'/);
 assert.match(server, /demoQuestionScope\(exam\)/);

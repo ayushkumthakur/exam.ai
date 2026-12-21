@@ -115,15 +115,54 @@ function safeStorageWrite(storage, key, value) { try { storage.setItem(key, JSON
 function safeStorageRemove(storage, key) { try { storage.removeItem(key); } catch { /* storage can be disabled or full */ } }
 const DEMO_SESSION_KEY = 'cea-demo-progress-v1';
 function reportQuestionButton(question, examId, testId = null) {
-  const button = h('button', { class: 'btn sm', type: 'button', style: 'min-height:44px', onclick: async () => {
-    const reason = prompt('What seems wrong with this question? (10–500 characters)');
-    if (reason === null) return;
-    if (reason.trim().length < 10 || reason.trim().length > 500) { toast('Please enter 10–500 characters describing the issue.'); return; }
-    button.disabled = true; button.textContent = 'Sending report…';
-    try { await post('/api/question-reports', { exam_id: examId, question_id: question.id, test_id: testId, reason: reason.trim() }); button.textContent = 'Reported ✓'; toast('Thanks. This question has been flagged for review.'); }
-    catch (e) { button.disabled = false; button.textContent = 'Report wrong question'; toast(e.message || 'Could not send report. Please retry.'); }
-  } }, 'Report wrong question');
-  return button;
+  const reasons = ['Wrong answer key', 'Outdated info', 'Unclear question', 'Typo/Formatting', 'Other'];
+  const trigger = h('button', { class: 'btn sm', type: 'button', style: 'min-height:44px', 'aria-expanded': 'false' }, 'Report wrong question');
+  const reason = h('select', { 'aria-label': 'Reason for report', required: true },
+    h('option', { value: '' }, 'Choose a reason'), ...reasons.map(value => h('option', { value }, value)));
+  const detail = h('textarea', { 'aria-label': 'Additional details (optional)', rows: 3, maxlength: 500, placeholder: 'Add details (optional, 10–500 characters)' });
+  const count = h('span', { class: 'small muted', 'aria-live': 'polite' }, '0/500');
+  const validation = h('p', { class: 'small report-validation', role: 'status', 'aria-live': 'polite' });
+  const status = h('p', { class: 'small report-status', role: 'status', 'aria-live': 'polite' });
+  const send = h('button', { class: 'btn primary sm', type: 'button', disabled: true }, 'Send report');
+  const panel = h('div', { class: 'question-report-panel', hidden: true },
+    h('label', {}, 'What is wrong?', reason),
+    h('label', {}, 'Additional details (optional)', detail),
+    h('div', { class: 'report-count-row' }, count),
+    validation, status, send);
+  const update = () => {
+    const length = detail.value.trim().length;
+    const maxDetails = Math.max(0, 500 - reason.value.length - 2);
+    count.textContent = length + '/500';
+    const invalid = (reason.value === 'Other' && length < 10) || (length > 0 && (length < 10 || length > maxDetails));
+    validation.textContent = invalid ? 'Add at least 10 characters for Other; any details must keep the complete report within 500 characters.' : '';
+    send.disabled = !reason.value || invalid || send.dataset.sending === 'true' || send.dataset.sent === 'true';
+  };
+  reason.addEventListener('change', update);
+  detail.addEventListener('input', update);
+  trigger.onclick = () => {
+    const expanded = panel.hidden;
+    panel.hidden = !expanded;
+    trigger.setAttribute('aria-expanded', String(expanded));
+    if (expanded) reason.focus();
+  };
+  send.onclick = async () => {
+    update();
+    if (send.disabled) return;
+    const details = detail.value.trim();
+    const reportReason = reason.value + (details ? ': ' + details : '');
+    send.dataset.sending = 'true'; send.disabled = true; send.textContent = 'Sending…';
+    reason.disabled = true; detail.disabled = true; status.textContent = 'Sending your report…';
+    try {
+      await post('/api/question-reports', { exam_id: examId, question_id: question.id, test_id: testId, reason: reportReason });
+      send.dataset.sent = 'true'; send.textContent = 'Report sent ✓'; status.textContent = 'Thanks. This question has been flagged for review.';
+      trigger.textContent = 'Reported ✓';
+    } catch (e) {
+      delete send.dataset.sending; reason.disabled = false; detail.disabled = false;
+      send.textContent = 'Try again'; status.textContent = e.message || 'Could not send report. Please try again.';
+      update();
+    }
+  };
+  return h('div', { class: 'question-report' }, trigger, panel);
 }
 
 // ---------- auth ----------
@@ -149,7 +188,6 @@ function authHero(onSignup, onLogin, onExam, onDemo) {
     moreToggle.textContent = expanded ? 'Show fewer' : 'and more';
   } }, 'and more');
   return h('section', { class: 'auth-hero', 'aria-labelledby': 'auth-hero-title' },
-    h('div', { class: 'brand' }, logo(), 'Competitive Exam AI'),
     h('p', { class: 'auth-eyebrow' }, 'A focused preparation workspace'),
     h('h1', { id: 'auth-hero-title' }, 'Prepare with clarity. Practise with purpose.'),
     h('p', { class: 'muted auth-hero-copy' }, 'Exam-focused practice, timed mock tests, clear explanations and mistake review — organised around the exam you choose.'),
@@ -205,6 +243,8 @@ function renderAuth() {
 
 
   function showDemoSetup(preselectedExamId = '') {
+    card.classList.remove('demo-active');
+    card.parentElement?.classList.remove('demo-active');
     const examSelect = h('select', { 'aria-label': 'Choose an exam for the demo', required: true },
       h('option', { value: '' }, 'Choose your exam'),
       S.exams.filter(ex => ex.id !== 'UPSC_CSAT').map(ex => h('option', { value: ex.id }, ex.name)));
@@ -228,8 +268,9 @@ function renderAuth() {
         h('p', { class: 'muted' }, 'No account needed. Your answers and score are not saved to any student account.')),
       h('div', { class: 'auth-field' }, h('label', {}, 'Select your exam'), examSelect),
       h('div', { class: 'demo-quiz-meta' }, '5 questions · Instant score · Explanations after submission'),
-      error, start,
-      h('button', { class: 'btn ghost sm', type: 'button', onclick: () => stepLogin() }, 'Back to login'));
+      error,
+      h('div', { class: 'demo-actions' }, start,
+        h('button', { class: 'btn ghost sm', type: 'button', onclick: () => stepLogin() }, 'Back to login')));
   }
 
   function showDemoQuestions(data, savedAnswers = {}, resumed = false) {
@@ -246,7 +287,8 @@ function renderAuth() {
           selected.set(question.id, choice);
           safeStorageWrite(sessionStorage, DEMO_SESSION_KEY, { data, answers: Object.fromEntries(selected), savedAt: Date.now() });
           [...group.children].forEach((node, i) => { node.classList.toggle('selected', i === choice); node.setAttribute('aria-pressed', String(i === choice)); });
-        } }, String.fromCharCode(65 + choice) + '. ' + option);
+          if (selected.size === data.questions.length) error.replaceChildren();
+        } }, h('span', { class: 'demo-option-letter', 'aria-hidden': 'true' }, String.fromCharCode(65 + choice)), h('span', { class: 'demo-option-text' }, option));
         group.append(button);
       });
       return h('section', { class: 'demo-question-card' },
@@ -265,19 +307,23 @@ function renderAuth() {
       const choice = selected.get(data.questions[index].id), option = cardNode.querySelectorAll('.demo-option')[choice];
       if (choice !== undefined && option) { option.classList.add('selected'); option.setAttribute('aria-pressed', 'true'); }
     });
+    card.classList.add('demo-active');
+    card.parentElement?.classList.add('demo-active');
     card.replaceChildren(
       h('div', { class: 'demo-quiz-head' }, h('span', { class: 'badge' }, 'DEMO QUIZ'), h('h2', {}, data.exam.name),
-        h('p', { class: 'muted' }, 'Select one answer for each question. Your attempt will not be saved.')),
-      h('div', { class: 'demo-progress' }, h('span', {}, '5 questions'), h('span', {}, resumed ? 'Previous attempt restored' : 'No timer')),
-      resumed ? h('p', { class: 'small muted' }, 'Your unfinished demo was restored on this device. Continue or reset it.') : null,
-      ...questionCards, error, submit,
-      resumed ? h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { safeStorageRemove(sessionStorage, DEMO_SESSION_KEY); showDemoSetup(data.exam.id); } }, 'Reset demo') : null,
-      h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { safeStorageRemove(sessionStorage, DEMO_SESSION_KEY); showDemoSetup(); } }, 'Choose another exam'));
+        h('p', { class: 'muted' }, 'Not saved to an account (stored only on this device until submitted).')),
+      h('div', { class: 'demo-progress' }, h('span', {}, '5 questions'), h('span', {}, resumed ? '· Previous attempt restored' : '· No timer')),
+      ...questionCards, error,
+      h('div', { class: 'demo-actions' }, submit,
+        resumed ? h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { safeStorageRemove(sessionStorage, DEMO_SESSION_KEY); showDemoSetup(data.exam.id); } }, 'Reset demo') : null,
+        h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { safeStorageRemove(sessionStorage, DEMO_SESSION_KEY); showDemoSetup(); } }, 'Choose another exam')));
   }
 
   function showDemoResults(result, exam) {
     safeStorageRemove(sessionStorage, DEMO_SESSION_KEY);
     const correct = Number(result.score) || 0;
+    card.classList.add('demo-active');
+    card.parentElement?.classList.add('demo-active');
     card.replaceChildren(
       h('div', { class: 'demo-quiz-head' }, h('span', { class: 'badge' }, 'DEMO RESULT'), h('h2', {}, exam.name + ' · Quiz complete'),
         h('p', { class: 'muted' }, 'Your demo result is temporary and has not been added to any account.')),
@@ -290,9 +336,10 @@ function renderAuth() {
         item.explanation ? h('div', { class: 'sol' }, md(item.explanation)) : null,
         item.tip ? h('p', { class: 'small muted' }, h('b', {}, 'Exam tip: '), item.tip) : null,
         reportQuestionButton({ id: item.id, text: item.text }, exam.id))),
-      h('button', { class: 'btn primary', type: 'button', onclick: () => showDemoSetup() }, 'Try another demo'),
-      h('button', { class: 'btn ghost', type: 'button', onclick: () => stepSignup() }, 'Create a free account'),
-      h('button', { class: 'btn ghost sm', type: 'button', onclick: () => stepLogin() }, 'Log in'));
+      h('div', { class: 'demo-actions' },
+        h('button', { class: 'btn primary', type: 'button', onclick: () => showDemoSetup() }, 'Try another demo'),
+        h('button', { class: 'btn ghost', type: 'button', onclick: () => stepSignup() }, 'Create a free account'),
+        h('button', { class: 'btn ghost sm', type: 'button', onclick: () => stepLogin() }, 'Log in')));
   }
 
   function passwordField(placeholder, autocomplete, label, id) {
@@ -311,6 +358,8 @@ function renderAuth() {
   }
 
   function stepLogin() {
+    card.classList.remove('demo-active');
+    card.parentElement?.classList.remove('demo-active');
     const emailInp = h('input', { id: 'auth-email', type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: 'you@example.com', value: email, required: true, 'aria-label': 'Email address' });
     const pass = passwordField('Password', 'current-password', 'Password', 'auth-password');
     const err = h('div', { 'aria-live': 'polite' });
@@ -340,6 +389,8 @@ function renderAuth() {
   }
 
   function stepSignup() {
+    card.classList.remove('demo-active');
+    card.parentElement?.classList.remove('demo-active');
     const emailInp = h('input', { id: 'signup-email', type: 'email', inputmode: 'email', autocomplete: 'email', placeholder: 'you@example.com', value: email, required: true, 'aria-label': 'Email address' });
     const p1 = passwordField('At least 8 characters', 'new-password', 'Password', 'signup-password');
     const p2 = passwordField('Enter password again', 'new-password', 'Confirm password', 'signup-confirm-password');
