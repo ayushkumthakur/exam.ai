@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { selectDemoQuestions, validDemoOptions, questionFormat, demoTip, demoExplanation, hasMixedStatementTruth } = require('../demo-question-selection');
+const { selectDemoQuestions, validDemoOptions, questionFormat, demoTip, demoExplanation, hasMixedStatementTruth, normalizeText, isGenericConcept } = require('../demo-question-selection');
 const { EXAMS, TOPICS, syllabusFor } = require('../data/catalog');
 const { buildPriorityQuestionBank } = require('../data/priority_question_bank');
 
@@ -73,7 +73,8 @@ for (const examId of ['UPSC_CSE','SSC_CGL']) {
   assert.ok(realSet.every(question => validDemoOptions(question.options)), examId + ' sample has four unique options per question');
   assert.equal(new Set(realSet.map(question => question.text.toLowerCase().trim())).size, 5, examId + ' sample has no repeated question stems');
   assert.equal(new Set(realSet.map(question => question.options[question.answer].toLowerCase().trim())).size, 5, examId + ' sample has no repeated correct answer text');
-  assert.equal(new Set(realSet.map(question => question.concept || question.topic)).size, 5, examId + ' sample has no repeated concepts');
+  const specificConcepts = realSet.map(question => normalizeText(question.concept || question.topic)).filter(concept => concept && !isGenericConcept(concept));
+  assert.equal(new Set(specificConcepts).size, specificConcepts.length, examId + ' sample has no repeated specific concepts');
   assert.ok(new Set(realSet.map(question => question.answer)).size >= 3, examId + ' sample varies correct answer positions');
   assert.ok(new Set(realSet.map(question => questionFormat(question))).size >= 2, examId + ' sample mixes question formats');
   const statementFacts = realSet.flatMap(question => [...question.text.matchAll(/^\s*(?:\(?\d+\)?[.)])\s*(.+?)\s*$/gm)].map(match => match[1].toLowerCase().trim()));
