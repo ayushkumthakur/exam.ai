@@ -268,5 +268,5 @@ assert.match(landingCss, /overflow-x:clip/);
 assert.match(landingCss, /\.auth-all-exams\[hidden\]/);
 assert.match(landingCss, /\.boot-hero[^{]*\{[^}]*minmax\(0,1fr\)/);
 assert.match(swSrc, /'\/app-config\.js'/);
-assert.match(swSrc, /auth-account-upgrade\.css\?v=4/);
+assert.match(swSrc, /auth-account-upgrade\.css\?v=5/);
 console.log('PASS landing shell, mobile-safe grids, 360px breakpoint, legal/contact config and service-worker cache audit.');
