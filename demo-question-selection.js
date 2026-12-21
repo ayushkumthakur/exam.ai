@@ -53,13 +53,28 @@ function demoTip(question, usedTips = new Set()) {
   return tip;
 }
 
+function demoExplanation(question) {
+  const existing = String(question?.explanation || '').trim();
+  if (existing.length >= 40 && !/review the stated concept|review the concept and eliminate options|underlying rule/i.test(existing)) return existing;
+  const options = Array.isArray(question?.options) ? question.options : [];
+  const correct = options[Number(question?.answer)] || 'the selected correct option';
+  const concept = String(question?.concept || question?.topic || question?.subject || 'the tested concept').trim();
+  const notes = {
+    statement: 'Evaluate every numbered statement independently before choosing the combination.',
+    match: 'Verify each pairing against its defining feature; one incorrect pair rules out an option.',
+    conceptual: 'Focus on the underlying principle and the direction of the cause-and-effect relationship.',
+    direct: 'Recall the precise fact and distinguish it from related terms or institutions.'
+  };
+  return `The correct answer is “${correct}”. This tests ${concept}. ${notes[questionFormat(question)]}`;
+}
+
 function selectDemoQuestions(candidates, sections, count = 5) {
   const rows = (Array.isArray(candidates) ? candidates : []).filter(question =>
     question && Number.isSafeInteger(Number(question.id)) && validDemoOptions(question.options) &&
     Number.isInteger(Number(question.answer)) && Number(question.answer) >= 0 && Number(question.answer) < 4 &&
     String(question.text || '').trim().length >= 12
   );
-  const selected = [], usedStems = new Set(), usedFacts = new Set();
+  const selected = [], usedStems = new Set(), usedFacts = new Set(), usedConcepts = new Set();
   const formatCounts = { conceptual: 0, direct: 0, match: 0, statement: 0 };
   const answerCounts = [0, 0, 0, 0], subjectCounts = new Map();
   const subjects = [...new Set((sections || []).map(section => section?.subject).filter(Boolean))];
@@ -68,13 +83,16 @@ function selectDemoQuestions(candidates, sections, count = 5) {
     const stem = normalizeText(question.text);
     if (!stem || usedStems.has(stem)) return false;
     const facts = questionFacts(question);
-    return facts.length && facts.every(fact => fact && !usedFacts.has(fact));
+    const concept = normalizeText(question.concept || question.topic || '');
+    return facts.length && facts.every(fact => fact && !usedFacts.has(fact)) && (!concept || !usedConcepts.has(concept));
   };
   const add = question => {
     const format = questionFormat(question);
     selected.push(question);
     usedStems.add(normalizeText(question.text));
     questionFacts(question).forEach(fact => usedFacts.add(fact));
+    const concept = normalizeText(question.concept || question.topic || '');
+    if (concept) usedConcepts.add(concept);
     formatCounts[format]++;
     answerCounts[Number(question.answer)]++;
     subjectCounts.set(question.subject, (subjectCounts.get(question.subject) || 0) + 1);
@@ -113,4 +131,4 @@ function selectDemoQuestions(candidates, sections, count = 5) {
   return selected.map(question => ({ ...question, demo_tip: demoTip(question, usedTips) }));
 }
 
-module.exports = { normalizeText, validDemoOptions, questionFormat, demoTip, selectDemoQuestions };
+module.exports = { normalizeText, validDemoOptions, questionFormat, demoTip, demoExplanation, selectDemoQuestions };
