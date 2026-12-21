@@ -87,4 +87,24 @@ assert.match(sw, /auth-account-upgrade\.css\?v=4/);
 assert.match(html, /auth-account-upgrade\.css\?v=4/);
 assert.match(html, /app\.js\?v=32/);
 
-console.log('PASS landing polish: first paint shell, semantic landmarks, demo exam chips, full exam list, FAQ, contact config, protected account flows and responsive layout checks.');
+console.log('PASS landing polish: shell, semantic landmarks, demo selection/reporting/restoration, FAQ, contact config, protected account flows and responsive layout checks.');
+
+assert.doesNotMatch(app, /prompt\s*\(/, 'question reporting must not use native prompt');
+assert.match(app, /Wrong answer key/);
+assert.match(app, /Outdated info/);
+assert.match(app, /Unclear question/);
+assert.match(app, /Typo\/Formatting/);
+assert.match(app, /Not saved to an account \(stored only on this device until submitted\)/);
+assert.match(app, /Previous attempt restored/);
+assert.match(app, /selected\.size === data\.questions\.length/);
+assert.match(app, /demo-option-letter/);
+assert.match(app, /demo-actions/);
+assert.match(app, /demo-active/);
+assert.match(css, /\.demo-option\.selected/);
+assert.match(css, /\.demo-option-letter/);
+assert.match(css, /top:50%;transform:translateY\(-50%\)/);
+assert.match(css, /\.landing-faq-grid\{align-items:start\}/);
+assert.match(css, /\.demo-actions\{[^}]*gap:/);
+assert.match(css, /\.boot-feature-row span\{height:auto/);
+assert.match(css, /\.question-report-panel/);
+assert.match(index, /auth-account-upgrade\.css\?v=5/);
