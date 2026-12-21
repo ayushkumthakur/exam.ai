@@ -1,14 +1,20 @@
 'use strict';
 const assert = require('node:assert/strict');
-const { selectDemoQuestions, validDemoOptions, questionFormat, demoTip, demoExplanation } = require('../demo-question-selection');
+const { selectDemoQuestions, validDemoOptions, questionFormat, demoTip, demoExplanation, hasMixedStatementTruth } = require('../demo-question-selection');
 const { EXAMS, TOPICS, syllabusFor } = require('../data/catalog');
 const { buildPriorityQuestionBank } = require('../data/priority_question_bank');
 
 const sections = ['Polity','Geography','Economics','Environment','History','General Awareness'].map(subject => ({ subject }));
-const make = (id, subject, text, answer = id % 4, options = ['Correct','Wrong A','Wrong B','Wrong C'], topic = subject) => ({
-  id, subject, topic, text, options, answer, explanation: 'A question-specific explanation with enough detail to support the answer.',
+const make = (id, subject, text, answer = id % 4, options = null, topic = subject) => {
+  const choices = options || ['Correct '+id,'Wrong A '+id,'Wrong B '+id,'Wrong C '+id];
+  const correct = choices[0];
+  choices[0] = choices[answer];
+  choices[answer] = correct;
+  return ({
+  id, subject, topic, text, options: choices, answer, explanation: 'A question-specific explanation with enough detail to support the answer.',
   tip: 'Identify the concept being tested and eliminate options that contradict it.'
 });
+};
 const candidates = [
   make(1,'Polity','With reference to a Money Bill, which statement is correct?'),
   make(2,'Geography','A rain-shadow region is most likely to occur on which side of a mountain range?',1),
@@ -32,6 +38,7 @@ assert.equal(validDemoOptions(['A',' a ','C','D']), false);
 assert.equal(validDemoOptions(['A','B','C']), false);
 assert.equal(questionFormat(candidates[6]), 'statement');
 assert.equal(questionFormat(candidates[9]), 'match');
+assert.equal(hasMixedStatementTruth(candidates[6]), true);
 
 const selected = selectDemoQuestions(candidates, sections, 5);
 assert.equal(selected.length, 5, 'returns exactly five valid questions');
@@ -47,6 +54,7 @@ assert.equal(new Set(selected.map(q => q.demo_tip)).size, selected.length, 'exam
 assert.ok(selected.some(q => q.demo_tip.includes(q.topic)), 'tips are topic-specific');
 assert.equal(new Set(selected.map(q => q.concept || q.topic)).size, 5, 'concepts do not repeat within the quiz');
 assert.ok(new Set(selected.map(q => q.answer)).size >= 3, 'correct answer positions are varied');
+assert.equal(new Set(selected.map(q => q.options[q.answer].toLowerCase())).size, 5, 'correct answer text does not repeat');
 assert.match(demoExplanation({ ...candidates[0], explanation: 'Review the stated concept and eliminate options using the underlying rule.' }), /The correct answer is/);
 
 const duplicateConcept = selectDemoQuestions([
