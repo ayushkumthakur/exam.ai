@@ -268,7 +268,7 @@ function renderAuth() {
         h('p', { class: 'muted' }, 'No account needed. Your answers and score are not saved to any student account.')),
       h('div', { class: 'auth-field' }, h('label', {}, 'Select your exam'), examSelect),
       h('div', { class: 'demo-quiz-meta' }, '5 questions · Instant score · Explanations after submission'),
-      error, start,
+      error,
       h('div', { class: 'demo-actions' }, start,
         h('button', { class: 'btn ghost sm', type: 'button', onclick: () => stepLogin() }, 'Back to login')));
   }
