@@ -71,6 +71,13 @@ for (const examId of ['UPSC_CSE','SSC_CGL']) {
   assert.equal(realSet.length, 5, examId + ' priority bank can produce five demo questions');
   assert.equal(new Set(realSet.map(question => question.subject)).size, Math.min(5, syllabusFor(exam).length), examId + ' sample covers every available subject before repeating one');
   assert.ok(realSet.every(question => validDemoOptions(question.options)), examId + ' sample has four unique options per question');
+  assert.equal(new Set(realSet.map(question => question.text.toLowerCase().trim())).size, 5, examId + ' sample has no repeated question stems');
+  assert.equal(new Set(realSet.map(question => question.options[question.answer].toLowerCase().trim())).size, 5, examId + ' sample has no repeated correct answer text');
+  assert.equal(new Set(realSet.map(question => question.concept || question.topic)).size, 5, examId + ' sample has no repeated concepts');
+  assert.ok(new Set(realSet.map(question => question.answer)).size >= 3, examId + ' sample varies correct answer positions');
+  assert.ok(new Set(realSet.map(question => questionFormat(question))).size >= 2, examId + ' sample mixes question formats');
+  const statementFacts = realSet.flatMap(question => [...question.text.matchAll(/^\\s*(?:\\(?\\d+\\)?[.)])\\s*(.+?)\\s*$/gm)].map(match => match[1].toLowerCase().trim()));
+  assert.equal(new Set(statementFacts).size, statementFacts.length, examId + ' sample does not repeat numbered statements');
   assert.equal(new Set(realSet.map(question => question.demo_tip)).size, 5, examId + ' sample has distinct tips');
   console.log('PASS ' + examId + ' demo sample:', realSet.map(question => question.subject + '/' + questionFormat(question) + '/answer-' + String.fromCharCode(65 + question.answer)).join(', '));
 }
