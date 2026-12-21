@@ -966,14 +966,21 @@ function runSession(questions, { mode = 'practice', onFinish, title, examId } = 
           h('a', { href: qn.pyq.source_url, target: '_blank', rel: 'noopener' }, 'Official question paper'),
           h('a', { href: qn.pyq.answer_source_url, target: '_blank', rel: 'noopener' }, 'Official answer source'))
       : null;
-    const isFruitVehicleVenn = /venn/i.test(String(qn.topic || '')) && /fruit/i.test(String(qn.text || '')) && /mango/i.test(String(qn.text || '')) && /vehicle/i.test(String(qn.text || ''));
+    // Render diagrams for every Venn-diagram question, not just one hard-coded example.
+    const isVennQuestion = /venn/i.test(String(qn.topic || '')) || /venn diagram/i.test(String(qn.text || ''));
+    const vennLabels = (() => {
+      const matches = [...String(qn.text || '').matchAll(/['“"]([^'”"]+)['”"]/g)]
+        .map(match => match[1].trim()).filter(Boolean);
+      return matches.slice(0, 3).length === 3 ? matches.slice(0, 3) : ['Set 1', 'Set 2', 'Set 3'];
+    })();
     const vennOptionDiagram = (index) => {
+      if (!isVennQuestion) return null;
       const ns = 'http://www.w3.org/2000/svg';
       const s = document.createElementNS(ns, 'svg');
-      s.setAttribute('viewBox', '0 0 220 126');
+      s.setAttribute('viewBox', '0 0 240 142');
       s.setAttribute('class', 'venn-option-diagram');
       s.setAttribute('role', 'img');
-      s.setAttribute('aria-label', 'Venn diagram illustration for option ' + letters[index]);
+      s.setAttribute('aria-label', 'Venn diagram for option ' + letters[index] + ': ' + vennLabels.join(', '));
       const add = (tag, attrs, value) => {
         const node = document.createElementNS(ns, tag);
         Object.entries(attrs).forEach(([key, val]) => node.setAttribute(key, val));
@@ -981,34 +988,49 @@ function runSession(questions, { mode = 'practice', onFinish, title, examId } = 
         s.append(node);
         return node;
       };
-      const circle = (cx, cy, r, label, color, fill = 'none') => {
+      const circle = (cx, cy, r, label, color, fill = 'none', labelInside = false) => {
         add('circle', { cx, cy, r, fill, stroke: color, 'stroke-width': 2.5 });
-        if (label) add('text', { x: cx, y: cy - r - 5, 'text-anchor': 'middle', class: 'venn-svg-label' }, label);
+        if (label) add('text', {
+          x: cx, y: labelInside ? cy + 4 : cy - r - 5,
+          'text-anchor': 'middle', class: 'venn-svg-label'
+        }, label);
       };
-      if (index === 0) {
-        circle(68, 65, 45, 'Fruits', '#2563eb', '#dbeafe');
-        circle(68, 65, 19, 'Mangoes', '#16a34a', '#dcfce7');
-        circle(174, 65, 28, 'Vehicles', '#d97706', '#fef3c7');
-      } else if (index === 1) {
-        circle(75, 48, 34, 'Fruits', '#2563eb', '#dbeafe');
-        circle(125, 48, 34, 'Mangoes', '#16a34a', '#dcfce7');
-        circle(100, 83, 34, 'Vehicles', '#d97706', '#fef3c7');
-      } else if (index === 2) {
-        circle(76, 65, 43, 'Fruits', '#2563eb', '#dbeafe');
-        circle(76, 65, 19, 'Mangoes', '#16a34a', '#dcfce7');
-        circle(143, 65, 34, 'Vehicles', '#d97706', '#fef3c7');
+      const optionText = String(qn.options[index] || '').toLowerCase();
+      const separate = /completely separate|separate circles|disjoint|no overlap|do not overlap/.test(optionText);
+      const insideMatch = optionText.match(/([a-z][a-z ]*?)\\s+(?:circle\\s+)?(?:is\\s+)?(?:fully|completely)\\s+inside\\s+(?:the\\s+)?([a-z][a-z ]*?)(?:\\s+circle)?(?:$|[,.])/i);
+      const genericNested = !insideMatch && /one circle (?:is )?(?:fully|completely) inside another/.test(optionText);
+      const overlap = /overlap|intersect|same time|partially/.test(optionText);
+      if (separate) {
+        circle(43, 76, 27, vennLabels[0], '#2563eb', '#dbeafe');
+        circle(120, 76, 27, vennLabels[1], '#16a34a', '#dcfce7');
+        circle(197, 76, 27, vennLabels[2], '#d97706', '#fef3c7');
+      } else if (insideMatch || genericNested) {
+        let innerIndex = 0, outerIndex = 1, thirdIndex = 2;
+        if (insideMatch) {
+          const innerName = insideMatch[1].trim();
+          const outerName = insideMatch[2].trim();
+          const findLabel = name => vennLabels.findIndex(label => label.toLowerCase() === name);
+          const foundInner = findLabel(innerName), foundOuter = findLabel(outerName);
+          if (foundInner >= 0 && foundOuter >= 0 && foundInner !== foundOuter) {
+            innerIndex = foundInner; outerIndex = foundOuter;
+            thirdIndex = [0, 1, 2].find(n => n !== innerIndex && n !== outerIndex);
+          }
+        }
+        const colors = ['#2563eb', '#16a34a', '#d97706'];
+        const fills = ['#dbeafe', '#dcfce7', '#fef3c7'];
+        circle(72, 78, 47, vennLabels[outerIndex], colors[outerIndex], fills[outerIndex]);
+        circle(72, 78, 20, vennLabels[innerIndex], colors[innerIndex], fills[innerIndex], true);
+        circle(180, 78, 29, vennLabels[thirdIndex], colors[thirdIndex], fills[thirdIndex]);
       } else {
-        circle(110, 65, 39, '', '#2563eb', '#dbeafe');
-        circle(110, 65, 39, '', '#16a34a');
-        circle(110, 65, 39, '', '#d97706');
-        add('text', { x: 110, y: 23, 'text-anchor': 'middle', class: 'venn-svg-label' }, 'Fruits');
-        add('text', { x: 110, y: 66, 'text-anchor': 'middle', class: 'venn-svg-label' }, 'Mangoes');
-        add('text', { x: 110, y: 82, 'text-anchor': 'middle', class: 'venn-svg-label' }, 'Vehicles');
+        // Default Venn relationship: three sets with partial intersections.
+        circle(79, 57, 39, vennLabels[0], '#2563eb', '#dbeafe');
+        circle(161, 57, 39, vennLabels[1], '#16a34a', '#dcfce7');
+        circle(120, 91, 39, vennLabels[2], '#d97706', '#fef3c7');
       }
       return s;
     };
     const drawOpts = (res) => opts.replaceChildren(...qn.options.map((o, k) => {
-      const visual = isFruitVehicleVenn ? vennOptionDiagram(k) : null;
+      const visual = isVennQuestion ? vennOptionDiagram(k) : null;
       return h('button', { class: 'opt' + (res ? (k === res.correct_index ? ' right' : (k === chosen ? ' wrong' : '')) : (k === chosen ? ' sel' : '')), disabled: locked, 'aria-pressed': k === chosen, onclick: () => { chosen = k; submit.disabled = false; drawOpts(); } },
         h('span', { class: 'k' }, letters[k]),
         h('span', { class: 'opt-content' }, questionContent(o), visual));
