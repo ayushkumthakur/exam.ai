@@ -83,9 +83,9 @@ assert.match(css, /overflow-x:clip/);
 assert.match(css, /\.auth-all-exams\[hidden\]/);
 assert.match(css, /\.boot-hero[^{]*\{[^}]*minmax\(0,1fr\)/);
 assert.match(sw, /'\/app-config\.js'/);
-assert.match(sw, /auth-account-upgrade\.css\?v=4/);
-assert.match(html, /auth-account-upgrade\.css\?v=4/);
-assert.match(html, /app\.js\?v=32/);
+assert.match(sw, /auth-account-upgrade\.css\?v=5/);
+assert.match(html, /auth-account-upgrade\.css\?v=5/);
+assert.match(html, /app\.js\?v=33/);
 
 console.log('PASS landing polish: shell, semantic landmarks, demo selection/reporting/restoration, FAQ, contact config, protected account flows and responsive layout checks.');
 
