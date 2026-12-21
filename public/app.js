@@ -113,6 +113,34 @@ const q = (o) => '?' + new URLSearchParams(Object.entries(o).filter(([, v]) => v
 function safeStorageRead(storage, key) { try { const raw = storage.getItem(key); return raw ? JSON.parse(raw) : null; } catch { return null; } }
 function safeStorageWrite(storage, key, value) { try { storage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } }
 function safeStorageRemove(storage, key) { try { storage.removeItem(key); } catch { /* storage can be disabled or full */ } }
+function isValidSavedDemo(saved) {
+  const questions = saved?.data?.questions;
+  if (!saved?.data?.exam?.id || !Array.isArray(questions) || questions.length !== 5) return false;
+  const normalize = value => String(value ?? '').toLocaleLowerCase('en')
+    .replace(/<[^>]*>/g, ' ').replace(/[^\\p{L}\\p{N}%]+/gu, ' ').replace(/\\s+/g, ' ').trim();
+  const stems = new Set(), facts = new Set(), concepts = new Set();
+  for (const question of questions) {
+    if (!Array.isArray(question.options) || question.options.length !== 4) return false;
+    const options = question.options.map(option => String(option ?? '').trim().toLocaleLowerCase('en'));
+    if (options.some(option => !option) || new Set(options).size !== 4) return false;
+    const stem = normalize(question.text);
+    if (!stem || stems.has(stem)) return false;
+    stems.add(stem);
+    const statementLines = String(question.text || '').split('\\n')
+      .map(line => /^\\s*(?:\\(?\\d+\\)?[.)])\\s*(.+?)\\s*$/.exec(line))
+      .filter(Boolean).map(match => normalize(match[1]));
+    for (const fact of statementLines.length ? statementLines : [stem]) {
+      if (!fact || facts.has(fact)) return false;
+      facts.add(fact);
+    }
+    const concept = normalize(question.concept || question.topic || '');
+    if (concept && !['general','miscellaneous','other'].includes(concept)) {
+      if (concepts.has(concept)) return false;
+      concepts.add(concept);
+    }
+  }
+  return true;
+}
 const DEMO_SESSION_KEY = 'cea-demo-progress-v1';
 function reportQuestionButton(question, examId, testId = null) {
   const reasons = ['Wrong answer key', 'Outdated info', 'Unclear question', 'Typo/Formatting', 'Other'];
@@ -217,7 +245,8 @@ function authHero(onSignup, onLogin, onExam, onDemo, onResume) {
 function renderAuth() {
   const app = $('#app'); let email = '';
   const savedDemo = safeStorageRead(sessionStorage, DEMO_SESSION_KEY);
-  const resumableDemo = savedDemo?.data?.exam?.id && Array.isArray(savedDemo.data.questions) && savedDemo.data.questions.length === 5 ? savedDemo : null;
+  const resumableDemo = isValidSavedDemo(savedDemo) ? savedDemo : null;
+  if (savedDemo && !resumableDemo) safeStorageRemove(sessionStorage, DEMO_SESSION_KEY);
   const card = h('div', { class: 'card stack auth-card' });
   const scrollToCard = () => card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   const hero = authHero(() => { stepSignup(); scrollToCard(); }, () => { stepLogin(); scrollToCard(); }, (name, examId) => {
