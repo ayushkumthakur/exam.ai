@@ -58,7 +58,8 @@ assert.equal(duplicateConcept.length, 0, 'repeated concepts are not allowed even
 const priorityBank = buildPriorityQuestionBank(EXAMS, TOPICS);
 for (const examId of ['UPSC_CSE','SSC_CGL']) {
   const exam = EXAMS.find(item => item.id === examId);
-  const realSet = selectDemoQuestions(priorityBank.filter(question => question.exam_id === examId), syllabusFor(exam), 5);
+  const realCandidates = priorityBank.filter(question => question.exam_id === examId).map((question, index) => ({ ...question, id: index + 1 }));
+  const realSet = selectDemoQuestions(realCandidates, syllabusFor(exam), 5);
   assert.equal(realSet.length, 5, examId + ' priority bank can produce five demo questions');
   assert.equal(new Set(realSet.map(question => question.subject)).size, Math.min(5, syllabusFor(exam).length), examId + ' sample covers every available subject before repeating one');
   assert.ok(realSet.every(question => validDemoOptions(question.options)), examId + ' sample has four unique options per question');
