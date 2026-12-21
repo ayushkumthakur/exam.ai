@@ -688,7 +688,7 @@ route('GET', '/api/demo/questions', {}, (c) => {
     .map(question => ({ ...question, options: J(question.options) || [] }));
   const questions = selectDemoQuestions(candidates, exam.syllabus || [], 5);
   if (questions.length !== 5) throw new HttpError(404, 'A varied 5-question demo is not available for this exam yet. Please try another exam.');
-  return { exam: { id: exam.id, name: exam.name }, questions: questions.map(q => ({ id: q.id, subject: q.subject, topic: q.topic, concept: q.concept || q.topic, difficulty: q.difficulty, text: q.text, options: q.options })) };
+  return { exam: { id: exam.id, name: exam.name, subjects: (exam.syllabus || []).map(section => section.subject) }, questions: questions.map(q => ({ id: q.id, subject: q.subject, topic: q.topic, concept: q.concept || q.topic, difficulty: q.difficulty, text: q.text, options: q.options })) };
 });
 route('POST', '/api/demo/submit', {}, (c) => {
   rateLimit('demo-submit:' + c.ip, 12, 3600000);
