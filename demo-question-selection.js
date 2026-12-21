@@ -84,7 +84,8 @@ function selectDemoQuestions(candidates, sections, count = 5) {
     if (!stem || usedStems.has(stem)) return false;
     const facts = questionFacts(question);
     const concept = normalizeText(question.concept || question.topic || '');
-    return facts.length && facts.every(fact => fact && !usedFacts.has(fact)) && (!concept || !usedConcepts.has(concept));
+    const conceptIsGeneric = ['general','miscellaneous','other'].includes(concept);
+    return facts.length && facts.every(fact => fact && !usedFacts.has(fact)) && (!concept || conceptIsGeneric || !usedConcepts.has(concept));
   };
   const add = question => {
     const format = questionFormat(question);
@@ -92,7 +93,7 @@ function selectDemoQuestions(candidates, sections, count = 5) {
     usedStems.add(normalizeText(question.text));
     questionFacts(question).forEach(fact => usedFacts.add(fact));
     const concept = normalizeText(question.concept || question.topic || '');
-    if (concept) usedConcepts.add(concept);
+    if (concept && !['general','miscellaneous','other'].includes(concept)) usedConcepts.add(concept);
     formatCounts[format]++;
     answerCounts[Number(question.answer)]++;
     subjectCounts.set(question.subject, (subjectCounts.get(question.subject) || 0) + 1);
