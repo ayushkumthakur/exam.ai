@@ -1,11 +1,11 @@
-const CACHE = 'cea-shell-v27';
+const CACHE = 'cea-shell-v28';
 const SHELL = [
   '/',
   '/styles.bundle.css?v=1',
   '/api-client.js?v=1',
   '/app-config.js',
   '/app2.js?v=17',
-  '/app.js?v=35',
+  '/app.js?v=36',
   '/icon.svg'
 ];
 
