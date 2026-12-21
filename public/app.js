@@ -117,7 +117,7 @@ function isValidSavedDemo(saved) {
   const questions = saved?.data?.questions;
   if (!saved?.data?.exam?.id || !Array.isArray(questions) || questions.length !== 5) return false;
   const normalize = value => String(value ?? '').toLocaleLowerCase('en')
-    .replace(/<[^>]*>/g, ' ').replace(/[^\\p{L}\\p{N}%]+/gu, ' ').replace(/\\s+/g, ' ').trim();
+    .replace(/<[^>]*>/g, ' ').replace(/[^\p{L}\p{N}%]+/gu, ' ').replace(/\s+/g, ' ').trim();
   const stems = new Set(), facts = new Set(), concepts = new Set();
   for (const question of questions) {
     if (!Array.isArray(question.options) || question.options.length !== 4) return false;
@@ -126,8 +126,8 @@ function isValidSavedDemo(saved) {
     const stem = normalize(question.text);
     if (!stem || stems.has(stem)) return false;
     stems.add(stem);
-    const statementLines = String(question.text || '').split('\\n')
-      .map(line => /^\\s*(?:\\(?\\d+\\)?[.)])\\s*(.+?)\\s*$/.exec(line))
+    const statementLines = String(question.text || '').split('\n')
+      .map(line => /^\s*(?:\\(?\\d+\\)?[.)])\s*(.+?)\s*$/.exec(line))
       .filter(Boolean).map(match => normalize(match[1]));
     for (const fact of statementLines.length ? statementLines : [stem]) {
       if (!fact || facts.has(fact)) return false;
@@ -1050,14 +1050,14 @@ function explanationText(value) {
       .replace(/\\times(?![A-Za-z])/g, ' × ')
       .replace(/\\cdot(?![A-Za-z])/g, ' · ')
       .replace(/\\div(?![A-Za-z])/g, ' ÷ ')
-      .replace(/\\pm(?![A-Za-z])/g, ' ± ')
+      .replace(/\pm(?![A-Za-z])/g, ' ± ')
       .replace(/\\leq?(?![A-Za-z])/g, ' ≤ ')
       .replace(/\\geq?(?![A-Za-z])/g, ' ≥ ')
-      .replace(/\\neq(?![A-Za-z])/g, ' ≠ ')
+      .replace(/\neq(?![A-Za-z])/g, ' ≠ ')
       .replace(/\\approx(?![A-Za-z])/g, ' ≈ ')
       .replace(/\\infty(?![A-Za-z])/g, '∞')
-      .replace(/\\pi(?![A-Za-z])/g, 'π')
-      .replace(/\\sqrt\s*\{([^{}]*)\}/g, '√($1)')
+      .replace(/\pi(?![A-Za-z])/g, 'π')
+      .replace(/\sqrt\s*\{([^{}]*)\}/g, '√($1)')
       .replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, '($1)/($2)')
       .replace(/\\left(?![A-Za-z])|\\right(?![A-Za-z])/g, '')
       .replace(/\\%/g, '%')
