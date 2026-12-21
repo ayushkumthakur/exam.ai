@@ -22,12 +22,12 @@ const SHELL = [
   '/home-dashboard-premium.css?v=2',
   '/light-mode-polish.css?v=2',
   '/brand-color-refresh.css?v=1',
-  '/auth-account-upgrade.css?v=4',
+  '/auth-account-upgrade.css?v=5',
   '/resilience.css?v=1',
   '/api-client.js?v=1',
   '/app-config.js',
   '/app2.js?v=17',
-  '/app.js?v=32',
+  '/app.js?v=33',
   '/icon.svg'
 ];
 
