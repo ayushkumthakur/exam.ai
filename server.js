@@ -15,6 +15,7 @@ const dbBackup = require('./db-backup');
 const { validateOfficialPyqSource, validatePyqVerification } = require('./pyq-source-policy');
 const { allocateSectionTargets, createPaperBlueprint, mergeBlueprintAnswers, difficultyProfileForExam, difficultyTargets, findDuplicateQuestionStems } = require('./paper-blueprint');
 const { findMemoryPaper, listMemoryPapers } = require('./data/memory_papers');
+const { selectDemoQuestions, validDemoOptions, demoTip } = require('./demo-question-selection');
 
 const PORT = +process.env.PORT || 3000;
 const PROD = process.env.NODE_ENV === 'production';
@@ -682,9 +683,12 @@ route('GET', '/api/demo/questions', {}, (c) => {
   const exam = loadExam(String(c.query.exam_id || '').slice(0, 64));
   if (!exam || exam.id === 'UPSC_CSAT') throw new HttpError(404, 'Choose a supported exam for the demo.');
   const scope = demoQuestionScope(exam);
-  const questions = db.prepare(`SELECT q.id,q.subject,q.topic,q.difficulty,q.text,q.options FROM questions q WHERE ${scope.sql} ORDER BY RANDOM() LIMIT 5`).all(...scope.params);
-  if (questions.length < 5) throw new HttpError(404, 'A 5-question demo is not available for this exam yet. Please try another exam.');
-  return { exam: { id: exam.id, name: exam.name }, questions: questions.map(q => ({ id: q.id, subject: q.subject, topic: q.topic, difficulty: q.difficulty, text: q.text, options: J(q.options) || [] })) };
+  // Sample a broad candidate pool, then select a subject-balanced, fact-unique set.
+  const candidates = db.prepare(`SELECT q.id,q.subject,q.topic,q.difficulty,q.text,q.options,q.answer,q.explanation,q.concept,q.tip FROM questions q WHERE ${scope.sql} ORDER BY RANDOM() LIMIT 600`).all(...scope.params)
+    .map(question => ({ ...question, options: J(question.options) || [] }));
+  const questions = selectDemoQuestions(candidates, exam.syllabus || [], 5);
+  if (questions.length !== 5) throw new HttpError(404, 'A varied 5-question demo is not available for this exam yet. Please try another exam.');
+  return { exam: { id: exam.id, name: exam.name }, questions: questions.map(q => ({ id: q.id, subject: q.subject, topic: q.topic, difficulty: q.difficulty, text: q.text, options: q.options })) };
 });
 route('POST', '/api/demo/submit', {}, (c) => {
   rateLimit('demo-submit:' + c.ip, 12, 3600000);
@@ -697,15 +701,17 @@ route('POST', '/api/demo/submit', {}, (c) => {
   const rows = db.prepare(`SELECT q.id,q.subject,q.topic,q.text,q.options,q.answer,q.explanation,q.concept,q.tip FROM questions q WHERE q.id IN (${ids.map(() => '?').join(',')}) AND ${scope.sql}`).all(...ids, ...scope.params);
   if (rows.length !== 5) throw bad('This demo question set is no longer available. Please start again.');
   const byId = new Map(rows.map(q => [q.id, q]));
+  const usedTips = new Set();
   const results = answers.map(a => {
     const question = byId.get(Number(a.question_id));
     const choice = Number(a.choice);
     const options = J(question.options) || [];
     if (!Number.isInteger(choice) || choice < 0 || choice >= options.length) throw bad('Choose an option for every question.');
+    if (!validDemoOptions(options)) throw bad('This demo contains an invalid set of answer options. Please start again.');
     const correctIndex = Number(question.answer);
     return { id: question.id, subject: question.subject, topic: question.topic, text: question.text, options,
       choice, correct: choice === correctIndex, correct_index: correctIndex,
-      explanation: question.explanation || '', concept: question.concept || '', tip: question.tip || '' };
+      explanation: question.explanation || '', concept: question.concept || '', tip: demoTip(question, usedTips) };
   });
   return { score: results.filter(r => r.correct).length, total: 5, results };
 });
