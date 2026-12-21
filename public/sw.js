@@ -1,33 +1,11 @@
-const CACHE = 'cea-shell-v25';
+const CACHE = 'cea-shell-v26';
 const SHELL = [
   '/',
-  '/style.css?v=12',
-  '/dashboard-theme.css?v=10',
-  '/mobile-reference.css?v=4',
-  '/advanced-premium-v2.css?v=2',
-  '/full-site-premium.css?v=2',
-  '/mobile-bottom-clearance.css?v=3',
-  '/dark-mode-contrast.css?v=4',
-  '/quality-pass.css?v=1',
-  '/distinct-identity.css?v=1',
-  '/mobile-drawer-fix.css?v=3',
-  '/mock-test-responsive.css?v=2',
-  '/study-command-center.css?v=1',
-  '/site-upgrade-v3.css?v=1',
-  '/mobile-test-series-redesign.css?v=1',
-  '/mobile-dashboard-polish.css?v=3',
-  '/mobile-home-compact.css?v=1',
-  '/mobile-app-comfort.css?v=1',
-  '/mobile-test-taking-focus.css?v=2',
-  '/home-dashboard-premium.css?v=2',
-  '/light-mode-polish.css?v=2',
-  '/brand-color-refresh.css?v=1',
-  '/auth-account-upgrade.css?v=5',
-  '/resilience.css?v=1',
+  '/styles.bundle.css?v=1',
   '/api-client.js?v=1',
   '/app-config.js',
   '/app2.js?v=17',
-  '/app.js?v=33',
+  '/app.js?v=34',
   '/icon.svg'
 ];
 
