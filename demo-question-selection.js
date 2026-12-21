@@ -15,7 +15,7 @@ function questionFacts(question) {
 
 function hasMixedStatementTruth(question) {
   const explanation = String(question?.explanation || '');
-  return /statement\\s*\\d+\\s+is\\s+correct/i.test(explanation) && /statement\\s*\\d+\\s+is\\s+incorrect/i.test(explanation);
+  return /statement\s*\\d+\s+is\s+correct/i.test(explanation) && /statement\s*\\d+\s+is\s+incorrect/i.test(explanation);
 }
 
 function validDemoOptions(options) {
