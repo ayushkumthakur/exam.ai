@@ -757,7 +757,7 @@ function renderShell(page, parts, params) {
       main,
       siteFooter('app-footer'))),
     h('nav', { class: 'bottom', 'aria-label': 'Primary' }, MOBILE.map(i => navItem(i))));
-  const pages = { home: pgHome, practice: pgPractice, revision: pgRevision, pyqs: pgPyqs, tests: pgTests, test: pgTestTake, result: pgResult, tutor: pgTutor, progress: pgProgress, profile: pgProfile, library: pgLibrary, search: pgSearch, ca: pgCA, vocabulary: pgVocabulary, more: pgMore, admin: pgAdmin };
+  const pages = { examintel: pgExamIntel, home: pgHome, practice: pgPractice, revision: pgRevision, pyqs: pgPyqs, tests: pgTests, test: pgTestTake, result: pgResult, tutor: pgTutor, progress: pgProgress, profile: pgProfile, library: pgLibrary, search: pgSearch, ca: pgCA, vocabulary: pgVocabulary, more: pgMore, admin: pgAdmin };
   const fn = pages[page] || pgHome; window.scrollTo(0, 0);
   load(main, () => fn(parts, params));
 }
@@ -855,6 +855,35 @@ async function startTest(body) {
     (r.notices || []).forEach(n => toast(n));
     go('#/test/' + r.id);
   } catch (e) { toast(e.message); }
+}
+
+
+async function pgExamIntel() {
+  const d = await get('/api/exam-intelligence'), ex = d.exam, prep = d.preparation, prefs = d.study_preferences;
+  const days = prefs.target_date ? Math.max(1, Math.ceil((new Date(prefs.target_date + 'T23:59:59') - new Date()) / 86400000)) : null;
+  const left = Math.max(0, prep.topics_total - prep.topics_started);
+  const hours = prefs.daily_minutes ? (prefs.daily_minutes / 60).toFixed(1).replace(/\\.0$/, '') : null;
+  const stat = (label, value, note) => h('article', { class: 'card dash-stat' }, h('span', { class: 'dash-stat-label' }, label), h('strong', { class: 'dash-stat-value' }, value), h('span', { class: 'dash-stat-caption' }, note));
+  const subjects = ex.syllabus.map(section => {
+    const topics = prep.topics.filter(t => t.subject === section.subject), done = topics.filter(t => t.attempted).length;
+    return h('section', { class: 'card stack' }, h('div', { class: 'row between' }, h('b', {}, section.subject), h('span', { class: 'small muted' }, done + '/' + topics.length + ' topics started')),
+      h('div', { class: 'dash-goal-track' }, h('span', { style: 'width:' + (topics.length ? Math.round(done/topics.length*100) : 0) + '%' })),
+      h('div', { class: 'chips' }, topics.map(t => h('span', { class: 'chip' + (t.attempted ? ' on' : '') }, (t.attempted ? '✓ ' : '') + t.topic))));
+  });
+  return h('div', { class: 'stack' },
+    h('div', { class: 'row between' }, h('div', {}, h('span', { class: 'dash-section-kicker' }, 'YOUR STUDY REQUIREMENT'), h('h1', {}, ex.name), h('p', { class: 'muted' }, 'Understand how much syllabus remains and plan your daily study time.')), h('a', { class: 'btn ghost', href: '#/profile' }, 'Edit plan')),
+    h('div', { class: 'card stack' }, h('h2', {}, 'How much do you need to study?'), h('p', { class: 'muted' }, 'Your time targets use the preferences you entered. Topic counts show syllabus coverage, not mastery.'),
+      h('div', { class: 'dash-stat-grid' },
+        stat('DAILY STUDY TIME', hours ? hours + ' hours' : 'Not set', 'Your selected daily target'),
+        stat('TIME TO TARGET', days ? days + ' days' : 'Not set', 'Based on your target exam date'),
+        stat('SYLLABUS LEFT', String(left) + ' topics', 'Topics not yet attempted'),
+        stat('SYLLABUS STARTED', prep.topics_started + '/' + prep.topics_total, prep.topics_total ? Math.round(prep.topics_started/prep.topics_total*100) + '% of listed topics' : 'No syllabus topics listed')),
+      !prefs.daily_minutes || !prefs.target_date ? h('p', { class: 'muted' }, 'Add your daily study time and target date in Profile to get a more useful schedule.') : null),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Weekly study plan'),
+      hours ? h('p', {}, 'Your selected target gives you about ' + (Number(hours)*7).toFixed(1).replace(/\\.0$/, '') + ' study hours per week. Divide this time between subjects and keep time for revision and mock tests.') : h('p', { class: 'muted' }, 'Set your daily study time in Profile to calculate weekly study hours.'),
+      days ? h('p', { class: 'muted' }, 'To start all remaining topics before your target date, aim to cover about ' + Math.ceil(left/days*7) + ' topics per week. Adjust for topic difficulty and your understanding.') : null),
+    h('div', { class: 'stack' }, h('h2', {}, 'Subject-wise syllabus'), h('p', { class: 'muted' }, 'A topic counts as started after you attempt a question from it.'), ...subjects),
+    h('div', { class: 'card stack' }, h('h2', {}, 'Your preparation so far'), h('div', { class: 'dash-stat-grid' }, stat('QUESTIONS ATTEMPTED', String(prep.attempted), 'Across this exam'), stat('ACCURACY', prep.accuracy == null ? '—' : prep.accuracy + '%', 'Based on recorded attempts')), h('a', { class: 'btn primary', href: '#/practice?start=1' }, 'Start studying →')));
 }
 
 // ---------- home ----------
@@ -1005,7 +1034,7 @@ async function pgHome() {
       h('div', { class: 'dash-recent-list' }, rows));
   }
 
-  return h('div', { class: 'dashboard stack' }, hero, examPicker, stats, recommendPanel, columns, recentBlock);
+  return h('div', { class: 'dashboard stack' }, hero, examPicker, h('section', { class: 'card dash-panel' }, h('div', { class: 'dash-panel-head' }, h('div', {}, h('h2', {}, 'Exam Intelligence'), h('p', {}, 'See how much to study, your weekly target and syllabus progress.')), h('a', { class: 'btn primary', href: '#/examintel' }, 'Explore exam →'))), stats, recommendPanel, columns, recentBlock);
 }
 
 // ---------- question session runner (practice / mistakes / PYQ) ----------
