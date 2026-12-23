@@ -664,6 +664,19 @@ details>summary{cursor:pointer;font-weight:650}
   text-shadow: 0 2px 8px rgba(0,0,0,.22) !important;
 }
 
+/* FIX: the subtitle below it (.vocab-hero p, set to #d6eceb a few lines up) has the same
+ * contrast bug this title fix already addresses -- light-mode-polish.css's generic
+ * `:root[data-theme="light"] p` rule has higher specificity (:root pseudo-class + attribute
+ * + element) than this file's plain `.vocab-hero p` and is bundled after it, so it silently
+ * wins in light mode and renders the subtitle in muted grey (#64748b) instead of the intended
+ * near-white, against the same dark teal gradient. Only the h1 was protected above; do the
+ * same for p.
+ */
+.vocab-lab .vocab-hero p,
+.vocab-hero p {
+  color: #d6eceb !important;
+}
+
 
 /* Readable inline maths in saved explanations; rendered locally with no external service. */
 .sol .math-inline {
