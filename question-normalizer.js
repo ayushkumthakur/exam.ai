@@ -11,9 +11,58 @@ function normalizeQuestionStem(value) {
 }
 
 function normalizeQuestionOptions(options) {
+  if (typeof options === 'string') {
+    try { options = JSON.parse(options); } catch { options = []; }
+  }
   if (!Array.isArray(options) || !options.length) return '';
   return options.map(option => String(option ?? '').normalize('NFKC').toLowerCase()
     .replace(/\s+/g, ' ').trim()).sort().join('\u001f');
+}
+
+function exactQuestionIdentity(question, includeExam) {
+  let options = question?.options;
+  if (typeof options === 'string') {
+    try { options = JSON.parse(options); } catch { options = []; }
+  }
+  if (!Array.isArray(options)) options = [];
+  const answer = Number(question?.answer);
+  const correctOption = Number.isInteger(answer) && answer >= 0 && answer < options.length
+    ? normalizeQuestionStem(options[answer])
+    : 'invalid-answer:' + String(question?.answer ?? '');
+  const fields = [
+    ...(includeExam ? [question?.exam_id] : []),
+    question?.subject, question?.topic, question?.difficulty,
+    normalizeQuestionStem(question?.text),
+    normalizeQuestionOptions(options),
+    correctOption,
+    normalizeQuestionStem(question?.explanation),
+    normalizeQuestionStem(question?.concept),
+    normalizeQuestionStem(question?.tip),
+    question?.source_type, question?.pyq_year, question?.pyq_paper, question?.pyq_shift,
+    question?.source_ref, question?.answer_source_ref, question?.verification_notes
+  ];
+  return JSON.stringify(fields.map(value => String(value ?? '')));
+}
+
+function findExactDuplicateQuestionGroups(questions, { includeExam = true } = {}) {
+  const grouped = new Map();
+  for (const question of questions || []) {
+    if (!normalizeQuestionStem(question?.text)) continue;
+    const identity = exactQuestionIdentity(question, includeExam);
+    if (!grouped.has(identity)) grouped.set(identity, []);
+    grouped.get(identity).push(question);
+  }
+  return [...grouped.values()]
+    .filter(items => items.length > 1)
+    .map(items => ({
+      examIds: [...new Set(items.map(item => String(item?.exam_id || '')).filter(Boolean))].sort(),
+      examId: includeExam ? String(items[0]?.exam_id || '') : '',
+      subject: String(items[0]?.subject || ''),
+      text: items[0]?.text || '',
+      questions: items
+    }))
+    .sort((a, b) => b.questions.length - a.questions.length ||
+      a.examId.localeCompare(b.examId) || a.subject.localeCompare(b.subject));
 }
 
 function vocabularyTarget(question) {
@@ -36,7 +85,7 @@ function vocabularyTarget(question) {
   return ['the', 'word', 'following', 'given', 'underlined', 'highlighted'].includes(target) ? '' : target;
 }
 
-function findDuplicateQuestionGroups(questions) {
+function findDuplicateQuestionGroups(questions, { includeExam = true } = {}) {
   const grouped = new Map();
   for (const question of questions || []) {
     const stem = normalizeQuestionStem(question?.text);
@@ -44,7 +93,7 @@ function findDuplicateQuestionGroups(questions) {
     const options = normalizeQuestionOptions(question?.options);
     const identity = target ? 'vocabulary:' + target : (stem ? 'stem:' + stem + '\u0001options:' + options : '');
     if (!identity) continue;
-    const key = [String(question?.exam_id || ''), String(question?.subject || ''), identity].join(GROUP_SEPARATOR);
+    const key = [includeExam ? String(question?.exam_id || '') : '', String(question?.subject || ''), identity].join(GROUP_SEPARATOR);
     if (!grouped.has(key)) grouped.set(key, []);
     grouped.get(key).push(question);
   }
@@ -52,9 +101,16 @@ function findDuplicateQuestionGroups(questions) {
     .filter(([, items]) => items.length > 1)
     .map(([key, items]) => {
       const [examId, subject, identity] = key.split(GROUP_SEPARATOR);
-      return { examId, subject, identity, text: items[0]?.text || '', questions: items };
+      return {
+        examId,
+        examIds: [...new Set(items.map(item => String(item?.exam_id || '')).filter(Boolean))].sort(),
+        subject, identity, text: items[0]?.text || '', questions: items
+      };
     })
     .sort((a, b) => b.questions.length - a.questions.length || a.examId.localeCompare(b.examId) || a.subject.localeCompare(b.subject));
 }
 
-module.exports = { normalizeQuestionStem, normalizeQuestionOptions, findDuplicateQuestionGroups, vocabularyTarget };
+module.exports = {
+  normalizeQuestionStem, normalizeQuestionOptions, findDuplicateQuestionGroups,
+  findExactDuplicateQuestionGroups, vocabularyTarget
+};
