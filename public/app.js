@@ -150,7 +150,7 @@ async function restoreActiveTestAfterRefresh() {
       if (test?.status === 'active') { go('#/test/' + test.id); return true; }
       clearRememberedActiveTest(rememberedId);
     } catch (error) {
-      if (error.status !== 404) return false;
+      if (error.status !== 404) { go('#/test/' + rememberedId); return true; }
       clearRememberedActiveTest(rememberedId);
     }
   }
