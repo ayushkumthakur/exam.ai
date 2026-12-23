@@ -136,7 +136,7 @@ function clearRememberedActiveTest(testId) {
   } catch { /* storage may be unavailable */ }
 }
 function shouldAutoResumeActiveTest(hash) {
-  const page = String(hash || '').replace(/^#\\/?/, '').split('?')[0];
+  const page = String(hash || '').replace(/^#\/?/, '').split('?')[0];
   return !page || page === 'home' || page === 'tests';
 }
 async function restoreActiveTestAfterRefresh() {
