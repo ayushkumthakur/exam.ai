@@ -106,6 +106,7 @@ async function boot() {
     S.config = await get('/api/config'); S.exams = (await get('/api/exams')).exams;
     S.user = (await get('/api/me')).user;
   } catch (e) { $('#app').replaceChildren(h('main', { class: 'auth' }, h('div', { class: 'card' }, errBox(e, () => location.reload())), siteFooter('app-footer'))); return; }
+  if (await restoreActiveTestAfterRefresh()) return;
   route();
 }
 window.addEventListener('hashchange', () => route());
@@ -124,6 +125,44 @@ const q = (o) => '?' + new URLSearchParams(Object.entries(o).filter(([, v]) => v
 function safeStorageRead(storage, key) { try { const raw = storage.getItem(key); return raw ? JSON.parse(raw) : null; } catch { return null; } }
 function safeStorageWrite(storage, key, value) { try { storage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } }
 function safeStorageRemove(storage, key) { try { storage.removeItem(key); } catch { /* storage can be disabled or full */ } }
+function activeTestStorageKey(userId) { return 'cea-active-test-v1:' + String(userId); }
+function rememberActiveTest(testId) {
+  try { localStorage.setItem(activeTestStorageKey(S.user.id), String(testId)); } catch { /* storage may be unavailable */ }
+}
+function clearRememberedActiveTest(testId) {
+  try {
+    const key = activeTestStorageKey(S.user.id);
+    if (!testId || localStorage.getItem(key) === String(testId)) localStorage.removeItem(key);
+  } catch { /* storage may be unavailable */ }
+}
+function shouldAutoResumeActiveTest(hash) {
+  const page = String(hash || '').replace(/^#\\/?/, '').split('?')[0];
+  return !page || page === 'home' || page === 'tests';
+}
+async function restoreActiveTestAfterRefresh() {
+  if (!S.user?.onboarded || !shouldAutoResumeActiveTest(location.hash)) return false;
+  const key = activeTestStorageKey(S.user.id);
+  let rememberedId = '';
+  try { rememberedId = localStorage.getItem(key) || ''; } catch { /* storage may be unavailable */ }
+  if (rememberedId) {
+    try {
+      const { test } = await get('/api/tests/' + encodeURIComponent(rememberedId));
+      if (test?.status === 'active') { go('#/test/' + test.id); return true; }
+      clearRememberedActiveTest(rememberedId);
+    } catch (error) {
+      if (error.status !== 404) return false;
+      clearRememberedActiveTest(rememberedId);
+    }
+  }
+  try {
+    const { tests } = await get('/api/tests');
+    const active = (tests || []).find(test => test.status === 'active');
+    if (!active) return false;
+    rememberActiveTest(active.id);
+    go('#/test/' + active.id);
+    return true;
+  } catch { return false; }
+}
 function isValidSavedDemo(saved) {
   const questions = saved?.data?.questions;
   if (!saved?.data?.exam?.id || !Array.isArray(saved.data.exam.subjects) || !Array.isArray(questions) || questions.length !== 5) return false;
@@ -810,7 +849,12 @@ async function doAction(a) {
   if (a.type === 'tutor') return go('#/tutor');
 }
 async function startTest(body) {
-  try { const r = await post('/api/tests/create', body); (r.notices || []).forEach(n => toast(n)); go('#/test/' + r.id); } catch (e) { toast(e.message); }
+  try {
+    const r = await post('/api/tests/create', body);
+    rememberActiveTest(r.id);
+    (r.notices || []).forEach(n => toast(n));
+    go('#/test/' + r.id);
+  } catch (e) { toast(e.message); }
 }
 
 // ---------- home ----------
@@ -1764,6 +1808,7 @@ async function pgTests(parts, params) {
 const fmtClock = (s) => `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 
 async function pgTestTake(parts) {
+  rememberActiveTest(parts[1]);
   const localProgressKey = 'cea-test-progress-v1:' + S.user.id + ':' + parts[1];
   const localProgress = safeStorageRead(localStorage, localProgressKey);
   let test, restoredOffline = false;
@@ -1775,7 +1820,7 @@ async function pgTestTake(parts) {
     restoredOffline = true;
     toast('Connection unavailable — resumed from this device’s latest saved progress.');
   }
-  if (test.status !== 'active') { location.replace('#/result/' + test.id); return h('div'); }
+  if (test.status !== 'active') { clearRememberedActiveTest(test.id); location.replace('#/result/' + test.id); return h('div'); }
   const blueprint = test.blueprint || {};
   const timedSections = blueprint.timedSections ? (blueprint.sections || []).filter(s => Number(s.durationSeconds) > 0) : [];
   const skew = test.serverNow - Date.now(); // keeps the timer honest even if the device clock is off
@@ -1907,7 +1952,7 @@ async function pgTestTake(parts) {
       if (!confirm(`Submit ${test.title}?\n\nAnswered: ${Object.keys(st.answers).length}/${test.questions.length}${warning}${markedNote}\n\nYou cannot change answers after submission.`)) return;
     }
     st.submitting = true; bank(); const btn = $('#submitBtn'); if (btn) { btn.disabled = true; btn.replaceChildren(h('span', { class: 'spin' }), ' Submitting…'); }
-    try { await post('/api/tests/' + test.id + '/submit', payload()); safeStorageRemove(localStorage, localProgressKey); location.hash = '#/result/' + test.id; }
+    try { await post('/api/tests/' + test.id + '/submit', payload()); safeStorageRemove(localStorage, localProgressKey); clearRememberedActiveTest(test.id); location.hash = '#/result/' + test.id; }
     catch (e) { st.submitting = false; if (btn) { btn.disabled = false; btn.textContent = 'Retry Submit'; } saveEl.textContent = 'Submission not confirmed. Your answers are saved locally; retry when connected.'; if (btn) btn.textContent = 'Retry Submit'; }
   }
   const overallTimerEl = h('span', { class: 'timer overall-timer' });
