@@ -43,15 +43,26 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // Cache-first with background revalidation (stale-while-revalidate). These assets are either
+  // content-hash-versioned via a `?v=N` query string that changes on every deploy (app.js, app2.js,
+  // api-client.js, styles.bundle.css -- see server.js, which now also serves them with a one-year
+  // immutable Cache-Control) or small shell files that rarely change (app-config.js, icon.svg,
+  // a .webmanifest). Serving the cached copy instantly, rather than waiting on a network
+  // round-trip first and only falling back to cache on failure, is what actually makes a repeat
+  // visit feel instant; the background fetch still keeps the cache fresh for next time.
   if (['.js', '.css', '.svg', '.webmanifest'].some(ext => url.pathname.endsWith(ext))) {
     event.respondWith(
-      fetch(request).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          event.waitUntil(caches.open(CACHE).then(cache => cache.put(request, copy)));
-        }
-        return response;
-      }).catch(async () => (await caches.match(request)) || (await caches.match(url.pathname)))
+      caches.match(request).then(cached => {
+        const revalidate = fetch(request).then(response => {
+          if (response.ok) {
+            const copy = response.clone();
+            return caches.open(CACHE).then(cache => cache.put(request, copy)).then(() => response);
+          }
+          return response;
+        }).catch(() => null);
+        if (cached) { event.waitUntil(revalidate); return cached; }
+        return revalidate.then(response => response || caches.match(url.pathname)).then(response => response || Response.error());
+      })
     );
   }
 });

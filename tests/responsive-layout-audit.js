@@ -292,3 +292,58 @@ const stylesBundle = read('public/styles.bundle.css');
 assert.match(stylesBundle, /\.hero h1,\s*\n\.hero p \{\s*\n\s*color:\s*#ffffff\s*!important;/,
   'the built styles.bundle.css must carry the .hero contrast fix too, not just the unbundled source file');
 console.log('PASS test-result score banner (.hero) keeps its white-text contrast fix against light-mode-polish.css\'s generic h1/p color rules, in both the source file and the built bundle.');
+
+// Contrast regression: the Vocabulary Lab hero's subtitle (`.vocab-hero p`, set to #d6eceb
+// in style.css) had the same bug class as `.hero`/`.mock-brand-hero`/`.upsc-mock-hero` above --
+// light-mode-polish.css's generic `:root[data-theme="light"] p` rule has higher specificity
+// and loads later, so in light mode the subtitle silently rendered in muted grey instead of
+// the intended near-white, against the dark teal gradient. Only the h1 had been protected
+// before; guard that the p fix stays in place too, in both the source file and the built bundle.
+const vocabCss = read('public/style.css');
+assert.match(vocabCss, /\.vocab-lab \.vocab-hero p,\s*\n\.vocab-hero p \{\s*\n\s*color:\s*#d6eceb\s*!important;/,
+  '.vocab-hero p (Vocabulary Lab subtitle) must force its near-white color the same way .vocab-hero h1 already does');
+assert.match(stylesBundle, /\.vocab-lab \.vocab-hero p,\s*\n\.vocab-hero p \{\s*\n\s*color:\s*#d6eceb\s*!important;/,
+  'the built styles.bundle.css must carry the .vocab-hero p contrast fix too, not just the unbundled source file');
+console.log('PASS Vocabulary Lab hero subtitle (.vocab-hero p) keeps its near-white contrast fix, in both the source file and the built bundle.');
+
+// Performance regression: static assets that are actually content-hash-versioned via a
+// hand-bumped `?v=N` query string (styles.bundle.css, api-client.js, app2.js, app.js) must be
+// served with a long, immutable Cache-Control -- the referencing ?v=N already changes on every
+// deploy that changes their content, so there is nothing to revalidate. Non-versioned static
+// files (app-config.js, icon.svg, etc.) must NOT get this treatment, since their content can
+// change without any version bump and must stay revalidate-prone.
+const serverSrcPerf = read('server.js');
+assert.match(serverSrcPerf, /VERSIONED_IMMUTABLE_ASSETS\s*=\s*new Set\(\[['"]\/styles\.bundle\.css['"],\s*['"]\/api-client\.js['"],\s*['"]\/app2\.js['"],\s*['"]\/app\.js['"]\]\)/,
+  'the versioned-immutable asset allowlist must list exactly styles.bundle.css, api-client.js, app2.js and app.js');
+assert.match(serverSrcPerf, /max-age=31536000,\s*immutable/,
+  'versioned static assets must be served with a one-year immutable Cache-Control');
+console.log('PASS static asset cache headers: versioned bundles get long immutable caching, scoped to an explicit allowlist.');
+
+// Performance regression: the service worker's fetch handler for js/css/svg/webmanifest must be
+// cache-first with background revalidation (stale-while-revalidate), not network-first -- a
+// network-first strategy makes every repeat visit wait on a full round-trip before ever touching
+// the cache, even though these assets are already version-busted and safe to serve instantly.
+const swFullSrc = read('public/sw.js');
+assert.match(swFullSrc, /caches\.match\(request\)\.then\(cached\s*=>/,
+  'the service worker must check the cache first for js/css/svg/webmanifest requests');
+assert.match(swFullSrc, /event\.waitUntil\(revalidate\)/,
+  'the service worker must keep refreshing the cache in the background after serving the cached response');
+console.log('PASS service worker uses cache-first-with-background-revalidation for js/css/svg/webmanifest, instead of network-first.');
+
+// Growth regression: the cookieless Plausible analytics snippet must be present on the main
+// shell and on every static SEO landing page, and the CSP must allow exactly that one
+// third-party origin for script-src/connect-src -- otherwise the browser silently blocks the
+// script and analytics never load.
+const landingPages = ['public/ssc-chsl-practice.html', 'public/rrb-ntpc-practice.html', 'public/upsc-cse-practice.html'];
+for (const page of landingPages) {
+  const pageSrc = read(page);
+  assert.match(pageSrc, /data-domain="web-production-b7a92\.up\.railway\.app" src="https:\/\/plausible\.io\/js\/script\.js"/,
+    `${page} must include the Plausible analytics snippet`);
+}
+assert.match(html, /data-domain="web-production-b7a92\.up\.railway\.app" src="https:\/\/plausible\.io\/js\/script\.js"/,
+  'index.html must include the Plausible analytics snippet');
+assert.match(serverSrcPerf, /script-src 'self' https:\/\/plausible\.io/,
+  "the CSP's script-src must allow https://plausible.io");
+assert.match(serverSrcPerf, /connect-src 'self' https:\/\/plausible\.io/,
+  "the CSP's connect-src must allow https://plausible.io");
+console.log('PASS Plausible analytics snippet is present on the shell and all landing pages, and the CSP allows exactly that origin.');

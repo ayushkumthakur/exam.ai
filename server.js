@@ -2245,7 +2245,10 @@ const SEC = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
   'Cross-Origin-Opener-Policy': 'same-origin',
   'Cross-Origin-Resource-Policy': 'same-origin',
-  'Content-Security-Policy': "default-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; form-action 'self'"
+  // script-src/connect-src additionally allow https://plausible.io for the cookieless
+  // pageview-analytics snippet in index.html and the static exam landing pages -- the one
+  // third-party origin this app loads anything from, and nothing beyond it is allowed.
+  'Content-Security-Policy': "default-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' https://plausible.io; connect-src 'self' https://plausible.io; frame-ancestors 'none'; form-action 'self'"
 };
 function responseHeaders(extra = {}) {
   return { ...SEC, ...(PROD ? { 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains' } : {}), ...extra };
@@ -2330,10 +2333,19 @@ const server = http.createServer(async (req, res) => {
       }
       return send(res, 200, out, req);
     }
-    // static. HTML stays no-cache (so a fresh deploy's index.html is always picked up right away);
-    // everything else gets a short cache window plus a content-hash ETag, so a client revisiting
-    // within that window — or getting a 304 after it — skips re-downloading bytes that haven't
-    // changed, instead of fetching them fresh on literally every single request as before.
+    // static. HTML stays no-cache (so a fresh deploy's index.html is always picked up right away).
+    // A fixed list of assets (styles.bundle.css, api-client.js, app2.js, app.js) are already
+    // cache-busted by a `?v=N` query string that index.html and sw.js's precache list bump by
+    // hand on every content change (see scripts/validate-build.js, which checks those exact
+    // version strings are present) -- the query string isn't even part of `url.pathname` here,
+    // so the browser is really asking "does /app.js's *content* still match what I have," and the
+    // answer only ever changes when the referencing ?v=N changes too. Those get a long, immutable
+    // cache: the URL the client requests next time a deploy ships already differs, so there's
+    // nothing to revalidate. Everything else (non-versioned static files like app-config.js,
+    // icon.svg, manifest.webmanifest, vocab_words.json, robots.txt, sitemap.xml, og-image.jpg,
+    // sw.js itself) keeps the previous short cache window plus a content-hash ETag, since those
+    // can change without any version bump and must stay revalidate-prone.
+    const VERSIONED_IMMUTABLE_ASSETS = new Set(['/styles.bundle.css', '/api-client.js', '/app2.js', '/app.js']);
     let p; try { p = decodeURIComponent(url.pathname); } catch { res.writeHead(400, SEC); return res.end('Bad request'); } if (p === '/' || !path.extname(p)) p = '/index.html';
     const file = path.join(PUB, path.normalize(p));
     if (!file.startsWith(PUB + path.sep)) { res.writeHead(403); return res.end(); }
@@ -2341,15 +2353,17 @@ const server = http.createServer(async (req, res) => {
       if (err) { res.writeHead(404, SEC); return res.end('Not found'); }
       const ext = path.extname(file);
       const isHtml = ext === '.html';
+      const isVersionedImmutable = VERSIONED_IMMUTABLE_ASSETS.has(p);
+      const cacheControl = isHtml ? 'no-cache' : isVersionedImmutable ? 'public, max-age=31536000, immutable' : 'public, max-age=300, must-revalidate';
       const etag = '"' + crypto.createHash('sha1').update(data).digest('hex').slice(0, 20) + '"';
-      if (!isHtml && req.headers['if-none-match'] === etag) {
-        res.writeHead(304, responseHeaders({ ETag: etag, 'Cache-Control': 'public, max-age=300, must-revalidate' }));
+      if (!isHtml && !isVersionedImmutable && req.headers['if-none-match'] === etag) {
+        res.writeHead(304, responseHeaders({ ETag: etag, 'Cache-Control': cacheControl }));
         return res.end();
       }
       const headers = responseHeaders({
         'content-type': MIME[ext] || 'application/octet-stream',
-        'cache-control': isHtml ? 'no-cache' : 'public, max-age=300, must-revalidate',
-        ...(isHtml ? {} : { ETag: etag }),
+        'cache-control': cacheControl,
+        ...(isHtml || isVersionedImmutable ? {} : { ETag: etag }),
       });
       sendCompressed(req, res, 200, headers, data);
     });
