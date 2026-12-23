@@ -4,14 +4,14 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const app = fs.readFileSync('public/app.js', 'utf8');
-const keyHelper = app.match(/function activeTestStorageKey\\(userId\\) \\{[\\s\\S]*?\\n\\}/);
-const routeHelper = app.match(/function shouldAutoResumeActiveTest\\(hash\\) \\{[\\s\\S]*?\\n\\}/);
+const keyHelper = app.match(/function activeTestStorageKey\(userId\) \{[\s\S]*?\n\}/);
+const routeHelper = app.match(/function shouldAutoResumeActiveTest\(hash\) \{[\s\S]*?\n\}/);
 assert.ok(keyHelper, 'activeTestStorageKey helper must exist');
 assert.ok(routeHelper, 'shouldAutoResumeActiveTest helper must exist');
 const context = {};
 vm.runInNewContext(
-  keyHelper[0] + '\\n' + routeHelper[0] +
-  '\\nthis.activeTestStorageKey = activeTestStorageKey; this.shouldAutoResumeActiveTest = shouldAutoResumeActiveTest;',
+  keyHelper[0] + '\n' + routeHelper[0] +
+  '\nthis.activeTestStorageKey = activeTestStorageKey; this.shouldAutoResumeActiveTest = shouldAutoResumeActiveTest;',
   context
 );
 
