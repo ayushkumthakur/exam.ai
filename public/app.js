@@ -35,6 +35,17 @@ const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add
 const pct = (v) => v === null || v === undefined ? '–' : v + '%';
 const fmtDate = (t) => new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
+// Normalize server timestamps before comparing them with the local millisecond snapshot.
+// API responses may contain either numeric timestamps or ISO date strings.
+function timestampMillis(value) {
+  if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+  if (typeof value !== 'string' || !value.trim()) return 0;
+  const numeric = Number(value);
+  if (Number.isFinite(numeric)) return numeric;
+  const parsed = Date.parse(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
 async function api(method, url, body) {
   try { return await window.CEAApi.request(method, url, body); }
   catch (e) {
@@ -1770,7 +1781,7 @@ async function pgTestTake(parts) {
   const skew = test.serverNow - Date.now(); // keeps the timer honest even if the device clock is off
   const validQuestionIds = new Set(test.questions.map(question => String(question.id)));
   const st = { answers: { ...test.answers }, marked: new Set(test.marked.map(String)), times: { ...test.times }, idx: Math.min(test.current_idx || 0, test.questions.length - 1), dirty: false, submitting: false, paletteFilter: 'all', sectionId: null, feedback: {}, feedbackLoading: {}, checking: false };
-  if (localProgress && Number(localProgress.savedAt) + skew > Number(test.updated_at || test.started_at)) {
+  if (localProgress && timestampMillis(localProgress.savedAt) + skew > timestampMillis(test.updated_at || test.started_at)) {
     for (const [id, choice] of Object.entries(localProgress.answers || {})) {
       const question = test.questions.find(q => String(q.id) === id);
       if (validQuestionIds.has(id) && Number.isInteger(choice) && choice >= 0 && choice < (question?.options?.length || 0)) st.answers[id] = choice;
