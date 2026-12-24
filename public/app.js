@@ -1780,7 +1780,7 @@ async function pgTestTake(parts) {
   const timedSections = blueprint.timedSections ? (blueprint.sections || []).filter(s => Number(s.durationSeconds) > 0) : [];
   const skew = test.serverNow - Date.now(); // keeps the timer honest even if the device clock is off
   const validQuestionIds = new Set(test.questions.map(question => String(question.id)));
-  const st = { answers: { ...test.answers }, marked: new Set(test.marked.map(String)), times: { ...test.times }, idx: Math.min(test.current_idx || 0, test.questions.length - 1), dirty: false, submitting: false, paletteFilter: 'all', sectionId: null, feedback: {}, feedbackLoading: {}, checking: false };
+  const st = { answers: { ...test.answers }, marked: new Set(test.marked.map(String)), times: { ...test.times }, idx: Math.min(test.current_idx || 0, test.questions.length - 1), dirty: false, submitting: false, paletteFilter: 'all', sectionId: null, feedback: {}, feedbackLoading: {} };
   if (localProgress && timestampMillis(localProgress.savedAt) + skew > timestampMillis(test.updated_at || test.started_at)) {
     for (const [id, choice] of Object.entries(localProgress.answers || {})) {
       const question = test.questions.find(q => String(q.id) === id);
@@ -1864,14 +1864,18 @@ async function pgTestTake(parts) {
         const result = practiceMode ? st.feedback[qn.id] : null;
         const optionClass = result ? (k === result.correct_index ? ' right' : (k === st.answers[qn.id] ? ' wrong' : '')) : (st.answers[qn.id] === k ? ' sel' : '');
         return h('button', { class: 'opt' + optionClass, 'aria-pressed': st.answers[qn.id] === k, disabled: practiceMode && (!!result || !!st.feedbackLoading[qn.id]), onclick: () => {
-          if (practiceMode) {
-            if (st.feedback[qn.id] || st.feedbackLoading[qn.id]) return;
-            st.feedbackLoading[qn.id] = true; st.checking = true; draw();
-            post('/api/tests/' + test.id + '/answer', { question_id: qn.id, choice: k })
-              .then(result => { st.answers[qn.id] = k; st.feedback[qn.id] = result; touch(); })
-              .catch(error => toast(error.message || 'Could not check this answer. Please try again.'))
-              .finally(() => { delete st.feedbackLoading[qn.id]; st.checking = false; draw(); });
-          } else { st.answers[qn.id] = k; touch(); draw(); }
+          if (practiceMode && (st.feedback[qn.id] || st.feedbackLoading[qn.id])) return;
+          // Record the answer -- and persist it to localStorage via touch() -- synchronously,
+          // before any network request. The old code waited for POST /answer to resolve before
+          // setting st.answers[qn.id] in Practice Mode, so a refresh (or losing connectivity)
+          // in the gap between clicking and that response arriving silently dropped the answer:
+          // it was never saved locally or server-side, and after reloading the question showed
+          // "Not answered" even though the student had clicked a choice. Setting it here, exactly
+          // like the non-practice branch already did, closes that gap. The instant-feedback fetch
+          // for Practice Mode still runs async, but now it's handled by the existing draw() effect
+          // above (which already re-fetches feedback for any answered-but-unchecked question --
+          // the same path a resumed answer without cached feedback takes).
+          st.answers[qn.id] = k; touch(); draw();
         } }, h('span', { class: 'k' }, letters[k]), h('span', {}, questionContent(o)));
       })),
       practiceMode && st.feedbackLoading[qn.id] ? h('div', { class: 'sol' }, 'Checking your answer…') : null,

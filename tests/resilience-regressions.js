@@ -8,3 +8,16 @@ assert.match(app, /window\.CEAApi\.request/); assert.match(app, /DEMO_SESSION_KE
 assert.match(server, /route\('POST', '\/api\/question-reports'/); assert.match(server, /question_reports/); assert.match(server, /status='submitted'.*WHERE id=\? AND status='active'/s);
 assert.match(db, /CREATE TABLE IF NOT EXISTS question_reports/); assert.match(html, /api-client\.js\?v=1/); assert.match(sw, /styles\.bundle\.css\?v=1/); assert.match(css, /max-width:430px/); assert.match(css, /min-height:44px/);
 console.log('PASS resilience regressions: API timeout/coalescing, local recovery, question reporting and mobile touch targets.');
+
+// Refresh-during-Practice-Mode-answer regression: clicking an option used to wait for the
+// POST /api/tests/:id/answer feedback request to resolve before recording `st.answers[qn.id]`
+// and calling touch() (which persists to localStorage). If the student refreshed in the gap
+// between clicking and that response arriving -- very plausible on a slow/flaky mobile
+// connection -- the click was silently lost: not saved locally, not saved server-side (that
+// endpoint only returns feedback; it never writes to the test's answers column), so the
+// question showed "Not answered" again after reload even though the student had answered it.
+// The option's onclick handler must set st.answers[qn.id] and call touch() synchronously, in
+// the same statement, before issuing any network request for Practice Mode feedback.
+assert.match(app, /onclick:\s*\(\)\s*=>\s*\{\s*\n\s*if \(practiceMode && \(st\.feedback\[qn\.id\] \|\| st\.feedbackLoading\[qn\.id\]\)\) return;\s*\n(?:[^\n]*\n)*?\s*st\.answers\[qn\.id\] = k; touch\(\); draw\(\);\s*\n\s*\} \}, h\('span', \{ class: 'k' \}/,
+  'the option click handler must set st.answers[qn.id] and call touch() synchronously (before any network request), in both Practice Mode and Real Exam Mode, so a refresh mid-request cannot silently drop an answered question');
+console.log('PASS practice-mode answers are recorded (and saved locally) synchronously on click, closing the refresh-drops-the-answer race.');
