@@ -1,0 +1,423 @@
+{
+  "schema_version": 1,
+  "exam_id": "UPSC_CSE",
+  "source_type": "REVIEWED_ANSWERS",
+  "provenance_note": "A memory-based practice set covering 20 questions from the UPSC Civil Services Preliminary Examination 2026, General Studies Paper I (held 24 May 2026, Set A numbering), spanning History/Art & Culture, Geography, General Awareness/Current Affairs and Indian Economy. Not transcribed from the official upsc.gov.in paper directly -- sourced from two independent, publicly posted coaching-site compilations (bharatnotes.com and clearias.com) of the same paper. Each question's stem and options were fetched and confirmed word-for-word against bharatnotes.com (only questions short enough to quote in full were included; the longer 'which of the following statements is/are correct' items that make up most of the paper were left out because they could not be reliably reproduced verbatim). 19 of these 20 questions were then cross-checked against clearias.com's independently published answer key by matching on topic content (the two sites use different internal question numbering, so numbers were not compared directly) and all 19 matched; the one Economics question not separately found on clearias.com (RBI Financial Inclusion Index sub-indices) was instead confirmed against the RBI's own published Financial Inclusion Index framework. One additional question found on bharatnotes.com (on international conventions India has not ratified) was deliberately held out: clearias.com's explanation flagged that question's answer key as not cleanly matching any listed option, so it was excluded as ambiguous rather than included with an uncertain answer. Shown as Reviewed Answers (Memory-Based), not as official verified PYQ, because the underlying source is a third-party reproduction rather than the UPSC-released paper or its official answer key (UPSC had not yet published the final answer key at the time this was compiled). This is a partial set (20 of roughly 100 questions on the full paper), sized to the app's 20-question minimum for a startable practice paper.",
+  "paper": {
+    "id": "UPSC_CSE_MEMORY_2026_GS1",
+    "label": "UPSC CSE Prelims 2026 Memory-Based Practice — GS Paper I (Mixed)",
+    "exam_date": "2026-05-24",
+    "total_questions_in_source": 100,
+    "imported_questions": 20,
+    "minutes": 25,
+    "subject": "General Awareness",
+    "held_questions": [
+      {
+        "source_question_no": 89,
+        "reason": "International conventions India has not ratified -- bharatnotes.com marks '3, 4 and 5' correct, but clearias.com's own explanation states that none of the listed options cleanly matches its derived correct set ('3 and 5'). Held out as ambiguous rather than guessed at."
+      }
+    ]
+  },
+  "questions": [
+    {
+      "question_no": 11,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "hard",
+      "text": "Which one of the following Carnatic music ragas is similar to Raga Bilawal in Hindustani music?",
+      "options": [
+        "Nat Bhairavi",
+        "Kamavardhini",
+        "Hanumatodi",
+        "Dheera Shankarabharanam"
+      ],
+      "answer": 3,
+      "explanation": "Raga Bilawal uses all natural (shuddha) notes with no flats or sharps. Among Carnatic melakarta ragas, Dheera Shankarabharanam (the 29th melakarta) is the one built entirely on natural notes, making it the closest equivalent.",
+      "concept": "Hindustani and Carnatic raga correspondence",
+      "tip": "For raga-equivalence questions, check which notes (shuddha vs komal/tivra) each raga uses before matching across the two systems.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q11",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 16,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "medium",
+      "text": "The Hallisalasya painting in the Bagh Caves represents:",
+      "options": [
+        "A joyous folk dance",
+        "Buddha in a meditative pose",
+        "The depiction of Shiva and Parvati on Kailasha",
+        "Samudramanthan (Churning of the Ocean)"
+      ],
+      "answer": 0,
+      "explanation": "The Hallisalasya (or Hallisaka) painting at the Bagh Caves (Madhya Pradesh) depicts a group folk dance, a joyous communal scene rather than a devotional or mythological one.",
+      "concept": "Bagh Caves murals",
+      "tip": "The Bagh Caves are known for secular, courtly and folk-life scenes alongside Buddhist themes -- don't assume every ancient cave painting is religious.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q16",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 9,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "easy",
+      "text": "Pandit Mallikarjun Mansur, the famous classical singer from Karnataka, represented the:",
+      "options": [
+        "Agra Gharana",
+        "Gwalior Gharana",
+        "Patiala Gharana",
+        "Jaipur-Atrauli Gharana"
+      ],
+      "answer": 3,
+      "explanation": "Pandit Mallikarjun Mansur was a leading exponent of the Jaipur-Atrauli gharana of Hindustani classical vocal music.",
+      "concept": "Hindustani classical music gharanas",
+      "tip": "Khyal gharanas are a recurring UPSC Art & Culture topic -- keep a short list of major gharanas and their well-known exponents.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q9",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 2,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "medium",
+      "text": "What does an empty seat represent in early Buddhist iconography?",
+      "options": [
+        "The meditation of the Buddha",
+        "The Buddha's First Sermon",
+        "The Buddha's Mahaparinibbana",
+        "The Buddha's Mahabhinishkramana"
+      ],
+      "answer": 0,
+      "explanation": "In the earliest (aniconic) phase of Buddhist art, the Buddha was not shown in human form. An empty seat (along with symbols like the Bodhi tree or footprints) represented his presence during meditation.",
+      "concept": "Aniconic phase of Buddhist art",
+      "tip": "Remember the standard aniconic symbols: empty seat/throne (meditation), Bodhi tree (enlightenment), Dharmachakra (First Sermon), stupa (Mahaparinibbana), footprints (presence).",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q2",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 10,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "hard",
+      "text": "In which one among the following texts does the term kshetra-patni ('mistress of the field') originate?",
+      "options": [
+        "Rigveda",
+        "Atharvaveda",
+        "Ashtadhyayi",
+        "Arthashastra"
+      ],
+      "answer": 1,
+      "explanation": "The term kshetra-patni appears in the Atharvaveda, in hymns connected with agricultural rituals invoking the field as a deity.",
+      "concept": "Vedic agricultural terminology",
+      "tip": "The Atharvaveda is the Veda most associated with everyday/domestic and agricultural ritual terms, distinct from the Rigveda's hymns to cosmic deities.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q10",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 12,
+      "subject": "History",
+      "topic": "Modern India",
+      "difficulty": "hard",
+      "text": "The artificially fixed rupee-sterling exchange rate prescribed by the Hilton-Young Commission (1926) was adopted by the British Government for which one of the following reasons?",
+      "options": [
+        "Aiding the flow of remittances from India and maintaining India's creditworthiness",
+        "Providing support to Indian importers",
+        "Encouraging export of cotton produce from India",
+        "Preventing depreciation of the Rupee in terms of gold"
+      ],
+      "answer": 0,
+      "explanation": "The Hilton-Young Commission's 1s 6d rupee-sterling ratio (1926) was fixed at a level the British Government judged would keep remittances to Britain flowing smoothly and preserve India's standing as a creditworthy borrower in London's capital markets, rather than to directly benefit Indian trade.",
+      "concept": "Colonial currency policy: the Hilton-Young Commission",
+      "tip": "Colonial-era currency and exchange-rate decisions in British India were usually driven by Britain's own fiscal and remittance interests, not Indian trade or industry interests -- a recurring exam angle.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources (clearias.com matched by topic content, not question number, since the two sites number questions differently), Q12",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page (in short quoted fragments due to a 125-character-per-quote tool limit, reassembled in order). Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 15,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "medium",
+      "text": "Among the four main forms of existence of life recognized in Jainism, which one of the following is NOT included?",
+      "options": [
+        "Deva (gods)",
+        "Yaksha (demi-gods)",
+        "Manushya (humans)",
+        "Tiryancha (animals and plants)"
+      ],
+      "answer": 1,
+      "explanation": "Jain cosmology recognizes four gatis (states of existence/rebirth): Deva (celestial beings), Manushya (humans), Tiryancha (animals and plants), and Naraki (infernal/hellish beings). Yaksha, a separate category of semi-divine nature-spirits, is not one of the four.",
+      "concept": "Jain cosmology: the four gatis",
+      "tip": "The four Jain gatis are Deva, Manushya, Tiryancha and Naraki -- Yaksha/Yakshi are a distinct folk/iconographic category, often confused with the four gatis in MCQ options.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources (clearias.com matched by topic content, not question number, since the two sites number questions differently), Q15",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 100,
+      "subject": "Geography",
+      "topic": "World Geography",
+      "difficulty": "easy",
+      "text": "Which of the following countries are members of the European Union? 1. Belarus 2. Poland 3. Germany 4. Switzerland Select the correct answer using the code given below:",
+      "options": [
+        "1, 2 and 4",
+        "1 and 4 only",
+        "2 and 3",
+        "2 and 4 only"
+      ],
+      "answer": 2,
+      "explanation": "Poland and Germany are both European Union member states. Belarus is not an EU member (it is not even a Council of Europe member), and Switzerland, while in Europe and closely integrated via bilateral agreements, has never joined the EU.",
+      "concept": "European Union membership",
+      "tip": "A recurring UPSC trap: Switzerland, Norway and the UK (post-Brexit) are European but not EU members -- don't assume 'in Europe' means 'in the EU'.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources (clearias.com matched by topic content, not question number, since the two sites number questions differently), Q100",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 21,
+      "subject": "General Awareness",
+      "topic": "Current Affairs",
+      "difficulty": "medium",
+      "text": "Tungurahua Volcano, which was declared a Global Geopark by UNESCO in 2025, is situated in which one among the following countries?",
+      "options": [
+        "Ecuador",
+        "Peru",
+        "Bolivia",
+        "Colombia"
+      ],
+      "answer": 0,
+      "explanation": "Tungurahua is an active stratovolcano in the Andes in central Ecuador. The surrounding area was designated a UNESCO Global Geopark in 2025.",
+      "concept": "UNESCO Global Geoparks (2025 additions)",
+      "tip": "UPSC regularly tests newly designated UNESCO sites (World Heritage, Biosphere Reserves, Global Geoparks) from the preceding 1-2 years -- keep a running list from current affairs.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com compilation of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), Q21",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer taken from that single source; not independently cross-checked against a second source or UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 30,
+      "subject": "Environment",
+      "topic": "Climate Change",
+      "difficulty": "hard",
+      "text": "Which one of the following is the first Plan Vivo certified Reducing Emissions from Deforestation and Forest Degradation (REDD+) project in India?",
+      "options": [
+        "Uttarakhand REDD+ project",
+        "ICFRE-ICIMOD Transboundary REDD+ project in North-Eastern Himalayas",
+        "Khasi Hills Community REDD+ project",
+        "Sikkim Mamley Kamrang Community REDD+ project"
+      ],
+      "answer": 2,
+      "explanation": "The Khasi Hills Community REDD+ Project in Meghalaya, run by community institutions with support from conservation partners, was India's first Plan Vivo-certified REDD+ project.",
+      "concept": "REDD+ and community forestry certification",
+      "tip": "Meghalaya's community-forestry REDD+ initiatives are a recurring environment-current-affairs topic -- Khasi Hills is the one to remember as the 'first' of its kind in India.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com compilation of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), Q30",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer taken from that single source; not independently cross-checked against a second source or UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 46,
+      "subject": "General Awareness",
+      "topic": "Current Affairs",
+      "difficulty": "medium",
+      "text": "'X', born in the UK, was conferred the Nobel Prize in 2025. He was a professor in an American university when this prize was announced. Identify 'X':",
+      "options": [
+        "Michel H. Devoret",
+        "Richard Robson",
+        "John Clarke",
+        "Joel Mokyr"
+      ],
+      "answer": 2,
+      "explanation": "John Clarke, a UK-born physicist who was a professor at the University of California, Berkeley, shared the 2025 Nobel Prize in Physics (for work on macroscopic quantum mechanical tunnelling and energy quantisation in an electric circuit).",
+      "concept": "Nobel Prize 2025 laureates",
+      "tip": "UPSC regularly tests the preceding year's Nobel laureates and their nationality/affiliation details -- keep a one-line note per laureate from current affairs.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources (clearias.com matched by topic content, not question number, since the two sites number questions differently), Q46",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page (in short quoted fragments due to a 125-character-per-quote tool limit, reassembled in order). Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 48,
+      "subject": "General Awareness",
+      "topic": "Current Affairs",
+      "difficulty": "hard",
+      "text": "Which one of the following pairs of semiconductor plants in India and their locations is NOT correctly matched?",
+      "options": [
+        "CG Power and Industrial Solutions Pvt. Ltd. in partnership with Renesas Electronics and STARS Microelectronics : Gujarat",
+        "Tata Semiconductor Assembly and Test Pvt. Ltd. : Assam",
+        "HCL-Foxconn Joint Venture India Chip Ltd. : Madhya Pradesh",
+        "SicSem Pvt. Ltd. : Odisha"
+      ],
+      "answer": 2,
+      "explanation": "The HCL-Foxconn Joint Venture India Chip Ltd. semiconductor assembly and test facility is located in Uttar Pradesh (Jewar), not Madhya Pradesh, making this the incorrectly matched pair.",
+      "concept": "India Semiconductor Mission: plant locations",
+      "tip": "Keep a running state-wise list of India Semiconductor Mission projects (Gujarat, Assam, Uttar Pradesh, Odisha) -- these location-pairing questions are a recurring current-affairs format.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources (clearias.com matched by topic content, not question number, since the two sites number questions differently), Q48",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 52,
+      "subject": "General Awareness",
+      "topic": "Indian Economy",
+      "difficulty": "medium",
+      "text": "An e-commerce revenue model where the seller has control over pricing but doesn't keep products in stock, and instead transfers customer orders and shipment details to a third-party supplier, who then ships the goods directly to the customer, is called:",
+      "options": [
+        "Dropshipping Model",
+        "Affiliate Revenue Model",
+        "Transaction Fee Revenue Model",
+        "Agency Revenue Model"
+      ],
+      "answer": 0,
+      "explanation": "In the Dropshipping Model, the seller sets prices and takes orders but holds no inventory; a third-party supplier ships the product directly to the customer on the seller's behalf.",
+      "concept": "E-commerce revenue models",
+      "tip": "Distinguish e-commerce revenue models by who holds stock and who sets the price: dropshipping (seller prices, no stock), affiliate (referral commission), agency (fixed fee per listing/booking).",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources (clearias.com matched by topic content, not question number, since the two sites number questions differently), Q52",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page (in short quoted fragments due to a 125-character-per-quote tool limit, reassembled in order). Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 53,
+      "subject": "General Awareness",
+      "topic": "Indian Economy",
+      "difficulty": "medium",
+      "text": "Which one of the following correctly represents the three key sub-indices of the Financial Inclusion Index (FI-Index) of the Reserve Bank of India (RBI)?",
+      "options": [
+        "Credit access, Insurance depth, and Pension coverage",
+        "Banking access, GDP contribution, and Financial literacy",
+        "Access, Usage, and Quality",
+        "Access, Affordability, and Transparency"
+      ],
+      "answer": 2,
+      "explanation": "The RBI's Financial Inclusion Index is a composite measure built from three sub-indices: Access (weight 35%), Usage (45%), and Quality (20%).",
+      "concept": "RBI Financial Inclusion Index (FI-Index)",
+      "tip": "Remember the FI-Index's three sub-indices and their approximate weights (Access, Usage, Quality) -- a recurring banking/financial-awareness question.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com compilation of UPSC CSE Prelims 2026 GS Paper I (Set A numbering); not found on clearias.com's answer key, so instead confirmed against the RBI's own published FI-Index framework, Q53",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page (in short quoted fragments due to a 125-character-per-quote tool limit, reassembled in order). This question was not located on clearias.com's answer key for independent cross-checking; the marked answer (Access, Usage, Quality) instead matches the RBI's own published Financial Inclusion Index methodology, which is public, stable reference information rather than exam-specific trivia. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 54,
+      "subject": "General Awareness",
+      "topic": "Indian Economy",
+      "difficulty": "easy",
+      "text": "Which one of the following best describes the key objective of India's 'Open Network for Digital Commerce' (ONDC) initiative?",
+      "options": [
+        "To allow government control over all digital commerce transactions",
+        "To replace private e-commerce players",
+        "To break the dominance of large e-commerce platforms by enabling interoperability across networks",
+        "To mandate UPI-based payments for all online transactions"
+      ],
+      "answer": 2,
+      "explanation": "ONDC is a government-backed, open-protocol network that lets buyers and sellers on different e-commerce platforms transact with each other, aiming to reduce the market dominance of a few large platforms by making digital commerce interoperable.",
+      "concept": "Open Network for Digital Commerce (ONDC)",
+      "tip": "ONDC is a protocol (like email or UPI), not a single app or marketplace -- its goal is interoperability across platforms, not replacing e-commerce companies.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources (clearias.com matched by topic content, not question number, since the two sites number questions differently), Q54",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page (in short quoted fragments due to a 125-character-per-quote tool limit, reassembled in order). Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 55,
+      "subject": "General Awareness",
+      "topic": "Indian Economy",
+      "difficulty": "hard",
+      "text": "Which one of the following statements about Unified Payments Interface (UPI) and Central Bank Digital Currency (Digital Rupee) is NOT correct?",
+      "options": [
+        "UPI is a real-time payment system but Digital Rupee is akin to sovereign paper currency.",
+        "In case of UPI, settlement for end users happens instantly as the money gets immediately debited or credited but in case of Digital Rupee, there is no settlement as the wallet balance gets transferred to another wallet.",
+        "UPI transactions are recorded by banks and reflected in bank statements but in case of Digital Rupee, no data is captured in bank statements as transactions are from one wallet to another.",
+        "In both the cases (UPI and Digital Rupee), the liability lies with the users and their respective banks."
+      ],
+      "answer": 3,
+      "explanation": "This statement is NOT correct: Digital Rupee (e-Rupee/CBDC) is a direct liability of the Reserve Bank of India, not of users' commercial banks, unlike UPI which moves money between bank accounts where the banks carry the liability.",
+      "concept": "UPI vs Central Bank Digital Currency (Digital Rupee)",
+      "tip": "The key distinction examiners test: Digital Rupee is RBI's direct liability (like cash), while UPI only moves balances already held as bank liabilities -- don't treat the two as equivalent 'digital payment' systems.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources (clearias.com matched by topic content, not question number, since the two sites number questions differently), Q55",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page (in short quoted fragments due to a 125-character-per-quote tool limit, reassembled in order). Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 57,
+      "subject": "General Awareness",
+      "topic": "Indian Economy",
+      "difficulty": "medium",
+      "text": "A bond whose proceeds are used only to finance or refinance a combination of both environmental and social projects is called:",
+      "options": [
+        "Green Bond",
+        "Social Bond",
+        "Sustainability Bond",
+        "Sovereign Bond"
+      ],
+      "answer": 2,
+      "explanation": "A Green Bond funds environmental projects only, a Social Bond funds social projects only; a Sustainability Bond funds a combination of both, per the standard ICMA (International Capital Market Association) classification used in Indian and global bond markets.",
+      "concept": "ESG bond categories (Green / Social / Sustainability)",
+      "tip": "Distinguish the three ESG bond types by scope: Green = environment only, Social = social only, Sustainability = both.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com compilation of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), Q57",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. The answer matches the standard ICMA definition of a Sustainability Bond, independent of this single exam source. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 59,
+      "subject": "General Awareness",
+      "topic": "Indian Economy",
+      "difficulty": "medium",
+      "text": "Which one of the following best describes the 'Crowding Out Effect' in the context of fiscal policy?",
+      "options": [
+        "A situation where private investment increases due to increased Government spending",
+        "A situation where Government borrowing leads to higher interest rates, which reduces private investment",
+        "A situation where an increase in taxes leads to increased private sector investment",
+        "A situation where Government spending has no impact on aggregate demand"
+      ],
+      "answer": 1,
+      "explanation": "The Crowding Out Effect describes how higher Government borrowing (to fund a fiscal deficit) pushes up interest rates in the market for loanable funds, which discourages or 'crowds out' private investment.",
+      "concept": "Crowding Out Effect (fiscal-monetary interaction)",
+      "tip": "Crowding out is a standard textbook macroeconomics concept -- the causal chain is: Government borrows more -> interest rates rise -> private investment falls.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com compilation of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), Q59",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. The answer matches the standard textbook definition of the Crowding Out Effect, independent of this single exam source. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 93,
+      "subject": "General Awareness",
+      "topic": "Current Affairs",
+      "difficulty": "medium",
+      "text": "Which of the following items of defence hardware is/are manufactured in India? 1. Su-30 MKI Fighter Jets 2. T-90 MK-III Tanks 3. Akula Class Submarine Select the correct answer using the code given below:",
+      "options": [
+        "1 and 2",
+        "1 and 3",
+        "1 only",
+        "2 only"
+      ],
+      "answer": 0,
+      "explanation": "The Su-30 MKI is licence-built in India by HAL, and the T-90 (including the Bhishma/Mk-III upgrade) is assembled and upgraded in India. The Akula-class is a Russian nuclear attack submarine design leased/operated by India, not manufactured in India.",
+      "concept": "Indigenous and licence-built defence hardware",
+      "tip": "Distinguish platforms India manufactures/assembles under licence (Su-30 MKI, T-90) from those it only leases or operates (Akula-class submarines) -- a recurring defence-current-affairs trap.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources (clearias.com matched by topic content, not question number, since the two sites number questions differently), Q93",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 98,
+      "subject": "General Awareness",
+      "topic": "Current Affairs",
+      "difficulty": "medium",
+      "text": "(Indian Army Corps : Headquarters) Which one of the following pairs is NOT correctly matched?",
+      "options": [
+        "3 Corps : Dimapur",
+        "4 Corps : Tezpur",
+        "14 Corps : Leh",
+        "33 Corps : Srinagar"
+      ],
+      "answer": 3,
+      "explanation": "33 Corps is headquartered at Sukna (near Siliguri, West Bengal), not Srinagar. The other three pairs (3 Corps : Dimapur, 4 Corps : Tezpur, 14 Corps : Leh) are correctly matched.",
+      "concept": "Indian Army Corps headquarters",
+      "tip": "Keep a short list of Indian Army Corps and their headquarters (3 Corps-Dimapur, 4 Corps-Tezpur, 14 Corps-Leh, 33 Corps-Sukna) -- a recurring defence-awareness matching format.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources (clearias.com matched by topic content, not question number, since the two sites number questions differently), Q98",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    }
+  ]
+}

@@ -657,6 +657,7 @@ if (qCount === 0) {
  */
 {
   const { MEMORY_PAPERS } = require('./data/memory_papers');
+  const examNameById = new Map(EXAMS.map(exam => [exam.id, exam.name]));
   const insertMemory = db.prepare(`INSERT INTO questions
     (exam_id,subject,topic,difficulty,text,options,answer,explanation,concept,tip,source_type,
      source_ref,verification_notes,created_at)
@@ -668,7 +669,14 @@ if (qCount === 0) {
   const updateMemory = db.prepare(`UPDATE questions SET subject=?,topic=?,difficulty=?,text=?,options=?,answer=?,explanation=?,
     concept=?,tip=?,verification_notes=? WHERE exam_id=? AND source_type='REVIEWED_ANSWERS' AND source_ref=?`);
   for (const paper of MEMORY_PAPERS) for (const q of paper.questions) {
-    const concept = 'Exam-realism reviewed: Human-reviewed SSC CHSL memory-based answer; practice-only, not an official PYQ. ' + q.concept;
+    // The prefix used to hardcode "SSC CHSL" for every memory paper regardless of
+    // exam_id -- harmless while SSC_CHSL was the only exam seeded this way, but
+    // factually wrong once a second exam (UPSC_CSE) started using this same loader:
+    // a UPSC question's concept/explanation would literally say "SSC CHSL memory-
+    // based answer". Derive the exam's display name from the catalog instead so the
+    // label stays correct for every exam that uses this pattern, now and in future.
+    const examName = examNameById.get(paper.exam_id) || paper.exam_id;
+    const concept = `Exam-realism reviewed: Human-reviewed ${examName} memory-based answer; practice-only, not an official PYQ. ` + q.concept;
     insertMemory.run(paper.exam_id, q.subject, q.topic, q.difficulty, q.text, JSON.stringify(q.options),
       q.answer, q.explanation, concept, q.tip, q.source_ref, q.verification_notes, now(),
       paper.exam_id, q.source_ref);
