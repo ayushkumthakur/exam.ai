@@ -148,3 +148,39 @@ console.log('PASS db.js syncs the UPSC_CSAT Quantitative Aptitude pool on every 
 // correction (including a text change) self-heals on every boot.
 assert.match(dbSrc, /updateMemory = db\.prepare\(`UPDATE questions SET subject=\?,topic=\?,difficulty=\?,text=\?,options=\?,answer=\?,explanation=\?,\s*\n\s*concept=\?,tip=\?,verification_notes=\? WHERE exam_id=\? AND source_type='REVIEWED_ANSWERS' AND source_ref=\?`\)/, 'memory-papers loader must sync existing rows by the same key the insert uses (exam_id, source_type, source_ref), with no extra text condition that could make the update a silent no-op after a future text correction');
 console.log('PASS db.js syncs the SSC CHSL memory-based English subsets loader on every boot, keyed the same way its insert is.');
+
+// Data regression: the memory-papers concept prefix used to hardcode the literal
+// string "SSC CHSL" for every seeded REVIEWED_ANSWERS question regardless of which
+// exam it actually belonged to. That was harmless while SSC_CHSL was the only exam
+// using data/memory_papers.js, but became a real, user-facing bug the moment a second
+// exam (UPSC_CSE) was added to MEMORY_PAPERS: every UPSC_CSE question's concept and
+// explanation metadata would literally say "Human-reviewed SSC CHSL memory-based
+// answer", which is simply false. db.js must derive the exam's display name from the
+// exam catalog (EXAMS) per paper.exam_id instead of hardcoding one exam's name, so the
+// label stays correct for SSC_CHSL, UPSC_CSE, and any future exam that reuses this
+// loader.
+assert.ok(!/Human-reviewed SSC CHSL memory-based answer/.test(dbSrc), 'the memory-papers concept prefix must not hardcode "SSC CHSL" -- it must derive the exam name per paper.exam_id so it is correct for every exam that uses this loader, not just SSC_CHSL');
+assert.match(dbSrc, /examNameById\s*=\s*new Map\(EXAMS\.map\(exam => \[exam\.id, exam\.name\]\)\)/, 'db.js must build an exam_id -> exam name lookup from the exam catalog to label memory-paper questions correctly per exam');
+assert.match(dbSrc, /const examName = examNameById\.get\(paper\.exam_id\) \|\| paper\.exam_id;/, 'the memory-papers loader must look up each paper\'s own exam name rather than assuming a single fixed exam');
+assert.match(dbSrc, /const concept = `Exam-realism reviewed: Human-reviewed \$\{examName\} memory-based answer; practice-only, not an official PYQ\. ` \+ q\.concept;/, 'the concept prefix must be built from the per-paper exam name, not a hardcoded exam label');
+console.log('PASS db.js labels memory-based (REVIEWED_ANSWERS) questions with their own exam\'s name instead of a hardcoded "SSC CHSL" label, so UPSC_CSE (and any future exam) gets an accurate concept/explanation prefix.');
+
+// Data regression: the new UPSC_CSE memory-based practice paper (content/upsc_cse_memory_2026_gs1.json)
+// must actually be registered in MEMORY_PAPERS, must have enough questions to clear the
+// 20-question minimum every standard test enforces (server.js: "Every standard test needs
+// at least 20 questions"), and its paper-level subject must match one of UPSC_CSE's exam
+// pattern sections -- otherwise buildTest()'s memory_paper path rejects it outright and the
+// paper can never actually be started, even though it is listed in the Mock Hub.
+{
+  const upscGs1 = require('../content/upsc_cse_memory_2026_gs1.json');
+  assert.equal(upscGs1.exam_id, 'UPSC_CSE', 'the merged UPSC memory paper must be scoped to UPSC_CSE');
+  assert.equal(upscGs1.source_type, 'REVIEWED_ANSWERS', 'the merged UPSC memory paper must use the REVIEWED_ANSWERS (reviewed, not verified) source type');
+  assert.ok(upscGs1.questions.length >= 20, `the UPSC memory paper must have at least 20 questions to clear the standard-test minimum, found ${upscGs1.questions.length}`);
+  const { EXAMS: EXAMS_FOR_CHECK } = require('../data/catalog');
+  const upscExam = EXAMS_FOR_CHECK.find(exam => exam.id === 'UPSC_CSE');
+  assert.ok(upscExam.pattern.sections.some(section => section.subject === upscGs1.paper.subject), `the UPSC memory paper's subject ("${upscGs1.paper.subject}") must match one of UPSC_CSE's exam pattern sections, or buildTest() rejects the paper and it can never be started`);
+  const refs = upscGs1.questions.map(q => q.source_ref);
+  assert.equal(new Set(refs).size, refs.length, 'every question in the UPSC memory paper must have a unique source_ref -- db.js keys its idempotent insert/update by (exam_id, source_type, source_ref), so a duplicated source_ref silently collapses multiple distinct questions down to just the last one seeded');
+  assert.match(require('../data/memory_papers.js').MEMORY_PAPERS.map(p => p.paper.id).join(','), /UPSC_CSE_MEMORY_2026_GS1/, 'the UPSC memory paper must be registered in MEMORY_PAPERS or it will never be seeded or listed');
+}
+console.log('PASS UPSC_CSE memory-based GS Paper I practice set is registered, has enough questions to be startable, matches an exam pattern section, and has unique per-question source_ref keys.');
