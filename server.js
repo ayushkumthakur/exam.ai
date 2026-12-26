@@ -292,7 +292,7 @@ function marking(exam) {
 }
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-function pickQuestions(user, exam, { subject, topic, difficulty, source, ids, limit, excludeSources, reviewedOnly = false }) {
+function pickQuestions(user, exam, { subject, topic, difficulty, source, ids, limit, excludeSources, reviewedOnly = false, excludeStems }) {
   const v = visible(user, exam);
   let sql = `SELECT q.* FROM questions q WHERE ${v.sql} AND ${examFitSql('q', exam.id)}`; const p = [...v.params, exam.id];
   if (subject) { sql += ' AND q.subject=?'; p.push(subject); }
@@ -312,54 +312,70 @@ function pickQuestions(user, exam, { subject, topic, difficulty, source, ids, li
   const seen = shuffle(db.prepare(baseSql).all(...baseParams)).filter(q => !unseen.some(u => u.id === q.id));
   const candidates = unseen.concat(seen);
   const unique = [];
+  // Dedupe by normalized stem within this call's own candidate pool (subject/topic
+  // scoped), and ALSO skip any stem already passed in via excludeStems. The caller
+  // (buildTest's full_mock/sectional section loop) accumulates every stem already
+  // selected for an earlier section and passes it in here, because this function's
+  // own SQL query is scoped to one subject at a time: a question with identical text
+  // seeded under two different subjects (a real, observed data-quality issue) would
+  // otherwise sail through this per-subject dedup twice -- once per subject -- and
+  // only get caught by the final whole-paper findDuplicateQuestionStems() check in
+  // buildTest(), which rejects the entire mock instead of just skipping the repeat.
   const stems = new Set();
   for (const question of candidates) {
     const stem = normalizeQuestionStem(question.text);
-    if (!stem || stems.has(stem)) continue;
+    if (!stem || stems.has(stem) || (excludeStems && excludeStems.has(stem))) continue;
     stems.add(stem);
     unique.push(question);
   }
   return unique.slice(0, limit || 1000);
 }
 
-function pickRealModeSectionQuestions(user, exam, subject, target) {
+function pickRealModeSectionQuestions(user, exam, subject, target, excludeStems) {
   const profile = difficultyProfileForExam(exam.id);
   const quotas = difficultyTargets(target, profile);
   const selected = [];
-  const seen = new Set();
+  const seenIds = new Set();
+  // Track stems (not just ids) across every difficulty-tier call below, in addition
+  // to whatever excludeStems the caller already passed in for earlier sections. Each
+  // pickQuestions() call below is scoped to one subject+difficulty, so its own
+  // internal stem-dedup can't see a duplicate-text row seeded under the SAME subject
+  // but a DIFFERENT difficulty -- that used to only be caught (if at all) by id, which
+  // doesn't catch a genuinely duplicated row with its own id. Tracking normalized
+  // stems here closes that gap, on top of the cross-subject gap excludeStems closes.
+  const seenStems = new Set(excludeStems ? [...excludeStems] : []);
+  const take = (question) => {
+    const stem = normalizeQuestionStem(question.text);
+    if (seenIds.has(question.id) || (stem && seenStems.has(stem))) return false;
+    seenIds.add(question.id);
+    if (stem) seenStems.add(stem);
+    selected.push(question);
+    return true;
+  };
   // Guarantee reviewed examples are represented when that section has them;
   // fill the rest from the wider practice bank to preserve full-paper length.
   for (const difficulty of ['easy','medium','hard']) {
     const needed = quotas[difficulty] || 0;
     if (!needed) continue;
-    const curated = pickQuestions(user, exam, { subject, difficulty, excludeSources: ['VERIFIED_PYQ'], reviewedOnly: true, limit: needed });
+    const curated = pickQuestions(user, exam, { subject, difficulty, excludeSources: ['VERIFIED_PYQ'], reviewedOnly: true, limit: needed, excludeStems: seenStems });
     for (const question of curated) {
-      if (seen.has(question.id)) continue;
-      seen.add(question.id);
-      selected.push(question);
-      if (selected.length >= target) return selected.slice(0,target);
+      if (take(question) && selected.length >= target) return selected.slice(0,target);
     }
   }
   for (const difficulty of ['easy','medium','hard']) {
     const needed = Math.max(0, (quotas[difficulty] || 0) - selected.filter(question => question.difficulty === difficulty).length);
     if (!needed) continue;
-    const batch = pickQuestions(user, exam, { subject, difficulty, excludeSources: ['VERIFIED_PYQ'], limit: needed });
+    const batch = pickQuestions(user, exam, { subject, difficulty, excludeSources: ['VERIFIED_PYQ'], limit: needed, excludeStems: seenStems });
     for (const question of batch) {
-      if (seen.has(question.id)) continue;
-      seen.add(question.id);
-      selected.push(question);
-      if (selected.length >= target) return selected.slice(0,target);
+      if (take(question) && selected.length >= target) return selected.slice(0,target);
     }
   }
   // If a difficulty bucket is sparse, fill from the remaining bank rather than
   // silently shortening the paper. The blueprint reports the achieved mix.
   if (selected.length < target) {
-    const fallback = pickQuestions(user, exam, { subject, difficulty: 'any', excludeSources: ['VERIFIED_PYQ'], limit: Math.max(target * 3, target) });
+    const fallback = pickQuestions(user, exam, { subject, difficulty: 'any', excludeSources: ['VERIFIED_PYQ'], limit: Math.max(target * 3, target), excludeStems: seenStems });
     for (const question of fallback) {
-      if (seen.has(question.id)) continue;
-      seen.add(question.id);
-      selected.push(question);
-      if (selected.length >= target) break;
+      if (take(question) && selected.length >= target) break;
     }
   }
   return selected.slice(0,target);
@@ -395,17 +411,29 @@ async function buildTest(user, exam, b) {
     const targets = kind === 'full_mock' && realMode
       ? secs.map(s => s.questions)
       : allocateSectionTargets(secs, requestedTotal);
+    // Track every question stem already placed into an earlier section. Each section
+    // is picked with its own subject-scoped query (pickQuestions / pickRealModeSectionQuestions
+    // only dedupe stems WITHIN their own subject), so a question seeded with identical
+    // text under two different subjects -- a real data-quality issue, confirmed to have
+    // hit both SSC_CHSL and UPSC_CSE full mocks -- used to sail straight through both
+    // sections' local dedup and only get caught by the whole-paper findDuplicateQuestionStems()
+    // check below, which rejected the ENTIRE mock rather than just the repeat. Passing
+    // usedStems into every section's selection call instead skips the already-used
+    // question there and picks a different one, so the mock still starts.
+    const usedStems = new Set();
     for (let i = 0; i < secs.length; i++) {
       const s = secs[i], target = targets[i];
       let got = realMode
-        ? pickRealModeSectionQuestions(user, exam, s.subject, target)
-        : pickQuestions(user, exam, { subject: s.subject, difficulty: diff, excludeSources: ['VERIFIED_PYQ'], limit: target });
+        ? pickRealModeSectionQuestions(user, exam, s.subject, target, usedStems)
+        : pickQuestions(user, exam, { subject: s.subject, difficulty: diff, excludeSources: ['VERIFIED_PYQ'], limit: target, excludeStems: usedStems });
       if (got.length < target) {
         const extra = await aiFillQuestions(user, exam, s.subject, null, diff, target - got.length);
         const seenIds = new Set(got.map(question => question.id));
-        got = got.concat(extra.filter(question => !seenIds.has(question.id)));
+        got = got.concat(extra.filter(question => !seenIds.has(question.id) && !usedStems.has(normalizeQuestionStem(question.text))));
       }
-      qs.push(...got.slice(0, target));
+      got = got.slice(0, target);
+      for (const question of got) { const stem = normalizeQuestionStem(question.text); if (stem) usedStems.add(stem); }
+      qs.push(...got);
       if (got.length < target) notices.push(String(s.subject) + ': only ' + got.length + ' question(s) available after AI fill.');
     }
     if (notices.length) {
