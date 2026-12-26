@@ -678,6 +678,22 @@ details>summary{cursor:pointer;font-weight:650}
   color: #d6eceb !important;
 }
 
+/* Contrast fix: the landing page's hero eyebrow label (.auth-eyebrow, meant to render
+ * in the brand blue per its own rule in auth-account-upgrade.css) and the intro
+ * paragraph under it (.auth-hero-copy, colored via the shared .muted class) have the
+ * same cascade bug as the other hero variants fixed above and in full-site-premium.css:
+ * light-mode-polish.css's generic `:root[data-theme="light"] p, .muted { color:#64748b }`
+ * rule has higher specificity than these plain single-class selectors and loads after
+ * them, so in light mode (the default theme) it silently wins. That leaves .auth-eyebrow
+ * grey instead of blue, and both it and .auth-hero-copy rendered in #64748b against this
+ * hero's #f4f7fc background -- a 4.43:1 contrast ratio, just under WCAG AA's 4.5:1
+ * minimum for body text, flagged by a Lighthouse accessibility audit. Restore the
+ * eyebrow's intended brand color and darken this hero's muted text just enough to clear
+ * 4.5:1 against both this background and white surfaces elsewhere .muted appears.
+ */
+.auth-eyebrow { color: var(--brand) !important; }
+.auth-hero-copy.muted { color: #55667c !important; }
+
 
 /* Readable inline maths in saved explanations; rendered locally with no external service. */
 .sol .math-inline {
