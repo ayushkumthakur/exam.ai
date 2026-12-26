@@ -41,6 +41,32 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   }
   ok(seeded === 60, 'admin can add practice questions (60 seeded)');
   ok(reviewedSmokeIds.length === 20, 'smoke fixture creates 20 explicitly reviewed CHSL questions');
+  // Regression fixture: deliberately seed one question with IDENTICAL text under two
+  // DIFFERENT SSC_CHSL subjects. buildTest()'s full_mock/sectional section loop used
+  // to pick each section's questions with its own subject-scoped query, whose
+  // stem-dedup only ever looked within that one subject -- a question duplicated
+  // (by content error) across two subjects sailed straight through both sections'
+  // local dedup undetected, and was only caught afterwards by the whole-paper
+  // findDuplicateQuestionStems() check, which rejected the ENTIRE mock with "This
+  // test contains N repeated question stem(s)" instead of just skipping the repeat.
+  // Confirmed to have actually hit both SSC_CHSL and UPSC_CSE full mocks in practice
+  // ("mock dobara dena padta hai" -- the mock sometimes wouldn't even start). The
+  // fix tracks every stem already used by an earlier section and excludes it from
+  // later sections, so one duplicated row just gets skipped in favour of a
+  // different question, and the full mock starts normally either way.
+  const crossSubjectDupText = `Smoke cross-subject duplicate ${Date.now()}: which of these numbers is a perfect square?`;
+  const crossSubjectDupOptions = ['16', '18', '20', '22'];
+  const dupQ1 = await api('POST', '/api/admin/questions', {
+    exam_id: 'SSC_CHSL', subject: 'Quantitative Aptitude', topic: 'Percentage', difficulty: 'easy',
+    text: crossSubjectDupText, options: crossSubjectDupOptions, answer: 0,
+    explanation: '16 = 4 x 4, a perfect square.', concept: 'Smoke cross-subject duplicate fixture', source_type: 'ADMIN_PRACTICE'
+  });
+  const dupQ2 = await api('POST', '/api/admin/questions', {
+    exam_id: 'SSC_CHSL', subject: 'General Awareness', topic: 'Static GK', difficulty: 'easy',
+    text: crossSubjectDupText, options: crossSubjectDupOptions, answer: 0,
+    explanation: '16 = 4 x 4, a perfect square.', concept: 'Smoke cross-subject duplicate fixture', source_type: 'ADMIN_PRACTICE'
+  });
+  ok(dupQ1.status === 200 && dupQ2.status === 200, 'cross-subject duplicate-text fixture seeded under two different SSC_CHSL subjects');
   await api('POST', '/api/auth/logout', {});
   cookie = '';
   const pw = 'Test@12345';
@@ -141,10 +167,32 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     ok(fullMockTest.data.test.blueprint.mode === 'real' && fullMockTest.data.test.blueprint.timedSections === false,
       'real mock defaults to fixed difficulty and only uses verified sectional timers');
     ok(fullMockTest.data.test.minutes === pattern.minutes, 'real mock ignores custom duration and keeps the official paper duration');
+    // The cross-subject duplicate-text fixture seeded above is still sitting in the
+    // bank right now, so this real-mode full mock exercises the exact scenario that
+    // used to make full mocks fail to start: it must have been skipped in favour of a
+    // different question rather than appearing twice, and the mock must still have
+    // started at all (it's in this success branch, not the rejection branch below).
+    const fullMockTexts = fullMockTest.data.test.questions.map(q => normalizeQuestionStem(q.text));
+    ok(new Set(fullMockTexts).size === fullMockTexts.length,
+      'real-mode full mock contains no duplicate question stems, even with a cross-subject duplicate seeded in the bank');
     await api('POST', '/api/tests/' + fullMock.data.id + '/submit', { answers: {} });
   } else {
-    ok(fullMock.status === 400 && /complete|repeated question/i.test(fullMock.data.error || ''),
-      'incomplete or duplicate-filled full mock is rejected instead of being mislabeled');
+    ok(fullMock.status === 400 && /complete/i.test(fullMock.data.error || '') && !/repeated question/i.test(fullMock.data.error || ''),
+      'an incomplete full mock is rejected for a genuine content shortfall, never for the cross-subject duplicate seeded above (that must be silently skipped, not block the whole mock)');
+  }
+  // Practice-mode full mock exercises the plain pickQuestions() + excludeStems path
+  // (the real-mode mock above exercises pickRealModeSectionQuestions() instead) against
+  // the same cross-subject duplicate fixture.
+  const fullMockPractice = await api('POST', '/api/tests/create', { kind: 'full_mock', mode: 'practice', difficulty: 'easy' });
+  if (fullMockPractice.status === 200 && Number.isInteger(fullMockPractice.data.id)) {
+    const fullMockPracticeTest = await api('GET', '/api/tests/' + fullMockPractice.data.id);
+    const practiceTexts = fullMockPracticeTest.data.test.questions.map(q => normalizeQuestionStem(q.text));
+    ok(fullMockPracticeTest.status === 200 && new Set(practiceTexts).size === practiceTexts.length,
+      'practice-mode full mock also starts with the cross-subject duplicate seeded in the bank, with no duplicate stems in the paper');
+    await api('POST', '/api/tests/' + fullMockPractice.data.id + '/submit', { answers: {} });
+  } else {
+    ok(fullMockPractice.status === 400 && /complete/i.test(fullMockPractice.data.error || '') && !/repeated question/i.test(fullMockPractice.data.error || ''),
+      'an incomplete practice-mode full mock is rejected for a genuine content shortfall, never for the cross-subject duplicate seeded above');
   }
   // The custom-test lifecycle fixture uses only the 20 reviewed CHSL questions created above.
   const flowIds = reviewedSmokeIds.slice(0, 20);
