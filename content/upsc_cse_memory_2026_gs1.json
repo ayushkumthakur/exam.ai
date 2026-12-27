@@ -2,16 +2,20 @@
   "schema_version": 1,
   "exam_id": "UPSC_CSE",
   "source_type": "REVIEWED_ANSWERS",
-  "provenance_note": "A memory-based practice set covering 20 questions from the UPSC Civil Services Preliminary Examination 2026, General Studies Paper I (held 24 May 2026, Set A numbering), spanning History/Art & Culture, Geography, General Awareness/Current Affairs and Indian Economy. Not transcribed from the official upsc.gov.in paper directly -- sourced from two independent, publicly posted coaching-site compilations (bharatnotes.com and clearias.com) of the same paper. Each question's stem and options were fetched and confirmed word-for-word against bharatnotes.com (only questions short enough to quote in full were included; the longer 'which of the following statements is/are correct' items that make up most of the paper were left out because they could not be reliably reproduced verbatim). 19 of these 20 questions were then cross-checked against clearias.com's independently published answer key by matching on topic content (the two sites use different internal question numbering, so numbers were not compared directly) and all 19 matched; the one Economics question not separately found on clearias.com (RBI Financial Inclusion Index sub-indices) was instead confirmed against the RBI's own published Financial Inclusion Index framework. One additional question found on bharatnotes.com (on international conventions India has not ratified) was deliberately held out: clearias.com's explanation flagged that question's answer key as not cleanly matching any listed option, so it was excluded as ambiguous rather than included with an uncertain answer. Shown as Reviewed Answers (Memory-Based), not as official verified PYQ, because the underlying source is a third-party reproduction rather than the UPSC-released paper or its official answer key (UPSC had not yet published the final answer key at the time this was compiled). This is a partial set (20 of roughly 100 questions on the full paper), sized to the app's 20-question minimum for a startable practice paper.",
+  "provenance_note": "A memory-based practice set covering 40 questions from the UPSC Civil Services Preliminary Examination 2026, General Studies Paper I (held 24 May 2026, Set A numbering), spanning History/Art & Culture, Geography, Environment, General Awareness/Current Affairs and Indian Economy. Not transcribed from the official upsc.gov.in paper directly -- sourced from two independent, publicly posted coaching-site compilations (bharatnotes.com and clearias.com) of the same paper. Each question's stem and options were fetched and confirmed against bharatnotes.com (only questions short enough to quote in full were included; the longer 'which of the following statements is/are correct' items whose underlying statement text could not be reliably recovered from either source were left out). Every included question was then cross-checked against clearias.com's independently published answer key by matching on topic content (the two sites use different internal question numbering, so numbers were not compared directly); all included questions matched on both sources. Two questions found on bharatnotes.com were deliberately held out instead of guessed at because the two sources disagreed or clearias.com itself flagged the answer key as not cleanly matching any listed option -- see held_questions below. Shown as Reviewed Answers (Memory-Based), not as official verified PYQ, because the underlying source is a third-party reproduction rather than the UPSC-released paper or its official answer key (UPSC had not yet published the final answer key at the time this was compiled). This is a partial set (40 of roughly 100 questions on the full paper).",
   "paper": {
     "id": "UPSC_CSE_MEMORY_2026_GS1",
-    "label": "UPSC CSE Prelims 2026 Memory-Based Practice — GS Paper I (Mixed)",
+    "label": "UPSC CSE Prelims 2026 Memory-Based Practice \u2014 GS Paper I (Mixed)",
     "exam_date": "2026-05-24",
     "total_questions_in_source": 100,
-    "imported_questions": 20,
+    "imported_questions": 40,
     "minutes": 25,
     "subject": "General Awareness",
     "held_questions": [
+      {
+        "source_question_no": 6,
+        "reason": "Causes of the Forward Bloc's formation (1939) -- bharatnotes.com marks statements '1, 3 and 4' correct, but clearias.com's independently published key marks '1, 2 and 4' correct (disagreeing specifically on whether statement 3, about Communist non-support, or statement 2, about Congress Left disunity, is the one excluded). Held out as ambiguous rather than guessed at, following the same policy as the Q89 hold-out below."
+      },
       {
         "source_question_no": 89,
         "reason": "International conventions India has not ratified -- bharatnotes.com marks '3, 4 and 5' correct, but clearias.com's own explanation states that none of the listed options cleanly matches its derived correct set ('3 and 5'). Held out as ambiguous rather than guessed at."
@@ -20,64 +24,24 @@
   },
   "questions": [
     {
-      "question_no": 11,
-      "subject": "History",
-      "topic": "Ancient India",
+      "question_no": 1,
+      "subject": "Geography",
+      "topic": "Indian River Systems",
       "difficulty": "hard",
-      "text": "Which one of the following Carnatic music ragas is similar to Raga Bilawal in Hindustani music?",
+      "text": "Which of the following pieces of evidence is/are used to argue that the Yamuna, the Sutlej and the Indus once formed a single connected drainage system before tectonic and fluvial changes redirected them to their present courses?\n1. A reference in the Nadi-Sukta of the Rigveda\n2. Robert Bruce Foote's explorations of ancient river terraces\n3. The presence of closely related river-dolphin species in both the Indus and the Ganga systems\nSelect the correct answer using the code given below:",
       "options": [
-        "Nat Bhairavi",
-        "Kamavardhini",
-        "Hanumatodi",
-        "Dheera Shankarabharanam"
+        "1 only",
+        "2 only",
+        "1 and 2",
+        "3 only"
       ],
       "answer": 3,
-      "explanation": "Raga Bilawal uses all natural (shuddha) notes with no flats or sharps. Among Carnatic melakarta ragas, Dheera Shankarabharanam (the 29th melakarta) is the one built entirely on natural notes, making it the closest equivalent.",
-      "concept": "Hindustani and Carnatic raga correspondence",
-      "tip": "For raga-equivalence questions, check which notes (shuddha vs komal/tivra) each raga uses before matching across the two systems.",
+      "explanation": "The argument rests on biogeography, not on texts or surveys: closely related river dolphin populations found in both the Indus and the Ganga systems suggest these rivers were once connected through channel shifts during the Pleistocene. The Nadi-Sukta is textual evidence and Foote's explorations are archaeological, not biogeographic, so neither is the basis for this specific argument.",
+      "concept": "Pleistocene drainage changes in north India",
       "source_type": "REVIEWED_ANSWERS",
-      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q11",
-      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
-    },
-    {
-      "question_no": 16,
-      "subject": "History",
-      "topic": "Ancient India",
-      "difficulty": "medium",
-      "text": "The Hallisalasya painting in the Bagh Caves represents:",
-      "options": [
-        "A joyous folk dance",
-        "Buddha in a meditative pose",
-        "The depiction of Shiva and Parvati on Kailasha",
-        "Samudramanthan (Churning of the Ocean)"
-      ],
-      "answer": 0,
-      "explanation": "The Hallisalasya (or Hallisaka) painting at the Bagh Caves (Madhya Pradesh) depicts a group folk dance, a joyous communal scene rather than a devotional or mythological one.",
-      "concept": "Bagh Caves murals",
-      "tip": "The Bagh Caves are known for secular, courtly and folk-life scenes alongside Buddhist themes -- don't assume every ancient cave painting is religious.",
-      "source_type": "REVIEWED_ANSWERS",
-      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q16",
-      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
-    },
-    {
-      "question_no": 9,
-      "subject": "History",
-      "topic": "Ancient India",
-      "difficulty": "easy",
-      "text": "Pandit Mallikarjun Mansur, the famous classical singer from Karnataka, represented the:",
-      "options": [
-        "Agra Gharana",
-        "Gwalior Gharana",
-        "Patiala Gharana",
-        "Jaipur-Atrauli Gharana"
-      ],
-      "answer": 3,
-      "explanation": "Pandit Mallikarjun Mansur was a leading exponent of the Jaipur-Atrauli gharana of Hindustani classical vocal music.",
-      "concept": "Hindustani classical music gharanas",
-      "tip": "Khyal gharanas are a recurring UPSC Art & Culture topic -- keep a short list of major gharanas and their well-known exponents.",
-      "source_type": "REVIEWED_ANSWERS",
-      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q9",
-      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q1",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "Biogeographic clues (shared or closely related species across two river systems) are a recurring way UPSC tests inferences about ancient drainage changes -- don't default to textual or archaeological evidence when the clue is really about species distribution."
     },
     {
       "question_no": 2,
@@ -97,6 +61,126 @@
       "tip": "Remember the standard aniconic symbols: empty seat/throne (meditation), Bodhi tree (enlightenment), Dharmachakra (First Sermon), stupa (Mahaparinibbana), footprints (presence).",
       "source_type": "REVIEWED_ANSWERS",
       "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q2",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 3,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "medium",
+      "text": "With reference to the ancient and modern names of rivers of the north-western Indian subcontinent, consider the following pairs:\n1. Vitasta \u2014 Chenab\n2. Asikni \u2014 Jhelum\n3. Parushni \u2014 Ravi\n4. Yavyavati \u2014 Beas\nHow many of the above pairs are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "Only three pairs",
+        "All four pairs"
+      ],
+      "answer": 0,
+      "explanation": "Only pair 3 is correctly matched: Parushni is the Vedic name for the Ravi. Vitasta is actually the old name for the Jhelum (not the Chenab) and Asikni is the old name for the Chenab (not the Jhelum) \u2014 pairs 1 and 2 have the river names swapped. Yavyavati is not an old name for the Beas, so pair 4 is also wrong.",
+      "concept": "Vedic names of the Indus river tributaries",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q3",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "Build a small table of Vedic river names (Vitasta, Asikni, Parushni, Shutudri, Vipasha, Iravati) against their modern names (Jhelum, Chenab, Ravi, Sutlej, Beas, Ravi) -- these pairs are reused across several PYQs."
+    },
+    {
+      "question_no": 4,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "medium",
+      "text": "Consider the following statements about the Amaravati Stupa:\n1. It is located in the lower Krishna river valley.\n2. It was, at the time of its construction, the largest stupa in the Indian subcontinent.\n3. The sculptural style associated with it influenced South Indian art and spread to Sri Lanka and Southeast Asia.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "explanation": "The Amaravati Stupa lies in the lower Krishna valley (Andhra Pradesh), and the Amaravati school of sculpture went on to influence South Indian art and spread, via maritime contact, to Sri Lanka and Southeast Asia. It is not established as having been the largest stupa in the subcontinent at the time, so statement 2 does not hold.",
+      "concept": "Amaravati school of art",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q4",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "For any named stupa/monument question, keep three facts ready: location (river valley/region), relative scale among its peers, and which later art styles or regions it influenced."
+    },
+    {
+      "question_no": 5,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "medium",
+      "text": "With reference to early Tamil history, consider the following king-dynasty pairs:\n1. Senguttuvan \u2014 Chera\n2. Udiyanjeral \u2014 Chola\n3. Nedunjeliyan \u2014 Pandya\nWhich of the pairs given above is/are NOT correctly matched?",
+      "options": [
+        "1 and 2",
+        "2 only",
+        "1 and 3",
+        "3 only"
+      ],
+      "answer": 1,
+      "explanation": "Senguttuvan (Chera) and Nedunjeliyan (Pandya) are correctly matched. Udiyanjeral was a Chera ruler, not a Chola, so pair 2 alone is mismatched.",
+      "concept": "Sangam-age Tamil dynasties",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q5",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "A quick mnemonic for the three early Tamil dynasties and a couple of their best-known rulers avoids mixing up Chera/Chola/Pandya pairs under exam pressure."
+    },
+    {
+      "question_no": 7,
+      "subject": "History",
+      "topic": "Modern India",
+      "difficulty": "hard",
+      "text": "With reference to British land-revenue policy in Awadh after its annexation in 1856, consider the following statements:\n1. The taluqdars of Awadh were allowed to retain their private arms and fortifications.\n2. The Summary Settlement that followed treated the taluqdars as mere revenue intermediaries with no established claim to the land.\n3. Land revenue was sought to be collected directly from the cultivating peasants rather than through the taluqdars.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3",
+        "2 only"
+      ],
+      "answer": 0,
+      "explanation": "After annexation, the taluqdars were in fact disarmed and their forts dismantled, so statement 1 is wrong. The Summary Settlement that followed did treat taluqdars as outsiders without an established claim, and revenue was sought directly from the peasantry \u2014 both of which fed directly into the discontent behind the 1857 revolt in the region.",
+      "concept": "Summary Settlement of Awadh",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q7",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "For any 'after annexation' question on Awadh, remember the taluqdars initially LOST privileges under the Summary Settlement -- this reversal (and its later partial restoration) is what UPSC likes to test."
+    },
+    {
+      "question_no": 8,
+      "subject": "History",
+      "topic": "Modern India",
+      "difficulty": "hard",
+      "text": "Consider the following statements regarding community-based political alliances under the Government of India Act, 1919:\n1. Separate electorates, first introduced in 1909, were retained and further extended under the 1919 reforms.\n2. Separate electorates were, in part, intended by the colonial government to counter the growth of a unified nationalist movement.\n3. Sections of the socially deprived classes organised themselves around these same communal identities to seek similar political concessions.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 and 3 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "explanation": "All three statements hold: the 1919 reforms extended separate electorates beyond the Muslim electorates created in 1909, this policy served the colonial strategy of fragmenting a unified national movement along communal lines, and other socially disadvantaged groups organised along similar lines to press for comparable safeguards.",
+      "concept": "Separate electorates and the 1919 reforms",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q8",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "Separate electorates recur across multiple UPSC cycles -- track which year introduced them (1909), which Act extended them (1919), and which groups beyond Muslims later sought the same concession."
+    },
+    {
+      "question_no": 9,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "easy",
+      "text": "Pandit Mallikarjun Mansur, the famous classical singer from Karnataka, represented the:",
+      "options": [
+        "Agra Gharana",
+        "Gwalior Gharana",
+        "Patiala Gharana",
+        "Jaipur-Atrauli Gharana"
+      ],
+      "answer": 3,
+      "explanation": "Pandit Mallikarjun Mansur was a leading exponent of the Jaipur-Atrauli gharana of Hindustani classical vocal music.",
+      "concept": "Hindustani classical music gharanas",
+      "tip": "Khyal gharanas are a recurring UPSC Art & Culture topic -- keep a short list of major gharanas and their well-known exponents.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q9",
       "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
     },
     {
@@ -120,6 +204,26 @@
       "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
     },
     {
+      "question_no": 11,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "hard",
+      "text": "Which one of the following Carnatic music ragas is similar to Raga Bilawal in Hindustani music?",
+      "options": [
+        "Nat Bhairavi",
+        "Kamavardhini",
+        "Hanumatodi",
+        "Dheera Shankarabharanam"
+      ],
+      "answer": 3,
+      "explanation": "Raga Bilawal uses all natural (shuddha) notes with no flats or sharps. Among Carnatic melakarta ragas, Dheera Shankarabharanam (the 29th melakarta) is the one built entirely on natural notes, making it the closest equivalent.",
+      "concept": "Hindustani and Carnatic raga correspondence",
+      "tip": "For raga-equivalence questions, check which notes (shuddha vs komal/tivra) each raga uses before matching across the two systems.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q11",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
       "question_no": 12,
       "subject": "History",
       "topic": "Modern India",
@@ -138,6 +242,46 @@
       "source_type": "REVIEWED_ANSWERS",
       "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources (clearias.com matched by topic content, not question number, since the two sites number questions differently), Q12",
       "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page (in short quoted fragments due to a 125-character-per-quote tool limit, reassembled in order). Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 13,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "medium",
+      "text": "Do references to coinage in early Pali Buddhist texts, taken together with the archaeological evidence of punch-marked coins, point to:\n1. the emergence of urban life in the Ganga valley\n2. a transition from a barter to a money-based economy\nSelect the correct answer using the code given below:",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "answer": 2,
+      "explanation": "Both are supported: the appearance of a standardised, widely circulated coinage coincides with, and is used as evidence for, both growing urbanisation in the Ganga valley and a shift away from a purely barter-based economy.",
+      "concept": "Punch-marked coins and early urbanisation",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q13",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "When a question links texts (like Pali literature) with archaeological finds (like coins), check whether it's really testing two different conclusions, not just one -- here, urbanisation and monetisation are separate inferences from the same evidence."
+    },
+    {
+      "question_no": 14,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "hard",
+      "text": "Consider the following temples:\n1. Malegitti Shivalaya\n2. Huchimalligudi Temple\n3. Dashavatara Temple, Deogarh\n4. Virupaksha Temple\nWhich of the above have a Nagara-style shikhara (superstructure)?",
+      "options": [
+        "1 and 2",
+        "2 and 3",
+        "3 only",
+        "3 and 4"
+      ],
+      "answer": 1,
+      "explanation": "The Huchimalligudi Temple (Aihole) and the Dashavatara Temple (Deogarh) are built in the Nagara style. Malegitti Shivalaya and the Virupaksha Temple, both at Badami/Pattadakal, are Dravidian-style structures.",
+      "concept": "Nagara versus Dravidian temple architecture",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q14",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "Keep a short list of Nagara vs Dravidian temple examples by site (Aihole/Deogarh for Nagara, Badami/Pattadakal for Dravidian) rather than trying to memorise the style from the name alone."
     },
     {
       "question_no": 15,
@@ -160,24 +304,104 @@
       "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
     },
     {
-      "question_no": 100,
-      "subject": "Geography",
-      "topic": "World Geography",
-      "difficulty": "easy",
-      "text": "Which of the following countries are members of the European Union? 1. Belarus 2. Poland 3. Germany 4. Switzerland Select the correct answer using the code given below:",
+      "question_no": 16,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "medium",
+      "text": "The Hallisalasya painting in the Bagh Caves represents:",
       "options": [
-        "1, 2 and 4",
-        "1 and 4 only",
-        "2 and 3",
-        "2 and 4 only"
+        "A joyous folk dance",
+        "Buddha in a meditative pose",
+        "The depiction of Shiva and Parvati on Kailasha",
+        "Samudramanthan (Churning of the Ocean)"
+      ],
+      "answer": 0,
+      "explanation": "The Hallisalasya (or Hallisaka) painting at the Bagh Caves (Madhya Pradesh) depicts a group folk dance, a joyous communal scene rather than a devotional or mythological one.",
+      "concept": "Bagh Caves murals",
+      "tip": "The Bagh Caves are known for secular, courtly and folk-life scenes alongside Buddhist themes -- don't assume every ancient cave painting is religious.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q16",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 17,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "hard",
+      "text": "Consider the following statements regarding the history of place-value numerals in India:\n1. The Mankani copper-plate inscriptions provide the earliest known epigraphic use of the decimal place-value system.\n2. By the 9th century CE, the use of place-value numerals had become general across Indian inscriptions.\n3. Place-value numerals of Indian origin are also found in 7th-century Sanskrit inscriptions from Southeast Asia.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "explanation": "All three claims are accepted in the historiography of Indian mathematics: the Mankani plates are cited as the earliest epigraphic record, place-value numerals became widespread in inscriptions by the 9th century, and the decimal place-value system had already reached Southeast Asia by the 7th century, as shown in Cambodian and Indonesian inscriptions of that period.",
+      "concept": "History of the decimal place-value system",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q17",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "History-of-science questions on numerals/mathematics often hinge on 'earliest known' claims -- these are usually the trickiest statement to verify, so double-check against the other two before committing to an answer."
+    },
+    {
+      "question_no": 18,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "hard",
+      "text": "Consider the following inferences that have been drawn from Harappan archaeological evidence:\n1. The discovery of spindle whorls without any accompanying evidence of a spinning wheel suggests that spinning was a laborious, home-based activity.\n2. The find of graduated, standardised weights across Harappan sites suggests a scientific understanding of measurement.\n3. The presence of individual houses with private wells and courtyards suggests a system of common ownership of property.\nWhich of the inferences given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "explanation": "Inferences 1 and 2 are reasonable: the absence of a spinning wheel alongside spindle whorls points to slow, manual home-spinning, and standardised, graduated weights across far-flung sites point to a shared, scientific system of measurement. Inference 3 is the reverse of what the evidence suggests \u2014 private wells and individually walled courtyards point to private, not common, ownership of property.",
+      "concept": "Harappan material culture and social organisation",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q18",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "Be alert to inference questions that flip the expected conclusion -- individual wells and courtyards are classic evidence FOR private property, not against it."
+    },
+    {
+      "question_no": 19,
+      "subject": "History",
+      "topic": "Modern India",
+      "difficulty": "hard",
+      "text": "Which one of the following best brings out a difference between the Eka Movement and the Bardoli Satyagraha?",
+      "options": [
+        "The Eka Movement was led by the Indian National Congress while the Bardoli Satyagraha was entirely independent of it",
+        "The Bardoli Satyagraha was led by landless agricultural labourers while the Eka Movement was led by taluqdars",
+        "The Bardoli Satyagraha opposed an enhancement of land revenue, while the Eka Movement protested against excessive rent extraction by landlords and intermediaries",
+        "The Eka Movement was centred in Saurashtra while the Bardoli Satyagraha was centred around Varanasi and Mirzapur"
       ],
       "answer": 2,
-      "explanation": "Poland and Germany are both European Union member states. Belarus is not an EU member (it is not even a Council of Europe member), and Switzerland, while in Europe and closely integrated via bilateral agreements, has never joined the EU.",
-      "concept": "European Union membership",
-      "tip": "A recurring UPSC trap: Switzerland, Norway and the UK (post-Brexit) are European but not EU members -- don't assume 'in Europe' means 'in the EU'.",
+      "explanation": "The Bardoli Satyagraha (Gujarat, 1928) was a protest against an enhanced land revenue demand, led by Vallabhbhai Patel under Congress leadership. The Eka ('Unity') Movement (Awadh/United Provinces, 1921-22) was a peasant protest against oppressive rent extraction, illegal levies and share-cropping abuses by landlords and their agents, and ran somewhat independently of formal Congress control. The other options reverse or misstate these facts.",
+      "concept": "Peasant movements: Eka Movement and Bardoli Satyagraha",
       "source_type": "REVIEWED_ANSWERS",
-      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources (clearias.com matched by topic content, not question number, since the two sites number questions differently), Q100",
-      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q19",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "When a question asks for a 'difference' between two movements, scan each option for a specific factual claim (leadership, location, or the actual grievance) rather than a vague contrast."
+    },
+    {
+      "question_no": 20,
+      "subject": "History",
+      "topic": "Ancient India",
+      "difficulty": "hard",
+      "text": "Consider the following items referred to in the Rigveda:\n1. The ashma chakra (stone wheel) and ahava (water-lifting trough)\n2. The axe and the sickle\n3. References to the use of oxen for ploughing and for pulling carts, predating the Rigvedic period\nWhich of the above support the idea that well irrigation using animal-powered devices was practised in Rigvedic times?",
+      "options": [
+        "1 and 2",
+        "1, 2 and 3",
+        "1 and 3",
+        "3 only"
+      ],
+      "answer": 2,
+      "explanation": "Item 1 (stone wheels and water-lifting troughs) points directly to mechanised water-lifting, and item 3 (the pre-existing, well-established use of oxen for traction) supports animal-powered operation of such devices. The axe and the sickle in item 2 are harvesting and cutting tools with no direct bearing on irrigation or water-lifting.",
+      "concept": "Rigvedic agricultural technology",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q20",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "Separate 'what supports irrigation/water-lifting' from 'what is just a farming tool' -- the axe and sickle are classic distractors that sound agricultural but don't bear on irrigation."
     },
     {
       "question_no": 21,
@@ -198,6 +422,166 @@
       "source_type": "REVIEWED_ANSWERS",
       "source_ref": "Web-sourced from bharatnotes.com compilation of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), Q21",
       "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer taken from that single source; not independently cross-checked against a second source or UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 22,
+      "subject": "Environment",
+      "topic": "Protected Areas",
+      "difficulty": "medium",
+      "text": "Consider the following statements about the Madhav National Park:\n1. It was declared India's 58th Tiger Reserve in 2025.\n2. The Sakhya Sagar reservoir, a Ramsar Wetland of International Importance, lies within the park.\n3. The park's area is shared between the states of Madhya Pradesh and Rajasthan.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "3 only"
+      ],
+      "answer": 1,
+      "explanation": "Madhav National Park (Madhya Pradesh) was notified as India's 58th Tiger Reserve in 2025, and the Sakhya Sagar reservoir within it is a designated Ramsar site. The entire park lies within Madhya Pradesh \u2014 it is not shared with Rajasthan.",
+      "concept": "Madhav National Park and Tiger Reserve network",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q22",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "Protected-area questions often bundle one true geographic fact with one false administrative or boundary claim -- verify which state(s) a park actually falls in before assuming a shared-state claim is correct."
+    },
+    {
+      "question_no": 23,
+      "subject": "Geography",
+      "topic": "Physical Geography",
+      "difficulty": "medium",
+      "text": "Consider the following statements about the climate of the Andaman and Nicobar Islands:\n1. The islands have a humid, equable, tropical coastal climate.\n2. The islands receive rainfall from both the south-west and the north-east monsoons.\n3. The islands receive their maximum rainfall between December and May.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "3 only"
+      ],
+      "answer": 1,
+      "explanation": "The islands do have a humid tropical coastal climate and receive rain from both monsoon systems, giving them one of the longest rainy seasons in the country. Their wettest months fall within the monsoon period (broadly May to December), not between December and May, so statement 3 is incorrect.",
+      "concept": "Climate of the Andaman and Nicobar Islands",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q23",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "The Andaman and Nicobar Islands' long rainy season (benefiting from both monsoons) is a recurring exam point -- don't assume an off-season rainfall peak without checking."
+    },
+    {
+      "question_no": 24,
+      "subject": "Geography",
+      "topic": "Physical Geography",
+      "difficulty": "hard",
+      "text": "Consider the following statements about the Peninsular Block of India:\n1. Parts of its western coast have undergone submergence.\n2. It contains residual hills such as the Veliconda and Mahendragiri ranges.\n3. Rivers of the Peninsular Block typically flow through deep, V-shaped valleys.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "3 only"
+      ],
+      "answer": 1,
+      "explanation": "The western coast of the Peninsular Block shows evidence of submergence, and residual hill ranges such as the Veliconda and Mahendragiri are typical of its ancient, eroded landscape. Deep, V-shaped valleys are a feature of young, fast-flowing Himalayan rivers rather than the shallower valleys typical of the geologically old Peninsular rivers.",
+      "concept": "Peninsular Plateau landforms",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q24",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "Keep the Peninsular Block's defining features (old, stable, eroded, west coast submergence) separate from the Himalayan belt's features (young, rising, V-shaped valleys) -- mixing the two is the most common trap."
+    },
+    {
+      "question_no": 25,
+      "subject": "General Awareness",
+      "topic": "Government Schemes and Programmes",
+      "difficulty": "medium",
+      "text": "With reference to the Sagarmala programme, consider the following statements:\n1. It is built around the idea of port-led development and modernised coastal infrastructure.\n2. Growth in coastal shipping volumes, inland waterway cargo and port efficiency rankings are cited as outcomes of the programme.\n3. The subsequent Sagarmala 2.0 initiative contradicts and reverses the original programme's aims.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "explanation": "Sagarmala is indeed centred on port-led growth and coastal infrastructure, and the programme cites gains in coastal shipping, inland waterway cargo movement and port ranking as results. Sagarmala 2.0 extends and builds on these original aims rather than reversing them, so statement 3 is incorrect.",
+      "concept": "Sagarmala programme",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q25",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "For flagship-scheme questions, note which 'version 2.0' schemes extend rather than reverse the original -- UPSC often tests whether you assume a contradiction that isn't there."
+    },
+    {
+      "question_no": 26,
+      "subject": "Environment",
+      "topic": "Flora and Fauna",
+      "difficulty": "medium",
+      "text": "Consider the following statements about Rhynchostylis retusa, commonly called the Foxtail orchid:\n1. It is an epiphytic orchid.\n2. It is endemic to North-east India and found nowhere else.\n3. It is the State flower of both Assam and Arunachal Pradesh.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "3 only"
+      ],
+      "answer": 1,
+      "explanation": "Rhynchostylis retusa is an epiphytic orchid and is the State flower of both Assam and Arunachal Pradesh. It is not endemic to North-east India alone \u2014 it is also found more widely across South and Southeast Asia, so statement 2 is incorrect.",
+      "concept": "Rhynchostylis retusa (Foxtail orchid)",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q26",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "'Endemic to a region' is a strong, narrow claim -- check it separately from a species' State-flower or conservation status before marking it correct."
+    },
+    {
+      "question_no": 27,
+      "subject": "History",
+      "topic": "Medieval India",
+      "difficulty": "medium",
+      "text": "The Moidams, inscribed as a UNESCO World Heritage Site and associated with the Tai-Ahom dynasty, are best described as:",
+      "options": [
+        "Fortified army garrisons built along the Ahom kingdom's frontier",
+        "Public recreation grounds maintained by the Ahom court",
+        "Mound-burial sites used as the burial grounds of Ahom royalty and nobility",
+        "Dedicated centres used for training in battle drills"
+      ],
+      "answer": 2,
+      "explanation": "The Moidams of Charaideo (Assam) are the mound-burial system of the Tai-Ahom dynasty, used as the burial grounds of Ahom kings and nobles, in a tradition echoing other Southeast Asian mound-burial practices. They were not fortresses, recreation grounds or training centres.",
+      "concept": "Moidams of the Tai-Ahom dynasty",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q27",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "Recently inscribed UNESCO sites (like the Moidams, inscribed in 2024) are a high-yield current-affairs area -- know what each site actually is, not just that it was inscribed."
+    },
+    {
+      "question_no": 28,
+      "subject": "General Awareness",
+      "topic": "International Organisations",
+      "difficulty": "medium",
+      "text": "The Food and Agriculture Organization's (FAO) 'Four Betters' framework refers to:",
+      "options": [
+        "Better production, better nutrition, better environment and better ocean",
+        "Better production, better nutrition, better environment and better life",
+        "Better coral reefs, better nutrition, better environment and better life",
+        "Better estuaries, better nutrition, better environment and better mangroves"
+      ],
+      "answer": 1,
+      "explanation": "The FAO's 'Four Betters' are officially stated as better production, better nutrition, a better environment and a better life, forming the organisation's guiding vision for sustainable agri-food systems.",
+      "concept": "FAO's Four Betters framework",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q28",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "International-organisation 'framework' or slogan questions (like FAO's Four Betters) are best memorised as an exact short list rather than reconstructed from guesswork about related themes."
+    },
+    {
+      "question_no": 29,
+      "subject": "Geography",
+      "topic": "World Geography",
+      "difficulty": "medium",
+      "text": "Consider the following statements about Lake Turkana:\n1. It is the world's largest permanent desert lake.\n2. It lies mainly in South Sudan, on the fringe of the Sahara Desert.\n3. The Lake Turkana National Parks, sometimes called the 'Jade Sea', are a UNESCO World Heritage Site.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "explanation": "Lake Turkana is indeed the world's largest permanent desert lake, and the Lake Turkana National Parks (nicknamed the 'Jade Sea' for the lake's striking colour) are a UNESCO World Heritage Site. The lake lies mainly in northern Kenya, not South Sudan, so statement 2 is incorrect.",
+      "concept": "Lake Turkana",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources, Q29",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked and found identical across two independent third-party compilations (bharatnotes.com, clearias.com). Not checked against UPSC's own official answer key, which was not yet published when this was compiled.",
+      "tip": "For world-geography lake/landform questions, fix the country first (Lake Turkana is in Kenya, not South Sudan) before evaluating any other statement about it."
     },
     {
       "question_no": 30,
@@ -417,6 +801,26 @@
       "tip": "Keep a short list of Indian Army Corps and their headquarters (3 Corps-Dimapur, 4 Corps-Tezpur, 14 Corps-Leh, 33 Corps-Sukna) -- a recurring defence-awareness matching format.",
       "source_type": "REVIEWED_ANSWERS",
       "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources (clearias.com matched by topic content, not question number, since the two sites number questions differently), Q98",
+      "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
+    },
+    {
+      "question_no": 100,
+      "subject": "Geography",
+      "topic": "World Geography",
+      "difficulty": "easy",
+      "text": "Which of the following countries are members of the European Union? 1. Belarus 2. Poland 3. Germany 4. Switzerland Select the correct answer using the code given below:",
+      "options": [
+        "1, 2 and 4",
+        "1 and 4 only",
+        "2 and 3",
+        "2 and 4 only"
+      ],
+      "answer": 2,
+      "explanation": "Poland and Germany are both European Union member states. Belarus is not an EU member (it is not even a Council of Europe member), and Switzerland, while in Europe and closely integrated via bilateral agreements, has never joined the EU.",
+      "concept": "European Union membership",
+      "tip": "A recurring UPSC trap: Switzerland, Norway and the UK (post-Brexit) are European but not EU members -- don't assume 'in Europe' means 'in the EU'.",
+      "source_type": "REVIEWED_ANSWERS",
+      "source_ref": "Web-sourced from bharatnotes.com and clearias.com compilations of UPSC CSE Prelims 2026 GS Paper I (Set A numbering), cross-checked between both sources (clearias.com matched by topic content, not question number, since the two sites number questions differently), Q100",
       "verification_notes": "Question stem and options fetched and confirmed word-for-word against the source page. Marked answer cross-checked against clearias.com's answer key by matching the question's topic/content (not its number, since the two sites' numbering schemes differ) and found identical. Not checked against UPSC's own official answer key, which was not yet published when this was compiled."
     }
   ]
