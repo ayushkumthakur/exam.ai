@@ -259,6 +259,13 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
     'admin PYQ audit reports priority exam coverage and invalid labels');
   ok(r.status === 200 && /does not fetch or independently inspect linked PDF contents/i.test(r.data.note || ''),
     'admin PYQ audit discloses that metadata checks are not independent PDF verification');
+  r = await api('GET', '/api/admin/content-licensing-audit');
+  ok(r.status === 200 && Number.isInteger(r.data.summary?.safeToMonetizeCount) &&
+    Number.isInteger(r.data.summary?.thirdPartySourcedCount) && Array.isArray(r.data.memoryPapers),
+    'admin content-licensing audit returns safe-vs-third-party question counts and per-paper source domains');
+  ok(r.status === 200 && r.data.memoryPapers.some(p => p.paper_id === 'UPSC_CSE_MEMORY_2026_GS1' &&
+    p.third_party_domains.includes('bharatnotes.com') && p.third_party_domains.includes('clearias.com')),
+    'content-licensing audit correctly names the UPSC GS1 memory paper\'s real third-party source domains');
     r = await api('GET', '/api/admin/ai-health');
   ok(r.status === 200 && typeof r.data.integration?.enabled === 'boolean' &&
     ['gemini', 'groq', 'anthropic', null].includes(r.data.integration?.activeProvider),
