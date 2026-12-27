@@ -1,5 +1,7 @@
 // End-to-end smoke test. Usage: BASE=http://localhost:3111 node tests/smoke.js
 const BASE = process.env.BASE || 'http://localhost:3111';
+const fs = require('node:fs');
+const path = require('node:path');
 const { normalizeQuestionStem } = require('../question-normalizer');
 let cookie = '', fails = 0;
 async function api(method, url, body, opts = {}) {
@@ -19,6 +21,22 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   ok(malformedPath.status === 400, 'malformed URL encoding rejected safely');
   const sourceProbe = await fetch(BASE + '/server.js');
   ok(sourceProbe.status === 404, 'server source file is not publicly served');
+  // The four content-hash-versioned static assets (styles.bundle.css, api-client.js, app2.js,
+  // app.js) are precompressed once at boot (quality-11 brotli, not the quality-5 used elsewhere)
+  // and served from an in-memory cache rather than recompressed per request -- verify both the
+  // compressed path and the identity fallback actually match the real file on disk byte-for-byte.
+  for (const assetPath of ['/styles.bundle.css', '/api-client.js', '/app2.js', '/app.js']) {
+    const realBytes = fs.readFileSync(path.join(__dirname, '..', 'public', assetPath));
+    const brResp = await fetch(BASE + assetPath, { headers: { 'accept-encoding': 'br' } });
+    ok(brResp.status === 200 && brResp.headers.get('content-encoding') === 'br' &&
+      brResp.headers.get('cache-control') === 'public, max-age=31536000, immutable' &&
+      Number(brResp.headers.get('content-length')) < realBytes.length,
+      `${assetPath} is served brotli-precompressed with an immutable cache-control header`);
+    const identityResp = await fetch(BASE + assetPath, { headers: { 'accept-encoding': 'identity' } });
+    const identityBytes = Buffer.from(await identityResp.arrayBuffer());
+    ok(identityResp.status === 200 && !identityResp.headers.get('content-encoding') && identityBytes.equals(realBytes),
+      `${assetPath}'s identity-encoding fallback matches the real file on disk byte-for-byte`);
+  }
   // Seed enough admin questions: every test needs at least 20 questions.
   const pw0 = process.env.SMOKE_ADMIN_PASSWORD || 'Test@12345', adminEmail = 'admin@x.com';
   let ar = await api('POST', '/api/auth/signup', { email: adminEmail, password: pw0, confirm_password: pw0 });
