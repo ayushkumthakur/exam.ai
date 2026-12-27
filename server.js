@@ -14,7 +14,8 @@ const aiMetrics = require('./ai-metrics');
 const dbBackup = require('./db-backup');
 const { validateOfficialPyqSource, validatePyqVerification } = require('./pyq-source-policy');
 const { allocateSectionTargets, createPaperBlueprint, mergeBlueprintAnswers, difficultyProfileForExam, difficultyTargets, findDuplicateQuestionStems } = require('./paper-blueprint');
-const { findMemoryPaper, listMemoryPapers } = require('./data/memory_papers');
+const { MEMORY_PAPERS, findMemoryPaper, listMemoryPapers } = require('./data/memory_papers');
+const { auditContentLicensing } = require('./content-licensing-audit');
 const { selectDemoQuestions, validDemoOptions, demoTip, demoExplanation } = require('./demo-question-selection');
 
 const PORT = +process.env.PORT || 3000;
@@ -1765,6 +1766,16 @@ route('GET', '/api/admin/pyq-provenance-audit', ADM, () => {
     invalidRecordsTruncated: invalid.length > invalidRecords.length,
     note: 'Metadata-valid means official-host source URLs, year/paper fields, reviewer attestation and timestamp pass policy checks. The app does not fetch or independently inspect linked PDF contents; counts are not an automatic claim that each question matches its paper.'
   };
+});
+route('GET', '/api/admin/content-licensing-audit', ADM, () => {
+  // Surfaces which question content is safe to put behind a paywall versus which
+  // was reproduced from a named third-party coaching site (fine for this app's
+  // free, non-commercial practice use, but a licensing risk if resold). This
+  // performs no automatic gating -- see content-licensing-audit.js for the
+  // classification policy; it only reports the exposure so a human can decide
+  // what to license, replace, or keep free before turning on payments.
+  const counts = db.prepare('SELECT source_type, COUNT(*) c FROM questions GROUP BY source_type').all();
+  return auditContentLicensing(counts, MEMORY_PAPERS);
 });
 route('GET', '/api/admin/engagement', ADM, () => {
   const current = now(), dayAgo = current - DAY, weekAgo = current - 7 * DAY, monthAgo = current - 30 * DAY;
