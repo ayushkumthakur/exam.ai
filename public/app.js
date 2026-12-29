@@ -76,10 +76,22 @@ function errBox(e, retryFn) {
     h('div', {}, e.message || 'Something went wrong. Please try again.'),
     retryFn && e.retry !== false ? h('button', { class: 'btn sm', style: 'margin-top:.5rem;min-height:44px', onclick: retryFn }, 'Retry') : null);
 }
-// Run an async loader into a container; failures stay local so the rest of the app keeps working.
+// Ignore late responses from a previous route. Without this guard, a slow Home
+// request can finish after navigation to More and replace the current page with
+// an error from the page the user already left.
+const loadVersions = new WeakMap();
 async function load(box, fn) {
+  const version = (loadVersions.get(box) || 0) + 1;
+  loadVersions.set(box, version);
   box.replaceChildren(h('div', { class: 'empty' }, h('span', { class: 'spin' }), ' Loading…'));
-  try { const n = await fn(); box.replaceChildren(n); } catch (e) { box.replaceChildren(errBox(e, () => load(box, fn))); }
+  try {
+    const n = await fn();
+    if (loadVersions.get(box) !== version) return;
+    box.replaceChildren(n);
+  } catch (e) {
+    if (loadVersions.get(box) !== version) return;
+    box.replaceChildren(errBox(e, () => load(box, fn)));
+  }
 }
 const cleanups = [];
 const onLeave = (f) => cleanups.push(f);
@@ -1007,9 +1019,12 @@ async function pgHome() {
   const focusPanel = h('section', { class: 'card dash-panel dash-focus-panel' }, focusHead, focusBlock);
   const columns = focusPanel;
 
+  // Ignore incomplete records from older or partially migrated dashboard data.
+  const recentTests = (Array.isArray(d.recent_tests) ? d.recent_tests : [])
+    .filter(test => test && typeof test === 'object' && test.id != null);
   let recentBlock = null;
-  if ((d.recent_tests || []).length) {
-    const rows = d.recent_tests.slice(0, 5).map(t =>
+  if (recentTests.length) {
+    const rows = recentTests.slice(0, 5).map(t =>
       h('a', { class: 'dash-recent-row', href: '#/result/' + t.id },
         h('span', { class: 'dash-recent-mark', 'aria-hidden': 'true' }, svg(ICONS.tests)),
         h('span', { class: 'dash-recent-copy' },
