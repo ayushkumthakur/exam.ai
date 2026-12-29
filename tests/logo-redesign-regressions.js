@@ -1,8 +1,9 @@
-// Regression tests for the Dec 2026 logo recolor (graduation-cap silhouette kept, new
-// maroon + gold palette instead of the original navy-blue-gradient + gold).
+// Regression tests for the Dec 2026 logo recolor (graduation-cap silhouette kept, now a
+// turquoise + coral palette -- replacing the brief maroon + gold palette, which itself
+// replaced the original navy-blue-gradient + gold).
 // Guards against: (1) the two logo copies (favicon file + inline JS twin) drifting apart,
-// (2) accidentally losing the graduation-cap artwork, (3) the new brand colors regressing
-// back to the old navy/blue gradient as a side effect of an unrelated edit.
+// (2) accidentally losing the graduation-cap artwork, (3) the current brand colors
+// regressing back to an earlier palette as a side effect of an unrelated edit.
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -28,16 +29,21 @@ ok('app.js logo() contains the graduation-cap path', logoFn.includes('M9 26 32 1
 ok('app.js logo() contains the cap band/strap path', logoFn.includes('M16 30v14c10 7 22 7 32 0V30M55 27v13'));
 ok('app.js logo() contains the AI sparkle accent', logoFn.includes('m47 8 2 4 4 2-4 2-2 4-2-4-4-2 4-2z'));
 
-// 3. New brand colors (maroon bg, gold cap/accents) are present and consistent across both files.
+// 3. Current brand colors (turquoise bg, coral cap/accents, peach sparkle) are present and
+// consistent across both files.
 for (const file of [iconSvg, logoFn]) {
-  ok('new maroon background color (#7C0A02) present', file.includes('#7C0A02'));
-  ok('new gold accent color (#FDE68A) present', file.includes('#FDE68A'));
+  ok('turquoise background color (#0D9488) present', file.includes('#0D9488'));
+  ok('coral accent color (#FF7F50) present', file.includes('#FF7F50'));
+  ok('peach sparkle color (#FFDAB9) present', file.includes('#FFDAB9'));
 }
 
-// 4. The old navy-blue gradient from the previous palette is gone (recolor, not a leftover mix).
+// 4. Earlier palettes (old navy/blue gradient, and the brief maroon/gold palette) are gone
+// (a recolor, not a leftover mix of two palettes).
 for (const file of [iconSvg, logoFn]) {
   ok('old navy (#102a56) no longer present', !file.includes('#102a56'));
   ok('old blue (#1769d2) no longer present', !file.includes('#1769d2'));
+  ok('previous maroon (#7C0A02) no longer present', !file.includes('#7C0A02'));
+  ok('previous gold (#FDE68A) no longer present', !file.includes('#FDE68A'));
 }
 
 // 5. Both copies still declare an accessible label and a rounded-square badge background.
