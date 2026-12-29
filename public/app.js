@@ -1839,11 +1839,21 @@ async function pgTestTake(parts) {
     toast('Connection unavailable — resumed from this device’s latest saved progress.');
   }
   if (test.status !== 'active') { clearRememberedActiveTest(test.id); location.replace('#/result/' + test.id); return h('div'); }
+  // Defensive: an active test should always have at least one question, but a stale
+  // offline-cached snapshot (restored above when a refresh hits a network blip) can in
+  // theory be malformed. Rather than crash the whole page on an out-of-bounds question
+  // index, bail out to a friendly message and send the person back to their test list.
+  if (!Array.isArray(test.questions) || test.questions.length === 0) {
+    clearRememberedActiveTest(test.id);
+    toast('This test could not be loaded. Please try again from your test list.');
+    go('#/tests');
+    return h('div');
+  }
   const blueprint = test.blueprint || {};
   const timedSections = blueprint.timedSections ? (blueprint.sections || []).filter(s => Number(s.durationSeconds) > 0) : [];
   const skew = test.serverNow - Date.now(); // keeps the timer honest even if the device clock is off
   const validQuestionIds = new Set(test.questions.map(question => String(question.id)));
-  const st = { answers: { ...test.answers }, marked: new Set(test.marked.map(String)), times: { ...test.times }, idx: Math.min(test.current_idx || 0, test.questions.length - 1), dirty: false, submitting: false, paletteFilter: 'all', sectionId: null, feedback: {}, feedbackLoading: {} };
+  const st = { answers: { ...test.answers }, marked: new Set(test.marked.map(String)), times: { ...test.times }, idx: Math.max(0, Math.min(test.current_idx || 0, test.questions.length - 1)), dirty: false, submitting: false, paletteFilter: 'all', sectionId: null, feedback: {}, feedbackLoading: {} };
   if (localProgress && timestampMillis(localProgress.savedAt) + skew > timestampMillis(test.updated_at || test.started_at)) {
     for (const [id, choice] of Object.entries(localProgress.answers || {})) {
       const question = test.questions.find(q => String(q.id) === id);
@@ -1865,7 +1875,7 @@ async function pgTestTake(parts) {
     ...payload(), savedAt: Date.now(), serverOffset: skew,
     testSnapshot: { ...test, answers: { ...st.answers }, marked: [...st.marked].map(Number), times: { ...st.times }, current_idx: st.idx, serverNow: Date.now() + skew }
   });
-  const bank = () => { const id = test.questions[st.idx].id; st.times[id] = (st.times[id] || 0) + (Date.now() - enteredAt); enteredAt = Date.now(); persistLocal(); };
+  const bank = () => { const current = test.questions[st.idx]; if (!current) return; const id = current.id; st.times[id] = (st.times[id] || 0) + (Date.now() - enteredAt); enteredAt = Date.now(); persistLocal(); };
   persistLocal(); // retain the question set as well as progress for a refresh while offline
   async function save() {
     if (!st.dirty || st.submitting) return;
@@ -1897,7 +1907,7 @@ async function pgTestTake(parts) {
     if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); }
     else if (event.key === 'ArrowRight') { event.preventDefault(); move(1); }
     else if (/^[1-4]$/.test(event.key)) { const option = body.querySelectorAll('.opt')[Number(event.key) - 1]; if (option && !option.disabled) { event.preventDefault(); option.click(); } }
-    else if (event.key.toLowerCase() === 'm') { event.preventDefault(); const key = String(test.questions[st.idx].id); st.marked.has(key) ? st.marked.delete(key) : st.marked.add(key); touch(); draw(); }
+    else if (event.key.toLowerCase() === 'm') { event.preventDefault(); const current = test.questions[st.idx]; if (!current) return; const key = String(current.id); st.marked.has(key) ? st.marked.delete(key) : st.marked.add(key); touch(); draw(); }
   };
   document.addEventListener('keydown', onTestKeydown);
   const onPageHide = () => { bank(); persistLocal(); };
