@@ -1,10 +1,10 @@
-// Regression tests for the Dec 2026 logo redesign (graduation-cap -> open book + checkmark).
+// Regression tests for the Dec 2026 logo recolor (graduation-cap silhouette kept, new
+// maroon + gold palette instead of the original navy-blue-gradient + gold).
 // Guards against: (1) the two logo copies (favicon file + inline JS twin) drifting apart,
-// (2) accidentally reverting to the old graduation-cap artwork, (3) brand colors changing
-// as a side effect of a shape-only redesign.
+// (2) accidentally losing the graduation-cap artwork, (3) the new brand colors regressing
+// back to the old navy/blue gradient as a side effect of an unrelated edit.
 const fs = require('node:fs');
 const path = require('node:path');
-const assert = require('node:assert');
 
 const ROOT = path.join(__dirname, '..');
 const iconSvg = fs.readFileSync(path.join(ROOT, 'public/icon.svg'), 'utf8');
@@ -15,28 +15,33 @@ function ok(name, cond) {
   console.log('PASS ' + name);
 }
 
-// 1. The favicon file uses the new book+checkmark silhouette, not the old graduation cap.
-ok('icon.svg no longer contains the old graduation-cap path', !iconSvg.includes('M9 26 32 14l23 12-23 12z'));
-ok('icon.svg contains the new open-book spine line', iconSvg.includes('x1="20" y1="13" x2="20" y2="28.7"'));
-ok('icon.svg contains the new checkmark path', iconSvg.includes('M13.5 20.5 L17.5 24.5 L27 13.5'));
+// 1. The favicon file still uses the graduation-cap silhouette.
+ok('icon.svg contains the graduation-cap path', iconSvg.includes('M9 26 32 14l23 12-23 12z'));
+ok('icon.svg contains the cap band/strap path', iconSvg.includes('M16 30v14c10 7 22 7 32 0V30M55 27v13'));
+ok('icon.svg contains the AI sparkle accent', iconSvg.includes('m47 8 2 4 4 2-4 2-2 4-2-4-4-2 4-2z'));
 
-// 2. The inline logo() twin in app.js matches the same new design (kept in sync).
+// 2. The inline logo() twin in app.js matches the same design (kept in sync).
 const logoFnMatch = appJs.match(/const logo = \(\) => \{[\s\S]*?\};/);
 ok('app.js still defines a logo() function', !!logoFnMatch);
 const logoFn = logoFnMatch[0];
-ok('app.js logo() no longer contains the old graduation-cap path', !logoFn.includes('M6 17.5 20 10l14 7.5-14 7.2z'));
-ok('app.js logo() contains the same open-book spine line as icon.svg', logoFn.includes('x1="20" y1="13" x2="20" y2="28.7"'));
-ok('app.js logo() contains the same checkmark path as icon.svg', logoFn.includes('M13.5 20.5 L17.5 24.5 L27 13.5'));
+ok('app.js logo() contains the graduation-cap path', logoFn.includes('M9 26 32 14l23 12-23 12z'));
+ok('app.js logo() contains the cap band/strap path', logoFn.includes('M16 30v14c10 7 22 7 32 0V30M55 27v13'));
+ok('app.js logo() contains the AI sparkle accent', logoFn.includes('m47 8 2 4 4 2-4 2-2 4-2-4-4-2 4-2z'));
 
-// 3. Brand colors are unchanged -- only the mark's shape was redesigned.
+// 3. New brand colors (maroon bg, gold cap/accents) are present and consistent across both files.
 for (const file of [iconSvg, logoFn]) {
-  ok('brand navy (#102a56) preserved', file.includes('#102a56'));
-  ok('brand blue (#1769d2) preserved', file.includes('#1769d2'));
-  ok('brand gold accent (#f5b83d) preserved', file.includes('#f5b83d'));
+  ok('new maroon background color (#7C0A02) present', file.includes('#7C0A02'));
+  ok('new gold accent color (#FDE68A) present', file.includes('#FDE68A'));
 }
 
-// 4. Both copies still declare an accessible label and a rounded-square badge background.
+// 4. The old navy-blue gradient from the previous palette is gone (recolor, not a leftover mix).
+for (const file of [iconSvg, logoFn]) {
+  ok('old navy (#102a56) no longer present', !file.includes('#102a56'));
+  ok('old blue (#1769d2) no longer present', !file.includes('#1769d2'));
+}
+
+// 5. Both copies still declare an accessible label and a rounded-square badge background.
 ok('icon.svg keeps an aria-label for accessibility', iconSvg.includes('aria-label="Competitive Exam AI"'));
 ok('app.js logo() keeps an aria-label for accessibility', logoFn.includes("'Competitive Exam AI'"));
 
-console.log('Logo redesign regressions passed.');
+console.log('Logo recolor regressions passed.');
