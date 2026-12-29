@@ -105,6 +105,14 @@ async function boot() {
   try {
     S.config = await get('/api/config'); S.exams = (await get('/api/exams')).exams;
     S.user = (await get('/api/me')).user;
+    // On a full reload, restore the selected exam only after both the account and
+    // current exam catalogue have loaded. If an old account points at a removed
+    // exam, repair that reference once here so every route (not just Home) can render.
+    if (S.user?.onboarded && S.exams.length && !S.exams.some(exam => exam.id === S.user.exam_id)) {
+      const fallbackExam = S.exams[0];
+      const repaired = await put('/api/me', { exam_id: fallbackExam.id });
+      S.user = repaired.user;
+    }
   } catch (e) { $('#app').replaceChildren(h('main', { class: 'auth' }, h('div', { class: 'card' }, errBox(e, () => location.reload())), siteFooter('app-footer'))); return; }
   if (await restoreActiveTestAfterRefresh()) return;
   route();
