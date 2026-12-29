@@ -688,7 +688,7 @@ function renderShell(page, parts, params) {
   };
   const navItem = ([k, label], cls = '') => h('a', { class: 'nav' + (k === page || (k === 'more' && !MOBILE.some(m => m[0] === page)) ? ' on' : '') + cls, href: '#/' + k }, svg(ICONS[k] || ICONS.more), label);
   const main = h('main', { class: 'page', id: 'page' });
-  const isAdmin = S.user.role === 'admin';
+  const isAdmin = S.user?.role === 'admin';
   const sideItems = [
     { label: 'Dashboard', icon: 'dashboard', href: '#/home', active: page === 'home' },
     { label: 'Practice', icon: 'practice', href: '#/practice', active: page === 'practice' },
@@ -762,7 +762,7 @@ function renderShell(page, parts, params) {
   load(main, () => fn(parts, params));
 }
 function pgMore() {
-  return h('div', { class: 'stack' }, h('h1', {}, 'More'), h('div', { class: 'grid g2' }, [['revision', 'Revision'], ['pyqs', 'PYQs'], ['ca', 'Current Affairs'], ['vocabulary', 'Vocabulary Lab'], ['progress', 'Progress'], ['library', 'My Library'], ['profile', 'Profile'], ...(S.user.role === 'admin' ? [['admin', 'Admin']] : [])].map(([k, l]) => h('a', { class: 'card nav', href: '#/' + k }, svg(ICONS[k] || ICONS.more), l))));
+  return h('div', { class: 'stack' }, h('h1', {}, 'More'), h('div', { class: 'grid g2' }, [['revision', 'Revision'], ['pyqs', 'PYQs'], ['ca', 'Current Affairs'], ['vocabulary', 'Vocabulary Lab'], ['progress', 'Progress'], ['library', 'My Library'], ['profile', 'Profile'], ...(S.user?.role === 'admin' ? [['admin', 'Admin']] : [])].map(([k, l]) => h('a', { class: 'card nav', href: '#/' + k }, svg(ICONS[k] || ICONS.more), l))));
 }
 
 // ---------- Vocabulary Lab: original exam-focused word learning ----------
