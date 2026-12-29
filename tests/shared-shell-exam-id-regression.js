@@ -21,6 +21,11 @@ assert.match(app, /function normalizeExamCatalogue\(value\) \{[\s\S]*?if \(!Arra
 assert.match(app, /S\.exams = normalizeExamCatalogue\(\(await get\('\/api\/exams'\)\)\?\.exams\)/);
 assert.match(app, /S\.exam = S\.exams\.find\(exam => exam\?\.id === S\.user\.exam_id\) \|\| null/);
 
+// Regression: a late Home response must not replace a newer More route, and
+// incomplete recent-test records must not be dereferenced while building Home.
+assert.match(app, /const loadVersions = new WeakMap\(\);[\s\S]*?if \(loadVersions\.get\(box\) !== version\) return;[\s\S]*?box\.replaceChildren\(n\)/);
+assert.match(app, /const recentTests = \(Array\.isArray\(d\.recent_tests\) \? d\.recent_tests : \[\]\)[\s\S]*?\.filter\(test => test && typeof test === 'object' && test\.id != null\)[\s\S]*?recentTests\.slice\(0, 5\)/);
+
 // Regression: the shared shell's admin navigation must tolerate an incomplete user
 // payload while auth/session state is being refreshed.
 assert.match(app, /const isAdmin = S\.user\?\.role === 'admin';/);
