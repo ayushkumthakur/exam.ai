@@ -51,3 +51,11 @@ ok('icon.svg keeps an aria-label for accessibility', iconSvg.includes('aria-labe
 ok('app.js logo() keeps an aria-label for accessibility', logoFn.includes("'Competitive Exam AI'"));
 
 console.log('Logo recolor regressions passed.');
+
+// Regression: every app.js change must advance its immutable URL and the service-worker
+// shell cache version together, otherwise installed clients can keep executing stale code.
+const indexHtml = fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
+const swJs = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
+const appVersion = indexHtml.match(/\/app\.js\?v=(\d+)/)?.[1];
+ok('index.html and service worker reference the same app.js version', !!appVersion && swJs.includes('/app.js?v=' + appVersion));
+ok('service worker cache version is bumped for the app bundle', /cea-shell-v32/.test(swJs));
