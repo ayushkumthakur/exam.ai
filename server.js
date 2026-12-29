@@ -894,7 +894,19 @@ route('POST', '/api/me/delete', A, (c) => {
 
 // Home
 route('GET', '/api/home', ONB, (c) => {
-  const u = c.user, exam = loadExam(u.exam_id), t0 = Date.parse(dayStr() + 'T00:00:00Z') - TZ_MIN * 60000;
+  const u = c.user;
+  let exam = loadExam(u.exam_id);
+  // A previously selected exam can become unavailable after the active exam catalogue changes.
+  // Never dereference a missing exam here: recover the account onto an active supported exam so
+  // the dashboard and the rest of the app can continue to load.
+  if (!exam) {
+    const fallback = listExams()[0];
+    if (!fallback) throw new HttpError(503, 'No active exams are available right now. Please try again later.');
+    db.prepare('UPDATE users SET exam_id=? WHERE id=?').run(fallback.id, u.id);
+    u.exam_id = fallback.id;
+    exam = fallback;
+  }
+  const t0 = Date.parse(dayStr() + 'T00:00:00Z') - TZ_MIN * 60000;
   const today = db.prepare('SELECT COUNT(*) n, COALESCE(SUM(correct),0) c, COALESCE(SUM(time_ms),0) ms FROM answers WHERE user_id=? AND exam_id=? AND created_at>=?').get(u.id, exam.id, t0);
   const tot = db.prepare('SELECT COUNT(*) n, COALESCE(SUM(correct),0) c FROM answers WHERE user_id=? AND exam_id=?').get(u.id, exam.id);
   const last = db.prepare('SELECT subject,topic FROM answers WHERE user_id=? AND exam_id=? ORDER BY id DESC LIMIT 1').get(u.id, exam.id);
