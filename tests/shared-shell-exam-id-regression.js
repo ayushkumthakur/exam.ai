@@ -15,6 +15,12 @@ assert.match(server, /u\.exam_id = fallback\.id;[\s\S]*?exam = fallback;/);
 // against the freshly loaded catalogue and repair stale IDs before route rendering.
 assert.match(app, /S\.user = \(await get\('\/api\/me'\)\)\.user;[\s\S]*?S\.exams\.some\(exam => exam\.id === S\.user\.exam_id\)[\s\S]*?put\('\/api\/me', \{ exam_id: fallbackExam\.id \}\)/);
 
+// Regression: malformed catalogue rows must be removed before refresh routing or
+// Home's shortcut builder reads an exam id. The route lookup is also defensive.
+assert.match(app, /function normalizeExamCatalogue\(value\) \{[\s\S]*?if \(!Array\.isArray\(value\)\) return \[\];[\s\S]*?exam && typeof exam === 'object'[\s\S]*?typeof exam\.id === 'string'[\s\S]*?typeof exam\.name === 'string'/);
+assert.match(app, /S\.exams = normalizeExamCatalogue\(\(await get\('\/api\/exams'\)\)\?\.exams\)/);
+assert.match(app, /S\.exam = S\.exams\.find\(exam => exam\?\.id === S\.user\.exam_id\) \|\| null/);
+
 // Regression: the shared shell's admin navigation must tolerate an incomplete user
 // payload while auth/session state is being refreshed.
 assert.match(app, /const isAdmin = S\.user\?\.role === 'admin';/);

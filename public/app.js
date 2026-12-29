@@ -87,6 +87,16 @@ function runCleanups() { while (cleanups.length) { try { cleanups.pop()(); } cat
 
 // ---------- state ----------
 const S = { user: null, config: {}, exams: [], exam: null, pendingExamId: null };
+
+// The exam catalogue is server data and may briefly contain null/undefined rows
+// during a refresh or after a partial data migration. Keep malformed entries out
+// of every route before any page reads an exam's id, name or subjects.
+function normalizeExamCatalogue(value) {
+  if (!Array.isArray(value)) return [];
+  return value.filter(exam => exam && typeof exam === 'object'
+    && typeof exam.id === 'string' && exam.id.trim()
+    && typeof exam.name === 'string' && exam.name.trim());
+}
 const NAV = [['home', 'Home'], ['practice', 'Practice'], ['revision', 'Revision'], ['pyqs', 'PYQs'], ['tests', 'Tests'], ['ca', 'Current Affairs'], ['tutor', 'AI Tutor'], ['progress', 'Progress'], ['profile', 'Profile']];
 const MOBILE = [['home', 'Home'], ['practice', 'Practice'], ['tests', 'Tests'], ['tutor', 'AI Tutor'], ['more', 'More']];
 
@@ -103,7 +113,7 @@ applyTheme(getTheme());
 
 async function boot() {
   try {
-    S.config = await get('/api/config'); S.exams = (await get('/api/exams')).exams;
+    S.config = await get('/api/config'); S.exams = normalizeExamCatalogue((await get('/api/exams'))?.exams);
     S.user = (await get('/api/me')).user;
     // On a full reload, restore the selected exam only after both the account and
     // current exam catalogue have loaded. If an old account points at a removed
@@ -125,7 +135,7 @@ function route() {
   if (!S.user.onboarded) return renderOnboarding();
   const [path, qs] = (location.hash.slice(2) || 'home').split('?');
   const parts = path.split('/'); const params = new URLSearchParams(qs || '');
-  S.exam = S.exams.find(e => e.id === S.user.exam_id);
+  S.exam = S.exams.find(exam => exam?.id === S.user.exam_id) || null;
   renderShell(parts[0], parts, params);
 }
 const go = (hash) => { if (location.hash === hash) route(); else location.hash = hash; };
