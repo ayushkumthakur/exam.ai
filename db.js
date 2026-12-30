@@ -261,6 +261,31 @@ if (examCount === 0) {
   }
 }
 
+// Backfill a missing syllabus for any catalogued exam. INSERT OR IGNORE (above) never
+// sets the syllabus column, so until now only RRB_GROUP_D (handled separately above)
+// had ever had one written -- every other exam's `syllabus` stayed NULL forever, even
+// though data/catalog.js's syllabusFor() can derive a perfectly good one generically
+// from each exam's own pattern sections and the shared TOPICS dictionary (this is the
+// exact function already trusted for RRB_GROUP_D above). That gap is why the admin
+// question-bank-quality audit flagged the vast majority of the question bank as
+// "syllabus mismatch": the check has nothing to compare against for an exam with no
+// syllabus row at all. Only ever touches exams whose syllabus is still empty, so it
+// never overwrites an admin-edited syllabus, and is a no-op once a row has one.
+{
+  const catalogById = new Map(EXAMS.map(exam => [exam.id, exam]));
+  const rows = db.prepare('SELECT id, syllabus FROM exams').all();
+  const update = db.prepare('UPDATE exams SET syllabus=? WHERE id=?');
+  for (const row of rows) {
+    let current; try { current = JSON.parse(row.syllabus || 'null'); } catch { current = null; }
+    if (Array.isArray(current) && current.length > 0) continue;
+    const exam = catalogById.get(row.id);
+    if (!exam) continue;
+    const { syllabusFor } = require('./data/catalog');
+    const seeded = syllabusFor(exam);
+    if (seeded.length > 0) update.run(JSON.stringify(seeded), row.id);
+  }
+}
+
 // Priority-exam pattern audit migration. Update only untouched catalog defaults; preserve admin-customized patterns.
 {
   const catalogById = new Map(EXAMS.map(exam => [exam.id, exam]));
