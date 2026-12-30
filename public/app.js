@@ -716,7 +716,16 @@ function renderShell(page, parts, params) {
       mobileMenuButton.textContent = '☰';
     }
   };
-  const navItem = ([k, label], cls = '') => h('a', { class: 'nav' + (k === page || (k === 'more' && !MOBILE.some(m => m[0] === page)) ? ' on' : '') + cls, href: '#/' + k }, svg(ICONS[k] || ICONS.more), label);
+  // The bottom nav only has 5 tabs (Home/Practice/Tests/AI Tutor/More), but several
+  // pages don't match a tab's key literally -- #/test/:id (test-taking) and
+  // #/result/:id (the mock-test result) are logically part of "Tests", the same way
+  // the desktop sidebar already treats them (see sideItems above). Map those to the
+  // tab they actually belong to before deciding which tab lights up, so taking or
+  // reviewing a mock test highlights "Tests" instead of silently falling through to
+  // "More" (which was confusing: a crash or a refresh mid-test looked like the app
+  // had navigated to the "More" menu, when it was just a mislabelled nav highlight).
+  const bottomNavPage = (page === 'test' || page === 'result') ? 'tests' : page;
+  const navItem = ([k, label], cls = '') => h('a', { class: 'nav' + (k === bottomNavPage || (k === 'more' && !MOBILE.some(m => m[0] === bottomNavPage)) ? ' on' : '') + cls, href: '#/' + k }, svg(ICONS[k] || ICONS.more), label);
   const main = h('main', { class: 'page', id: 'page' });
   const isAdmin = S.user?.role === 'admin';
   const sideItems = [
