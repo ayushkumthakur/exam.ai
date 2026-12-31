@@ -188,3 +188,32 @@ console.log('PASS db.js labels memory-based (REVIEWED_ANSWERS) questions with th
   assert.match(require('../data/memory_papers.js').MEMORY_PAPERS.map(p => p.paper.id).join(','), /UPSC_CSE_MEMORY_2026_GS1/, 'the UPSC memory paper must be registered in MEMORY_PAPERS or it will never be seeded or listed');
 }
 console.log('PASS UPSC_CSE memory-based GS Paper I practice set is registered, has enough questions to be startable, matches an exam pattern section, and has unique per-question source_ref keys.');
+
+
+// RRB NTPC difficulty calibration: one-step recall/definition and routine
+// single-operation items must not be tagged hard merely to fill a hard quota.
+// Keep these known misclassified items at a more realistic baseline tier.
+const { QUESTIONS: rrbCalibrationQuestions } = require('../data/rrb_ntpc_ug_bank');
+const calibratedDifficulty = stem => {
+  const item = rrbCalibrationQuestions.find(q => q.text === stem);
+  assert.ok(item, 'calibration fixture exists: ' + stem);
+  return item.difficulty;
+};
+for (const stem of [
+  'Who introduced the Permanent Settlement in Bengal in 1793?',
+  'Which river is known as the Dakshin Ganga?',
+  'Which body regulates the securities market in India?',
+  'Which gauge is the most widely used on the Indian Railways network?',
+  'Find the missing term: 1, 4, 9, 16, 25, __.'
+]) assert.equal(calibratedDifficulty(stem), 'easy', 'direct recall or a transparent pattern should not be labelled hard: ' + stem);
+for (const stem of [
+  'Which body recommends the distribution of tax revenues between the Union and the States?',
+  'The term “fiscal deficit” broadly refers to the excess of total expenditure over what?',
+  'Which Constitutional Article provides for the Finance Commission of India?',
+  'The procedure for amendment of the Constitution is primarily laid down in which Article?',
+  'An article is sold for ₹1,080 at a profit of 20%. What was its cost price?',
+  'A and B share ₹2,500 in the ratio 3:2. How much more does A receive than B?',
+  'Find the compound interest on ₹10,000 at 10% per annum for 2 years, compounded annually.',
+  'In a queue, R is 17th from the front and 21st from the back. How many people are in the queue altogether?'
+]) assert.equal(calibratedDifficulty(stem), 'medium', 'single-concept or routine multi-step item should not be labelled hard: ' + stem);
+console.log('PASS RRB NTPC bank no longer inflates hard difficulty with direct-recall and routine one-step items.');
