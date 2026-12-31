@@ -24,7 +24,7 @@ const app = fs.readFileSync('public/app.js', 'utf8');
 // list with a friendly message, rather than proceeding to build the test-taking UI.
 assert.match(
   app,
-  /if \(!Array\.isArray\(test\.questions\) \|\| test\.questions\.length === 0\) \{[\s\S]{0,300}?go\('#\/tests'\);/,
+  /if \(!Array\.isArray\(test\.questions\) \|\| test\.questions\.length === 0\) \{[\s\S]{0,600}?go\('#\/tests'\);/,
   'pgTestTake must redirect to #/tests when a test has no questions, instead of crashing'
 );
 

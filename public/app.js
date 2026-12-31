@@ -1863,13 +1863,25 @@ async function pgTestTake(parts) {
     toast('Connection unavailable — resumed from this device’s latest saved progress.');
   }
   if (test.status !== 'active') { clearRememberedActiveTest(test.id); location.replace('#/result/' + test.id); return h('div'); }
-  // Defensive: an active test should always have at least one question, but a stale
-  // offline-cached snapshot (restored above when a refresh hits a network blip) can in
-  // theory be malformed. Rather than crash the whole page on an out-of-bounds question
-  // index, bail out to a friendly message and send the person back to their test list.
+  // Defensive: an active test should always have at least one question. Besides a stale
+  // offline-cached snapshot (restored above when a refresh hits a network blip), a real
+  // test row can also end up with none server-side: testView() filters a test's
+  // question_ids down to rows that still belong to that exam, so a question that later
+  // got re-pointed at a different exam, or removed, during an unrelated content fix
+  // silently empties out any older 'active' test that referenced it -- and that test
+  // then stays 'active' forever, since it was never submitted. Worse, restoreActiveTestAfterRefresh()
+  // auto-resumes ANY of the account's active tests whenever the person lands on Home or
+  // Tests, with no local state involved -- so merely bailing out client-side (clearing
+  // the remembered id, toasting, and going to #/tests) wasn't enough: landing on #/tests
+  // immediately re-triggered the same auto-resume into the very same unloadable test,
+  // trapping the person in a loop where no new test could ever start. Submitting the
+  // test here (with no answers) closes it out server-side -- scoreTest already skips any
+  // question that fails the same exam-match filter, so this is safe even with zero
+  // loadable questions -- so it stops being 'active' and the loop can't recur.
   if (!Array.isArray(test.questions) || test.questions.length === 0) {
     clearRememberedActiveTest(test.id);
-    toast('This test could not be loaded. Please try again from your test list.');
+    try { await post('/api/tests/' + test.id + '/submit', { answers: {}, times: {} }); } catch { /* best-effort: still bail out below either way */ }
+    toast('This test could not be loaded, so it was closed. Please start a new one from your test list.');
     go('#/tests');
     return h('div');
   }
