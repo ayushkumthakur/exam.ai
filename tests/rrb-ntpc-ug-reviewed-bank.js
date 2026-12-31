@@ -44,9 +44,9 @@ assert.deepEqual(duplicateStems, [], 'reviewed bank must not contain duplicate s
 const underlined = QUESTIONS.filter(q => /<u>/i.test(q.text));
 assert.ok(underlined.length >= 2, 'bank includes explicit underline-rendering regression cases');
 assert.ok(QUESTIONS.length >= 330, 'final expanded RRB bank must contain at least 330 reviewed questions');
-assert.ok(hardCounts['General Awareness'] >= 30, 'GK must include a substantial hard-question pool');
-assert.ok(hardCounts['Mathematics'] >= 20, 'Mathematics must include a substantial hard-question pool');
-assert.ok(hardCounts['Reasoning'] >= 20, 'Reasoning must include a substantial hard-question pool');
+assert.ok(hardCounts['General Awareness'] >= difficultyTargets(40, difficultyProfileForExam('RRB_NTPC')).hard, 'GA must have enough genuinely hard items to fill its estimated full-mock hard quota');
+assert.ok(hardCounts['Mathematics'] >= difficultyTargets(30, difficultyProfileForExam('RRB_NTPC')).hard, 'Mathematics must have enough genuinely hard items to fill its estimated full-mock hard quota');
+assert.ok(hardCounts['Reasoning'] >= difficultyTargets(30, difficultyProfileForExam('RRB_NTPC')).hard, 'Reasoning must have enough genuinely hard items to fill its estimated full-mock hard quota');
 for (const q of underlined) assert.match(q.text, /<u>[^<]+<\/u>/i, 'underline tags must be balanced');
 
 const app = fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8');
