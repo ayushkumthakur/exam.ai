@@ -1803,7 +1803,7 @@ async function pgTests(parts, params) {
   function draw() {
     const realMode = o.kind === 'full_mock' && o.mode === 'real';
     const memoryMode = o.kind === 'memory_paper';
-    const needS = ['sectional', 'subject', 'topic'].includes(o.kind), needT = o.kind === 'topic', needN = ['subject', 'topic', 'weak_topic', 'pyq_pattern'].includes(o.kind), 
+    const needS = ['sectional', 'subject', 'topic'].includes(o.kind), needT = o.kind === 'topic', needN = ['subject', 'topic', 'weak_topic', 'pyq_pattern'].includes(o.kind);
     const topics = exam.syllabus.find(s => s.subject === o.subject)?.topics || []; if (needT && !topics.includes(o.topic)) o.topic = topics[0];
     if (memoryMode && !availableMemoryPapers.some(p => p.id === o.paper_id)) o.paper_id = availableMemoryPapers[0]?.id || '';
     const selectedMemoryPaper = availableMemoryPapers.find(p => p.id === o.paper_id);
