@@ -21,7 +21,6 @@ const { selectDemoQuestions, validDemoOptions, demoTip, demoExplanation } = requ
 const PORT = +process.env.PORT || 3000;
 const PROD = process.env.NODE_ENV === 'production';
 const TZ_MIN = +(process.env.TZ_OFFSET_MIN ?? 330); // IST
-const ADMIN_EMAILS = (process.env.ADMIN_EMAILS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
 // Administrator privileges must be provisioned explicitly in the database or through a reviewed migration.
 // Do not promote accounts or reset passwords automatically from environment variables at startup.
 // A logged-in user may self-promote to admin only by presenting this secret (set it in the host
