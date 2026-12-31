@@ -258,7 +258,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   await api('POST', '/api/auth/logout', {});
   // admin
   cookie = ''; const ae = 'admin@x.com'; r = await api('POST', '/api/auth/login', { email: ae, password: process.env.SMOKE_ADMIN_PASSWORD || pw });
-  ok(r.data.user && r.data.user.role === 'admin', 'admin role via ADMIN_EMAILS');
+  ok(r.data.user && r.data.user.role === 'admin', 'admin role (pre-promoted directly in the DB by run-smoke.js, not via an env var)');
   r = await api('GET', '/api/admin/mock-bank-audit');
   ok(r.status === 200 && Array.isArray(r.data.exams) &&
     ['UPSC_CSE', 'UPSC_CSAT', 'SSC_CGL', 'RBI_B'].every(id => r.data.exams.some(exam => exam.id === id)),
