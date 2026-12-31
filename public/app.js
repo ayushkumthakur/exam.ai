@@ -1480,7 +1480,7 @@ async function pgPractice(parts, params) {
     get('/api/pyq/papers' + q({ exam_id: examId })).catch(() => ({ papers: [] }))
   ]);
   const ex = exData.exam, pyqPapers = pyqData.papers || [], box = h('div', { class: 'stack' });
-  const sel = { subject: params.get('subject') || '', topic: params.get('topic') || '', difficulty: '', source: params.get('source') || '', year: params.get('year') || '', paper: params.get('paper') || '', count: [10, 20, 30, 50].includes(Number(params.get('count'))) ? Number(params.get('count')) : 20 };
+  const sel = { subject: params.get('subject') || '', topic: params.get('topic') || '', source: params.get('source') || '', year: params.get('year') || '', paper: params.get('paper') || '', count: [10, 20, 30, 50].includes(Number(params.get('count'))) ? Number(params.get('count')) : 20 };
   async function start(src, titleOverride) {
     box.replaceChildren(h('div', { class: 'empty' }, h('span', { class: 'spin' }), ' Preparing questions…'));
     try {
@@ -1495,7 +1495,6 @@ async function pgPractice(parts, params) {
       const plan = await get('/api/practice/smart' + q({ exam_id: examId }));
       sel.subject = plan.subject || '';
       sel.topic = plan.topic || '';
-      sel.difficulty = plan.difficulty || 'medium';
       sel.source = '';
       await start(undefined, 'Smart Practice');
     } catch (e) { setup(errBox(e, startSmart)); }
@@ -1513,7 +1512,6 @@ async function pgPractice(parts, params) {
     const subj = h('select', { 'aria-label': 'Subject', onchange: (e) => { sel.subject = e.target.value; sel.topic = ''; setup(); } }, h('option', { value: '' }, 'All subjects'), ex.syllabus.map(s => h('option', { value: s.subject, selected: s.subject === sel.subject }, s.subject)));
     const topics = ex.syllabus.find(s => s.subject === sel.subject)?.topics || [];
     const top = h('select', { 'aria-label': 'Topic', disabled: !sel.subject, onchange: (e) => sel.topic = e.target.value }, h('option', { value: '' }, 'All topics'), topics.map(t => h('option', { value: t, selected: t === sel.topic }, t)));
-    const dif = h('select', { 'aria-label': 'Difficulty', onchange: (e) => sel.difficulty = e.target.value }, [['', 'Any difficulty'], ['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']].map(([v, l]) => h('option', { value: v, selected: v === sel.difficulty }, l)));
     const sourceOptions = [['', 'All question sources'], ['VERIFIED_PYQ', 'Verified Previous Year Questions'], ...(examId === 'RRB_NTPC' ? [['REVIEWED_PRACTICE', 'Answer-Checked RRB NTPC Practice']] : []), ...(examId === 'SSC_CHSL' ? [['REVIEWED_PRACTICE', 'Answer-Checked CHSL Practice']] : []), ['PYQ_PATTERN', 'PYQ-pattern practice'], ['ADMIN_PRACTICE', 'Practice bank'], ['AI_GENERATED', 'AI-generated practice']];
     const source = h('select', { 'aria-label': 'Question source', onchange: (e) => { sel.source = e.target.value; sel.year = ''; sel.paper = ''; setup(); } }, sourceOptions.map(([v,l]) => h('option', { value:v, selected:v===sel.source },l)));
     const yearOptions = [...new Set(pyqPapers.map(p => String(p.year)))];
@@ -1525,13 +1523,13 @@ async function pgPractice(parts, params) {
     const count = h('select', { 'aria-label': 'Number of questions', onchange: (e) => sel.count = Number(e.target.value) }, [10, 20, 30, 50].map(n => h('option', { value: n, selected: n === sel.count }, n + ' questions')));
     box.replaceChildren(h('div', { class: 'row between' }, h('h1', {}, 'Practice'), S.user.exam_id === 'UPSC_CSE' ? h('a', { class: 'btn ghost sm', href: '#/practice' }, '← Choose paper') : null), h('p', { class: 'muted' }, 'Questions for ' + ex.name + ' only. Every question shows where it came from.'), examId === 'UPSC_CSAT' ? h('div', { class: 'info' }, 'CSAT is a qualifying paper. You need at least 33% to qualify.') : null,
       sel.source === 'VERIFIED_PYQ' && !pyqPapers.length ? h('div', { class: 'info' }, 'No verified PYQ papers have been imported yet. PYQ-pattern practice is separate.') : null, extra || null,
-      h('div', { class: 'card stack' }, h('div', { class: 'grid g3' }, h('div', {}, h('label', {}, 'Subject'), subj), h('div', {}, h('label', {}, 'Topic'), top), h('div', {}, h('label', {}, 'Difficulty'), dif), h('div', {}, h('label', {}, 'Question source'), source), sel.source === 'VERIFIED_PYQ' ? h('div', {}, h('label', {}, 'PYQ year'), year) : null, sel.source === 'VERIFIED_PYQ' ? h('div', {}, h('label', {}, 'Paper'), paper) : null, h('div', {}, h('label', {}, 'Number of questions'), count)),
+      h('div', { class: 'card stack' }, h('div', { class: 'grid g3' }, h('div', {}, h('label', {}, 'Subject'), subj), h('div', {}, h('label', {}, 'Topic'), top), h('div', {}, h('label', {}, 'Question source'), source), sel.source === 'VERIFIED_PYQ' ? h('div', {}, h('label', {}, 'PYQ year'), year) : null, sel.source === 'VERIFIED_PYQ' ? h('div', {}, h('label', {}, 'Paper'), paper) : null, h('div', {}, h('label', {}, 'Number of questions'), count)),
         h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => start() }, 'Practice Now'), h('button', { class: 'btn', onclick: () => startSmart() }, '✨ Smart Practice'), h('button', { class: 'btn', onclick: () => startWeakAreas() }, '🎯 Practice My Weak Areas'), h('a', { class: 'btn', href: '#/revision?mistakes=1' }, 'Revise My Mistakes'), S.config.ai_enabled ? h('button', { class: 'btn', onclick: () => genPanel() }, '✨ Generate AI questions') : null)));
   }
   function genPanel() {
     if (!sel.subject || !sel.topic) { toast('Pick a subject and topic first.'); return; }
     box.replaceChildren(h('div', { class: 'empty' }, h('span', { class: 'spin' }), ' Generating and validating questions…'));
-    post('/api/ai/generate', { subject: sel.subject, topic: sel.topic, difficulty: sel.difficulty || 'medium', count: 5, exam_id: examId }).then(r => box.replaceChildren(runSession(r.questions, { mode: 'practice', title: 'AI Generated Practice', examId, onFinish: () => setup() }))).catch(e => setup(errBox(e, genPanel)));
+    post('/api/ai/generate', { subject: sel.subject, topic: sel.topic, count: 5, exam_id: examId }).then(r => box.replaceChildren(runSession(r.questions, { mode: 'practice', title: 'AI Generated Practice', examId, onFinish: () => setup() }))).catch(e => setup(errBox(e, genPanel)));
   }
   if (params.get('weak')) startWeakAreas(); else if (params.get('start')) start(); else setup();
   return box;
@@ -1805,7 +1803,7 @@ async function pgTests(parts, params) {
   function draw() {
     const realMode = o.kind === 'full_mock' && o.mode === 'real';
     const memoryMode = o.kind === 'memory_paper';
-    const needS = ['sectional', 'subject', 'topic'].includes(o.kind), needT = o.kind === 'topic', needN = ['subject', 'topic', 'weak_topic', 'pyq_pattern'].includes(o.kind), needD = ['subject', 'topic', 'sectional', 'ai_mock'].includes(o.kind) || (o.kind === 'full_mock' && !realMode);
+    const needS = ['sectional', 'subject', 'topic'].includes(o.kind), needT = o.kind === 'topic', needN = ['subject', 'topic', 'weak_topic', 'pyq_pattern'].includes(o.kind), 
     const topics = exam.syllabus.find(s => s.subject === o.subject)?.topics || []; if (needT && !topics.includes(o.topic)) o.topic = topics[0];
     if (memoryMode && !availableMemoryPapers.some(p => p.id === o.paper_id)) o.paper_id = availableMemoryPapers[0]?.id || '';
     const selectedMemoryPaper = availableMemoryPapers.find(p => p.id === o.paper_id);
@@ -1833,7 +1831,6 @@ async function pgTests(parts, params) {
       (!memoryMode && (needS || needT || needN || needD || !realMode)) ? h('div', { class: 'grid g3' }, needS ? f('Subject', h('select', { onchange: (e) => { o.subject = e.target.value; draw(); } }, exam.syllabus.filter(s => availableSubjects.includes(s.subject)).map(s => h('option', { value: s.subject, selected: s.subject === o.subject }, s.subject)))) : null,
         needT ? f('Topic', h('select', { onchange: (e) => o.topic = e.target.value }, topics.map(t => h('option', { value: t, selected: t === o.topic }, t)))) : null,
         needN ? f('Number of questions', h('input', { type: 'number', min: 1, max: 100, value: o.count, oninput: (e) => o.count = +e.target.value })) : null,
-        needD ? f('Difficulty', h('select', { onchange: (e) => o.difficulty = e.target.value }, [['any', 'Any'], ['easy', 'Easy'], ['medium', 'Medium'], ['hard', 'Hard']].map(([v, l]) => h('option', { value: v, selected: v === o.difficulty }, l)))) : null,
         !realMode ? f('Duration (minutes, optional)', h('input', { type: 'number', min: 1, max: 300, placeholder: 'Auto', value: o.minutes, oninput: (e) => o.minutes = e.target.value })) : null) : null,
       o.kind === 'full_mock' && realMode ? h('p', { class: 'muted small mock-ready-message' }, 'Your exam is ready! Start your test and give it your best.') : null,
       h('button', { class: 'btn primary', style: 'align-self:flex-start', disabled: (o.kind === 'pyq' && (!o.year || !o.paper)) || (memoryMode && !selectedMemoryPaper), onclick: async (e) => { if (o.kind === 'pyq' && (!o.year || !o.paper)) { toast('No complete verified PYQ paper is available yet.'); return; } if (memoryMode && !selectedMemoryPaper) { toast('No reviewed memory-based paper is available yet.'); return; } e.target.disabled = true; e.target.replaceChildren(h('span', { class: 'spin' }), ' Building…'); await startTest({ ...o, exam_id: examId, difficulty: realMode ? 'any' : o.difficulty, minutes: memoryMode ? selectedMemoryPaper.minutes : realMode ? undefined : (o.minutes || undefined) }); e.target.disabled = false; e.target.textContent = 'Start Test'; } }, 'Start Test'));
