@@ -2,6 +2,10 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const app = fs.readFileSync(require('node:path').join(__dirname, '../public/app.js'), 'utf8');
+const app2 = fs.readFileSync(require('node:path').join(__dirname, '../public/app2.js'), 'utf8');
+assert.doesNotMatch(app, /h\('select', \{[^}]*aria-label: 'Difficulty'/, 'practice builder must not expose a manual difficulty selector');
+assert.doesNotMatch(app, /f\('Difficulty', h\('select'/, 'mock builder must not expose easy/medium/hard options');
+assert.doesNotMatch(app2, /h\('label', \{\}, 'Difficulty'\)/, 'AI practice builder must not expose a manual difficulty selector');
 const responsive = fs.readFileSync(require('node:path').join(__dirname, '../public/mock-test-responsive.css'), 'utf8');
 const server = fs.readFileSync(require('node:path').join(__dirname, '../server.js'), 'utf8');
 assert.match(app, /questionStemContent\(qn\)/, 'mock-test stems must render through the formatting-aware renderer');
