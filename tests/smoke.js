@@ -195,7 +195,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
       'real-mode full mock contains no duplicate question stems, even with a cross-subject duplicate seeded in the bank');
     await api('POST', '/api/tests/' + fullMock.data.id + '/submit', { answers: {} });
   } else {
-    ok(fullMock.status === 400 && /complete/i.test(fullMock.data.error || '') && !/repeated question/i.test(fullMock.data.error || ''),
+    ok(fullMock.status === 400 && /exam-realistic full mock|complete/i.test(fullMock.data.error || '') && !/repeated question/i.test(fullMock.data.error || ''),
       'an incomplete full mock is rejected for a genuine content shortfall, never for the cross-subject duplicate seeded above (that must be silently skipped, not block the whole mock)');
   }
   // Practice-mode full mock exercises the plain pickQuestions() + excludeStems path

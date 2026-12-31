@@ -353,30 +353,25 @@ function pickRealModeSectionQuestions(user, exam, subject, target, excludeStems)
     selected.push(question);
     return true;
   };
-  // Guarantee reviewed examples are represented when that section has them;
-  // fill the rest from the wider practice bank to preserve full-paper length.
+  // Real mode must prefer fully source-verified PYQs. examFitSql() and
+  // VERIFIED_PYQ_WHERE enforce the complete provenance gate before these rows
+  // can be selected; a source_type label alone is never sufficient.
   for (const difficulty of ['easy','medium','hard']) {
     const needed = quotas[difficulty] || 0;
     if (!needed) continue;
-    const curated = pickQuestions(user, exam, { subject, difficulty, excludeSources: ['VERIFIED_PYQ'], reviewedOnly: true, limit: needed, excludeStems: seenStems });
-    for (const question of curated) {
+    const pyqs = pickQuestions(user, exam, { subject, difficulty, source: 'VERIFIED_PYQ', limit: needed, excludeStems: seenStems });
+    for (const question of pyqs) {
       if (take(question) && selected.length >= target) return selected.slice(0,target);
     }
   }
+  // Fill remaining difficulty targets only with item-level exam-realism-reviewed
+  // practice. Never silently downgrade a Real Mock to arbitrary/unreviewed items.
   for (const difficulty of ['easy','medium','hard']) {
     const needed = Math.max(0, (quotas[difficulty] || 0) - selected.filter(question => question.difficulty === difficulty).length);
     if (!needed) continue;
-    const batch = pickQuestions(user, exam, { subject, difficulty, excludeSources: ['VERIFIED_PYQ'], limit: needed, excludeStems: seenStems });
-    for (const question of batch) {
+    const reviewed = pickQuestions(user, exam, { subject, difficulty, reviewedOnly: true, excludeSources: ['VERIFIED_PYQ'], limit: needed, excludeStems: seenStems });
+    for (const question of reviewed) {
       if (take(question) && selected.length >= target) return selected.slice(0,target);
-    }
-  }
-  // If a difficulty bucket is sparse, fill from the remaining bank rather than
-  // silently shortening the paper. The blueprint reports the achieved mix.
-  if (selected.length < target) {
-    const fallback = pickQuestions(user, exam, { subject, difficulty: 'any', excludeSources: ['VERIFIED_PYQ'], limit: Math.max(target * 3, target), excludeStems: seenStems });
-    for (const question of fallback) {
-      if (take(question) && selected.length >= target) break;
     }
   }
   return selected.slice(0,target);
@@ -427,7 +422,9 @@ async function buildTest(user, exam, b) {
       let got = realMode
         ? pickRealModeSectionQuestions(user, exam, s.subject, target, usedStems)
         : pickQuestions(user, exam, { subject: s.subject, difficulty: diff, excludeSources: ['VERIFIED_PYQ'], limit: target, excludeStems: usedStems });
-      if (got.length < target) {
+      // AI-generated or unreviewed filler can be useful in ordinary practice,
+      // but it must never be presented as a Real Mock calibrated to an actual exam.
+      if (got.length < target && !realMode) {
         const extra = await aiFillQuestions(user, exam, s.subject, null, diff, target - got.length);
         const seenIds = new Set(got.map(question => question.id));
         got = got.concat(extra.filter(question => !seenIds.has(question.id) && !usedStems.has(normalizeQuestionStem(question.text))));
@@ -438,7 +435,9 @@ async function buildTest(user, exam, b) {
       if (got.length < target) notices.push(String(s.subject) + ': only ' + got.length + ' question(s) available after AI fill.');
     }
     if (notices.length) {
-      throw bad(`Cannot create a complete ${kind === 'full_mock' ? 'full mock' : 'sectional test'} yet. ${notices.join(' ')} Add verified/admin practice questions for the missing sections or enable AI question generation, then try again.`);
+      throw bad(realMode
+        ? `Cannot create an exam-realistic full mock yet. ${notices.join(' ')} The available verified PYQ and exam-realism-reviewed question bank is short; add reviewed questions rather than filling this paper with unreviewed or AI-generated items.`
+        : `Cannot create a complete ${kind === 'full_mock' ? 'full mock' : 'sectional test'} yet. ${notices.join(' ')} Add verified/admin practice questions for the missing sections or enable AI question generation, then try again.`);
     }
     if (!qs.length) throw bad('No questions are available yet for this selection.');
     title = kind === 'full_mock' ? exam.name + ' Full Mock' : exam.name + ' ' + b.subject + ' Sectional';
