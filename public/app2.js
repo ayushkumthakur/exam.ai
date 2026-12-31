@@ -99,16 +99,16 @@ async function pgTutor(parts, params) {
       h('div', {}, h('label', {}, 'Topic'), h('select', { onchange: (e) => st.topic = e.target.value }, ex.syllabus.find(s => s.subject === st.subject).topics.map(t => h('option', { value: t, selected: t === st.topic }, t))))); d(); return [holder, st];
   }
   function tGen() {
-    const [pick, st] = subjTopic(); const out = h('div', { class: 'stack' }); const dif = h('select', {}, ['easy', 'medium', 'hard'].map(x => h('option', { value: x, selected: x === 'medium' }, x))), cnt = h('select', {}, [5, 3, 10].map(x => h('option', { value: x }, x + ' questions')));
+    const [pick, st] = subjTopic(); const out = h('div', { class: 'stack' }); const cnt = h('select', {}, [5, 3, 10].map(x => h('option', { value: x }, x + ' questions')));
     const go_ = h('button', { class: 'btn primary', onclick: async () => {
       go_.disabled = true; out.replaceChildren(h('div', { class: 'empty' }, h('span', { class: 'spin' }), ' Generating and validating questions…'));
-      try { const r = await post('/api/ai/generate', { subject: st.subject, topic: st.topic, difficulty: dif.value, count: +cnt.value });
+      try { const r = await post('/api/ai/generate', { subject: st.subject, topic: st.topic, count: +cnt.value });
         out.replaceChildren(h('div', { class: 'info' }, `${r.questions.length} valid question(s) ready` + (r.dropped_invalid ? ` (${r.dropped_invalid} broken one(s) discarded)` : '') + '. Labelled “AI Generated Practice”.'),
           h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => out.replaceChildren(runSession(r.questions, { title: 'AI Generated Practice', onFinish: () => tGen2() })) }, 'Practice these')),
           h('p', { class: 'small muted' }, 'This short set is for untimed practice. Full timed tests need at least 20 questions.')); }
       catch (e) { out.replaceChildren(errBox(e, () => go_.click())); } go_.disabled = false; } }, 'Generate');
     const tGen2 = () => { view.replaceChildren(); tGen(); };
-    view.append(h('div', { class: 'card stack' }, h('p', { class: 'muted' }, 'Questions are generated for your exam and checked for a valid answer and explanation before you see them. Leave it to us: weak topics are used to focus them when you practise a topic you often get wrong.'), pick, h('div', { class: 'grid g2' }, h('div', {}, h('label', {}, 'Difficulty'), dif), h('div', {}, h('label', {}, 'How many'), cnt)), go_), out);
+    view.append(h('div', { class: 'card stack' }, h('p', { class: 'muted' }, 'Questions are generated for your exam and checked for a valid answer and explanation before you see them. Leave it to us: weak topics are used to focus them when you practise a topic you often get wrong.'), pick, h('div', {}, h('label', {}, 'How many'), cnt), go_), out);
   }
   async function tCoach() {
     const out = h('div', { class: 'stack' });
