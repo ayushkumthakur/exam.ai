@@ -396,7 +396,7 @@ const QUESTIONS = [
   item('Reasoning','Mathematical Operations','medium','If + means ×, × means −, − means ÷ and ÷ means +, what is 18 − 3 + 2?',['8','12','14','20'],1,'Replace symbols: 18 ÷ 3 × 2. Apply division and multiplication left to right: 6×2=12.','Symbol substitution'),
   item('Reasoning','Classification','hard','Choose the pair that does not follow the same relationship: (2, 8), (3, 27), (4, 64), (5, 100).',['2, 8','3, 27','4, 64','5, 100'],3,'The first three pairs follow n to n³. For 5, the cube is 125, not 100.','Number classification'),
   item('Reasoning','Venn Diagrams','medium','In a group of 60 people, 35 like tea, 30 like coffee and 10 like neither. How many like both tea and coffee?',['10','15','20','25'],1,'At least one = 60−10=50. By inclusion-exclusion, both=35+30−50=15.','Set relationships'),
-  item('Reasoning','Seating Arrangement','hard','Six people sit in a circle facing the centre. A sits opposite D. B sits immediately clockwise of A. C sits opposite B. Who sits opposite C?',['A','B','D','F'],3,'Opposite pairs are A–D, B–E and C–F. Thus F sits opposite C.','Circular arrangement')
+  item('Reasoning','Seating Arrangement','medium','Six people A, B, C, D, E and F sit in a circle facing the centre. A sits opposite D. B sits immediately clockwise of A. C sits immediately clockwise of B. E sits immediately clockwise of D. Who sits opposite C?',['A','B','D','F'],3,'With A opposite D, B immediately clockwise of A, C immediately clockwise of B, and E immediately clockwise of D, the remaining seat opposite C is occupied by F.','Circular arrangement')
 
 ];
 
