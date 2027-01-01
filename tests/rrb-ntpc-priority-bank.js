@@ -46,9 +46,9 @@ assert.ok(mathDifficulty.easy >= 35 && mathDifficulty.medium >= 50 && mathDiffic
 assert.ok(reasoningDifficulty.easy >= 35 && reasoningDifficulty.medium >= 50 && reasoningDifficulty.hard >= 8,
   'RRB NTPC Reasoning must include calibrated easy, medium and multi-rule hard items: ' + JSON.stringify(reasoningDifficulty));
 for (const [prefix, expected] of [
-  ["The incomes of A and B are in the ratio 5:7", "₹5,000"],
-  ["The incomes of A and B are in the ratio 4:7", "₹3,000"],
-  ["The difference between compound interest and simple interest", "₹12,000"],
+  ["The incomes of A and B are in the ratio 5:7", "5000"],
+  ["The incomes of A and B are in the ratio 4:7", "3000"],
+  ["The difference between compound interest and simple interest", "12000"],
   ["A train 180 m long crosses a 220 m platform", "72"],
   ["Find the missing term: 3, 8, 18, 38, 78", "158"]
 ]) {
