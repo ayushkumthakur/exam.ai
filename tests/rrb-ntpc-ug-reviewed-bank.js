@@ -87,7 +87,7 @@ const shiftPatternItems = [
   ['Find the next number: 3, 8, 18, 38, 78','158','medium'],
   ['In the number 583726','One','medium'],
   ['In a code, “bright day ahead”','mi','medium'],
-  ['Statements: All pens are tools','Only II','medium']
+  ['Statements: All pens are tools','Only conclusion I follows','medium']
 ];
 for (const [prefix, expected, difficulty] of shiftPatternItems) {
   const q = QUESTIONS.find(item => item.text.startsWith(prefix));
