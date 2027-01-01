@@ -186,139 +186,6 @@ async function pgTutor(parts, params) {
   draw(); return root;
 }
 
-// ---------- current affairs ----------
-async function pgCA() {
-  let cat = '', period = 'daily';
-  const list = h('div', { class: 'stack' });
-
-  function renderItems(items) {
-    list.replaceChildren();
-
-    const controls = h('div', { class: 'row between', style: 'flex-wrap:wrap;gap:.6rem' });
-    const periodChips = h('div', { class: 'chips' });
-    for (const [key, label] of [['daily', 'Daily'], ['weekly', 'Weekly']]) {
-      periodChips.append(h('button', {
-        class: 'chip' + (period === key ? ' on' : ''),
-        onclick: () => { period = key; draw(); }
-      }, label));
-    }
-    controls.append(periodChips, h('span', { class: 'small muted' }, 'Official-feed updates • Weekly shows the last 7 days'));
-    list.append(controls);
-    const feed = items.feed_status || {};
-    const lastSync = feed.lastSuccessAt ? new Date(feed.lastSuccessAt).toLocaleString() : 'No successful sync recorded yet';
-    const syncMessage = feed.status === 'failed'
-      ? 'Official-feed refresh failed. The current list may be stale; an administrator can retry from Admin → Current-affairs feed health.'
-      : 'Official-feed refresh: ' + lastSync + (feed.status === 'partial' ? ' · One or more sources failed.' : '');
-    list.append(h('div', { class: feed.status === 'failed' ? 'note small' : 'info small' }, syncMessage));
-
-    const chips = h('div', { class: 'chips' });
-    chips.append(h('button', {
-      class: 'chip' + (!cat ? ' on' : ''),
-      onclick: () => { cat = ''; draw(); }
-    }, 'All'));
-    for (const c of (Array.isArray(items.categories) ? items.categories : [])) {
-      chips.append(h('button', {
-        class: 'chip' + (cat === c ? ' on' : ''),
-        onclick: () => { cat = c; draw(); }
-      }, c));
-    }
-    list.append(chips);
-
-    if (!items.items || !items.items.length) {
-      list.append(h('div', { class: 'card empty' },
-        period === 'daily'
-          ? 'No recent feed items are available yet. Try again later or check the source feeds.'
-          : 'No items were found in the last 7 days.'));
-      return;
-    }
-
-    for (const it of items.items) {
-      const slot = h('div');
-      const actions = h('div', { class: 'row' });
-      actions.append(bookmarkBtn('ca', it.id, it.title, it.summary));
-      if (S.config.ai_enabled) {
-        actions.append(h('button', {
-          class: 'btn',
-          onclick: async (e) => {
-            e.target.disabled = true;
-            slot.replaceChildren(h('span', { class: 'spin' }));
-            try {
-              const x = await post('/api/ai/ca-explain', { id: it.id });
-              slot.replaceChildren(h('div', { class: 'sol' }, md(x.reply)));
-            } catch (er) {
-              slot.replaceChildren(errBox(er));
-            } finally {
-              e.target.disabled = false;
-            }
-          }
-        }, 'Explain & connect to my exam'));
-      }
-      list.append(h('div', { class: 'card stack' },
-        h('div', { class: 'row' },
-          h('span', { class: 'badge' }, it.category || 'General'),
-          it.event_date ? h('span', { class: 'muted small' }, it.event_date) : null
-        ),
-        h('h3', {}, it.title || 'Current affair'),
-        h('p', {}, it.summary || ''),
-        it.source ? h('p', { class: 'small muted' }, 'Source: ', /^https?:\/\//i.test(it.source) ? h('a', { href: it.source, target: '_blank', rel: 'noopener noreferrer' }, 'Open original source') : it.source) : null,
-        actions,
-        slot
-      ));
-    }
-  }
-
-  async function draw() {
-    list.replaceChildren(h('div', { class: 'empty' }, h('span', { class: 'spin' }), ' Loading…'));
-    try {
-      const r = await get('/api/ca' + q({ category: cat, period }));
-      renderItems(r);
-    } catch (e) {
-      list.replaceChildren(errBox(e, draw));
-    }
-  }
-
-  draw();
-  const quiz = h('button', {
-    class: 'btn primary',
-    onclick: async () => {
-      quiz.disabled = true;
-      try {
-        const r = await post('/api/ai/ca-quiz');
-        list.replaceChildren(runSession(r.questions, { title: 'Current Affairs Quiz', onFinish: draw }));
-      } catch (e) {
-        toast(e.message);
-      } finally {
-        quiz.disabled = false;
-      }
-    }
-  }, 'Current Affairs Quiz');
-
-  const sourceLinks = [
-    ['Press Information Bureau (PIB)', 'Government schemes, ministry announcements and national updates', 'https://www.pib.gov.in/ViewRss.aspx?lang=1&reg=1'],
-    ['Reserve Bank of India (RBI)', 'Banking, monetary policy and financial announcements', 'https://www.rbi.org.in/Scripts/rss.aspx'],
-    ['Ministry of External Affairs', 'International relations and official diplomatic updates', 'https://www.mea.gov.in/press-releases.htm'],
-    ['ISRO', 'Space missions, science and technology updates', 'https://www.isro.gov.in/'],
-    ['SEBI', 'Capital markets and securities-regulation updates', 'https://www.sebi.gov.in/media/press-releases.html']
-  ];
-  const sources = h('div', { class: 'stack' },
-    h('h2', {}, 'Trusted Current Affairs Sources'),
-    h('p', { class: 'small muted' }, 'Official sources for verification and further reading. Opens in a new tab.'),
-    h('div', { class: 'grid g2' }, sourceLinks.map(([name, desc, url]) =>
-      h('a', { class: 'card nav stack', href: url, target: '_blank', rel: 'noopener noreferrer' },
-        h('div', { class: 'row between' }, h('strong', {}, name), h('span', { class: 'badge' }, 'Official')),
-        h('p', { class: 'small muted' }, desc),
-        h('span', { class: 'small' }, 'Open source ↗')
-      )
-    ))
-  );
-
-  return h('div', { class: 'stack' },
-    h('div', { class: 'row between' }, h('h1', {}, 'Current Affairs'), S.config.ai_enabled ? quiz : null),
-    sources,
-    list
-  );
-}
-
 // ---------- progress + leaderboard ----------
 async function pgProgress() {
   const [p, home] = await Promise.all([get('/api/progress'), get('/api/home')]);
@@ -518,7 +385,6 @@ async function pgLibrary() {
     h('div', { class: 'card' }, h('h3', {}, 'Mistakes'), h('p', {}, `${l.mistakes_open} unresolved mistake(s).`), h('a', { class: 'btn sm', href: '#/revision?mistakes=1' }, 'Revise My Mistakes')),
     sec('Bookmarks', l.bookmarks, 'Bookmark questions and AI explanations to find them here.'),
     h('div', { class: 'card stack' }, h('h3', {}, 'Notes'), title, body, h('button', { class: 'btn primary', style: 'align-self:flex-start', onclick: async () => { if (!title.value.trim() && !body.value.trim()) return; await post('/api/bookmarks', { kind: 'note', title: title.value || 'Note', body: body.value }); go('#/library'); } }, 'Save note'), l.notes.length ? h('div', { class: 'list' }, l.notes.map(i => h('div', { class: 'row between' }, h('div', {}, h('b', {}, i.title), h('div', { class: 'small', style: 'white-space:pre-wrap' }, i.body)), h('button', { class: 'btn sm', onclick: async () => { await api('DELETE', '/api/bookmarks/' + i.id); go('#/library'); } }, 'Remove')))) : null),
-    sec('Saved Current Affairs', l.saved_ca, 'Save current-affairs items to revise them later.'),
     h('div', { class: 'card' }, h('h3', {}, 'Revision Items'), l.revision_items.length ? h('div', { class: 'list' }, l.revision_items.map(x => h('div', { class: 'row between' }, h('span', {}, h('b', {}, x.topic), h('span', { class: 'muted small' }, ` · ${x.reason}`)), h('button', { class: 'btn sm', onclick: () => go('#/revision' + q({ subject: x.subject, topic: x.topic })) }, 'Revise')))) : h('p', { class: 'muted' }, 'Nothing due.')));
 }
 
@@ -531,7 +397,6 @@ async function pgSearch(parts, params) {
       h('div', { class: 'row' }, h('button', { class: 'btn sm primary', onclick: () => go('#/revision' + q({ subject: t.subject, topic: t.topic })) }, 'Learn ' + t.topic), h('button', { class: 'btn sm', onclick: () => go('#/practice' + q({ subject: t.subject, topic: t.topic, start: 1 })) }, 'Practice'), h('button', { class: 'btn sm', onclick: () => startTest({ kind: 'topic', subject: t.subject, topic: t.topic, count: 10 }) }, 'Tests'), h('a', { class: 'btn sm', href: '#/tutor' + q({ ask: 'Teach me ' + t.topic }) }, 'AI Tutor')))),
     r.questions.length ? h('div', { class: 'card' }, h('h3', {}, 'Questions'), h('div', { class: 'list' }, r.questions.map(x => h('div', {}, srcBadge(x), ' ', x.text)))) : null,
     r.pyqs.length ? h('div', { class: 'card' }, h('h3', {}, 'PYQs'), h('div', { class: 'list' }, r.pyqs.map(x => h('div', {}, srcBadge(x), ' ', x.text)))) : null,
-    r.current_affairs.length ? h('div', { class: 'card' }, h('h3', {}, 'Current Affairs'), h('div', { class: 'list' }, r.current_affairs.map(x => h('div', {}, h('span', { class: 'badge' }, x.category), ' ', x.title)))) : null,
     r.tests.length ? h('div', { class: 'card' }, h('h3', {}, 'Tests'), h('div', { class: 'list' }, r.tests.map(x => h('div', {}, h('a', { href: x.status === 'active' ? '#/test/' + x.id : '#/result/' + x.id }, x.title))))) : null,
     r.library.length ? h('div', { class: 'card' }, h('h3', {}, 'My Library'), h('div', { class: 'list' }, r.library.map(x => h('div', {}, x.title)))) : null);
 }
@@ -933,46 +798,6 @@ async function pgAdmin() {
     } catch (e) { reports.replaceChildren(errBox(e, loadReports)); }
   }
   loadReports();
-  const caFeedPanel = h('div', { class: 'stack' });
-  async function loadCaFeedStatus() {
-    caFeedPanel.replaceChildren(h('div', { class: 'empty' }, h('span', { class: 'spin' }), ' Checking official current-affairs feeds…'));
-    try {
-      const d = await get('/api/admin/ca/status'), s = d.status || {};
-      const badge = h('span', { class: 'badge ' + (s.status === 'success' ? 'ok' : s.status === 'partial' || s.status === 'running' ? 'warn' : s.status === 'failed' ? 'bad' : '') },
-        String(s.status || 'unknown').toUpperCase());
-      const sourceRows = (s.sources || []).map(x => h('div', { class: 'card stack', style: 'gap:.3rem' },
-        h('div', { class: 'row between', style: 'flex-wrap:wrap' }, h('b', {}, x.source || x.name || 'Official feed'),
-          h('span', { class: 'badge ' + (x.error ? 'bad' : 'ok') }, x.error ? 'Failed' : 'Responded')),
-        x.error ? h('p', { class: 'small muted' }, x.error) : h('p', { class: 'small muted' },
-          'Fetched ' + (x.fetched || 0) + ' · added ' + (x.added || 0) + ' · skipped ' + (x.skipped || 0) +
-          (x.missingDate ? ' · missing date ' + x.missingDate : '') +
-          (x.invalidItem ? ' · invalid item ' + x.invalidItem : '')),
-        h('a', { class: 'small', href: x.url || (d.sources || []).find(f => f.name === x.source)?.url || '#', target: '_blank', rel: 'noopener noreferrer' }, 'Open official feed ↗')));
-      caFeedPanel.replaceChildren(
-        h('div', { class: 'row between', style: 'flex-wrap:wrap' },
-          h('div', { class: 'row' }, h('b', {}, 'Official-feed status'), badge),
-          h('button', { class: 'btn sm', onclick: loadCaFeedStatus }, 'Refresh status')),
-        h('div', { class: 'grid g3' },
-          h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Last attempt'), h('b', {}, s.lastAttemptAt ? new Date(s.lastAttemptAt).toLocaleString() : 'Never')),
-          h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Last successful sync'), h('b', {}, s.lastSuccessAt ? new Date(s.lastSuccessAt).toLocaleString() : 'None yet')),
-          h('div', { class: 'card' }, h('span', { class: 'small muted' }, 'Items added last run'), h('b', {}, String(s.added ?? 0)))),
-        h('p', { class: 'small muted' }, 'Official RSS refresh is separate from the AI-grounded digest, so Gemini quota errors will not block feed ingestion. Fresh items are stored in the existing database; no user history is changed.'),
-        h('button', { class: 'btn primary', style: 'align-self:flex-start', onclick: async (e) => {
-          const btn = e.target; btn.disabled = true; btn.textContent = 'Refreshing official feeds…';
-          try {
-            const result = await post('/api/admin/ca/refresh', {});
-            await loadCaFeedStatus();
-            toast(result.status === 'success' ? ('Feed refresh complete: ' + (result.added || 0) + ' new item(s).') :
-              result.status === 'partial' ? 'Refresh completed with a source failure. Check source details.' :
-              result.status === 'running' ? 'A feed refresh is already running.' : 'Feed refresh failed. Check the source details.');
-          } catch (err) {
-            caFeedPanel.replaceChildren(errBox(err, loadCaFeedStatus));
-          } finally { btn.disabled = false; }
-        } }, 'Refresh official feeds now'),
-        sourceRows.length ? h('div', { class: 'grid g2' }, sourceRows) : h('p', { class: 'small muted' }, 'No per-source run has been recorded yet.'));
-    } catch (e) { caFeedPanel.replaceChildren(errBox(e, loadCaFeedStatus)); }
-  }
-  // Feed status is loaded only when its advanced panel is opened.
   const backupsPanel = h('div', { class: 'stack' });
   async function loadBackups() {
     backupsPanel.replaceChildren(h('p', { class: 'muted' }, 'Loading backup status…'));
@@ -1037,6 +862,5 @@ async function pgAdmin() {
     lazySection('Database backups', 'View backup freshness and create a verified download. Open only when needed; keep downloaded student data secure.', backupsPanel, loadBackups),
     lazySection('Site health monitor', 'Server, database integrity, storage and memory status.', systemHealthPanel, loadSystemHealth),
     lazySection('AI usage & health', 'Provider configuration and in-memory usage counters. API-key tests send provider requests only when you press Test API Keys.', health, loadAiHealth),
-    lazySection('Current-affairs feed health', 'Inspect feed status or manually refresh official feeds.', caFeedPanel, loadCaFeedStatus),
     lazySection('Verified PYQ quality control', 'Check PYQ provenance and coverage gaps before publishing.', pyqAuditPanel, loadPyqAudit));
 }
