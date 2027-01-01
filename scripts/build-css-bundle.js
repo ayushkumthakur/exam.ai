@@ -28,7 +28,8 @@ const stylesheets = [
   'light-mode-polish.css',
   'brand-color-refresh.css',
   'auth-account-upgrade.css',
-  'resilience.css'
+  'resilience.css',
+  'mobile-bottom-nav-glass.css'
 ];
 
 const bundle = stylesheets.map((file, index) =>

@@ -1,0 +1,16 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const css = fs.readFileSync(path.join(root, 'public/mobile-bottom-nav-glass.css'), 'utf8');
+const build = fs.readFileSync(path.join(root, 'scripts/build-css-bundle.js'), 'utf8');
+const bundle = fs.readFileSync(path.join(root, 'public/styles.bundle.css'), 'utf8');
+assert.match(build, /'mobile-bottom-nav-glass\.css'/, 'glass navigation stylesheet must be part of the CSS build');
+assert.match(bundle, /Source 24: \/mobile-bottom-nav-glass\.css/, 'generated CSS bundle must include the glass navigation stylesheet');
+assert.match(css, /body #app \.bottom/, 'container selector must override existing body #app mobile navigation rules');
+assert.match(css, /backdrop-filter:\s*blur\(24px\)/, 'mobile navigation must use a frosted blur');
+assert.match(css, /border-radius:\s*22px/, 'mobile navigation must use a floating rounded shape');
+assert.match(css, /prefers-reduced-transparency/, 'reduced-transparency preference must be respected');
+assert.match(css, /\.bottom \.nav\.on/, 'active navigation state must remain visibly distinguishable');
+console.log('Mobile bottom navigation glass-effect regression checks passed.');
