@@ -63,7 +63,7 @@ const calibratedItems = [
   ['In a code language, TRAIN is written', '812', 'medium'],
   ['Find the missing pair: AZ, CX, FU, JQ', 'OL', 'medium'],
   ['In a row, A is 17th from the left', '45', 'medium'],
-  ['Pointing to a woman, Ravi says', 'Paternal aunt', 'medium']
+  ['Ritu says, “The mother of this boy', 'Brother', 'medium']
 ];
 for (const [prefix, expected, difficulty] of calibratedItems) {
   const q = QUESTIONS.find(item => item.text.startsWith(prefix));
