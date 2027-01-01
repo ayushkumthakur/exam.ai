@@ -334,8 +334,8 @@ function quantitativeQuestions(examId, subject, count, seedBase) {
           correct = 5000; text = "The incomes of A and B are in the ratio 5:7 and their expenditures are in the ratio 3:5. If each saves ₹2,000, find A's income.";
           distractors = [6000, 7000, 8000]; explanation = "Let incomes be 5x, 7x and expenditures 3y, 5y. Equal savings give 5x−3y=2,000 and 7x−5y=2,000. Subtracting gives x=1,000; A earns ₹5,000.";
         } else {
-          correct = 2000; text = "The incomes of A and B are in the ratio 4:7 and their expenditures are in the ratio 2:5. If each saves ₹1,500, find A's income.";
-          distractors = [2500, 3000, 3500]; explanation = "Let incomes be 4x, 7x and expenditures 2y, 5y. Equal savings give 4x−2y=1,500 and 7x−5y=1,500. Hence x=y=500 and A earns ₹2,000.";
+          correct = 3000; text = "The incomes of A and B are in the ratio 4:7 and their expenditures are in the ratio 2:5. If each saves ₹1,500, find A's income.";
+          distractors = [2000, 2500, 3500]; explanation = "Let incomes be 4x, 7x and expenditures 2y, 5y. Equal savings give 4x−2y=1,500 and 7x−5y=1,500. Subtracting gives x=y; then 2x=1,500, so A earns 4×750 = ₹3,000.";
         }
       } else if (family === 3) {
         const diff = k === 10 ? 120 : 80;
@@ -448,19 +448,27 @@ function reasoningQuestions(examId, subject, count, seedBase) {
           distractors = [148, 156, 160]; explanation = "Each term is twice the previous term plus 2. Thus 78×2+2 = 158.";
         }
       } else if (family === 1) {
+        if (k % 12 === 10) {
+          correct = 56; text = "Find the missing term: 3, 10, 21, 36, 55, 78, ?";
+          distractors = [98, 101, 109]; explanation = "The differences are 7, 11, 15, 19 and 23. The next difference is 27, so the next term is 105.";
+          correct = 105;
+        } else {
+          correct = 112; text = "Find the missing term: 4, 12, 24, 40, 60, 84, ?";
+          distractors = [104, 108, 116]; explanation = "The differences are 8, 12, 16, 20 and 24. The next difference is 28, so the next term is 112.";
+        }
+      } else if (family === 2) {
         const word = k % 12 === 10 ? "TRAIN" : "PLANE";
         correct = word.split("").reverse().map(ch => String.fromCharCode(65 + (ch.charCodeAt(0)-65+2)%26)).join("");
         text = "A word is first written in reverse order and then each letter is moved two places forward. How is " + word + " coded?";
         distractors = [word.split("").reverse().join(""), word, word.split("").map(ch => String.fromCharCode(65+(ch.charCodeAt(0)-65+2)%26)).join("")];
         explanation = "Reverse " + word + " and then shift each letter two places forward to obtain " + correct + ".";
-      } else if (family === 2) {
+      } else if (family === 3) {
         if (k % 12 === 10) {
           correct = "4 km east"; text = "A person walks 6 km north, 8 km east, 6 km south and 4 km west. Where is the person from the starting point?";
           distractors = ["4 km west", "6 km east", "10 km east"]; explanation = "The north and south movements cancel. Net eastward movement is 8−4 = 4 km.";
         } else {
-          correct = "5 km southeast"; text = "A person walks 8 km south, 12 km east, 8 km north and 7 km west. Where is the person from the starting point?";
-          distractors = ["5 km northeast", "7 km east", "12 km south"]; explanation = "The north-south movements cancel. Net eastward movement is 12−7 = 5 km east.";
-          correct = "5 km east";
+          correct = "5 km east"; text = "A person walks 8 km south, 12 km east, 8 km north and 7 km west. Where is the person from the starting point?";
+          distractors = ["5 km west", "7 km east", "12 km south"]; explanation = "The north-south movements cancel. Net eastward movement is 12−7 = 5 km east.";
         }
       } else {
         correct = "Both conclusions I and II";
