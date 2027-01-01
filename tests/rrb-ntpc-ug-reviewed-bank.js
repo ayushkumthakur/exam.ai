@@ -51,7 +51,7 @@ const calibratedItems = [
   ['An article is sold for ₹54', '₹234', 'medium'],
   ['A sum of ₹12,500 amounts', '20%', 'hard'],
   ['A can complete a work in 12 days', '14⅓ days', 'hard'],
-  ['The incomes of A and B are', '₹5,000', 'hard'],
+  ['Two employees’ monthly incomes are', '₹7,500', 'hard'],
   ['The average of 12 numbers is 18', '16', 'hard'],
   ['A train 270 m long crosses', '54', 'medium'],
   ['One pipe can fill a tank in 12 hours', '30 hours', 'medium'],
