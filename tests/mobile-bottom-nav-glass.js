@@ -8,6 +8,7 @@ const build = fs.readFileSync(path.join(root, 'scripts/build-css-bundle.js'), 'u
 const bundle = fs.readFileSync(path.join(root, 'public/styles.bundle.css'), 'utf8');
 assert.match(build, /'mobile-bottom-nav-glass\.css'/, 'glass navigation stylesheet must be part of the CSS build');
 assert.match(bundle, /Source 24: \/mobile-bottom-nav-glass\.css/, 'generated CSS bundle must include the glass navigation stylesheet');
+assert.match(css, /body #app \.bottom/, 'container selector must override existing body #app mobile navigation rules');
 assert.match(css, /backdrop-filter:\s*blur\(24px\)/, 'mobile navigation must use a frosted blur');
 assert.match(css, /border-radius:\s*22px/, 'mobile navigation must use a floating rounded shape');
 assert.match(css, /prefers-reduced-transparency/, 'reduced-transparency preference must be respected');
