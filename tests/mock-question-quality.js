@@ -204,7 +204,7 @@ for (const stem of [
   'Which river is known as the Dakshin Ganga?',
   'Which body regulates the securities market in India?',
   'Which gauge is the most widely used on the Indian Railways network?',
-  'Find the missing term: 1, 4, 9, 16, 25, __.'
+  'Find the next number: 4, 9, 16, 25, 36, __.'
 ]) assert.equal(calibratedDifficulty(stem), 'easy', 'direct recall or a transparent pattern should not be labelled hard: ' + stem);
 for (const stem of [
   'Which body recommends the distribution of tax revenues between the Union and the States?',
