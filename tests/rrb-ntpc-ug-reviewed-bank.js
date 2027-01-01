@@ -39,6 +39,11 @@ for (const q of QUESTIONS) {
   assert.ok(q.explanation && q.explanation.length > 20);
   assert.match(q.concept, /^Exam-realism reviewed:/);
 }
+const circularArrangement = QUESTIONS.find(q => q.text.startsWith('Six people A, B, C, D, E and F sit in a circle'));
+assert.ok(circularArrangement, 'reviewed circular-arrangement item must exist');
+assert.equal(circularArrangement.difficulty, 'medium');
+assert.equal(circularArrangement.options[circularArrangement.answer], 'F',
+  'circular arrangement answer must follow all stated clockwise and opposite-seat constraints');
 const duplicateStems = findDuplicateQuestionStems(QUESTIONS);
 assert.deepEqual(duplicateStems, [], 'reviewed bank must not contain duplicate stems');
 const underlined = QUESTIONS.filter(q => /<u>/i.test(q.text));
