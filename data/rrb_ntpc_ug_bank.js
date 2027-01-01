@@ -56,7 +56,6 @@ const QUESTIONS = [
   item('General Awareness','Indian History','easy','Who introduced the Permanent Settlement in Bengal in 1793?',['Lord Wellesley','Lord Cornwallis','Warren Hastings','Lord Dalhousie'],1,'Lord Cornwallis introduced the Permanent Settlement in Bengal in 1793.','Colonial land revenue systems'),
   item('General Awareness','Indian Geography','hard','Which river forms the famous Dhuandhar Falls near Jabalpur?',['Tapti','Narmada','Mahanadi','Chambal'],1,'The Narmada River forms Dhuandhar Falls near Bhedaghat in Madhya Pradesh.','Indian waterfalls'),
   item('General Awareness','Indian Polity','medium','Which Schedule of the Constitution contains the allocation of seats in the Rajya Sabha?',['Third Schedule','Fourth Schedule','Fifth Schedule','Seventh Schedule'],1,'The Fourth Schedule deals with allocation of seats in the Council of States (Rajya Sabha).','Constitutional schedules'),
-,
 
   // NEW EXPANSION — Mathematics
   item('Mathematics','Percentage','medium','The price of an item is reduced by 20% and then increased by 20%. What is the net change?',['No change','4% decrease','4% increase','2% decrease'],1,'Take 100 as the original price. After a 20% reduction it becomes 80; increasing 80 by 20% gives 96. Net change = 4% decrease.','Successive percentage change'),
@@ -93,7 +92,6 @@ item('Reasoning','Puzzles','hard','P, Q, R, S, T, U and V have appointments on d
   item('General Awareness','Static GK','easy','The headquarters of UNESCO is located in which city?',['Rome','Paris','New York','Geneva'],1,'UNESCO is headquartered in Paris, France.','International organisations'),
   item('General Awareness','Sports','easy','The term “love” is used for a score of zero in which sport?',['Cricket','Hockey','Tennis','Badminton'],2,'In tennis scoring, “love” denotes zero points.','Sports terminology'),
   item('General Awareness','Indian Geography','medium','The Tropic of Cancer passes through how many Indian states?',['6','7','8','9'],2,'The Tropic of Cancer passes through eight Indian states.','Latitudes of India'),
-,
   // MATHEMATICS — easy
 item('Mathematics','Profit & Loss','medium','A shopkeeper marks an article 25% above its cost price and allows a discount of 10% on the marked price. What is the profit percentage?',['10%','12.5%','15%','17.5%'],1,'Let the cost price be ₹100. Marked price = ₹125. Selling price after 10% discount = 125 × 0.90 = ₹112.50. Profit = ₹12.50, so profit percentage = 12.5%.','Successive markup and discount'),
 item('Mathematics','Profit & Loss','medium','An article is sold for ₹54 at a loss of 70%. At what price should it be sold to earn a profit of 30%?',['₹216','₹225','₹234','₹240'],2,'₹54 is 30% of the cost price, so CP = 54 × 100/30 = ₹180. For a 30% profit, SP = 180 × 1.30 = ₹234.','Reverse cost price and target profit'),
