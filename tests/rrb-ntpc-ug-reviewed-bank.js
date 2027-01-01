@@ -74,6 +74,30 @@ for (const [prefix, expected, difficulty] of calibratedItems) {
 }
 assert.equal(calibratedItems.length, 17, 'calibration pass must retain all 17 specifically audited items');
 
+// Additional original items calibrated against question structures observed in 2025 UG shift papers.
+const shiftPatternItems = [
+  ['The present ages of A and B add up to 55 years','20 years','medium'],
+  ['The recorded average score of 40 students','52.45','hard'],
+  ['₹10,000 amounts to ₹12,100','20%','hard'],
+  ['M invests ₹40,000 for 8 months','₹3,200','hard'],
+  ['The sides of a triangular field are 13 m','84 m²','medium'],
+  ['An open metal box has external dimensions','9.804 kg','hard'],
+  ['Six people A, B, C, D, E and F live','C','hard'],
+  ['A person walks 8 km north, 6 km east','√89 km north-east','medium'],
+  ['Find the next number: 3, 8, 18, 38, 78','158','medium'],
+  ['In the number 583726','One','medium'],
+  ['In a code, “bright day ahead”','mi','medium'],
+  ['Statements: All pens are tools','Only II','medium']
+];
+for (const [prefix, expected, difficulty] of shiftPatternItems) {
+  const q = QUESTIONS.find(item => item.text.startsWith(prefix));
+  assert.ok(q, '2025 shift-pattern practice item must exist: ' + prefix);
+  assert.equal(q.options[q.answer], expected, 'shift-pattern answer must be checked: ' + prefix);
+  assert.equal(q.difficulty, difficulty, 'shift-pattern difficulty must match its reviewed complexity: ' + prefix);
+  assert.equal(q.source_type, 'REVIEWED_PRACTICE', 'original shift-pattern items must not be labelled official PYQs');
+}
+assert.equal(shiftPatternItems.length, 12);
+ 
 const normalizedStems = new Set();
 for (const q of QUESTIONS) {
   const normalized = q.text.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
