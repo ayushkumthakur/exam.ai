@@ -396,11 +396,9 @@ function rrbNtpcQuantitativeQuestions(count, seedBase) {
         distractors = [180, 240, 720];
         explanation = "18 = 2 × 3², 24 = 2³ × 3 and 30 = 2 × 3 × 5. Taking highest powers gives LCM = 2³ × 3² × 5 = 360.";
       } else {
-        correct = 185; text = "What is the smallest number greater than 5 that leaves a remainder of 5 when divided by 6, 10 and 15, and is divisible by 7?";
-        // 185 is not divisible by 7; use the least common multiple condition with a valid result below.
-        correct = 245; text = "What is the smallest number greater than 5 that leaves a remainder of 5 when divided by 6, 10 and 15, and is divisible by 7?";
-        distractors = [125, 185, 305];
-        explanation = "The number is 5 more than a common multiple of 6, 10 and 15. The smallest such multiple that makes the result divisible by 7 is 240, so the required number is 245.";
+        correct = 35; text = "What is the smallest number greater than 5 that leaves a remainder of 5 when divided by 6, 10 and 15, and is divisible by 7?";
+        distractors = [65, 95, 125];
+        explanation = "The number is 5 more than a multiple of lcm(6, 10, 15) = 30. The first value 30 + 5 = 35 is divisible by 7, so the answer is 35."
       }
       concept = "HCF, LCM and remainders";
     } else if (family === 8) {
@@ -538,7 +536,8 @@ function rrbNtpcReasoningQuestions(count, seedBase) {
         correct = "B"; text = "Five people P, Q, R, S and T sit in a row. Q is immediately right of P. R is immediately left of S. T is at the right end. P is not at either end. Who sits in the middle?";
         distractors = ["P", "R", "S"];
         explanation = "T is at the right end and Q is immediately right of P. Testing the remaining positions with R immediately left of S gives the order P–Q–R–S–T, so R is in the middle.";
-        correct = "R";
+        correct = "P";
+        explanation = "T is at the right end. With Q immediately right of P and R immediately left of S, the only valid order is R–S–P–Q–T. P is in the middle.";
       }
       concept = "Position, ranking and arrangement";
     }
