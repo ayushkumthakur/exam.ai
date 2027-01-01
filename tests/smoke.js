@@ -150,7 +150,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   // test flow
   r = await api('POST', '/api/tests/create', { kind: 'pyq' }); ok(r.status === 400, 'PYQ test refused when no verified PYQs exist (no mislabelling)');
   const memoryList = await api('GET', '/api/memory-papers');
-  ok(memoryList.status === 200 && memoryList.data.papers.length === 2 &&
+  ok(memoryList.status === 200 && memoryList.data.papers.length === 3 &&
     memoryList.data.papers.find(p => p.id === 'CHSL_MEMORY_04DEC2026_ENGLISH')?.question_count === 24,
   'reviewed memory-based papers are listed with held-out question counts');
   r = await api('POST', '/api/tests/create', { kind: 'memory_paper', paper_id: 'missing-paper' });

@@ -3,6 +3,7 @@
 const MEMORY_PAPERS = Object.freeze([
   require('../content/ssc_chsl_memory_03dec2026_english.json'),
   require('../content/ssc_chsl_memory_04dec2026_english.json'),
+  require('../content/ssc_chsl_memory_04dec2026_quant.json'),
   require('../content/upsc_cse_memory_2026_gs1.json')
 ]);
 

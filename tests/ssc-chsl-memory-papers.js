@@ -34,7 +34,8 @@ assert.equal(findMemoryPaper('SSC_CHSL', paper.paper.id), paper);
 assert.equal(findMemoryPaper('SSC_CGL', paper.paper.id), null);
 assert.deepEqual(listMemoryPapers('SSC_CHSL').map(p => [p.id, p.question_count]), [
   ['CHSL_MEMORY_03DEC2026_ENGLISH', 23],
-  ['CHSL_MEMORY_04DEC2026_ENGLISH', 24]
+  ['CHSL_MEMORY_04DEC2026_ENGLISH', 24],
+  ['CHSL_MEMORY_04DEC2026_QUANT', 13]
 ]);
 const server = fs.readFileSync(path.join(__dirname, '../server.js'), 'utf8');
 const app = fs.readFileSync(path.join(__dirname, '../public/app.js'), 'utf8');
