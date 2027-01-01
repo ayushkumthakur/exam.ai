@@ -7,8 +7,8 @@ const os = require('node:os');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'exam-ai-admin-engagement-'));
-const port = 34000 + Math.floor(Math.random() * 15000);
-const base = 'http://127.0.0.1:' + port;
+let port = 34000 + Math.floor(Math.random() * 15000);
+let base = 'http://127.0.0.1:' + port;
 const adminEmail = 'admin-engagement@example.test';
 const password = 'TestPassword@12345';
 const env = { ...process.env, NODE_ENV: 'test', PORT: String(port), DATA_DIR: dataDir,
@@ -26,13 +26,27 @@ async function stop() {
   await new Promise(resolve => { const timer = setTimeout(resolve, 1500); server.once('exit', () => { clearTimeout(timer); resolve(); }); });
 }
 async function ready() {
-  const until = Date.now() + 20000;
-  while (Date.now() < until) {
-    if (server.exitCode !== null) throw new Error('Server exited: ' + output);
-    try { if ((await fetch(base + '/api/config')).ok) return; } catch {}
-    await new Promise(resolve => setTimeout(resolve, 150));
+  let attempts = 0;
+  while (attempts < 6) {
+    const until = Date.now() + 20000;
+    while (Date.now() < until) {
+      if (server.exitCode !== null) {
+        if (/EADDRINUSE/.test(output) && attempts < 5) {
+          attempts++;
+          port = 34000 + Math.floor(Math.random() * 15000);
+          base = 'http://127.0.0.1:' + port;
+          env.PORT = String(port);
+          start();
+          break;
+        }
+        throw new Error('Server exited: ' + output);
+      }
+      try { if ((await fetch(base + '/api/config')).ok) return; } catch {}
+      await new Promise(resolve => setTimeout(resolve, 150));
+    }
+    if (server.exitCode === null) throw new Error('Server did not become ready: ' + output);
   }
-  throw new Error('Server did not become ready: ' + output);
+  throw new Error('Could not acquire an unused test port after retries: ' + output);
 }
 async function request(method, url, body, cookie = '', extraHeaders = {}) {
   const response = await fetch(base + url, { method,
