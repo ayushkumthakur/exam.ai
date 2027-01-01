@@ -44,6 +44,36 @@ assert.ok(circularArrangement, 'reviewed circular-arrangement item must exist');
 assert.equal(circularArrangement.difficulty, 'medium');
 assert.equal(circularArrangement.options[circularArrangement.answer], 'F',
   'circular arrangement answer must follow all stated clockwise and opposite-seat constraints');
+// Regression checks for the 2025-paper-pattern calibration pass. These remain
+// original reviewed practice questions and are deliberately not labelled PYQs.
+const calibratedItems = [
+  ['A shopkeeper marks an article', '12.5%', 'medium'],
+  ['An article is sold for ₹54', '₹234', 'medium'],
+  ['A sum of ₹12,500 amounts', '20%', 'hard'],
+  ['A can complete a work in 12 days', '14⅓ days', 'hard'],
+  ['The incomes of A and B are', '₹5,000', 'hard'],
+  ['The average of 12 numbers is 18', '16', 'hard'],
+  ['A train 270 m long crosses', '54', 'medium'],
+  ['One pipe can fill a tank in 12 hours', '30 hours', 'medium'],
+  ['In a code, alternate letters', 'QKBMF', 'medium'],
+  ['Seven people D, A, B, C, E, F and G', 'C', 'hard'],
+  ['P, Q, R, S, T, U and V have appointments', '3', 'hard'],
+  ['If @ means division', '21', 'medium'],
+  ['A person walks 8 km north', '√89 km north-east', 'medium'],
+  ['In a code language, TRAIN is written', '812', 'medium'],
+  ['Find the missing pair: AZ, CX, FU, JQ', 'OL', 'medium'],
+  ['In a row, A is 17th from the left', '45', 'medium'],
+  ['Pointing to a woman, Ravi says', 'Paternal aunt', 'medium']
+];
+for (const [prefix, expected, difficulty] of calibratedItems) {
+  const q = QUESTIONS.find(item => item.text.startsWith(prefix));
+  assert.ok(q, 'calibrated RRB item must exist: ' + prefix);
+  assert.equal(q.options[q.answer], expected, 'calibrated answer must be independently checked: ' + prefix);
+  assert.equal(q.difficulty, difficulty, 'calibrated difficulty label must match reviewed complexity: ' + prefix);
+  assert.equal(q.source_type, 'REVIEWED_PRACTICE', 'calibrated originals must not be labelled official PYQs');
+}
+assert.equal(calibratedItems.length, 17, 'calibration pass must retain all 17 specifically audited items');
+
 const normalizedStems = new Set();
 for (const q of QUESTIONS) {
   const normalized = q.text.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
