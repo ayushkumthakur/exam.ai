@@ -979,8 +979,13 @@ function selectPracticeQuestions(user, exam, q) {
   const unseenCount = db.prepare('SELECT COUNT(*) c FROM questions q WHERE ' + sql.slice(sql.indexOf('WHERE ') + 6) + unseenWhere).get(...p, user.id, exam.id).c;
   const unseenOrder = exam.id === 'RRB_NTPC' ? ' ORDER BY q.created_at DESC, q.id DESC' : ' ORDER BY q.id';
   const unseenSql = sql + unseenWhere + unseenOrder + ' LIMIT ? OFFSET ?';
+  // A mixed RRB NTPC practice set must sample all three CBT-1 sections. Fetch a
+  // broad candidate pool before applying the 40:30:30 section allocation; otherwise
+  // the newest 50 rows can contain only GK/Maths and a 10-question set may show no Reasoning.
+  const mixedRrbPractice = exam.id === 'RRB_NTPC' && !q.subject && !q.topic;
+  const unseenFetchLimit = mixedRrbPractice ? 500 : Math.min(limit * 5, 500);
   const unseen = offset < unseenCount
-    ? db.prepare(unseenSql).all(...p, user.id, exam.id, Math.min(limit * 5, 500), offset)
+    ? db.prepare(unseenSql).all(...p, user.id, exam.id, unseenFetchLimit, offset)
     : [];
   let candidates = unseen;
   if (candidates.length < limit && offset + candidates.length >= unseenCount) {
@@ -1000,7 +1005,9 @@ function selectPracticeQuestions(user, exam, q) {
     uniqueStems.add(stem);
     return true;
   });
-  const questions = uniqueQuestions.slice(0, limit);
+  const questions = mixedRrbPractice
+    ? require('./practice-mix').balancePracticeMix(uniqueQuestions, exam.pattern.sections, limit)
+    : uniqueQuestions.slice(0, limit);
   // Practice uses the complete eligible exam bank; mocks retain the stricter reviewed/verified gate.
   const heldBackUnreviewed = 0;
   return { questions: questions.map(pubQ), unseen_remaining: Math.max(0, unseenCount - offset - unseen.length), retrying_wrong_answers: offset + unseen.length >= unseenCount, held_back_unreviewed: heldBackUnreviewed };
