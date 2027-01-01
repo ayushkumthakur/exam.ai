@@ -37,6 +37,25 @@ assert.ok(bank.some(q => q.subject === 'Mathematics' && q.difficulty === 'hard' 
   'RRB NTPC Mathematics hard pool must contain multi-step calculations');
 assert.ok(bank.some(q => q.subject === 'Reasoning' && q.difficulty === 'hard' && /reverse order|missing term: 3, 8, 18|Some railway employees are graduates/i.test(q.text)),
   'RRB NTPC Reasoning hard pool must contain multi-rule or multi-statement questions');
+const mathDifficulty = Object.fromEntries(['easy','medium','hard'].map(level =>
+  [level, bank.filter(q => q.subject === 'Mathematics' && q.difficulty === level).length]));
+const reasoningDifficulty = Object.fromEntries(['easy','medium','hard'].map(level =>
+  [level, bank.filter(q => q.subject === 'Reasoning' && q.difficulty === level).length]));
+assert.ok(mathDifficulty.easy >= 35 && mathDifficulty.medium >= 50 && mathDifficulty.hard >= 18,
+  'RRB NTPC Mathematics must include calibrated easy, medium and multi-step hard items: ' + JSON.stringify(mathDifficulty));
+assert.ok(reasoningDifficulty.easy >= 35 && reasoningDifficulty.medium >= 50 && reasoningDifficulty.hard >= 8,
+  'RRB NTPC Reasoning must include calibrated easy, medium and multi-rule hard items: ' + JSON.stringify(reasoningDifficulty));
+for (const [prefix, expected] of [
+  ["The incomes of A and B are in the ratio 5:7", "₹5,000"],
+  ["The incomes of A and B are in the ratio 4:7", "₹3,000"],
+  ["The difference between compound interest and simple interest", "₹12,000"],
+  ["A train 180 m long crosses a 220 m platform", "72"],
+  ["Find the missing term: 3, 8, 18, 38, 78", "158"]
+]) {
+  const q = bank.find(row => row.text.startsWith(prefix));
+  assert.ok(q, 'expected RRB NTPC calibration item: ' + prefix);
+  assert.equal(q.options[q.answer], expected, 'answer key mismatch for: ' + prefix);
+}
 for (const q of bank) {
   assert.equal(q.source_type, 'ADMIN_PRACTICE');
   assert.equal(q.pyq_year ?? null, null);
