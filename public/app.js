@@ -1520,7 +1520,7 @@ async function pgPractice(parts, params) {
     const year = h('select', { 'aria-label': 'PYQ year', disabled: !yearOptions.length, onchange: (e) => { sel.year=e.target.value; sel.paper=''; setup(); } }, yearOptions.map(y=>h('option',{value:y,selected:y===String(sel.year)},y)));
     const paper = h('select', { 'aria-label': 'PYQ paper', disabled: !papersForYear.length, onchange: (e) => sel.paper=e.target.value }, papersForYear.map(p=>h('option',{value:p.paper,selected:p.paper===sel.paper},p.paper+(p.shift?' · '+p.shift:''))));
     const count = h('select', { 'aria-label': 'Number of questions', onchange: (e) => sel.count = Number(e.target.value) }, [10, 20, 30, 50].map(n => h('option', { value: n, selected: n === sel.count }, n + ' questions')));
-    box.replaceChildren(h('div', { class: 'row between' }, h('h1', {}, 'Practice'), S.user.exam_id === 'UPSC_CSE' ? h('a', { class: 'btn ghost sm', href: '#/practice' }, '← Choose paper') : null), h('p', { class: 'muted' }, 'Questions for ' + ex.name + ' only. Every question shows where it came from.'), examId === 'UPSC_CSAT' ? h('div', { class: 'info' }, 'CSAT is a qualifying paper. You need at least 33% to qualify.') : null,
+    box.replaceChildren(h('div', { class: 'row between' }, h('h1', {}, S.user.exam_id === 'UPSC_CSE' ? (examId === 'UPSC_CSAT' ? 'CSAT Practice' : 'GS Paper I Practice') : 'Practice'), S.user.exam_id === 'UPSC_CSE' ? h('a', { class: 'btn ghost sm', href: '#/practice' }, '← Choose paper') : null), h('p', { class: 'muted' }, S.user.exam_id === 'UPSC_CSE' ? 'Select a subject and then a topic to practise focused UPSC Prelims questions. Choose All subjects for mixed practice.' : 'Questions for ' + ex.name + ' only. Every question shows where it came from.'), examId === 'UPSC_CSAT' ? h('div', { class: 'info' }, 'CSAT is a qualifying paper. You need at least 33% to qualify.') : null,
       sel.source === 'VERIFIED_PYQ' && !pyqPapers.length ? h('div', { class: 'info' }, 'No verified PYQ papers have been imported yet. PYQ-pattern practice is separate.') : null, extra || null,
       h('div', { class: 'card stack' }, h('div', { class: 'grid g3' }, h('div', {}, h('label', {}, 'Subject'), subj), h('div', {}, h('label', {}, 'Topic'), top), h('div', {}, h('label', {}, 'Question source'), source), sel.source === 'VERIFIED_PYQ' ? h('div', {}, h('label', {}, 'PYQ year'), year) : null, sel.source === 'VERIFIED_PYQ' ? h('div', {}, h('label', {}, 'Paper'), paper) : null, h('div', {}, h('label', {}, 'Number of questions'), count)),
         h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: () => start() }, 'Practice Now'), h('button', { class: 'btn', onclick: () => startSmart() }, '✨ Smart Practice'), h('button', { class: 'btn', onclick: () => startWeakAreas() }, '🎯 Practice My Weak Areas'), h('a', { class: 'btn', href: '#/revision?mistakes=1' }, 'Revise My Mistakes'), S.config.ai_enabled ? h('button', { class: 'btn', onclick: () => genPanel() }, '✨ Generate AI questions') : null)));
@@ -1530,7 +1530,9 @@ async function pgPractice(parts, params) {
     box.replaceChildren(h('div', { class: 'empty' }, h('span', { class: 'spin' }), ' Generating and validating questions…'));
     post('/api/ai/generate', { subject: sel.subject, topic: sel.topic, count: 5, exam_id: examId }).then(r => box.replaceChildren(runSession(r.questions, { mode: 'practice', title: 'AI Generated Practice', examId, onFinish: () => setup() }))).catch(e => setup(errBox(e, genPanel)));
   }
-  if (params.get('weak')) startWeakAreas(); else if (params.get('start')) start(); else setup();
+  // UPSC dashboard/recommendation links may include start=1. Keep the subject/topic
+  // selector visible for both Prelims papers instead of silently launching a mixed set.
+  if (params.get('weak')) startWeakAreas(); else if (params.get('start') && S.user.exam_id !== 'UPSC_CSE') start(); else setup();
   return box;
 }
 
