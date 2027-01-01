@@ -83,7 +83,7 @@ const shiftPatternItems = [
   ['The sides of a triangular field are 13 m','84 m²','medium'],
   ['An open metal box has external dimensions','9.804 kg','hard'],
   ['Six people A, B, C, D, E and F live','C','hard'],
-  ['A person walks 8 km north, 6 km east','√89 km north-east','medium'],
+  ['A person walks 8 km north, 6 km east, 3 km south','√89 km north-east','medium'],
   ['Find the next number: 3, 8, 18, 38, 78','158','medium'],
   ['In the number 583726','One','medium'],
   ['In a code, “bright day ahead”','mi','medium'],
