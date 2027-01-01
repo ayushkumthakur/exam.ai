@@ -251,7 +251,304 @@ function fmt(n) {
   if (Number.isInteger(n)) return String(n);
   return String(Math.round(n * 100) / 100);
 }
+function rrbNtpcLevel(k) {
+  const band = k % 10;
+  return band < 3 ? "easy" : band < 8 ? "medium" : "hard";
+}
+function rrbNtpcQuantitativeQuestions(count, seedBase) {
+  const rows = [];
+  for (let i = 0; i < count; i++) {
+    const family = i % 10, k = Math.floor(i / 10), seed = seedBase + i;
+    const level = rrbNtpcLevel(k);
+    let topic, text, correct, distractors, explanation, concept;
+    if (family === 0) {
+      topic = "Percentage";
+      if (level === "easy") {
+        const base = 640 + 20 * (k % 5), rate = 15 + 5 * (k % 3);
+        correct = base * rate / 100; text = "A station records " + base + " passengers in an hour. If " + rate + "% are senior citizens, how many senior citizens are recorded?";
+        distractors = [base * (rate + 5) / 100, base - correct, correct + rate];
+        explanation = rate + "% of " + base + " = " + base + " × " + rate + "/100 = " + fmt(correct) + ".";
+      } else if (level === "medium") {
+        const base = 800 + 100 * (k % 4), up = 10 + 5 * (k % 3), down = 5 + 5 * (k % 2);
+        correct = base * (1 + up / 100) * (1 - down / 100);
+        text = "A station's daily passenger count is " + base + ". It rises by " + up + "% and then falls by " + down + "%. What is the final count?";
+        distractors = [base * (1 + (up - down) / 100), base + up - down, correct + 20];
+        explanation = "Apply the changes successively: " + base + " × " + (1 + up / 100) + " × " + (1 - down / 100) + " = " + fmt(correct) + ".";
+      } else {
+        correct = 24.2;
+        text = "A town's population rises by 20%, falls by 10% and then rises by 15%. What is the net percentage change from the original population?";
+        distractors = [25, 22, 20];
+        explanation = "Use 100 as the base: 100 × 1.20 × 0.90 × 1.15 = 124.2. The net change is a 24.2% increase.";
+      }
+      concept = "Successive percentage change";
+    } else if (family === 1) {
+      topic = "Profit & Loss";
+      if (level === "easy") {
+        const cp = 600 + 100 * (k % 5), rate = 10 + 5 * (k % 3);
+        correct = cp * (1 + rate / 100); text = "An article costs ₹" + cp + " and is sold at a profit of " + rate + "%. Find its selling price.";
+        distractors = [cp * (1 - rate / 100), cp + rate, correct + 50];
+        explanation = "Selling price = " + cp + " × " + (100 + rate) + "/100 = ₹" + fmt(correct) + ".";
+      } else if (level === "medium") {
+        const cp = 800 + 100 * (k % 4), mp = cp * 1.25, discount = 10 + 5 * (k % 2);
+        correct = mp * (1 - discount / 100); text = "An article costs ₹" + cp + ". It is marked 25% above cost price and sold at a " + discount + "% discount. Find the profit percentage.";
+        distractors = [10, 12.5, 15].filter(x => x !== (correct / cp - 1) * 100).slice(0,3);
+        explanation = "Marked price = ₹" + fmt(mp) + "; selling price = ₹" + fmt(correct) + ". Profit percentage = (" + fmt(correct) + " − " + cp + ")/" + cp + " × 100 = " + fmt((correct / cp - 1) * 100) + "%.";
+        correct = (correct / cp - 1) * 100;
+      } else {
+        const cp = 2000, mp = cp * 1.5, d1 = 10, d2 = 20;
+        correct = mp * 0.9 * 0.8; text = "An item costs ₹2,000. The marked price is 50% above cost, followed by successive discounts of 10% and 20%. What is the final profit percentage?";
+        distractors = [5, 8, 10]; correct = (correct / cp - 1) * 100;
+        explanation = "Marked price = ₹3,000; final selling price = 3,000 × 0.90 × 0.80 = ₹2,160. Profit = ₹160, or 8%.";
+      }
+      concept = "Markup, discount and profit";
+    } else if (family === 2) {
+      topic = "Ratio & Proportion";
+      if (level === "easy") {
+        const a = 3 + (k % 3), b = 5 + (k % 3), total = (a + b) * 80;
+        correct = b * 80; text = "A sum of ₹" + total + " is divided between A and B in the ratio " + a + ":" + b + ". Find B's share.";
+        distractors = [a * 80, total / a, total / b];
+        explanation = "Total parts = " + (a + b) + "; one part = ₹80. B receives " + b + " parts = ₹" + correct + ".";
+      } else if (level === "medium") {
+        correct = "6:5"; text = "If A:B = 3:4 and B:C = 8:5, what is A:C?";
+        distractors = ["3:5", "4:5", "8:5"];
+        explanation = "Make the B terms equal: A:B = 6:8 and B:C = 8:5. Therefore A:C = 6:5.";
+      } else {
+        correct = 5000; text = "The incomes of A and B are in the ratio 5:7 and their expenditures are in the ratio 3:5. If each saves ₹2,000, find A's income.";
+        distractors = [6000, 7000, 8000];
+        explanation = "Let incomes be 5x and 7x, and expenditures 3y and 5y. Equal savings give 5x−3y=2,000 and 7x−5y=2,000. Subtracting gives x=1,000, so A's income is ₹5,000.";
+      }
+      concept = "Compound ratio and income-expenditure";
+    } else if (family === 3) {
+      topic = "Simple & Compound Interest";
+      if (level === "easy") {
+        const p = 2000 + 500 * (k % 4), rate = 5 + (k % 3), years = 2 + (k % 2);
+        correct = p * rate * years / 100; text = "Find the simple interest on ₹" + p + " at " + rate + "% per annum for " + years + " years.";
+        distractors = [p * rate / 100, p * years / 100, correct + 100];
+        explanation = "SI = PRT/100 = " + p + " × " + rate + " × " + years + "/100 = ₹" + fmt(correct) + ".";
+      } else if (level === "medium") {
+        const p = 5000 + 1000 * (k % 3), rate = 10;
+        correct = p * Math.pow(1 + rate / 100, 2) - p; text = "Find the compound interest on ₹" + p + " at 10% per annum for 2 years, compounded annually.";
+        distractors = [p * 0.2, p * 0.21 + 100, p * 0.22];
+        explanation = "Amount = " + p + " × 1.1² = ₹" + fmt(p * 1.21) + ". Compound interest = ₹" + fmt(correct) + ".";
+      } else {
+        correct = 12000; text = "The difference between compound interest and simple interest on a sum for 2 years at 10% per annum is ₹120. Find the principal.";
+        distractors = [10000, 11000, 15000];
+        explanation = "For 2 years, CI − SI = P × (10/100)² = 0.01P. Thus P = 120/0.01 = ₹12,000.";
+      }
+      concept = "Simple and compound interest";
+    } else if (family === 4) {
+      topic = "Averages";
+      if (level === "easy") {
+        const start = 10 + 2 * k, values = [start, start + 4, start + 8, start + 12, start + 16];
+        correct = start + 8; text = "Find the average of " + values.join(", ") + ".";
+        distractors = [correct + 2, correct - 2, start + 16];
+        explanation = "The five values are equally spaced, so the average is the middle value: " + correct + ".";
+      } else if (level === "medium") {
+        correct = 22.5; text = "The average of 8 numbers is 24. One number, 32, is replaced by 20. What is the new average?";
+        distractors = [21, 22, 23];
+        explanation = "The total decreases by 12. New average = (8 × 24 − 32 + 20)/8 = 180/8 = 22.5.";
+      } else {
+        correct = 16; text = "The average of 12 numbers is 18. The average of the first 7 is 16 and that of the last 6 is 20. Find the seventh number.";
+        distractors = [14, 18, 20];
+        explanation = "The totals are 216, 112 and 120. The first seven and last six overlap only at the seventh number: 112 + 120 − 216 = 16.";
+      }
+      concept = "Average, replacement and overlapping groups";
+    } else if (family === 5) {
+      topic = "Time & Work";
+      if (level === "easy") {
+        correct = 7.2; text = "A can complete a job in 12 days and B in 18 days. How long will they take working together?";
+        distractors = [6, 8, 9];
+        explanation = "Combined rate = 1/12 + 1/18 = 5/36 job per day. Time = 36/5 = 7.2 days.";
+      } else if (level === "medium") {
+        correct = 8; text = "A can complete a job in 12 days and B in 18 days. They work together for 4 days, then A leaves. How many additional days does B need to finish the work?";
+        distractors = [6, 9, 10];
+        explanation = "Together they complete 4 × (1/12 + 1/18) = 5/9. Remaining work is 4/9. B needs (4/9) ÷ (1/18) = 8 days.";
+      } else {
+        correct = 18; text = "A pipe fills a tank in 6 hours while a leak empties it in 9 hours. If both operate together, how long will the tank take to fill?";
+        distractors = [12, 15, 20];
+        explanation = "Net rate = 1/6 − 1/9 = 1/18 tank per hour. The tank fills in 18 hours.";
+      }
+      concept = "Combined work rates";
+    } else if (family === 6) {
+      topic = "Time Speed Distance";
+      if (level === "easy") {
+        correct = 150; text = "A train travels at 60 km/h for 2.5 hours. How far does it travel?";
+        distractors = [120, 140, 180];
+        explanation = "Distance = speed × time = 60 × 2.5 = 150 km.";
+      } else if (level === "medium") {
+        correct = 72; text = "A train 180 m long crosses a pole in 9 seconds. Find its speed in km/h.";
+        distractors = [54, 60, 75];
+        explanation = "Speed = 180/9 = 20 m/s. Converting to km/h gives 20 × 18/5 = 72 km/h.";
+      } else {
+        correct = 48; text = "A person travels equal distances at 40 km/h and 60 km/h. What is the average speed for the whole journey?";
+        distractors = [45, 50, 52];
+        explanation = "For equal distances, average speed = 2uv/(u+v) = 2 × 40 × 60/100 = 48 km/h.";
+      }
+      concept = "Speed, distance and average speed";
+    } else if (family === 7) {
+      topic = "Number System";
+      if (level === "easy") {
+        correct = 12; text = "Find the highest common factor of 48 and 60.";
+        distractors = [6, 10, 24];
+        explanation = "48 = 2⁴ × 3 and 60 = 2² × 3 × 5. The common prime factors give HCF = 12.";
+      } else if (level === "medium") {
+        correct = 360; text = "Find the least common multiple of 18, 24 and 30.";
+        distractors = [180, 240, 720];
+        explanation = "18 = 2 × 3², 24 = 2³ × 3 and 30 = 2 × 3 × 5. Taking highest powers gives LCM = 2³ × 3² × 5 = 360.";
+      } else {
+        correct = 185; text = "What is the smallest number greater than 5 that leaves a remainder of 5 when divided by 6, 10 and 15, and is divisible by 7?";
+        // 185 is not divisible by 7; use the least common multiple condition with a valid result below.
+        correct = 245; text = "What is the smallest number greater than 5 that leaves a remainder of 5 when divided by 6, 10 and 15, and is divisible by 7?";
+        distractors = [125, 185, 305];
+        explanation = "The number is 5 more than a common multiple of 6, 10 and 15. The smallest such multiple that makes the result divisible by 7 is 240, so the required number is 245.";
+      }
+      concept = "HCF, LCM and remainders";
+    } else if (family === 8) {
+      topic = "Algebra";
+      if (level === "easy") {
+        correct = 7; text = "Solve for x: 3x + 5 = 26.";
+        distractors = [6, 8, 9];
+        explanation = "3x = 26 − 5 = 21, so x = 7.";
+      } else if (level === "medium") {
+        correct = 23; text = "If x + 1/x = 5, find x² + 1/x².";
+        distractors = [21, 25, 27];
+        explanation = "Squaring gives x² + 2 + 1/x² = 25. Therefore x² + 1/x² = 23.";
+      } else {
+        correct = 351; text = "If α and β are the roots of x² − 9x + 14 = 0, find α³ + β³.";
+        distractors = [315, 343, 369];
+        explanation = "α + β = 9 and αβ = 14. Thus α³ + β³ = (α + β)³ − 3αβ(α + β) = 729 − 378 = 351.";
+      }
+      concept = "Algebraic identities and equations";
+    } else {
+      topic = "Data Interpretation";
+      if (level === "easy") {
+        correct = 180; text = "A shop sells 450 units in a day. If 40% are sold before noon, how many units are sold before noon?";
+        distractors = [160, 200, 220];
+        explanation = "40% of 450 = 450 × 40/100 = 180 units.";
+      } else if (level === "medium") {
+        correct = 6.25; text = "A value rises from 240 to 300 and then falls to 255. What is the net percentage change from the original value?";
+        distractors = [5, -6.25, 10];
+        explanation = "Net change = 255 − 240 = 15. Percentage change = 15/240 × 100 = 6.25% increase.";
+      } else {
+        correct = 16; text = "A depot dispatches 240, 300 and 360 parcels on three successive days. On the fourth day it dispatches 25% more than the average of the first three days. How many parcels are dispatched on the fourth day?";
+        distractors = [280, 300, 320];
+        explanation = "Average for the first three days = (240 + 300 + 360)/3 = 300. Fourth-day dispatch = 300 × 1.25 = 375 parcels.";
+        correct = 375;
+      }
+      concept = "Interpreting numerical data";
+    }
+    rows.push(numericQuestion("RRB_NTPC", "Mathematics", topic, text, fmt(correct), distractors.map(fmt), explanation,
+      concept, "Set out the known values, choose the correct relation, and check the unit before selecting an option.", seed, level));
+  }
+  return rows;
+}
+function rrbNtpcReasoningQuestions(count, seedBase) {
+  const rows = [];
+  const words = ["TRAIN","PLANE","SIGNAL","TRACK","COACH","TICKET","ENGINE","STATION","ROUTE","WAGON","RAIL","POINT"];
+  for (let i = 0; i < count; i++) {
+    const family = i % 5, k = Math.floor(i / 5), seed = seedBase + i, level = rrbNtpcLevel(k);
+    let topic, text, correct, distractors, explanation, concept;
+    if (family === 0) {
+      topic = "Series";
+      if (level === "easy") {
+        const start = 3 + k, step = 3 + (k % 4);
+        correct = start + 4 * step; text = "Find the next number: " + [start,start+step,start+2*step,start+3*step].join(", ") + ", ?";
+        distractors = [correct + step, correct - step, correct + 2];
+        explanation = "The terms increase by a constant difference of " + step + ". The next term is " + correct + ".";
+      } else if (level === "medium") {
+        const start = 2 + k, diffs = [3 + k % 3, 5 + k % 3, 7 + k % 3, 9 + k % 3];
+        const vals = [start]; for (const d of diffs) vals.push(vals[vals.length - 1] + d);
+        correct = vals[4] + 11 + k % 3; text = "Find the next number: " + vals.join(", ") + ", ?";
+        distractors = [correct + 2, correct - 2, correct + 4];
+        explanation = "The successive differences are " + diffs.join(", ") + "; the next difference is " + (11 + k % 3) + ". The next term is " + correct + ".";
+      } else {
+        correct = 126; text = "Find the missing term: 2, 6, 12, 20, 30, 42, ?";
+        distractors = [54, 56, 60];
+        explanation = "The terms are n(n+1): 1×2, 2×3, 3×4, 4×5, 5×6, 6×7. The next is 7×8 = 56.";
+        correct = 56;
+      }
+      concept = "Number-series patterns";
+    } else if (family === 1) {
+      topic = "Coding-Decoding";
+      const word = words[k % words.length];
+      if (level === "easy") {
+        correct = word.split("").map(ch => String.fromCharCode(65 + (ch.charCodeAt(0) - 64) % 26)).join("");
+        text = "If each letter is replaced by the next letter in the alphabet, how is " + word + " coded?";
+        distractors = [word.slice(1) + word[0], word, word.split("").reverse().join("")];
+        explanation = "Move each letter one position forward in the alphabet to obtain " + correct + ".";
+      } else if (level === "medium") {
+        correct = word.split("").map((ch,ix) => String.fromCharCode(65 + (ch.charCodeAt(0) - 65 + (ix % 2 === 0 ? 1 : -1) + 26) % 26)).join("");
+        text = "In a code, letters in odd positions are moved one step forward and letters in even positions one step backward. How is " + word + " coded?";
+        distractors = [word.split("").reverse().join(""), word.split("").map(ch => String.fromCharCode(65 + (ch.charCodeAt(0) - 64) % 26)).join(""), word];
+        explanation = "Apply +1, −1, +1, −1 in order to the letters of " + word + ". The code is " + correct + ".";
+      } else {
+        correct = word.split("").reverse().map(ch => String.fromCharCode(65 + (ch.charCodeAt(0) - 65 + 2) % 26)).join("");
+        text = "A word is first written in reverse order and then each letter is moved two places forward. How is " + word + " coded?";
+        distractors = [word.split("").map(ch => String.fromCharCode(65 + (ch.charCodeAt(0) - 65 + 2) % 26)).join(""), word.split("").reverse().join(""), word];
+        explanation = "Reverse " + word + " to get " + word.split("").reverse().join("") + ", then shift every letter two places forward: " + correct + ".";
+      }
+      concept = "Letter coding and transformations";
+    } else if (family === 2) {
+      topic = "Direction Sense";
+      if (level === "easy") {
+        correct = "5 km east"; text = "A person walks 5 km north and then 5 km south. Where is the person relative to the starting point?";
+        distractors = ["5 km north", "5 km south", "10 km north"];
+        explanation = "The northward and southward movements cancel. The person returns to the starting point.";
+        correct = "At the starting point"; distractors = ["5 km north", "5 km south", "10 km north"];
+      } else if (level === "medium") {
+        correct = "6 km east"; text = "A person walks 8 km north, turns right and walks 6 km, then turns right and walks 8 km. Where is the person from the starting point?";
+        distractors = ["6 km west", "8 km east", "14 km south"];
+        explanation = "The north and south movements cancel. The remaining displacement is 6 km east.";
+      } else {
+        correct = "10 km northeast"; text = "A person walks 6 km north, 8 km east, 6 km south and then 4 km west. How far and in which direction is the person from the starting point?";
+        distractors = ["10 km southeast", "6 km east", "4 km northeast"];
+        explanation = "The north and south movements cancel. Net eastward movement is 8 − 4 = 4 km, so the displacement is 4 km east.";
+        correct = "4 km east";
+      }
+      concept = "Direction and displacement";
+    } else if (family === 3) {
+      topic = "Syllogism";
+      if (level === "easy") {
+        correct = "Only conclusion II"; text = "Statements: All station masters are railway employees. All railway employees are workers. Conclusions: I. All workers are station masters. II. All station masters are workers. Which follows?";
+        distractors = ["Only conclusion I", "Both conclusions I and II", "Neither conclusion I nor II"];
+        explanation = "Station masters are included within railway employees, who are included within workers. Only conclusion II follows.";
+      } else if (level === "medium") {
+        correct = "Only conclusion II"; text = "Statements: All locomotives are vehicles. Some vehicles are electric. Conclusions: I. Some locomotives are electric. II. All locomotives are vehicles. Which follows?";
+        distractors = ["Only conclusion I", "Both conclusions I and II", "Neither conclusion I nor II"];
+        explanation = "Conclusion II is directly stated. The electric vehicles need not include locomotives.";
+      } else {
+        correct = "Only conclusion I"; text = "Statements: Some railway employees are graduates. All graduates are trained. No trained person is careless. Conclusions: I. Some railway employees are not careless. II. No graduate is careless. Which follows?";
+        distractors = ["Only conclusion II", "Both conclusions I and II", "Neither conclusion I nor II"];
+        explanation = "The railway employees who are graduates must be trained and therefore not careless. Also, every graduate is trained and no trained person is careless. Both conclusions follow.";
+        correct = "Both conclusions I and II";
+      }
+      concept = "Set-based logical deduction";
+    } else {
+      topic = "Order & Ranking";
+      if (level === "easy") {
+        const total = 25 + k, left = 7 + (k % 5);
+        correct = total - left + 1; text = "In a row of " + total + " candidates, R is " + left + "th from the left. What is R's position from the right?";
+        distractors = [total - left, total - left + 2, left];
+        explanation = "Position from the right = total − position from the left + 1 = " + correct + ".";
+      } else if (level === "medium") {
+        correct = 37; text = "In a queue, A is 12th from the front and B is 17th from the back. If 8 people are between them and A is ahead of B, how many people are in the queue?";
+        distractors = [35, 36, 38];
+        explanation = "B is 12 + 8 + 1 = 21st from the front. Total = 21 + 17 − 1 = 37.";
+      } else {
+        correct = "B"; text = "Five people P, Q, R, S and T sit in a row. Q is immediately right of P. R is immediately left of S. T is at the right end. P is not at either end. Who sits in the middle?";
+        distractors = ["P", "R", "S"];
+        explanation = "T is at the right end and Q is immediately right of P. Testing the remaining positions with R immediately left of S gives the order P–Q–R–S–T, so R is in the middle.";
+        correct = "R";
+      }
+      concept = "Position, ranking and arrangement";
+    }
+    rows.push(numericQuestion("RRB_NTPC", "Reasoning", topic, text, String(correct), distractors.map(String), explanation,
+      concept, "Translate each condition into a position or relationship, then verify every condition against the options.", seed, level));
+  }
+  return rows;
+}
 function quantitativeQuestions(examId, subject, count, seedBase) {
+  if (examId === 'RRB_NTPC' && subject === 'Mathematics') return rrbNtpcQuantitativeQuestions(count, seedBase);
   const rows = [];
   const topics = ["Percentage","Profit & Loss","Ratio & Proportion","Simple & Compound Interest","Averages","Time & Work","Time Speed Distance","Number System","Algebra","Data Interpretation"];
   for (let i = 0; i < count; i++) {
@@ -320,6 +617,7 @@ function quantitativeQuestions(examId, subject, count, seedBase) {
   return rows;
 }
 function reasoningQuestions(examId, subject, count, seedBase) {
+  if (examId === 'RRB_NTPC' && subject === 'Reasoning') return rrbNtpcReasoningQuestions(count, seedBase);
   const rows = [];
   const words = ["CAT","DOG","SUN","MAP","PEN","BOX","RAT","HEN","CUP","JAM","BUS","KEY","FOX","NET","TOP","BAT","RED","MIX","LOG","ZIP"];
   for (let i = 0; i < count; i++) {
