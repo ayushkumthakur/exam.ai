@@ -39,6 +39,21 @@ for (const q of QUESTIONS) {
   assert.ok(q.explanation && q.explanation.length > 20);
   assert.match(q.concept, /^Exam-realism reviewed:/);
 }
+const circularArrangement = QUESTIONS.find(q => q.text.startsWith('Six people A, B, C, D, E and F sit in a circle'));
+assert.ok(circularArrangement, 'reviewed circular-arrangement item must exist');
+assert.equal(circularArrangement.difficulty, 'medium');
+assert.equal(circularArrangement.options[circularArrangement.answer], 'F',
+  'circular arrangement answer must follow all stated clockwise and opposite-seat constraints');
+const normalizedStems = new Set();
+for (const q of QUESTIONS) {
+  const normalized = q.text.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  assert.ok(!normalizedStems.has(normalized), 'reviewed RRB bank must not repeat a question stem: ' + q.text);
+  normalizedStems.add(normalized);
+}
+const lastMaurya = QUESTIONS.find(q => q.text.startsWith('Who was the last ruler of the Maurya dynasty?'));
+assert.equal(lastMaurya.options[lastMaurya.answer], 'Brihadratha');
+const rickets = QUESTIONS.find(q => q.text.startsWith('Deficiency of which vitamin commonly causes rickets'));
+assert.equal(rickets.options[rickets.answer], 'Vitamin D');
 const duplicateStems = findDuplicateQuestionStems(QUESTIONS);
 assert.deepEqual(duplicateStems, [], 'reviewed bank must not contain duplicate stems');
 const underlined = QUESTIONS.filter(q => /<u>/i.test(q.text));

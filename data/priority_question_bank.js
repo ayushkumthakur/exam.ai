@@ -314,8 +314,81 @@ function quantitativeQuestions(examId, subject, count, seedBase) {
       distractors = [mp*discount/100, mp+mp*discount/100, correct+50];
       explanation = "Discount = ₹" + fmt(mp*discount/100) + "; price after discount = ₹" + fmt(correct) + "."; concept = "Discount";
     }
+    if (examId === "RRB_NTPC" && k >= 10) {
+      if (family === 0) {
+        if (k === 10) {
+          correct = 24.2; text = "A town's population rises by 20%, falls by 10% and then rises by 15%. Find the net percentage change.";
+          distractors = [25, 22, 20]; explanation = "Using 100 as the base: 100 × 1.20 × 0.90 × 1.15 = 124.2, a 24.2% increase.";
+        } else {
+          correct = 10; text = "A town's population rises by 25%, falls by 20% and then rises by 10%. Find the net percentage change.";
+          distractors = [12, 8, 15]; explanation = "Using 100 as the base: 100 × 1.25 × 0.80 × 1.10 = 110, a 10% increase.";
+        }
+      } else if (family === 1) {
+        const cp = 2000, mp = 3000, d1 = k === 10 ? 10 : 15, d2 = k === 10 ? 20 : 10;
+        correct = (mp * (1-d1/100) * (1-d2/100) / cp - 1) * 100;
+        text = "An article costs ₹2,000. Its marked price is ₹3,000 and successive discounts of " + d1 + "% and " + d2 + "% are allowed. Find the profit percentage.";
+        distractors = [5, 8, 14.75].filter(x => x !== correct);
+        explanation = "Selling price = 3,000 × " + (1-d1/100) + " × " + (1-d2/100) + " = ₹" + fmt(mp*(1-d1/100)*(1-d2/100)) + ". Profit percentage = " + fmt(correct) + "%.";
+      } else if (family === 2) {
+        if (k === 10) {
+          correct = 5000; text = "The incomes of A and B are in the ratio 5:7 and their expenditures are in the ratio 3:5. If each saves ₹2,000, find A's income.";
+          distractors = [6000, 7000, 8000]; explanation = "Let incomes be 5x, 7x and expenditures 3y, 5y. Equal savings give 5x−3y=2,000 and 7x−5y=2,000. Subtracting gives x=1,000; A earns ₹5,000.";
+        } else {
+          correct = 3000; text = "The incomes of A and B are in the ratio 4:7 and their expenditures are in the ratio 2:5. If each saves ₹1,500, find A's income.";
+          distractors = [2000, 2500, 3500]; explanation = "Let incomes be 4x, 7x and expenditures 2y, 5y. Equal savings give 4x−2y=1,500 and 7x−5y=1,500. Subtracting gives x=y; then 2x=1,500, so A earns 4×750 = ₹3,000.";
+        }
+      } else if (family === 3) {
+        const diff = k === 10 ? 120 : 80;
+        correct = diff * 100; text = "The difference between compound interest and simple interest for 2 years at 10% per annum is ₹" + diff + ". Find the principal.";
+        distractors = [correct-2000, correct+1000, correct+3000];
+        explanation = "For two years, CI − SI = P × (10/100)² = 0.01P. Therefore P = " + diff + "/0.01 = ₹" + correct + ".";
+      } else if (family === 4) {
+        const avg = k === 10 ? 18 : 20, first = k === 10 ? 16 : 17, last = k === 10 ? 20 : 22;
+        correct = 7*first + 6*last - 12*avg;
+        text = "The average of 12 numbers is " + avg + ". The average of the first 7 is " + first + " and that of the last 6 is " + last + ". Find the seventh number.";
+        distractors = [correct-2, correct+2, correct+4];
+        explanation = "The totals are " + (12*avg) + ", " + (7*first) + " and " + (6*last) + ". The overlapping seventh value is " + (7*first) + " + " + (6*last) + " − " + (12*avg) + " = " + correct + ".";
+      } else if (family === 5) {
+        if (k === 10) {
+          correct = 8; text = "A can finish a job in 12 days and B in 18 days. They work together for 4 days, then A leaves. How many more days does B need?";
+          distractors = [6, 9, 10]; explanation = "Together they complete 4 × (1/12 + 1/18) = 5/9. Remaining work is 4/9; B needs (4/9) ÷ (1/18) = 8 days.";
+        } else {
+          correct = 7.5; text = "A can finish a job in 10 days and B in 15 days. They work together for 3 days, then A leaves. How many more days does B need?";
+          distractors = [6, 8, 9]; explanation = "Together they complete 3 × (1/10 + 1/15) = 1/2. Remaining work is 1/2; B needs (1/2) ÷ (1/15) = 7.5 days.";
+        }
+      } else if (family === 6) {
+        if (k === 10) {
+          correct = 72; text = "A train 180 m long crosses a 220 m platform in 20 seconds. Find its speed in km/h.";
+          distractors = [54, 60, 75]; explanation = "Distance = 180 + 220 = 400 m. Speed = 400/20 = 20 m/s = 72 km/h.";
+        } else {
+          correct = 10; text = "Two trains of lengths 150 m and 200 m move in opposite directions at 54 km/h and 72 km/h. How many seconds do they take to cross each other?";
+          distractors = [8, 12, 14]; explanation = "Combined length = 350 m. Relative speed = 15 + 20 = 35 m/s. Time = 350/35 = 10 seconds.";
+        }
+      } else if (family === 7) {
+        if (k === 10) {
+          correct = 35; text = "Find the smallest number greater than 5 that leaves remainder 5 when divided by 6, 10 and 15, and is divisible by 7.";
+          distractors = [65, 95, 125]; explanation = "The number is 5 more than a multiple of lcm(6,10,15)=30. The first value 35 is divisible by 7.";
+        } else {
+          correct = 63; text = "Find the smallest number greater than 3 that leaves remainder 3 when divided by 4, 5 and 6, and is divisible by 7.";
+          distractors = [123, 183, 243]; explanation = "The number is 3 more than a multiple of lcm(4,5,6)=60. The first value 63 is divisible by 7.";
+        }
+      } else if (family === 8) {
+        const sum = k === 10 ? 9 : 10, product = k === 10 ? 14 : 21;
+        correct = sum*sum*sum - 3*product*sum;
+        text = "If α and β are the roots of x² − " + sum + "x + " + product + " = 0, find α³ + β³.";
+        distractors = [correct-36, correct+18, sum*sum*sum];
+        explanation = "α+β=" + sum + " and αβ=" + product + ". Thus α³+β³ = (" + sum + ")³ − 3×" + product + "×" + sum + " = " + correct + ".";
+      } else {
+        const a = k === 10 ? 240 : 260, b = k === 10 ? 300 : 320, c = k === 10 ? 360 : 380;
+        correct = (a+b+c)/3*1.25;
+        text = "A depot dispatches " + a + ", " + b + " and " + c + " parcels on three days. On day four it dispatches 25% more than the three-day average. Find day-four dispatch.";
+        distractors = [correct-25, correct-50, correct+25];
+        explanation = "Three-day average = (" + a + "+" + b + "+" + c + ")/3 = " + ((a+b+c)/3) + ". Increasing by 25% gives " + correct + ".";
+      }
+    }
+    const rrbDifficulty = examId === "RRB_NTPC" ? (k >= 10 ? "hard" : (k % 3 === 0 ? "easy" : "medium")) : (family === 8 ? "easy" : "medium");
     rows.push(numericQuestion(examId, subject, topic, text, fmt(correct), distractors.map(fmt), explanation, concept,
-      "Write the governing formula first, then substitute the values.", seed, family === 8 ? "easy" : "medium"));
+      "Write the governing formula first, then substitute the values.", seed, rrbDifficulty));
   }
   return rows;
 }
@@ -365,8 +438,49 @@ function reasoningQuestions(examId, subject, count, seedBase) {
       explanation = "If every " + a + " belongs to the group " + b + ", and every " + b + " belongs to " + d + ", then every " + a + " must belong to " + d + ".";
       concept = "Transitive class inclusion";
     }
+    if (examId === "RRB_NTPC" && k % 12 >= 10) {
+      if (family === 0) {
+        if (k % 12 === 10) {
+          correct = 56; text = "Find the missing term: 2, 6, 12, 20, 30, 42, ?";
+          distractors = [54, 58, 60]; explanation = "The terms are n(n+1): 1×2, 2×3, 3×4, 4×5, 5×6, 6×7. The next is 7×8 = 56.";
+        } else {
+          correct = 158; text = "Find the missing term: 3, 8, 18, 38, 78, ?";
+          distractors = [148, 156, 160]; explanation = "Each term is twice the previous term plus 2. Thus 78×2+2 = 158.";
+        }
+      } else if (family === 1) {
+        if (k % 12 === 10) {
+          correct = 56; text = "Find the missing term: 3, 10, 21, 36, 55, 78, ?";
+          distractors = [98, 101, 109]; explanation = "The differences are 7, 11, 15, 19 and 23. The next difference is 27, so the next term is 105.";
+          correct = 105;
+        } else {
+          correct = 112; text = "Find the missing term: 4, 12, 24, 40, 60, 84, ?";
+          distractors = [104, 108, 116]; explanation = "The differences are 8, 12, 16, 20 and 24. The next difference is 28, so the next term is 112.";
+        }
+      } else if (family === 2) {
+        const word = k % 12 === 10 ? (k < 12 ? "TRAIN" : "SIGNAL") : (k < 12 ? "PLANE" : "COACH");
+        correct = word.split("").reverse().map(ch => String.fromCharCode(65 + (ch.charCodeAt(0)-65+2)%26)).join("");
+        text = "A word is first written in reverse order and then each letter is moved two places forward. How is " + word + " coded?";
+        distractors = [word.split("").reverse().join(""), word, word.split("").map(ch => String.fromCharCode(65+(ch.charCodeAt(0)-65+2)%26)).join("")];
+        explanation = "Reverse " + word + " and then shift each letter two places forward to obtain " + correct + ".";
+      } else if (family === 3) {
+        if (k % 12 === 10) {
+          correct = "4 km east"; text = "A person walks 6 km north, 8 km east, 6 km south and 4 km west. Where is the person from the starting point?";
+          distractors = ["4 km west", "6 km east", "10 km east"]; explanation = "The north and south movements cancel. Net eastward movement is 8−4 = 4 km.";
+        } else {
+          correct = "5 km east"; text = "A person walks 8 km south, 12 km east, 8 km north and 7 km west. Where is the person from the starting point?";
+          distractors = ["5 km west", "7 km east", "12 km south"]; explanation = "The north-south movements cancel. Net eastward movement is 12−7 = 5 km east.";
+        }
+      } else {
+        correct = "Both conclusions I and II";
+        text = "Statements: Some railway employees are graduates. All graduates are trained. No trained person is careless. Conclusions: I. Some railway employees are not careless. II. No graduate is careless. Which follows?";
+        distractors = ["Only conclusion I", "Only conclusion II", "Neither conclusion I nor II"];
+        explanation = "The employees who are graduates must be trained and therefore not careless. Every graduate is trained, so no graduate is careless. Both conclusions follow.";
+      }
+    }
+    const rrbReasoningDifficulty = examId === "RRB_NTPC"
+      ? (k % 12 >= 10 ? "hard" : (k % 3 === 0 ? "easy" : "medium")) : "medium";
     rows.push(numericQuestion(examId, subject, topic, text, String(correct),
-      distractors.map(String), explanation, concept, "Identify the rule or relationship and test it against every term.", seed, "medium"));
+      distractors.map(String), explanation, concept, "Identify the rule or relationship and test it against every term.", seed, rrbReasoningDifficulty));
   }
   return rows;
 }
