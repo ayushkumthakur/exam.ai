@@ -457,7 +457,7 @@ function reasoningQuestions(examId, subject, count, seedBase) {
           distractors = [104, 108, 116]; explanation = "The differences are 8, 12, 16, 20 and 24. The next difference is 28, so the next term is 112.";
         }
       } else if (family === 2) {
-        const word = k % 12 === 10 ? "TRAIN" : "PLANE";
+        const word = k % 12 === 10 ? (k < 12 ? "TRAIN" : "SIGNAL") : (k < 12 ? "PLANE" : "COACH");
         correct = word.split("").reverse().map(ch => String.fromCharCode(65 + (ch.charCodeAt(0)-65+2)%26)).join("");
         text = "A word is first written in reverse order and then each letter is moved two places forward. How is " + word + " coded?";
         distractors = [word.split("").reverse().join(""), word, word.split("").map(ch => String.fromCharCode(65+(ch.charCodeAt(0)-65+2)%26)).join("")];
