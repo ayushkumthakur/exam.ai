@@ -29,7 +29,8 @@ const stylesheets = [
   'brand-color-refresh.css',
   'auth-account-upgrade.css',
   'resilience.css',
-  'mobile-bottom-nav-glass.css'
+  'mobile-bottom-nav-glass.css',
+  'glass-exam-chips.css'
 ];
 
 const bundle = stylesheets.map((file, index) =>
