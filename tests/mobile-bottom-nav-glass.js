@@ -10,12 +10,11 @@ assert.match(build, /'mobile-bottom-nav-glass\.css'/, 'glass navigation styleshe
 assert.match(bundle, /Source 24: \/mobile-bottom-nav-glass\.css/, 'generated CSS bundle must include the glass navigation stylesheet');
 assert.match(css, /body #app \.bottom/, 'container selector must override existing body #app mobile navigation rules');
 assert.match(css, /backdrop-filter:\s*blur\(24px\)/, 'mobile navigation must use a frosted blur');
+assert.match(css, /background:\s*rgba\(255,\s*255,\s*255,\s*\.72\)\s*!important;/, 'mobile navigation must have a translucent fallback background');
+assert.doesNotMatch(css, /prefers-reduced-transparency:\s*reduce/, 'glass must not be disabled by a reduced-transparency override');
 assert.match(css, /border-radius:\s*22px/, 'mobile navigation must use a floating rounded shape');
-assert.match(css, /prefers-reduced-transparency/, 'reduced-transparency preference must be respected');
 assert.match(css, /body #app \.bottom \.nav\.on\s*\{/, 'active navigation selector must match the real document');
 assert.doesNotMatch(css, /body\s+body\s+#app/, 'navigation selectors must not contain impossible repeated body ancestors');
 assert.match(css, /backdrop-filter:\s*blur\(24px\) saturate\(165%\) !important/, 'glass blur must override the quality-pass reset');
-assert.match(css, /prefers-reduced-transparency[\s\S]*backdrop-filter:\s*none !important/, 'reduced transparency must still disable blur');
 assert.match(bundle, /backdrop-filter:\s*blur\(24px\) saturate\(165%\) !important/, 'generated bundle must ship the effective glass blur');
-assert.match(bundle, /prefers-reduced-transparency[\s\S]*backdrop-filter:\s*none !important/, 'generated bundle must preserve reduced-transparency behavior');
 console.log('Mobile bottom navigation glass-effect regression checks passed.');
