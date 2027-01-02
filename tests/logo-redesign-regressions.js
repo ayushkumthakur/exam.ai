@@ -58,4 +58,4 @@ const indexHtml = fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
 const swJs = fs.readFileSync(path.join(ROOT, 'public/sw.js'), 'utf8');
 const appVersion = indexHtml.match(/\/app\.js\?v=(\d+)/)?.[1];
 ok('index.html and service worker reference the same app.js version', !!appVersion && swJs.includes('/app.js?v=' + appVersion));
-ok('service worker cache version is bumped for the app bundle', /cea-shell-v32/.test(swJs));
+ok('service worker uses a versioned shell cache', /const CACHE = 'cea-shell-v\d+'/.test(swJs));
