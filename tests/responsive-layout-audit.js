@@ -5,6 +5,8 @@ const path = require('node:path');
 
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const html = read('public/index.html');
+const versionedCssHref = html.match(/<link rel="stylesheet" href="(\/styles\.bundle\.css\?v=\d+)">/)?.[1];
+assert.ok(versionedCssHref, 'index.html loads a versioned stylesheet bundle');
 const bundle = read('public/styles.bundle.css');
 const mobile = read('public/mobile-reference.css');
 const desktop = read('public/full-site-premium.css');
@@ -13,7 +15,7 @@ const mockTest = read('public/mock-test-responsive.css');
 const upgrade = read('public/site-upgrade-v3.css');
 
 assert.match(html, /name="viewport"[^>]*width=device-width[^>]*viewport-fit=cover/i);
-assert.match(html, /styles\.bundle\.css\?v=1/);
+assert.ok(html.includes(versionedCssHref));
 assert.match(bundle, /\.mock-brand-hero/);
 assert.match(bundle, /\.landing-nav-wrap/);
 
@@ -262,7 +264,7 @@ assert.match(html, /name="twitter:card"/);
 assert.match(html, /viewport-fit=cover/);
 assert.match(html, /boot-shell/);
 assert.match(html, /app-config\.js/);
-assert.match(html, /styles\.bundle\.css\?v=1/);
+assert.ok(html.includes(versionedCssHref), 'landing shell loads the current versioned stylesheet bundle');
 assert.match(landingCss, /\.landing-nav-wrap[^{]*\{[^}]*flex-wrap:wrap/);
 assert.match(landingCss, /\.landing-faq-grid[^{]*\{[^}]*minmax\(0,1fr\)/);
 assert.match(landingCss, /@media\(max-width:380px\)/);
@@ -270,7 +272,7 @@ assert.match(landingCss, /overflow-x:clip/);
 assert.match(landingCss, /\.auth-all-exams\[hidden\]/);
 assert.match(landingCss, /\.boot-hero[^{]*\{[^}]*minmax\(0,1fr\)/);
 assert.match(swSrc, /'\/app-config\.js'/);
-assert.match(swSrc, /styles\.bundle\.css\?v=1/);
+assert.ok(swSrc.includes(`'${versionedCssHref}'`), 'service worker precaches the current versioned stylesheet');
 console.log('PASS landing shell, mobile-safe grids, 360px breakpoint, legal/contact config and service-worker cache audit.');
 
 // Contrast regression: the submitted-test result page's score banner (the one place

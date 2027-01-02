@@ -437,7 +437,7 @@ details>summary{cursor:pointer;font-weight:650}
   .btn,.opt,.chip,input,select,textarea{font-size:inherit}
   .btn{min-height:44px;padding:.65rem .9rem}
   .opt{min-height:54px;border-radius:13px}
-  .bottom{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:.2rem;padding:.35rem .35rem calc(.35rem + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 94%,transparent);box-shadow:0 -8px 24px rgba(25,50,100,.08);backdrop-filter:blur(16px);z-index:40}
+  .bottom{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:.2rem;padding:.35rem .35rem calc(.35rem + env(safe-area-inset-bottom));border-top:1px solid color-mix(in srgb,var(--line) 65%,transparent);background:color-mix(in srgb,var(--surface) 68%,transparent)!important;box-shadow:0 -10px 30px rgba(15,23,42,.14);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);z-index:40}
   .bottom .nav{min-width:0;min-height:52px;padding:.45rem .1rem;border-radius:11px;font-size:.7rem;font-weight:650;gap:.2rem}
   .bottom .nav.on{background:var(--info-soft);color:var(--brand-2);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand-2) 20%,transparent)}
   .test-sticky-header{top:60px!important;border-radius:14px}
