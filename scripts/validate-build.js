@@ -4,7 +4,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'public/index.html'), 'utf8');
 const sw = fs.readFileSync(path.join(root, 'public/sw.js'), 'utf8');
-for (const asset of ['/api-client.js?v=1', '/app2.js?v=17', '/app.js?v=40']) if (!html.includes(asset)) throw new Error('Missing script asset: ' + asset);
+for (const asset of ['/api-client.js?v=1', '/app2.js?v=17', '/app.js?v=41']) if (!html.includes(asset)) throw new Error('Missing script asset: ' + asset);
 const stylesheetAsset = html.match(/href="(\/styles\.bundle\.css\?v=\d+)"/)?.[1];
 if (!stylesheetAsset) throw new Error('Missing versioned stylesheet bundle URL.');
 for (const asset of ['/api-client.js?v=1', stylesheetAsset]) if (!sw.includes(asset)) throw new Error('Missing cached shell asset: ' + asset);
