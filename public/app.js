@@ -725,7 +725,7 @@ function renderShell(page, parts, params) {
   // "More" (which was confusing: a crash or a refresh mid-test looked like the app
   // had navigated to the "More" menu, when it was just a mislabelled nav highlight).
   const bottomNavPage = (page === 'test' || page === 'result') ? 'tests' : page;
-  const navItem = ([k, label], cls = '') => h('a', { class: 'nav' + (k === bottomNavPage || (k === 'more' && !MOBILE.some(m => m[0] === bottomNavPage)) ? ' on' : '') + cls, href: '#/' + k }, svg(ICONS[k] || ICONS.more), label);
+  const navItem = ([k, label], cls = '') => h('a', { class: 'nav' + (k === bottomNavPage || (k === 'more' && !MOBILE.some(m => m[0] === bottomNavPage)) ? ' on' : '') + cls, href: '#/' + k, 'aria-label': label, title: label }, svg(ICONS[k] || ICONS.more));
   const main = h('main', { class: 'page', id: 'page' });
   const isAdmin = S.user?.role === 'admin';
   const sideItems = [
