@@ -5,6 +5,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const css = fs.readFileSync(path.join(root, 'public/mobile-bottom-nav-glass.css'), 'utf8');
 const build = fs.readFileSync(path.join(root, 'scripts/build-css-bundle.js'), 'utf8');
+const app = fs.readFileSync(path.join(root, 'public/app.js'), 'utf8');
 const bundle = fs.readFileSync(path.join(root, 'public/styles.bundle.css'), 'utf8');
 assert.match(build, /'mobile-bottom-nav-glass\.css'/, 'glass navigation stylesheet must be part of the CSS build');
 assert.match(bundle, /Source 24: \/mobile-bottom-nav-glass\.css/, 'generated CSS bundle must include the glass navigation stylesheet');
@@ -15,6 +16,6 @@ assert.doesNotMatch(css, /body\s+body\s+#app/, 'navigation selectors must not co
 assert.match(css, /background:\s*transparent\s*!important;/, 'white navigation bar background must be removed');
 assert.match(css, /backdrop-filter:\s*none\s*!important;/, 'bottom navigation container must not render a frosted white panel');
 assert.match(css, /\.bottom \.nav > svg/, 'navigation must show icon-only controls');
-assert.match(appContent, /'aria-label': label, title: label/ , 'icon-only navigation retains accessible labels');
+assert.match(app, /'aria-label': label, title: label/, 'icon-only navigation retains accessible labels');
 assert.match(css, /\.bottom \.nav\.on/, 'active icon retains a subtle highlight');
 console.log('Mobile bottom navigation glass-effect regression checks passed.');
