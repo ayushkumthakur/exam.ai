@@ -1,0 +1,39 @@
+/* Frosted-glass effect for the exam-picker chip row ("YOUR TARGET EXAM"
+   on Home). Loaded last in the bundle (scripts/build-css-bundle.js), same
+   pattern as mobile-bottom-nav-glass.css, so its !important declarations
+   win over the many earlier layers that set a flat/solid background on
+   .dash-exam-chip (dashboard-theme.css, full-site-premium.css,
+   home-dashboard-premium.css, light-mode-polish.css, study-command-center.css).
+
+   Only the unselected chip background changes to glass; .selected keeps
+   its existing solid brand color/gradient so the picked exam stays
+   legible against the frosted row. */
+
+.dash-exam-chip:not(.selected) {
+  background: color-mix(in srgb, var(--surface) 55%, transparent) !important;
+  background-color: color-mix(in srgb, var(--surface) 55%, transparent) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: saturate(160%) blur(14px) !important;
+  backdrop-filter: saturate(160%) blur(14px) !important;
+  border-color: color-mix(in srgb, var(--line) 70%, transparent) !important;
+}
+
+.dash-exam-chip:not(.selected):hover {
+  background: color-mix(in srgb, var(--surface) 70%, transparent) !important;
+  background-color: color-mix(in srgb, var(--surface) 70%, transparent) !important;
+}
+
+:root[data-theme="dark"] .dash-exam-chip:not(.selected) {
+  background: color-mix(in srgb, var(--surface) 42%, transparent) !important;
+  background-color: color-mix(in srgb, var(--surface) 42%, transparent) !important;
+  border-color: color-mix(in srgb, var(--line) 60%, transparent) !important;
+}
+
+/* Fallback for browsers without backdrop-filter support: keep the chip
+   readable with a solid surface color instead of a half-transparent look. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dash-exam-chip:not(.selected),
+  :root[data-theme="dark"] .dash-exam-chip:not(.selected) {
+    background: var(--surface) !important;
+  }
+}
