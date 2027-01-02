@@ -351,20 +351,19 @@ assert.match(serverSrcPerf, /connect-src 'self' https:\/\/plausible\.io/,
 console.log('PASS Plausible analytics snippet is present on the shell and all landing pages, and the CSP allows exactly that origin.');
 
 
-// Mobile glass regression: the final, highest-cascade glass stylesheet must remain enabled
-// even when the OS requests reduced transparency. Keep a translucent fallback for browsers
-// that do not understand color-mix(), and ensure the built bundle contains the same rules.
+// Mobile navigation regression: the mobile bottom bar is intentionally transparent
+// and icon-only. It must not retain the former white/glass panel assertions.
 const mobileGlassSource = read('public/mobile-bottom-nav-glass.css');
-assert.match(mobileGlassSource, /background:\s*rgba\(255,\s*255,\s*255,\s*\.72\)\s*!important;/,
-  'mobile glass navigation must have a translucent fallback background');
-assert.match(mobileGlassSource, /-webkit-backdrop-filter:\s*blur\(24px\)\s+saturate\(165%\)\s*!important;/,
-  'mobile glass navigation must include the WebKit backdrop-filter');
-assert.match(mobileGlassSource, /backdrop-filter:\s*blur\(24px\)\s+saturate\(165%\)\s*!important;/,
-  'mobile glass navigation must include the standard backdrop-filter');
-assert.doesNotMatch(mobileGlassSource, /prefers-reduced-transparency:\s*reduce/,
-  'a reduced-transparency media override must not silently disable the requested glass treatment');
-assert.match(stylesBundle, /background:\s*rgba\(255,\s*255,\s*255,\s*\.72\)\s*!important;/,
-  'the built stylesheet bundle must include the translucent fallback');
-assert.match(stylesBundle, /backdrop-filter:\s*blur\(24px\)\s+saturate\(165%\)\s*!important;/,
-  'the built stylesheet bundle must include the final glass blur');
-console.log('PASS mobile bottom navigation glass treatment is preserved in source and built bundle.');
+assert.match(mobileGlassSource, /background:\s*transparent\s*!important;/,
+  'mobile navigation container must not render the white panel');
+assert.match(mobileGlassSource, /backdrop-filter:\s*none\s*!important;/,
+  'mobile navigation container must not apply a frosted panel');
+assert.match(mobileGlassSource, /\.bottom \.nav > svg/,
+  'mobile navigation must render icons without visible text labels');
+assert.match(mobileGlassSource, /\.bottom \.nav\.on/,
+  'active icon must retain its subtle highlight');
+assert.match(app, /'aria-label': label, title: label/,
+  'icon-only navigation must preserve accessible labels');
+assert.match(swSrc, /\/app\.js\?v=41/,
+  'service worker must precache the current app script');
+console.log('PASS mobile bottom navigation is transparent, icon-only, accessible, and cache-versioned.');
