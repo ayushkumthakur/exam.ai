@@ -83,8 +83,9 @@ assert.match(css, /overflow-x:clip/);
 assert.match(css, /\.auth-all-exams\[hidden\]/);
 assert.match(css, /\.boot-hero[^{]*\{[^}]*minmax\(0,1fr\)/);
 assert.match(sw, /'\/app-config\.js'/);
-assert.match(sw, /styles\.bundle\.css\?v=1/);
-assert.match(html, /styles\.bundle\.css\?v=1/);
+const stylesheetAsset = html.match(/href="(\/styles\.bundle\.css\?v=\d+)"/)?.[1];
+assert.ok(stylesheetAsset, 'homepage should load a versioned stylesheet bundle');
+assert.ok(sw.includes(stylesheetAsset), 'service worker should precache the exact stylesheet URL used by the homepage');
 assert.equal((html.match(/<link rel="stylesheet"/g) || []).length, 1, 'homepage should load a single stylesheet bundle');
 assert.match(html, /app\.js\?v=40/);
 
